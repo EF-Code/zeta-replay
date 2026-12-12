@@ -104,3 +104,8 @@ The [program-cost transfer test](../experiments/program-cost-transfer)
 keeps the finite-difference proposer pinned and measures a new domain.
 It separately records automatic proofs, synthesis refutations, and
 correct candidates that exceed the current proof template.
+
+The [lemma-retrieval test](../experiments/lemma-retrieval) builds a
+Lean-core equation index from elaborated declarations. It retrieves
+facts from a new conjecture's operation symbols, tests them under a
+fixed Lean-check budget, and compares retrieval with unrelated facts.
