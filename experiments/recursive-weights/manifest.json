@@ -1,0 +1,1 @@
+{"holdout_queries_per_field":1,"optimizer":{"l2":0.03,"rate":0.25,"steps":320},"rounds":[[[["RRD",""],["","DRR"]],[["RDR",""],["","DDR"]]],[[["DRD",""],["","RDR"]],[["DDR",""],["","DRD"]]]],"scope":"CPU ranker only; disjoint path transformations, not disjoint mathematical domains","train_queries_per_field":2}

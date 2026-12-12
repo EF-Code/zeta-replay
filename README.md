@@ -19,6 +19,8 @@ The smoke runner requires Lean 4.36.0 on PATH. The pilot upstream revision and i
 
 The [conjecture and certification loop](discovery) is a deterministic baseline for an autonomous mathematical researcher. It proposes statements, searches for counterexamples, and records only Lean-checked proofs as certified. The [complement identities experiment](experiments/complement-discovery) produced three verified rediscoveries and shows how witness reuse changes search cost. It did not use or train the adapter. The [cross-family comparison](experiments/cross-family-discovery) tests whether the saved counterexamples help on reversal and step duplication.
 
+The [recursive weight-training pilot](experiments/recursive-weights) updates a small conjecture ranker from Lean-checked discoveries and refutations. Its checkpoint gate promoted the first update and rejected the second. It does not update the released language model.
+
 ## What a row represents
 
 A row records the declaration, source byte span, tactic text, and Lean's goals before and after the tactic. The exporter re-elaborates the source file with Lean and refuses files containing elaboration errors or `sorry` diagnostics. This is **source-level replay**, not an assertion that each tactic works in isolation or that pretty-printed goals recover the full Lean context. The dataset builder checks tactic text against the pinned UTF-8 source, keeps compound steps atomic, and rejects exact duplicates across splits.
