@@ -115,3 +115,8 @@ compares an incumbent and an updated checkpoint on 60 new area laws.
 Probes, candidate grammar, feature map, and Lean prover are identical
 across arms. Success is paired by conjecture family, not inferred from
 a change in training loss or weight count.
+
+The [ambiguity-gated probe experiment](../experiments/ambiguity-gated-probes)
+rechecks the two frozen weight rankings and only takes a third
+observation when their two-word screen leaves distinct formulas
+consistent with the same evidence.
