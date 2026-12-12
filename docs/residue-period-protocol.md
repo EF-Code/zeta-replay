@@ -6,8 +6,8 @@ in the quotient, separately for every residue. Each fit is based
 on the first three quotient values in that residue; coefficients
 must be natural numbers.
 
-The incremental policy starts with period 1. It checks the next
-one or two quotients through input 4m+1, plus sentinel input 11.
+The incremental policy starts with period 1. It checks inputs at
+3m through 4m+1, plus sentinel input 11.
 A finite mismatch is checked in Lean before advancing to the next
 period; exact interpolation yielding a negative coefficient is
 recorded separately as a grammar rejection. A candidate surviving

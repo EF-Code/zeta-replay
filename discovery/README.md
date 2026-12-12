@@ -125,3 +125,8 @@ The [parity grammar-switch test](../experiments/parity-grammar-switch)
 compares switching out of a plain polynomial only after refutation
 with starting in a parity-aware grammar. A period-three control
 checks that neither policy reports an unsupported law.
+
+The [residue-period selection experiment](../experiments/residue-period-selection)
+searches periods 1 to 4 and constructs a universal residue-induction
+proof once a candidate survives its checks. The fixture still
+requires abstention when no supported period fits.
