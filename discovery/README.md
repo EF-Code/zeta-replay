@@ -94,3 +94,8 @@ The [quadratic probe experiment](../experiments/quadratic-probes)
 extends the area grammar to seven terms. It contrasts an identifying
 fixed probe basis with adaptive screening and includes a certified
 out-of-grammar control.
+
+The [counterexample-guided revision experiment](../experiments/counterexample-revision)
+uses a checked refutation to move from a linear coefficient model to
+an induction-certified law for any copy count. A matched two-query
+fixed-width repair certifies only its two individual counts.
