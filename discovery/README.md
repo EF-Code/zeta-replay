@@ -109,3 +109,9 @@ The [lemma-retrieval test](../experiments/lemma-retrieval) builds a
 Lean-core equation index from elaborated declarations. It retrieves
 facts from a new conjecture's operation symbols, tests them under a
 fixed Lean-check budget, and compares retrieval with unrelated facts.
+
+The [harder weight holdout](../experiments/harder-weight-holdout)
+compares an incumbent and an updated checkpoint on 60 new area laws.
+Probes, candidate grammar, feature map, and Lean prover are identical
+across arms. Success is paired by conjecture family, not inferred from
+a change in training loss or weight count.
