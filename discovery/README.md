@@ -50,3 +50,9 @@ The [ranker pilot](../experiments/learned-conjecture-ranker) compares a small
 model trained on past Lean verdicts with fixed rules. It holds the candidate,
 probe and query budgets constant, and keeps ranking distinct from live
 proof search.
+
+## Probe selection
+
+The [probe-selection pilot](../experiments/probe-selection) tests all six
+fixed pairs from the four-word probe pool and an exploratory degree-based
+routing rule, with a new Lean-certified woven-path family.

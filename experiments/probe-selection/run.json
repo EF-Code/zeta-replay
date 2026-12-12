@@ -1,0 +1,1065 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "source_sha256": "4f898fefa60ebcaddd8112f84c598cad6210d015dbba1d2f7bd1ce65c8aeb90a",
+  "selection_score": "number of known false source claims contradicted",
+  "offline_source_checks": 68,
+  "source_false_candidates": 14,
+  "source_scores": {
+    "D R": 10,
+    "D DR": 9,
+    "D RD": 9,
+    "R DR": 9,
+    "R RD": 9,
+    "DR RD": 7
+  },
+  "routed_status": "exploratory after reviewing fixed-pair outcomes",
+  "selected_pair": [
+    "D",
+    "R"
+  ],
+  "query_budget_per_family": 3,
+  "panels": {
+    "fixed_two": {
+      "probes": [
+        "D",
+        "R"
+      ],
+      "families": {
+        "reversePath": {
+          "total_positive": 3,
+          "checks": 32,
+          "word_steps": 32,
+          "ids": [
+            "law_reversePath_rights_eq_rights",
+            "law_reversePath_area_pair_eq_area",
+            "law_reversePath_downs_eq_downs",
+            "law_reversePath_area_eq_area",
+            "law_reversePath_area_eq_capacity",
+            "law_reversePath_area_pair_eq_capacity",
+            "law_reversePath_area_pair_eq_downs",
+            "law_reversePath_downs_eq_area",
+            "law_reversePath_area_eq_downs",
+            "law_reversePath_rights_eq_area",
+            "law_reversePath_area_eq_rights",
+            "law_reversePath_area_pair_eq_rights",
+            "law_reversePath_rights_eq_capacity",
+            "law_reversePath_downs_eq_capacity",
+            "law_reversePath_rights_eq_downs",
+            "law_reversePath_downs_eq_rights"
+          ],
+          "yield_at_3": 2
+        },
+        "doubleSteps": {
+          "total_positive": 3,
+          "checks": 24,
+          "word_steps": 24,
+          "ids": [
+            "law_doubleSteps_downs_eq_two_downs",
+            "law_doubleSteps_rights_eq_two_rights",
+            "law_doubleSteps_area_eq_four_area",
+            "law_doubleSteps_area_eq_four_capacity",
+            "law_doubleSteps_rights_eq_four_area",
+            "law_doubleSteps_downs_eq_four_area",
+            "law_doubleSteps_area_eq_two_downs",
+            "law_doubleSteps_area_eq_two_rights",
+            "law_doubleSteps_downs_eq_four_capacity",
+            "law_doubleSteps_rights_eq_four_capacity",
+            "law_doubleSteps_rights_eq_two_downs",
+            "law_doubleSteps_downs_eq_two_rights"
+          ],
+          "yield_at_3": 3
+        },
+        "framedPath": {
+          "total_positive": 3,
+          "checks": 30,
+          "word_steps": 30,
+          "ids": [
+            "frame_downs_count_down",
+            "frame_rights_count_right",
+            "frame_area_area_linear",
+            "frame_area_two_area_linear",
+            "frame_area_linear",
+            "frame_downs_count_right",
+            "frame_rights_count_down",
+            "frame_downs_linear",
+            "frame_rights_linear",
+            "frame_area_count_down",
+            "frame_area_count_right",
+            "frame_rights_area_linear",
+            "frame_downs_area_linear",
+            "frame_downs_two_area_linear",
+            "frame_rights_two_area_linear"
+          ],
+          "yield_at_3": 3
+        },
+        "wovenPath": {
+          "total_positive": 3,
+          "checks": 36,
+          "word_steps": 36,
+          "ids": [
+            "weave_downs_length",
+            "weave_rights_length",
+            "weave_area_triangle_right",
+            "weave_area_triangle_right_tail",
+            "weave_area_right_count",
+            "weave_downs_right_count",
+            "weave_rights_right_count",
+            "weave_area_triangle",
+            "weave_area_length",
+            "weave_downs_triangle_right",
+            "weave_rights_triangle_down",
+            "weave_rights_triangle_right",
+            "weave_downs_triangle_down",
+            "weave_downs_triangle_right_tail",
+            "weave_rights_triangle_right_tail",
+            "weave_area_triangle_down",
+            "weave_rights_triangle",
+            "weave_downs_triangle"
+          ],
+          "yield_at_3": 3
+        }
+      },
+      "archive_yield_at_3": 8
+    },
+    "source_two": {
+      "probes": [
+        "D",
+        "R"
+      ],
+      "families": {
+        "reversePath": {
+          "total_positive": 3,
+          "checks": 32,
+          "word_steps": 32,
+          "ids": [
+            "law_reversePath_rights_eq_rights",
+            "law_reversePath_area_pair_eq_area",
+            "law_reversePath_downs_eq_downs",
+            "law_reversePath_area_eq_area",
+            "law_reversePath_area_eq_capacity",
+            "law_reversePath_area_pair_eq_capacity",
+            "law_reversePath_area_pair_eq_downs",
+            "law_reversePath_downs_eq_area",
+            "law_reversePath_area_eq_downs",
+            "law_reversePath_rights_eq_area",
+            "law_reversePath_area_eq_rights",
+            "law_reversePath_area_pair_eq_rights",
+            "law_reversePath_rights_eq_capacity",
+            "law_reversePath_downs_eq_capacity",
+            "law_reversePath_rights_eq_downs",
+            "law_reversePath_downs_eq_rights"
+          ],
+          "yield_at_3": 2
+        },
+        "doubleSteps": {
+          "total_positive": 3,
+          "checks": 24,
+          "word_steps": 24,
+          "ids": [
+            "law_doubleSteps_downs_eq_two_downs",
+            "law_doubleSteps_rights_eq_two_rights",
+            "law_doubleSteps_area_eq_four_area",
+            "law_doubleSteps_area_eq_four_capacity",
+            "law_doubleSteps_rights_eq_four_area",
+            "law_doubleSteps_downs_eq_four_area",
+            "law_doubleSteps_area_eq_two_downs",
+            "law_doubleSteps_area_eq_two_rights",
+            "law_doubleSteps_downs_eq_four_capacity",
+            "law_doubleSteps_rights_eq_four_capacity",
+            "law_doubleSteps_rights_eq_two_downs",
+            "law_doubleSteps_downs_eq_two_rights"
+          ],
+          "yield_at_3": 3
+        },
+        "framedPath": {
+          "total_positive": 3,
+          "checks": 30,
+          "word_steps": 30,
+          "ids": [
+            "frame_downs_count_down",
+            "frame_rights_count_right",
+            "frame_area_area_linear",
+            "frame_area_two_area_linear",
+            "frame_area_linear",
+            "frame_downs_count_right",
+            "frame_rights_count_down",
+            "frame_downs_linear",
+            "frame_rights_linear",
+            "frame_area_count_down",
+            "frame_area_count_right",
+            "frame_rights_area_linear",
+            "frame_downs_area_linear",
+            "frame_downs_two_area_linear",
+            "frame_rights_two_area_linear"
+          ],
+          "yield_at_3": 3
+        },
+        "wovenPath": {
+          "total_positive": 3,
+          "checks": 36,
+          "word_steps": 36,
+          "ids": [
+            "weave_downs_length",
+            "weave_rights_length",
+            "weave_area_triangle_right",
+            "weave_area_triangle_right_tail",
+            "weave_area_right_count",
+            "weave_downs_right_count",
+            "weave_rights_right_count",
+            "weave_area_triangle",
+            "weave_area_length",
+            "weave_downs_triangle_right",
+            "weave_rights_triangle_down",
+            "weave_rights_triangle_right",
+            "weave_downs_triangle_down",
+            "weave_downs_triangle_right_tail",
+            "weave_rights_triangle_right_tail",
+            "weave_area_triangle_down",
+            "weave_rights_triangle",
+            "weave_downs_triangle"
+          ],
+          "yield_at_3": 3
+        }
+      },
+      "archive_yield_at_3": 8
+    },
+    "all_four": {
+      "probes": [
+        "D",
+        "R",
+        "DR",
+        "RD"
+      ],
+      "families": {
+        "reversePath": {
+          "total_positive": 3,
+          "checks": 64,
+          "word_steps": 96,
+          "ids": [
+            "law_reversePath_rights_eq_rights",
+            "law_reversePath_downs_eq_downs",
+            "law_reversePath_area_pair_eq_capacity",
+            "law_reversePath_area_pair_eq_area",
+            "law_reversePath_area_eq_capacity",
+            "law_reversePath_area_pair_eq_downs",
+            "law_reversePath_area_pair_eq_rights",
+            "law_reversePath_rights_eq_capacity",
+            "law_reversePath_downs_eq_capacity",
+            "law_reversePath_rights_eq_downs",
+            "law_reversePath_downs_eq_rights",
+            "law_reversePath_area_eq_area",
+            "law_reversePath_downs_eq_area",
+            "law_reversePath_area_eq_downs",
+            "law_reversePath_rights_eq_area",
+            "law_reversePath_area_eq_rights"
+          ],
+          "yield_at_3": 3
+        },
+        "doubleSteps": {
+          "total_positive": 3,
+          "checks": 48,
+          "word_steps": 72,
+          "ids": [
+            "law_doubleSteps_downs_eq_two_downs",
+            "law_doubleSteps_rights_eq_two_rights",
+            "law_doubleSteps_area_eq_four_area",
+            "law_doubleSteps_area_eq_four_capacity",
+            "law_doubleSteps_rights_eq_two_downs",
+            "law_doubleSteps_downs_eq_two_rights",
+            "law_doubleSteps_rights_eq_four_area",
+            "law_doubleSteps_downs_eq_four_area",
+            "law_doubleSteps_area_eq_two_downs",
+            "law_doubleSteps_area_eq_two_rights",
+            "law_doubleSteps_downs_eq_four_capacity",
+            "law_doubleSteps_rights_eq_four_capacity"
+          ],
+          "yield_at_3": 3
+        },
+        "framedPath": {
+          "total_positive": 3,
+          "checks": 60,
+          "word_steps": 90,
+          "ids": [
+            "frame_downs_count_down",
+            "frame_rights_count_right",
+            "frame_area_area_linear",
+            "frame_downs_linear",
+            "frame_area_two_area_linear",
+            "frame_area_linear",
+            "frame_area_count_down",
+            "frame_downs_area_linear",
+            "frame_downs_two_area_linear",
+            "frame_downs_count_right",
+            "frame_rights_count_down",
+            "frame_rights_linear",
+            "frame_area_count_right",
+            "frame_rights_area_linear",
+            "frame_rights_two_area_linear"
+          ],
+          "yield_at_3": 3
+        },
+        "wovenPath": {
+          "total_positive": 3,
+          "checks": 72,
+          "word_steps": 108,
+          "ids": [
+            "weave_downs_length",
+            "weave_rights_length",
+            "weave_area_triangle_right",
+            "weave_area_triangle_right_tail",
+            "weave_area_length",
+            "weave_downs_triangle_right",
+            "weave_rights_triangle_down",
+            "weave_rights_triangle_right",
+            "weave_downs_triangle_down",
+            "weave_downs_triangle_right_tail",
+            "weave_rights_triangle_right_tail",
+            "weave_area_triangle_down",
+            "weave_area_right_count",
+            "weave_downs_right_count",
+            "weave_rights_right_count",
+            "weave_area_triangle",
+            "weave_rights_triangle",
+            "weave_downs_triangle"
+          ],
+          "yield_at_3": 3
+        }
+      },
+      "archive_yield_at_3": 9
+    },
+    "pair_D_R": {
+      "probes": [
+        "D",
+        "R"
+      ],
+      "families": {
+        "reversePath": {
+          "total_positive": 3,
+          "checks": 32,
+          "word_steps": 32,
+          "ids": [
+            "law_reversePath_rights_eq_rights",
+            "law_reversePath_area_pair_eq_area",
+            "law_reversePath_downs_eq_downs",
+            "law_reversePath_area_eq_area",
+            "law_reversePath_area_eq_capacity",
+            "law_reversePath_area_pair_eq_capacity",
+            "law_reversePath_area_pair_eq_downs",
+            "law_reversePath_downs_eq_area",
+            "law_reversePath_area_eq_downs",
+            "law_reversePath_rights_eq_area",
+            "law_reversePath_area_eq_rights",
+            "law_reversePath_area_pair_eq_rights",
+            "law_reversePath_rights_eq_capacity",
+            "law_reversePath_downs_eq_capacity",
+            "law_reversePath_rights_eq_downs",
+            "law_reversePath_downs_eq_rights"
+          ],
+          "yield_at_3": 2
+        },
+        "doubleSteps": {
+          "total_positive": 3,
+          "checks": 24,
+          "word_steps": 24,
+          "ids": [
+            "law_doubleSteps_downs_eq_two_downs",
+            "law_doubleSteps_rights_eq_two_rights",
+            "law_doubleSteps_area_eq_four_area",
+            "law_doubleSteps_area_eq_four_capacity",
+            "law_doubleSteps_rights_eq_four_area",
+            "law_doubleSteps_downs_eq_four_area",
+            "law_doubleSteps_area_eq_two_downs",
+            "law_doubleSteps_area_eq_two_rights",
+            "law_doubleSteps_downs_eq_four_capacity",
+            "law_doubleSteps_rights_eq_four_capacity",
+            "law_doubleSteps_rights_eq_two_downs",
+            "law_doubleSteps_downs_eq_two_rights"
+          ],
+          "yield_at_3": 3
+        },
+        "framedPath": {
+          "total_positive": 3,
+          "checks": 30,
+          "word_steps": 30,
+          "ids": [
+            "frame_downs_count_down",
+            "frame_rights_count_right",
+            "frame_area_area_linear",
+            "frame_area_two_area_linear",
+            "frame_area_linear",
+            "frame_downs_count_right",
+            "frame_rights_count_down",
+            "frame_downs_linear",
+            "frame_rights_linear",
+            "frame_area_count_down",
+            "frame_area_count_right",
+            "frame_rights_area_linear",
+            "frame_downs_area_linear",
+            "frame_downs_two_area_linear",
+            "frame_rights_two_area_linear"
+          ],
+          "yield_at_3": 3
+        },
+        "wovenPath": {
+          "total_positive": 3,
+          "checks": 36,
+          "word_steps": 36,
+          "ids": [
+            "weave_downs_length",
+            "weave_rights_length",
+            "weave_area_triangle_right",
+            "weave_area_triangle_right_tail",
+            "weave_area_right_count",
+            "weave_downs_right_count",
+            "weave_rights_right_count",
+            "weave_area_triangle",
+            "weave_area_length",
+            "weave_downs_triangle_right",
+            "weave_rights_triangle_down",
+            "weave_rights_triangle_right",
+            "weave_downs_triangle_down",
+            "weave_downs_triangle_right_tail",
+            "weave_rights_triangle_right_tail",
+            "weave_area_triangle_down",
+            "weave_rights_triangle",
+            "weave_downs_triangle"
+          ],
+          "yield_at_3": 3
+        }
+      },
+      "archive_yield_at_3": 8
+    },
+    "pair_D_DR": {
+      "probes": [
+        "D",
+        "DR"
+      ],
+      "families": {
+        "reversePath": {
+          "total_positive": 3,
+          "checks": 32,
+          "word_steps": 48,
+          "ids": [
+            "law_reversePath_rights_eq_rights",
+            "law_reversePath_downs_eq_downs",
+            "law_reversePath_area_eq_capacity",
+            "law_reversePath_area_pair_eq_capacity",
+            "law_reversePath_area_eq_rights",
+            "law_reversePath_area_pair_eq_rights",
+            "law_reversePath_rights_eq_capacity",
+            "law_reversePath_area_pair_eq_area",
+            "law_reversePath_rights_eq_downs",
+            "law_reversePath_downs_eq_rights",
+            "law_reversePath_area_eq_area",
+            "law_reversePath_area_pair_eq_downs",
+            "law_reversePath_area_eq_downs",
+            "law_reversePath_rights_eq_area",
+            "law_reversePath_downs_eq_capacity",
+            "law_reversePath_downs_eq_area"
+          ],
+          "yield_at_3": 2
+        },
+        "doubleSteps": {
+          "total_positive": 3,
+          "checks": 24,
+          "word_steps": 36,
+          "ids": [
+            "law_doubleSteps_downs_eq_two_downs",
+            "law_doubleSteps_rights_eq_two_rights",
+            "law_doubleSteps_area_eq_four_area",
+            "law_doubleSteps_rights_eq_two_downs",
+            "law_doubleSteps_downs_eq_two_rights",
+            "law_doubleSteps_area_eq_four_capacity",
+            "law_doubleSteps_rights_eq_four_area",
+            "law_doubleSteps_area_eq_two_rights",
+            "law_doubleSteps_rights_eq_four_capacity",
+            "law_doubleSteps_downs_eq_four_area",
+            "law_doubleSteps_area_eq_two_downs",
+            "law_doubleSteps_downs_eq_four_capacity"
+          ],
+          "yield_at_3": 3
+        },
+        "framedPath": {
+          "total_positive": 3,
+          "checks": 30,
+          "word_steps": 45,
+          "ids": [
+            "frame_downs_count_down",
+            "frame_rights_count_right",
+            "frame_area_area_linear",
+            "frame_area_two_area_linear",
+            "frame_area_linear",
+            "frame_downs_linear",
+            "frame_area_count_down",
+            "frame_downs_area_linear",
+            "frame_downs_two_area_linear",
+            "frame_downs_count_right",
+            "frame_rights_count_down",
+            "frame_rights_linear",
+            "frame_area_count_right",
+            "frame_rights_area_linear",
+            "frame_rights_two_area_linear"
+          ],
+          "yield_at_3": 3
+        },
+        "wovenPath": {
+          "total_positive": 3,
+          "checks": 36,
+          "word_steps": 54,
+          "ids": [
+            "weave_downs_length",
+            "weave_rights_length",
+            "weave_area_triangle_right",
+            "weave_area_triangle_right_tail",
+            "weave_rights_triangle_down",
+            "weave_downs_triangle_down",
+            "weave_area_triangle",
+            "weave_area_triangle_down",
+            "weave_area_length",
+            "weave_area_right_count",
+            "weave_downs_triangle_right",
+            "weave_rights_triangle_right",
+            "weave_downs_triangle_right_tail",
+            "weave_rights_triangle_right_tail",
+            "weave_downs_right_count",
+            "weave_rights_right_count",
+            "weave_rights_triangle",
+            "weave_downs_triangle"
+          ],
+          "yield_at_3": 3
+        }
+      },
+      "archive_yield_at_3": 8
+    },
+    "pair_D_RD": {
+      "probes": [
+        "D",
+        "RD"
+      ],
+      "families": {
+        "reversePath": {
+          "total_positive": 3,
+          "checks": 32,
+          "word_steps": 48,
+          "ids": [
+            "law_reversePath_rights_eq_rights",
+            "law_reversePath_area_pair_eq_area",
+            "law_reversePath_downs_eq_downs",
+            "law_reversePath_area_pair_eq_capacity",
+            "law_reversePath_rights_eq_area",
+            "law_reversePath_area_pair_eq_rights",
+            "law_reversePath_rights_eq_capacity",
+            "law_reversePath_rights_eq_downs",
+            "law_reversePath_downs_eq_rights",
+            "law_reversePath_area_eq_area",
+            "law_reversePath_area_eq_capacity",
+            "law_reversePath_area_pair_eq_downs",
+            "law_reversePath_downs_eq_area",
+            "law_reversePath_area_eq_rights",
+            "law_reversePath_downs_eq_capacity",
+            "law_reversePath_area_eq_downs"
+          ],
+          "yield_at_3": 2
+        },
+        "doubleSteps": {
+          "total_positive": 3,
+          "checks": 24,
+          "word_steps": 36,
+          "ids": [
+            "law_doubleSteps_downs_eq_two_downs",
+            "law_doubleSteps_rights_eq_two_rights",
+            "law_doubleSteps_area_eq_four_area",
+            "law_doubleSteps_area_eq_four_capacity",
+            "law_doubleSteps_rights_eq_two_downs",
+            "law_doubleSteps_downs_eq_two_rights",
+            "law_doubleSteps_rights_eq_four_area",
+            "law_doubleSteps_area_eq_two_rights",
+            "law_doubleSteps_rights_eq_four_capacity",
+            "law_doubleSteps_downs_eq_four_area",
+            "law_doubleSteps_area_eq_two_downs",
+            "law_doubleSteps_downs_eq_four_capacity"
+          ],
+          "yield_at_3": 3
+        },
+        "framedPath": {
+          "total_positive": 3,
+          "checks": 30,
+          "word_steps": 45,
+          "ids": [
+            "frame_downs_count_down",
+            "frame_rights_count_right",
+            "frame_area_area_linear",
+            "frame_downs_linear",
+            "frame_area_two_area_linear",
+            "frame_area_linear",
+            "frame_downs_count_right",
+            "frame_rights_count_down",
+            "frame_rights_linear",
+            "frame_area_count_down",
+            "frame_area_count_right",
+            "frame_rights_area_linear",
+            "frame_downs_area_linear",
+            "frame_downs_two_area_linear",
+            "frame_rights_two_area_linear"
+          ],
+          "yield_at_3": 3
+        },
+        "wovenPath": {
+          "total_positive": 3,
+          "checks": 36,
+          "word_steps": 54,
+          "ids": [
+            "weave_downs_length",
+            "weave_rights_length",
+            "weave_area_triangle_right",
+            "weave_area_triangle_right_tail",
+            "weave_rights_triangle_down",
+            "weave_downs_triangle_down",
+            "weave_area_triangle",
+            "weave_area_triangle_down",
+            "weave_area_length",
+            "weave_area_right_count",
+            "weave_downs_triangle_right",
+            "weave_rights_triangle_right",
+            "weave_downs_triangle_right_tail",
+            "weave_rights_triangle_right_tail",
+            "weave_downs_right_count",
+            "weave_rights_right_count",
+            "weave_rights_triangle",
+            "weave_downs_triangle"
+          ],
+          "yield_at_3": 3
+        }
+      },
+      "archive_yield_at_3": 8
+    },
+    "pair_R_DR": {
+      "probes": [
+        "R",
+        "DR"
+      ],
+      "families": {
+        "reversePath": {
+          "total_positive": 3,
+          "checks": 32,
+          "word_steps": 48,
+          "ids": [
+            "law_reversePath_rights_eq_rights",
+            "law_reversePath_downs_eq_downs",
+            "law_reversePath_area_eq_capacity",
+            "law_reversePath_area_pair_eq_capacity",
+            "law_reversePath_area_pair_eq_downs",
+            "law_reversePath_area_eq_downs",
+            "law_reversePath_downs_eq_capacity",
+            "law_reversePath_area_pair_eq_area",
+            "law_reversePath_rights_eq_downs",
+            "law_reversePath_downs_eq_rights",
+            "law_reversePath_area_eq_area",
+            "law_reversePath_downs_eq_area",
+            "law_reversePath_area_eq_rights",
+            "law_reversePath_area_pair_eq_rights",
+            "law_reversePath_rights_eq_capacity",
+            "law_reversePath_rights_eq_area"
+          ],
+          "yield_at_3": 2
+        },
+        "doubleSteps": {
+          "total_positive": 3,
+          "checks": 24,
+          "word_steps": 36,
+          "ids": [
+            "law_doubleSteps_downs_eq_two_downs",
+            "law_doubleSteps_rights_eq_two_rights",
+            "law_doubleSteps_area_eq_four_area",
+            "law_doubleSteps_rights_eq_two_downs",
+            "law_doubleSteps_downs_eq_two_rights",
+            "law_doubleSteps_area_eq_four_capacity",
+            "law_doubleSteps_downs_eq_four_area",
+            "law_doubleSteps_area_eq_two_downs",
+            "law_doubleSteps_downs_eq_four_capacity",
+            "law_doubleSteps_rights_eq_four_area",
+            "law_doubleSteps_area_eq_two_rights",
+            "law_doubleSteps_rights_eq_four_capacity"
+          ],
+          "yield_at_3": 3
+        },
+        "framedPath": {
+          "total_positive": 3,
+          "checks": 30,
+          "word_steps": 45,
+          "ids": [
+            "frame_downs_count_down",
+            "frame_rights_count_right",
+            "frame_downs_linear",
+            "frame_area_area_linear",
+            "frame_area_two_area_linear",
+            "frame_area_count_down",
+            "frame_area_linear",
+            "frame_downs_area_linear",
+            "frame_downs_two_area_linear",
+            "frame_downs_count_right",
+            "frame_rights_count_down",
+            "frame_rights_linear",
+            "frame_area_count_right",
+            "frame_rights_area_linear",
+            "frame_rights_two_area_linear"
+          ],
+          "yield_at_3": 2
+        },
+        "wovenPath": {
+          "total_positive": 3,
+          "checks": 36,
+          "word_steps": 54,
+          "ids": [
+            "weave_downs_length",
+            "weave_rights_length",
+            "weave_area_triangle_right",
+            "weave_area_triangle_right_tail",
+            "weave_area_length",
+            "weave_downs_triangle_right",
+            "weave_rights_triangle_right",
+            "weave_downs_triangle_right_tail",
+            "weave_rights_triangle_right_tail",
+            "weave_downs_right_count",
+            "weave_rights_right_count",
+            "weave_area_triangle_down",
+            "weave_area_right_count",
+            "weave_rights_triangle_down",
+            "weave_downs_triangle_down",
+            "weave_area_triangle",
+            "weave_rights_triangle",
+            "weave_downs_triangle"
+          ],
+          "yield_at_3": 3
+        }
+      },
+      "archive_yield_at_3": 7
+    },
+    "pair_R_RD": {
+      "probes": [
+        "R",
+        "RD"
+      ],
+      "families": {
+        "reversePath": {
+          "total_positive": 3,
+          "checks": 32,
+          "word_steps": 48,
+          "ids": [
+            "law_reversePath_rights_eq_rights",
+            "law_reversePath_area_pair_eq_area",
+            "law_reversePath_downs_eq_downs",
+            "law_reversePath_area_pair_eq_capacity",
+            "law_reversePath_area_pair_eq_downs",
+            "law_reversePath_downs_eq_area",
+            "law_reversePath_downs_eq_capacity",
+            "law_reversePath_rights_eq_downs",
+            "law_reversePath_downs_eq_rights",
+            "law_reversePath_area_eq_area",
+            "law_reversePath_area_eq_capacity",
+            "law_reversePath_area_eq_downs",
+            "law_reversePath_rights_eq_area",
+            "law_reversePath_area_pair_eq_rights",
+            "law_reversePath_rights_eq_capacity",
+            "law_reversePath_area_eq_rights"
+          ],
+          "yield_at_3": 2
+        },
+        "doubleSteps": {
+          "total_positive": 3,
+          "checks": 24,
+          "word_steps": 36,
+          "ids": [
+            "law_doubleSteps_downs_eq_two_downs",
+            "law_doubleSteps_rights_eq_two_rights",
+            "law_doubleSteps_area_eq_four_area",
+            "law_doubleSteps_area_eq_four_capacity",
+            "law_doubleSteps_rights_eq_two_downs",
+            "law_doubleSteps_downs_eq_two_rights",
+            "law_doubleSteps_downs_eq_four_area",
+            "law_doubleSteps_area_eq_two_downs",
+            "law_doubleSteps_downs_eq_four_capacity",
+            "law_doubleSteps_rights_eq_four_area",
+            "law_doubleSteps_area_eq_two_rights",
+            "law_doubleSteps_rights_eq_four_capacity"
+          ],
+          "yield_at_3": 3
+        },
+        "framedPath": {
+          "total_positive": 3,
+          "checks": 30,
+          "word_steps": 45,
+          "ids": [
+            "frame_downs_count_down",
+            "frame_rights_count_right",
+            "frame_downs_linear",
+            "frame_area_area_linear",
+            "frame_downs_count_right",
+            "frame_rights_count_down",
+            "frame_rights_linear",
+            "frame_area_two_area_linear",
+            "frame_area_count_down",
+            "frame_area_count_right",
+            "frame_area_linear",
+            "frame_rights_area_linear",
+            "frame_downs_area_linear",
+            "frame_downs_two_area_linear",
+            "frame_rights_two_area_linear"
+          ],
+          "yield_at_3": 2
+        },
+        "wovenPath": {
+          "total_positive": 3,
+          "checks": 36,
+          "word_steps": 54,
+          "ids": [
+            "weave_downs_length",
+            "weave_rights_length",
+            "weave_area_triangle_right",
+            "weave_area_triangle_right_tail",
+            "weave_area_length",
+            "weave_downs_triangle_right",
+            "weave_rights_triangle_right",
+            "weave_downs_triangle_right_tail",
+            "weave_rights_triangle_right_tail",
+            "weave_downs_right_count",
+            "weave_rights_right_count",
+            "weave_area_triangle_down",
+            "weave_area_right_count",
+            "weave_rights_triangle_down",
+            "weave_downs_triangle_down",
+            "weave_area_triangle",
+            "weave_rights_triangle",
+            "weave_downs_triangle"
+          ],
+          "yield_at_3": 3
+        }
+      },
+      "archive_yield_at_3": 7
+    },
+    "pair_DR_RD": {
+      "probes": [
+        "DR",
+        "RD"
+      ],
+      "families": {
+        "reversePath": {
+          "total_positive": 3,
+          "checks": 32,
+          "word_steps": 64,
+          "ids": [
+            "law_reversePath_rights_eq_rights",
+            "law_reversePath_downs_eq_downs",
+            "law_reversePath_rights_eq_downs",
+            "law_reversePath_downs_eq_rights",
+            "law_reversePath_area_pair_eq_capacity",
+            "law_reversePath_area_pair_eq_downs",
+            "law_reversePath_area_pair_eq_rights",
+            "law_reversePath_rights_eq_capacity",
+            "law_reversePath_downs_eq_capacity",
+            "law_reversePath_area_pair_eq_area",
+            "law_reversePath_area_eq_capacity",
+            "law_reversePath_downs_eq_area",
+            "law_reversePath_area_eq_downs",
+            "law_reversePath_rights_eq_area",
+            "law_reversePath_area_eq_rights",
+            "law_reversePath_area_eq_area"
+          ],
+          "yield_at_3": 2
+        },
+        "doubleSteps": {
+          "total_positive": 3,
+          "checks": 24,
+          "word_steps": 48,
+          "ids": [
+            "law_doubleSteps_downs_eq_two_downs",
+            "law_doubleSteps_rights_eq_two_rights",
+            "law_doubleSteps_rights_eq_two_downs",
+            "law_doubleSteps_area_eq_four_area",
+            "law_doubleSteps_downs_eq_two_rights",
+            "law_doubleSteps_area_eq_four_capacity",
+            "law_doubleSteps_rights_eq_four_area",
+            "law_doubleSteps_downs_eq_four_area",
+            "law_doubleSteps_area_eq_two_downs",
+            "law_doubleSteps_area_eq_two_rights",
+            "law_doubleSteps_downs_eq_four_capacity",
+            "law_doubleSteps_rights_eq_four_capacity"
+          ],
+          "yield_at_3": 2
+        },
+        "framedPath": {
+          "total_positive": 3,
+          "checks": 30,
+          "word_steps": 60,
+          "ids": [
+            "frame_downs_count_down",
+            "frame_rights_count_right",
+            "frame_downs_linear",
+            "frame_area_area_linear",
+            "frame_area_two_area_linear",
+            "frame_area_count_down",
+            "frame_area_linear",
+            "frame_downs_area_linear",
+            "frame_downs_two_area_linear",
+            "frame_downs_count_right",
+            "frame_rights_count_down",
+            "frame_rights_linear",
+            "frame_area_count_right",
+            "frame_rights_area_linear",
+            "frame_rights_two_area_linear"
+          ],
+          "yield_at_3": 2
+        },
+        "wovenPath": {
+          "total_positive": 3,
+          "checks": 36,
+          "word_steps": 72,
+          "ids": [
+            "weave_downs_length",
+            "weave_rights_length",
+            "weave_area_triangle_right",
+            "weave_area_triangle_down",
+            "weave_area_triangle_right_tail",
+            "weave_area_length",
+            "weave_downs_triangle_right",
+            "weave_rights_triangle_down",
+            "weave_rights_triangle_right",
+            "weave_downs_triangle_down",
+            "weave_downs_triangle_right_tail",
+            "weave_rights_triangle_right_tail",
+            "weave_downs_right_count",
+            "weave_rights_right_count",
+            "weave_area_triangle",
+            "weave_area_right_count",
+            "weave_rights_triangle",
+            "weave_downs_triangle"
+          ],
+          "yield_at_3": 3
+        }
+      },
+      "archive_yield_at_3": 6
+    },
+    "routed_two_exploratory": {
+      "probes": null,
+      "families": {
+        "reversePath": {
+          "total_positive": 3,
+          "checks": 32,
+          "word_steps": 40,
+          "ids": [
+            "law_reversePath_rights_eq_rights",
+            "law_reversePath_downs_eq_downs",
+            "law_reversePath_area_pair_eq_capacity",
+            "law_reversePath_area_pair_eq_area",
+            "law_reversePath_area_eq_capacity",
+            "law_reversePath_area_pair_eq_downs",
+            "law_reversePath_downs_eq_area",
+            "law_reversePath_area_eq_downs",
+            "law_reversePath_rights_eq_area",
+            "law_reversePath_area_eq_rights",
+            "law_reversePath_area_pair_eq_rights",
+            "law_reversePath_rights_eq_capacity",
+            "law_reversePath_downs_eq_capacity",
+            "law_reversePath_rights_eq_downs",
+            "law_reversePath_downs_eq_rights",
+            "law_reversePath_area_eq_area"
+          ],
+          "yield_at_3": 3
+        },
+        "doubleSteps": {
+          "total_positive": 3,
+          "checks": 24,
+          "word_steps": 28,
+          "ids": [
+            "law_doubleSteps_downs_eq_two_downs",
+            "law_doubleSteps_rights_eq_two_rights",
+            "law_doubleSteps_area_eq_four_area",
+            "law_doubleSteps_area_eq_four_capacity",
+            "law_doubleSteps_rights_eq_four_area",
+            "law_doubleSteps_downs_eq_four_area",
+            "law_doubleSteps_area_eq_two_downs",
+            "law_doubleSteps_area_eq_two_rights",
+            "law_doubleSteps_downs_eq_four_capacity",
+            "law_doubleSteps_rights_eq_four_capacity",
+            "law_doubleSteps_rights_eq_two_downs",
+            "law_doubleSteps_downs_eq_two_rights"
+          ],
+          "yield_at_3": 3
+        },
+        "framedPath": {
+          "total_positive": 3,
+          "checks": 30,
+          "word_steps": 34,
+          "ids": [
+            "frame_downs_count_down",
+            "frame_rights_count_right",
+            "frame_area_area_linear",
+            "frame_area_linear",
+            "frame_downs_count_right",
+            "frame_rights_count_down",
+            "frame_downs_linear",
+            "frame_rights_linear",
+            "frame_area_two_area_linear",
+            "frame_area_count_down",
+            "frame_area_count_right",
+            "frame_rights_area_linear",
+            "frame_downs_area_linear",
+            "frame_downs_two_area_linear",
+            "frame_rights_two_area_linear"
+          ],
+          "yield_at_3": 3
+        },
+        "wovenPath": {
+          "total_positive": 3,
+          "checks": 36,
+          "word_steps": 44,
+          "ids": [
+            "weave_downs_length",
+            "weave_rights_length",
+            "weave_area_triangle_right",
+            "weave_area_triangle_down",
+            "weave_area_triangle_right_tail",
+            "weave_area_right_count",
+            "weave_downs_right_count",
+            "weave_rights_right_count",
+            "weave_area_length",
+            "weave_downs_triangle_right",
+            "weave_rights_triangle_down",
+            "weave_rights_triangle_right",
+            "weave_downs_triangle_down",
+            "weave_downs_triangle_right_tail",
+            "weave_rights_triangle_right_tail",
+            "weave_area_triangle",
+            "weave_rights_triangle",
+            "weave_downs_triangle"
+          ],
+          "yield_at_3": 3
+        }
+      },
+      "archive_yield_at_3": 9
+    }
+  },
+  "fresh_positive": [
+    "weave_area_triangle_right",
+    "weave_downs_length",
+    "weave_rights_length"
+  ],
+  "fresh_refuted": {
+    "weave_rights_right_count": "D",
+    "weave_rights_triangle": "D",
+    "weave_rights_triangle_right": "D",
+    "weave_rights_triangle_down": "R",
+    "weave_rights_triangle_right_tail": "D",
+    "weave_downs_right_count": "D",
+    "weave_downs_triangle": "D",
+    "weave_downs_triangle_right": "D",
+    "weave_downs_triangle_down": "R",
+    "weave_downs_triangle_right_tail": "D",
+    "weave_area_length": "D",
+    "weave_area_right_count": "DD",
+    "weave_area_triangle": "R",
+    "weave_area_triangle_down": "D",
+    "weave_area_triangle_right_tail": "DDD"
+  },
+  "fresh_certificate_sha256": "6dfc73558cef38d8da5be57dc243d9b974c8ed7bd5096d3373e1ba197bbf0969"
+}
