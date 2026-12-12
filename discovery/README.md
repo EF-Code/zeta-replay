@@ -56,3 +56,21 @@ proof search.
 The [probe-selection pilot](../experiments/probe-selection) tests all six
 fixed pairs from the four-word probe pool and an exploratory degree-based
 routing rule, with a new Lean-certified woven-path family.
+
+## Recursive weight training
+
+`python -m discovery.recursive --lean lean --out recursive-run` runs two
+CPU checkpoint cycles on fixed path transformations. The incumbent ranks
+conjectures; Lean certifies proofs or concrete refutations; only certified
+discovery outcomes enter replay. The optimizer starts from the incumbent
+weights. A challenger replaces the incumbent only if it obtains a strict
+gain on the round's reserved transformations with no per-family regression.
+A rejected checkpoint remains available for inspection but is not used to
+initialize the next round. No confirmation labels enter replay.
+
+The output records a frozen split and optimizer manifest, training data,
+parent/child checkpoints, matched confirmation queries, gate decisions
+and independently rechecked Lean certificates. Training, checkpoints
+and certificates are linked by content hashes. It is a CPU proof of
+concept for a small conjecture ranker, not a recursive fine-tune of the
+published language model or evidence of mathematical novelty.
