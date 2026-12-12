@@ -120,3 +120,8 @@ The [ambiguity-gated probe experiment](../experiments/ambiguity-gated-probes)
 rechecks the two frozen weight rankings and only takes a third
 observation when their two-word screen leaves distinct formulas
 consistent with the same evidence.
+
+The [parity grammar-switch test](../experiments/parity-grammar-switch)
+compares switching out of a plain polynomial only after refutation
+with starting in a parity-aware grammar. A period-three control
+checks that neither policy reports an unsupported law.
