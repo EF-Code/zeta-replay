@@ -17,7 +17,7 @@ The smoke runner requires Lean 4.36.0 on PATH. The pilot upstream revision and i
 
 ## Mathematical discovery
 
-The [conjecture and certification loop](discovery) is a deterministic baseline for an autonomous mathematical researcher. It proposes statements, searches for counterexamples, and records only Lean-checked proofs as certified. The [complement identities experiment](experiments/complement-discovery) produced three verified rediscoveries and shows how witness reuse changes search cost. It did not use or train the adapter.
+The [conjecture and certification loop](discovery) is a deterministic baseline for an autonomous mathematical researcher. It proposes statements, searches for counterexamples, and records only Lean-checked proofs as certified. The [complement identities experiment](experiments/complement-discovery) produced three verified rediscoveries and shows how witness reuse changes search cost. It did not use or train the adapter. The [cross-family comparison](experiments/cross-family-discovery) tests whether the saved counterexamples help on reversal and step duplication.
 
 ## What a row represents
 

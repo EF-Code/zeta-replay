@@ -36,3 +36,10 @@ an expert judge mathematical value before making a discovery claim. A
 failed lookup is not proof of novelty. Retraining requires frozen,
 family-held-out evaluation, provenance and separate promotion of a candidate
 checkpoint. Never feed the evaluation goals back into training.
+
+## Cross-family witness transfer
+
+The [cross-family comparison](../experiments/cross-family-discovery) tests the
+complement witness bank on reversal and duplication, with exhaustive
+length-matched prefix controls. It isolates search ordering from proof success
+and checks every recorded counterexample in Lean.

@@ -93,11 +93,11 @@ def source(body: str) -> str:
     return CONTEXT + "\nopen ZetaDiscovery ZetaDiscovery.Step\nset_option linter.unusedSimpArgs false\n" + body
 
 
-def check(lean: str, established: str, candidate: str, names: list[str]) -> bool:
+def check(lean: str, established: str, candidate: str, names: list[str], *, render=source) -> bool:
     audits = "".join(f"#print axioms {name}\n" for name in names)
     with tempfile.TemporaryDirectory(prefix="zeta-check-") as tmp:
         f = Path(tmp, "Proof.lean")
-        f.write_text(source(established + candidate + audits), encoding="utf-8")
+        f.write_text(render(established + candidate + audits), encoding="utf-8")
         try:
             p = subprocess.run([lean, str(f)], cwd=tmp, text=True,
                                capture_output=True, timeout=30)

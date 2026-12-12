@@ -1,0 +1,819 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "source_report_sha256": "4f898fefa60ebcaddd8112f84c598cad6210d015dbba1d2f7bd1ce65c8aeb90a",
+  "source_witnesses": [
+    "D",
+    "R",
+    "DR",
+    "RD"
+  ],
+  "max_length": 6,
+  "word_count": 127,
+  "families": {
+    "reversePath": {
+      "cold_checks": 421,
+      "memory_checks": 405,
+      "checks_saved": 16,
+      "controls": {
+        "count": 24,
+        "min": 405,
+        "max": 414,
+        "median": 408.5,
+        "mean": 408.8333333333333,
+        "strictly_fewer_than_memory": 0,
+        "tied_with_memory": 4,
+        "prefix_counts": [
+          {
+            "prefix": [
+              "D",
+              "R",
+              "DD",
+              "DR"
+            ],
+            "checks": 409
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "DD",
+              "RD"
+            ],
+            "checks": 409
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "DD",
+              "RR"
+            ],
+            "checks": 414
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "DR",
+              "DD"
+            ],
+            "checks": 407
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "DR",
+              "RD"
+            ],
+            "checks": 405
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "DR",
+              "RR"
+            ],
+            "checks": 408
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "RD",
+              "DD"
+            ],
+            "checks": 407
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "RD",
+              "DR"
+            ],
+            "checks": 405
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "RD",
+              "RR"
+            ],
+            "checks": 408
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "RR",
+              "DD"
+            ],
+            "checks": 414
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "RR",
+              "DR"
+            ],
+            "checks": 410
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "RR",
+              "RD"
+            ],
+            "checks": 410
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "DD",
+              "DR"
+            ],
+            "checks": 409
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "DD",
+              "RD"
+            ],
+            "checks": 409
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "DD",
+              "RR"
+            ],
+            "checks": 414
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "DR",
+              "DD"
+            ],
+            "checks": 407
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "DR",
+              "RD"
+            ],
+            "checks": 405
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "DR",
+              "RR"
+            ],
+            "checks": 408
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "RD",
+              "DD"
+            ],
+            "checks": 407
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "RD",
+              "DR"
+            ],
+            "checks": 405
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "RD",
+              "RR"
+            ],
+            "checks": 408
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "RR",
+              "DD"
+            ],
+            "checks": 414
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "RR",
+              "DR"
+            ],
+            "checks": 410
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "RR",
+              "RD"
+            ],
+            "checks": 410
+          }
+        ]
+      },
+      "proven": [
+        "law_reversePath_rights_eq_rights",
+        "law_reversePath_downs_eq_downs",
+        "law_reversePath_area_pair_eq_capacity"
+      ],
+      "refuted": [
+        "refute_law_reversePath_rights_eq_downs",
+        "refute_law_reversePath_rights_eq_area",
+        "refute_law_reversePath_rights_eq_capacity",
+        "refute_law_reversePath_downs_eq_rights",
+        "refute_law_reversePath_downs_eq_area",
+        "refute_law_reversePath_downs_eq_capacity",
+        "refute_law_reversePath_area_eq_rights",
+        "refute_law_reversePath_area_eq_downs",
+        "refute_law_reversePath_area_eq_area",
+        "refute_law_reversePath_area_eq_capacity",
+        "refute_law_reversePath_area_pair_eq_rights",
+        "refute_law_reversePath_area_pair_eq_downs",
+        "refute_law_reversePath_area_pair_eq_area"
+      ],
+      "candidates": [
+        {
+          "id": "law_reversePath_rights_eq_rights",
+          "statement": "rights (reversePath xs) = rights xs",
+          "checks": 127,
+          "witness": null,
+          "status": "lean_verified",
+          "proof_attempts": 2
+        },
+        {
+          "id": "law_reversePath_rights_eq_downs",
+          "statement": "rights (reversePath xs) = downs xs",
+          "checks": 2,
+          "witness": {
+            "word": "D",
+            "lhs": 0,
+            "rhs": 1
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_reversePath_rights_eq_area",
+          "statement": "rights (reversePath xs) = area xs",
+          "checks": 3,
+          "witness": {
+            "word": "R",
+            "lhs": 1,
+            "rhs": 0
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_reversePath_rights_eq_capacity",
+          "statement": "rights (reversePath xs) = rights xs * downs xs",
+          "checks": 3,
+          "witness": {
+            "word": "R",
+            "lhs": 1,
+            "rhs": 0
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_reversePath_downs_eq_rights",
+          "statement": "downs (reversePath xs) = rights xs",
+          "checks": 2,
+          "witness": {
+            "word": "D",
+            "lhs": 1,
+            "rhs": 0
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_reversePath_downs_eq_downs",
+          "statement": "downs (reversePath xs) = downs xs",
+          "checks": 127,
+          "witness": null,
+          "status": "lean_verified",
+          "proof_attempts": 2
+        },
+        {
+          "id": "law_reversePath_downs_eq_area",
+          "statement": "downs (reversePath xs) = area xs",
+          "checks": 2,
+          "witness": {
+            "word": "D",
+            "lhs": 1,
+            "rhs": 0
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_reversePath_downs_eq_capacity",
+          "statement": "downs (reversePath xs) = rights xs * downs xs",
+          "checks": 2,
+          "witness": {
+            "word": "D",
+            "lhs": 1,
+            "rhs": 0
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_reversePath_area_eq_rights",
+          "statement": "area (reversePath xs) = rights xs",
+          "checks": 3,
+          "witness": {
+            "word": "R",
+            "lhs": 0,
+            "rhs": 1
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_reversePath_area_eq_downs",
+          "statement": "area (reversePath xs) = downs xs",
+          "checks": 2,
+          "witness": {
+            "word": "D",
+            "lhs": 0,
+            "rhs": 1
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_reversePath_area_eq_area",
+          "statement": "area (reversePath xs) = area xs",
+          "checks": 5,
+          "witness": {
+            "word": "DR",
+            "lhs": 1,
+            "rhs": 0
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_reversePath_area_eq_capacity",
+          "statement": "area (reversePath xs) = rights xs * downs xs",
+          "checks": 6,
+          "witness": {
+            "word": "RD",
+            "lhs": 0,
+            "rhs": 1
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_reversePath_area_pair_eq_rights",
+          "statement": "area (reversePath xs) + area xs = rights xs",
+          "checks": 3,
+          "witness": {
+            "word": "R",
+            "lhs": 0,
+            "rhs": 1
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_reversePath_area_pair_eq_downs",
+          "statement": "area (reversePath xs) + area xs = downs xs",
+          "checks": 2,
+          "witness": {
+            "word": "D",
+            "lhs": 0,
+            "rhs": 1
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_reversePath_area_pair_eq_area",
+          "statement": "area (reversePath xs) + area xs = area xs",
+          "checks": 5,
+          "witness": {
+            "word": "DR",
+            "lhs": 1,
+            "rhs": 0
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_reversePath_area_pair_eq_capacity",
+          "statement": "area (reversePath xs) + area xs = rights xs * downs xs",
+          "checks": 127,
+          "witness": null,
+          "status": "lean_verified",
+          "proof_attempts": 2
+        }
+      ],
+      "certificate_sha256": "65d87ec62ff70710acdc3a03979fa3c3c4e6bdc1c7f95bc5ba7fc530538e372d"
+    },
+    "doubleSteps": {
+      "cold_checks": 405,
+      "memory_checks": 395,
+      "checks_saved": 10,
+      "controls": {
+        "count": 24,
+        "min": 395,
+        "max": 399,
+        "median": 397.0,
+        "mean": 396.9166666666667,
+        "strictly_fewer_than_memory": 0,
+        "tied_with_memory": 6,
+        "prefix_counts": [
+          {
+            "prefix": [
+              "D",
+              "R",
+              "DD",
+              "DR"
+            ],
+            "checks": 396
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "DD",
+              "RD"
+            ],
+            "checks": 398
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "DD",
+              "RR"
+            ],
+            "checks": 398
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "DR",
+              "DD"
+            ],
+            "checks": 395
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "DR",
+              "RD"
+            ],
+            "checks": 395
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "DR",
+              "RR"
+            ],
+            "checks": 395
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "RD",
+              "DD"
+            ],
+            "checks": 398
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "RD",
+              "DR"
+            ],
+            "checks": 396
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "RD",
+              "RR"
+            ],
+            "checks": 399
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "RR",
+              "DD"
+            ],
+            "checks": 398
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "RR",
+              "DR"
+            ],
+            "checks": 396
+          },
+          {
+            "prefix": [
+              "D",
+              "R",
+              "RR",
+              "RD"
+            ],
+            "checks": 399
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "DD",
+              "DR"
+            ],
+            "checks": 396
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "DD",
+              "RD"
+            ],
+            "checks": 398
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "DD",
+              "RR"
+            ],
+            "checks": 398
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "DR",
+              "DD"
+            ],
+            "checks": 395
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "DR",
+              "RD"
+            ],
+            "checks": 395
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "DR",
+              "RR"
+            ],
+            "checks": 395
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "RD",
+              "DD"
+            ],
+            "checks": 398
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "RD",
+              "DR"
+            ],
+            "checks": 396
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "RD",
+              "RR"
+            ],
+            "checks": 399
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "RR",
+              "DD"
+            ],
+            "checks": 398
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "RR",
+              "DR"
+            ],
+            "checks": 396
+          },
+          {
+            "prefix": [
+              "R",
+              "D",
+              "RR",
+              "RD"
+            ],
+            "checks": 399
+          }
+        ]
+      },
+      "proven": [
+        "law_doubleSteps_rights_eq_two_rights",
+        "law_doubleSteps_downs_eq_two_downs",
+        "law_doubleSteps_area_eq_four_area"
+      ],
+      "refuted": [
+        "refute_law_doubleSteps_rights_eq_two_downs",
+        "refute_law_doubleSteps_rights_eq_four_area",
+        "refute_law_doubleSteps_rights_eq_four_capacity",
+        "refute_law_doubleSteps_downs_eq_two_rights",
+        "refute_law_doubleSteps_downs_eq_four_area",
+        "refute_law_doubleSteps_downs_eq_four_capacity",
+        "refute_law_doubleSteps_area_eq_two_rights",
+        "refute_law_doubleSteps_area_eq_two_downs",
+        "refute_law_doubleSteps_area_eq_four_capacity"
+      ],
+      "candidates": [
+        {
+          "id": "law_doubleSteps_rights_eq_two_rights",
+          "statement": "rights (doubleSteps xs) = 2 * rights xs",
+          "checks": 127,
+          "witness": null,
+          "status": "lean_verified",
+          "proof_attempts": 2
+        },
+        {
+          "id": "law_doubleSteps_rights_eq_two_downs",
+          "statement": "rights (doubleSteps xs) = 2 * downs xs",
+          "checks": 2,
+          "witness": {
+            "word": "D",
+            "lhs": 0,
+            "rhs": 2
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_doubleSteps_rights_eq_four_area",
+          "statement": "rights (doubleSteps xs) = 4 * area xs",
+          "checks": 3,
+          "witness": {
+            "word": "R",
+            "lhs": 2,
+            "rhs": 0
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_doubleSteps_rights_eq_four_capacity",
+          "statement": "rights (doubleSteps xs) = 4 * (rights xs * downs xs)",
+          "checks": 3,
+          "witness": {
+            "word": "R",
+            "lhs": 2,
+            "rhs": 0
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_doubleSteps_downs_eq_two_rights",
+          "statement": "downs (doubleSteps xs) = 2 * rights xs",
+          "checks": 2,
+          "witness": {
+            "word": "D",
+            "lhs": 2,
+            "rhs": 0
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_doubleSteps_downs_eq_two_downs",
+          "statement": "downs (doubleSteps xs) = 2 * downs xs",
+          "checks": 127,
+          "witness": null,
+          "status": "lean_verified",
+          "proof_attempts": 2
+        },
+        {
+          "id": "law_doubleSteps_downs_eq_four_area",
+          "statement": "downs (doubleSteps xs) = 4 * area xs",
+          "checks": 2,
+          "witness": {
+            "word": "D",
+            "lhs": 2,
+            "rhs": 0
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_doubleSteps_downs_eq_four_capacity",
+          "statement": "downs (doubleSteps xs) = 4 * (rights xs * downs xs)",
+          "checks": 2,
+          "witness": {
+            "word": "D",
+            "lhs": 2,
+            "rhs": 0
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_doubleSteps_area_eq_two_rights",
+          "statement": "area (doubleSteps xs) = 2 * rights xs",
+          "checks": 3,
+          "witness": {
+            "word": "R",
+            "lhs": 0,
+            "rhs": 2
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_doubleSteps_area_eq_two_downs",
+          "statement": "area (doubleSteps xs) = 2 * downs xs",
+          "checks": 2,
+          "witness": {
+            "word": "D",
+            "lhs": 0,
+            "rhs": 2
+          },
+          "status": "lean_refuted"
+        },
+        {
+          "id": "law_doubleSteps_area_eq_four_area",
+          "statement": "area (doubleSteps xs) = 4 * area xs",
+          "checks": 127,
+          "witness": null,
+          "status": "lean_verified",
+          "proof_attempts": 2
+        },
+        {
+          "id": "law_doubleSteps_area_eq_four_capacity",
+          "statement": "area (doubleSteps xs) = 4 * (rights xs * downs xs)",
+          "checks": 5,
+          "witness": {
+            "word": "DR",
+            "lhs": 0,
+            "rhs": 4
+          },
+          "status": "lean_refuted"
+        }
+      ],
+      "certificate_sha256": "66b31fc48926aca46d8aaa558486574392e98a2cd3abd424a31a6d8183b13455"
+    }
+  },
+  "pooled": {
+    "cold_checks": 826,
+    "memory_checks": 800,
+    "control_min": 800,
+    "control_max": 812,
+    "control_median": 805.5,
+    "control_strictly_fewer_than_memory": 0,
+    "control_tied_with_memory": 2
+  }
+}
