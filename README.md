@@ -1,2 +1,24 @@
-# zeta-replay
-Lean proof-step extraction and a controlled test of transfer from a single formal proof.
+# ZetaReplay
+
+Can tuning on one large formal proof help a model prove new lemmas that use the same techniques?
+
+ZetaReplay extracts Lean goal transitions from a pinned edition of the formalization of Alpöge's Riemann Hypothesis proof. It is a standalone experiment in Applied Machine Hermeneutics: change one training input, then test whether a specific capability transfers.
+
+## Status
+
+The extractor and dataset checks run end to end on small Lean fixtures. No Riemann Hypothesis traces, benchmark scores or weights are released yet. The first upstream slice must be traced in its pinned toolchain before any training run.
+
+```sh
+python -m unittest discover -s tests -v
+python scripts/smoke.py
+```
+
+The smoke runner requires Lean 4.36.0 on PATH. The pilot upstream revision and its distinct Lean toolchain are recorded in [the experiment protocol](docs/protocol.md).
+
+## What a row represents
+
+A row records the declaration, source byte span, tactic text, and Lean's goals before and after the tactic. The exporter re-elaborates the source file with Lean and refuses files containing elaboration errors or `sorry` diagnostics. This is **source-level replay**, not an assertion that each tactic works in isolation or that pretty-printed goals recover the full Lean context. The dataset builder checks tactic text against the pinned UTF-8 source, keeps compound steps atomic, and rejects exact duplicates across splits.
+
+## Attribution
+
+The mathematics and formal proof are upstream work. ZetaReplay contributes extraction code, trace curation, and the evaluation design. The [community edition](https://github.com/leanprover-community/riemann-hypothesis) provides upstream LICENSE, NOTICE and Mathlib attribution files. A derived release must ship the applicable notices and identify the exact source revision and transformation. No upstream proof files are vendored here.
