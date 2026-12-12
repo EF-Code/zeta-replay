@@ -43,3 +43,10 @@ The [cross-family comparison](../experiments/cross-family-discovery) tests the
 complement witness bank on reversal and duplication, with exhaustive
 length-matched prefix controls. It isolates search ordering from proof success
 and checks every recorded counterexample in Lean.
+
+## Learned conjecture ranking
+
+The [ranker pilot](../experiments/learned-conjecture-ranker) compares a small
+model trained on past Lean verdicts with fixed rules. It holds the candidate,
+probe and query budgets constant, and keeps ranking distinct from live
+proof search.

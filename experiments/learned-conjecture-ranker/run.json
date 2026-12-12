@@ -1,0 +1,570 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "training_source_sha256": "4f898fefa60ebcaddd8112f84c598cad6210d015dbba1d2f7bd1ce65c8aeb90a",
+  "training_examples": 17,
+  "training_positive": 3,
+  "fit": {
+    "steps": 400,
+    "learning_rate": 0.2,
+    "l2": 0.05
+  },
+  "panels": {
+    "two": {
+      "probes": [
+        "D",
+        "R"
+      ],
+      "weights": [
+        -0.40590667173764033,
+        -0.8164394811914173,
+        -0.8164394811914173,
+        -0.5242676072951716,
+        -0.40261061626695,
+        -0.7296831288476208,
+        0.11813457549503895
+      ],
+      "families": {
+        "reversePath": {
+          "gold": [
+            "law_reversePath_area_pair_eq_capacity",
+            "law_reversePath_downs_eq_downs",
+            "law_reversePath_rights_eq_rights"
+          ],
+          "candidate_count": 16,
+          "checks_per_arm": 32,
+          "rankings": {
+            "probe_only": {
+              "ids": [
+                "law_reversePath_rights_eq_rights",
+                "law_reversePath_area_pair_eq_area",
+                "law_reversePath_downs_eq_downs",
+                "law_reversePath_area_eq_capacity",
+                "law_reversePath_area_pair_eq_capacity",
+                "law_reversePath_area_eq_area",
+                "law_reversePath_area_pair_eq_downs",
+                "law_reversePath_downs_eq_area",
+                "law_reversePath_rights_eq_capacity",
+                "law_reversePath_area_eq_downs",
+                "law_reversePath_downs_eq_capacity",
+                "law_reversePath_rights_eq_area",
+                "law_reversePath_area_eq_rights",
+                "law_reversePath_area_pair_eq_rights",
+                "law_reversePath_rights_eq_downs",
+                "law_reversePath_downs_eq_rights"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 1,
+                "3": 2,
+                "5": 3
+              }
+            },
+            "degree_rule": {
+              "ids": [
+                "law_reversePath_rights_eq_rights",
+                "law_reversePath_area_pair_eq_area",
+                "law_reversePath_downs_eq_downs",
+                "law_reversePath_area_eq_area",
+                "law_reversePath_area_eq_capacity",
+                "law_reversePath_area_pair_eq_capacity",
+                "law_reversePath_area_pair_eq_downs",
+                "law_reversePath_downs_eq_area",
+                "law_reversePath_area_eq_downs",
+                "law_reversePath_rights_eq_area",
+                "law_reversePath_area_eq_rights",
+                "law_reversePath_area_pair_eq_rights",
+                "law_reversePath_rights_eq_capacity",
+                "law_reversePath_downs_eq_capacity",
+                "law_reversePath_rights_eq_downs",
+                "law_reversePath_downs_eq_rights"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 1,
+                "3": 2,
+                "5": 2
+              }
+            },
+            "learned": {
+              "ids": [
+                "law_reversePath_rights_eq_rights",
+                "law_reversePath_downs_eq_downs",
+                "law_reversePath_area_eq_capacity",
+                "law_reversePath_area_pair_eq_capacity",
+                "law_reversePath_area_pair_eq_area",
+                "law_reversePath_area_eq_area",
+                "law_reversePath_rights_eq_capacity",
+                "law_reversePath_downs_eq_capacity",
+                "law_reversePath_downs_eq_area",
+                "law_reversePath_rights_eq_area",
+                "law_reversePath_area_pair_eq_downs",
+                "law_reversePath_area_eq_downs",
+                "law_reversePath_area_eq_rights",
+                "law_reversePath_area_pair_eq_rights",
+                "law_reversePath_rights_eq_downs",
+                "law_reversePath_downs_eq_rights"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 2,
+                "3": 2,
+                "5": 3
+              }
+            }
+          }
+        },
+        "doubleSteps": {
+          "gold": [
+            "law_doubleSteps_area_eq_four_area",
+            "law_doubleSteps_downs_eq_two_downs",
+            "law_doubleSteps_rights_eq_two_rights"
+          ],
+          "candidate_count": 12,
+          "checks_per_arm": 24,
+          "rankings": {
+            "probe_only": {
+              "ids": [
+                "law_doubleSteps_downs_eq_two_downs",
+                "law_doubleSteps_area_eq_four_capacity",
+                "law_doubleSteps_rights_eq_two_rights",
+                "law_doubleSteps_area_eq_four_area",
+                "law_doubleSteps_rights_eq_four_area",
+                "law_doubleSteps_downs_eq_four_area",
+                "law_doubleSteps_area_eq_two_downs",
+                "law_doubleSteps_downs_eq_four_capacity",
+                "law_doubleSteps_area_eq_two_rights",
+                "law_doubleSteps_rights_eq_four_capacity",
+                "law_doubleSteps_rights_eq_two_downs",
+                "law_doubleSteps_downs_eq_two_rights"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 1,
+                "3": 2,
+                "5": 3
+              }
+            },
+            "degree_rule": {
+              "ids": [
+                "law_doubleSteps_downs_eq_two_downs",
+                "law_doubleSteps_rights_eq_two_rights",
+                "law_doubleSteps_area_eq_four_area",
+                "law_doubleSteps_area_eq_four_capacity",
+                "law_doubleSteps_rights_eq_four_area",
+                "law_doubleSteps_downs_eq_four_area",
+                "law_doubleSteps_area_eq_two_downs",
+                "law_doubleSteps_area_eq_two_rights",
+                "law_doubleSteps_downs_eq_four_capacity",
+                "law_doubleSteps_rights_eq_four_capacity",
+                "law_doubleSteps_rights_eq_two_downs",
+                "law_doubleSteps_downs_eq_two_rights"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 2,
+                "3": 3,
+                "5": 3
+              }
+            },
+            "learned": {
+              "ids": [
+                "law_doubleSteps_downs_eq_two_downs",
+                "law_doubleSteps_rights_eq_two_rights",
+                "law_doubleSteps_area_eq_four_capacity",
+                "law_doubleSteps_area_eq_four_area",
+                "law_doubleSteps_downs_eq_four_capacity",
+                "law_doubleSteps_rights_eq_four_capacity",
+                "law_doubleSteps_rights_eq_four_area",
+                "law_doubleSteps_downs_eq_four_area",
+                "law_doubleSteps_area_eq_two_downs",
+                "law_doubleSteps_area_eq_two_rights",
+                "law_doubleSteps_rights_eq_two_downs",
+                "law_doubleSteps_downs_eq_two_rights"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 2,
+                "3": 2,
+                "5": 3
+              }
+            }
+          }
+        },
+        "framedPath": {
+          "gold": [
+            "frame_area_area_linear",
+            "frame_downs_count_down",
+            "frame_rights_count_right"
+          ],
+          "candidate_count": 15,
+          "checks_per_arm": 30,
+          "rankings": {
+            "probe_only": {
+              "ids": [
+                "frame_area_two_area_linear",
+                "frame_area_linear",
+                "frame_downs_count_down",
+                "frame_rights_count_right",
+                "frame_area_area_linear",
+                "frame_downs_two_area_linear",
+                "frame_area_count_down",
+                "frame_downs_linear",
+                "frame_rights_two_area_linear",
+                "frame_rights_area_linear",
+                "frame_area_count_right",
+                "frame_downs_count_right",
+                "frame_rights_linear",
+                "frame_rights_count_down",
+                "frame_downs_area_linear"
+              ],
+              "yield": {
+                "1": 0,
+                "2": 0,
+                "3": 1,
+                "5": 3
+              }
+            },
+            "degree_rule": {
+              "ids": [
+                "frame_downs_count_down",
+                "frame_rights_count_right",
+                "frame_area_area_linear",
+                "frame_area_two_area_linear",
+                "frame_area_linear",
+                "frame_downs_count_right",
+                "frame_rights_count_down",
+                "frame_downs_linear",
+                "frame_rights_linear",
+                "frame_area_count_down",
+                "frame_area_count_right",
+                "frame_rights_area_linear",
+                "frame_downs_area_linear",
+                "frame_downs_two_area_linear",
+                "frame_rights_two_area_linear"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 2,
+                "3": 3,
+                "5": 3
+              }
+            },
+            "learned": {
+              "ids": [
+                "frame_downs_count_down",
+                "frame_rights_count_right",
+                "frame_area_two_area_linear",
+                "frame_area_linear",
+                "frame_area_area_linear",
+                "frame_downs_linear",
+                "frame_rights_linear",
+                "frame_downs_count_right",
+                "frame_rights_count_down",
+                "frame_downs_two_area_linear",
+                "frame_rights_two_area_linear",
+                "frame_rights_area_linear",
+                "frame_downs_area_linear",
+                "frame_area_count_down",
+                "frame_area_count_right"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 2,
+                "3": 2,
+                "5": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "four": {
+      "probes": [
+        "D",
+        "R",
+        "DR",
+        "RD"
+      ],
+      "weights": [
+        -0.27253669993456886,
+        -0.8292315022362864,
+        -0.8292315022362864,
+        -0.5536841615150503,
+        -0.5369286905821015,
+        -0.42886269093818186,
+        -0.28060588302961126,
+        -0.750254823466888,
+        0.09987660066974853
+      ],
+      "families": {
+        "reversePath": {
+          "gold": [
+            "law_reversePath_area_pair_eq_capacity",
+            "law_reversePath_downs_eq_downs",
+            "law_reversePath_rights_eq_rights"
+          ],
+          "candidate_count": 16,
+          "checks_per_arm": 64,
+          "rankings": {
+            "probe_only": {
+              "ids": [
+                "law_reversePath_rights_eq_rights",
+                "law_reversePath_downs_eq_downs",
+                "law_reversePath_area_pair_eq_capacity",
+                "law_reversePath_area_pair_eq_downs",
+                "law_reversePath_area_pair_eq_area",
+                "law_reversePath_rights_eq_capacity",
+                "law_reversePath_downs_eq_capacity",
+                "law_reversePath_area_eq_capacity",
+                "law_reversePath_area_pair_eq_rights",
+                "law_reversePath_downs_eq_area",
+                "law_reversePath_area_eq_downs",
+                "law_reversePath_rights_eq_area",
+                "law_reversePath_rights_eq_downs",
+                "law_reversePath_area_eq_rights",
+                "law_reversePath_downs_eq_rights",
+                "law_reversePath_area_eq_area"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 2,
+                "3": 3,
+                "5": 3
+              }
+            },
+            "degree_rule": {
+              "ids": [
+                "law_reversePath_rights_eq_rights",
+                "law_reversePath_downs_eq_downs",
+                "law_reversePath_area_pair_eq_capacity",
+                "law_reversePath_area_pair_eq_area",
+                "law_reversePath_area_eq_capacity",
+                "law_reversePath_area_pair_eq_downs",
+                "law_reversePath_area_pair_eq_rights",
+                "law_reversePath_rights_eq_capacity",
+                "law_reversePath_downs_eq_capacity",
+                "law_reversePath_rights_eq_downs",
+                "law_reversePath_downs_eq_rights",
+                "law_reversePath_area_eq_area",
+                "law_reversePath_downs_eq_area",
+                "law_reversePath_area_eq_downs",
+                "law_reversePath_rights_eq_area",
+                "law_reversePath_area_eq_rights"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 2,
+                "3": 3,
+                "5": 3
+              }
+            },
+            "learned": {
+              "ids": [
+                "law_reversePath_rights_eq_rights",
+                "law_reversePath_downs_eq_downs",
+                "law_reversePath_area_pair_eq_capacity",
+                "law_reversePath_area_eq_capacity",
+                "law_reversePath_area_pair_eq_area",
+                "law_reversePath_rights_eq_capacity",
+                "law_reversePath_downs_eq_capacity",
+                "law_reversePath_area_pair_eq_downs",
+                "law_reversePath_area_pair_eq_rights",
+                "law_reversePath_rights_eq_downs",
+                "law_reversePath_downs_eq_rights",
+                "law_reversePath_area_eq_area",
+                "law_reversePath_downs_eq_area",
+                "law_reversePath_rights_eq_area",
+                "law_reversePath_area_eq_downs",
+                "law_reversePath_area_eq_rights"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 2,
+                "3": 3,
+                "5": 3
+              }
+            }
+          }
+        },
+        "doubleSteps": {
+          "gold": [
+            "law_doubleSteps_area_eq_four_area",
+            "law_doubleSteps_downs_eq_two_downs",
+            "law_doubleSteps_rights_eq_two_rights"
+          ],
+          "candidate_count": 12,
+          "checks_per_arm": 48,
+          "rankings": {
+            "probe_only": {
+              "ids": [
+                "law_doubleSteps_downs_eq_two_downs",
+                "law_doubleSteps_rights_eq_two_rights",
+                "law_doubleSteps_area_eq_four_area",
+                "law_doubleSteps_area_eq_four_capacity",
+                "law_doubleSteps_rights_eq_two_downs",
+                "law_doubleSteps_downs_eq_two_rights",
+                "law_doubleSteps_rights_eq_four_area",
+                "law_doubleSteps_downs_eq_four_area",
+                "law_doubleSteps_area_eq_two_downs",
+                "law_doubleSteps_downs_eq_four_capacity",
+                "law_doubleSteps_area_eq_two_rights",
+                "law_doubleSteps_rights_eq_four_capacity"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 2,
+                "3": 3,
+                "5": 3
+              }
+            },
+            "degree_rule": {
+              "ids": [
+                "law_doubleSteps_downs_eq_two_downs",
+                "law_doubleSteps_rights_eq_two_rights",
+                "law_doubleSteps_area_eq_four_area",
+                "law_doubleSteps_area_eq_four_capacity",
+                "law_doubleSteps_rights_eq_two_downs",
+                "law_doubleSteps_downs_eq_two_rights",
+                "law_doubleSteps_rights_eq_four_area",
+                "law_doubleSteps_downs_eq_four_area",
+                "law_doubleSteps_area_eq_two_downs",
+                "law_doubleSteps_area_eq_two_rights",
+                "law_doubleSteps_downs_eq_four_capacity",
+                "law_doubleSteps_rights_eq_four_capacity"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 2,
+                "3": 3,
+                "5": 3
+              }
+            },
+            "learned": {
+              "ids": [
+                "law_doubleSteps_downs_eq_two_downs",
+                "law_doubleSteps_rights_eq_two_rights",
+                "law_doubleSteps_area_eq_four_area",
+                "law_doubleSteps_area_eq_four_capacity",
+                "law_doubleSteps_rights_eq_two_downs",
+                "law_doubleSteps_downs_eq_two_rights",
+                "law_doubleSteps_downs_eq_four_capacity",
+                "law_doubleSteps_rights_eq_four_capacity",
+                "law_doubleSteps_rights_eq_four_area",
+                "law_doubleSteps_downs_eq_four_area",
+                "law_doubleSteps_area_eq_two_downs",
+                "law_doubleSteps_area_eq_two_rights"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 2,
+                "3": 3,
+                "5": 3
+              }
+            }
+          }
+        },
+        "framedPath": {
+          "gold": [
+            "frame_area_area_linear",
+            "frame_downs_count_down",
+            "frame_rights_count_right"
+          ],
+          "candidate_count": 15,
+          "checks_per_arm": 60,
+          "rankings": {
+            "probe_only": {
+              "ids": [
+                "frame_downs_count_down",
+                "frame_rights_count_right",
+                "frame_area_area_linear",
+                "frame_area_two_area_linear",
+                "frame_area_linear",
+                "frame_downs_linear",
+                "frame_downs_two_area_linear",
+                "frame_area_count_down",
+                "frame_downs_area_linear",
+                "frame_rights_two_area_linear",
+                "frame_rights_area_linear",
+                "frame_area_count_right",
+                "frame_downs_count_right",
+                "frame_rights_linear",
+                "frame_rights_count_down"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 2,
+                "3": 3,
+                "5": 3
+              }
+            },
+            "degree_rule": {
+              "ids": [
+                "frame_downs_count_down",
+                "frame_rights_count_right",
+                "frame_area_area_linear",
+                "frame_downs_linear",
+                "frame_area_two_area_linear",
+                "frame_area_linear",
+                "frame_area_count_down",
+                "frame_downs_area_linear",
+                "frame_downs_two_area_linear",
+                "frame_downs_count_right",
+                "frame_rights_count_down",
+                "frame_rights_linear",
+                "frame_area_count_right",
+                "frame_rights_area_linear",
+                "frame_rights_two_area_linear"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 2,
+                "3": 3,
+                "5": 3
+              }
+            },
+            "learned": {
+              "ids": [
+                "frame_downs_count_down",
+                "frame_rights_count_right",
+                "frame_area_area_linear",
+                "frame_downs_linear",
+                "frame_area_two_area_linear",
+                "frame_area_linear",
+                "frame_downs_two_area_linear",
+                "frame_downs_area_linear",
+                "frame_area_count_down",
+                "frame_rights_linear",
+                "frame_downs_count_right",
+                "frame_rights_count_down",
+                "frame_rights_two_area_linear",
+                "frame_rights_area_linear",
+                "frame_area_count_right"
+              ],
+              "yield": {
+                "1": 1,
+                "2": 2,
+                "3": 3,
+                "5": 3
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "fresh_refutations": {
+    "frame_rights_count_down": "",
+    "frame_rights_area_linear": "D",
+    "frame_rights_linear": "D",
+    "frame_rights_two_area_linear": "D",
+    "frame_downs_count_right": "",
+    "frame_downs_area_linear": "",
+    "frame_downs_linear": "",
+    "frame_downs_two_area_linear": "",
+    "frame_area_count_right": "D",
+    "frame_area_count_down": "",
+    "frame_area_linear": "RD",
+    "frame_area_two_area_linear": "RD"
+  },
+  "fresh_certificate_sha256": "feabecead2209d2a62fe18b584e2e93c3af193809e5e4daed1973fa40e7fa52e"
+}
