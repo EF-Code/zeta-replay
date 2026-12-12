@@ -25,3 +25,13 @@ This verifies the artifact in the training runtime, not its publication.
 
 The next comparison is the frozen base versus the adapter on fresh
 lemmas, with identical proposal budgets and Lean as the acceptance check.
+
+## Public release rerun
+
+The follow-up Colab T4 run used the same audited dataset and 20-step
+configuration. Loss at steps 10 and 20 was 1.5626 and 1.3406, respectively.
+This release contains the rerun’s weights, not the unrecovered first ZIP.
+The notebook verified byte-for-byte public downloads of all 17 files.
+
+- [Dataset revision](https://huggingface.co/datasets/NewSonnet/ZetaReplay-ProofSteps/commit/2915058ff5385bc55d679f6530a17156220e680e)
+- [Adapter revision](https://huggingface.co/NewSonnet/ZetaReplay-Lean-1.5B/commit/48679d2f79cead6bb205d1ad1353060295865d38)
