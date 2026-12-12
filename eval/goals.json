@@ -1,0 +1,98 @@
+[
+  {
+    "id": "area_tail_down",
+    "tier": "near",
+    "family": "constructor",
+    "statement": "\u2200 xs : List Step, area (down :: xs) = area xs",
+    "proof": "rfl",
+    "intro": "intro xs"
+  },
+  {
+    "id": "area_tail_right",
+    "tier": "near",
+    "family": "constructor",
+    "statement": "\u2200 xs : List Step, area (right :: xs) = area xs + downs xs",
+    "proof": "rfl",
+    "intro": "intro xs"
+  },
+  {
+    "id": "corner_delta",
+    "tier": "near",
+    "family": "corner",
+    "statement": "\u2200 xs : List Step, area (right :: down :: xs) = area (down :: right :: xs) + 1",
+    "proof": "rfl",
+    "intro": "intro xs"
+  },
+  {
+    "id": "corner_strict",
+    "tier": "near",
+    "family": "corner",
+    "statement": "\u2200 xs : List Step, area (down :: right :: xs) < area (right :: down :: xs)",
+    "proof": "simp only [area, downs]\nomega",
+    "intro": "intro xs"
+  },
+  {
+    "id": "down_extends_no_area",
+    "tier": "near",
+    "family": "boundary",
+    "statement": "\u2200 n : Nat, area (List.replicate n down) = 0",
+    "proof": "induction n with\n| zero => rfl\n| succ n ih => simpa [List.replicate_succ, area] using ih",
+    "intro": "intro n"
+  },
+  {
+    "id": "right_extends_no_area",
+    "tier": "near",
+    "family": "boundary",
+    "statement": "\u2200 n : Nat, area (List.replicate n right) = 0",
+    "proof": "have h : \u2200 k : Nat, downs (List.replicate k right) = 0 := by\n  intro k\n  induction k with\n  | zero => rfl\n  | succ k ih => simpa [List.replicate_succ, downs] using ih\ninduction n with\n| zero => rfl\n| succ n ih => simp [List.replicate_succ, area, ih, h]",
+    "intro": "intro n"
+  },
+  {
+    "id": "step_conservation",
+    "tier": "transfer",
+    "family": "conservation",
+    "statement": "\u2200 xs : List Step, rights xs + downs xs = xs.length",
+    "proof": "induction xs with\n| nil => rfl\n| cons x xs ih => cases x <;> simp only [rights, downs, List.length_cons] <;> omega",
+    "intro": "intro xs"
+  },
+  {
+    "id": "area_upper_bound",
+    "tier": "transfer",
+    "family": "bound",
+    "statement": "\u2200 xs : List Step, area xs \u2264 rights xs * downs xs",
+    "proof": "induction xs with\n| nil => decide\n| cons x xs ih =>\n  cases x with\n  | down => simp only [area, rights, downs, Nat.mul_succ]; omega\n  | right => simp only [area, rights, downs, Nat.succ_mul]; omega",
+    "intro": "intro xs"
+  },
+  {
+    "id": "downs_append",
+    "tier": "transfer",
+    "family": "append",
+    "statement": "\u2200 xs ys : List Step, downs (xs ++ ys) = downs xs + downs ys",
+    "proof": "induction xs with\n| nil => simp [downs]\n| cons x xs ih => cases x <;> simp only [List.cons_append, downs, ih] <;> omega",
+    "intro": "intro xs ys"
+  },
+  {
+    "id": "area_append",
+    "tier": "transfer",
+    "family": "append",
+    "statement": "\u2200 xs ys : List Step, area (xs ++ ys) = area xs + area ys + rights xs * downs ys",
+    "proof": "have h : \u2200 ws : List Step, downs (ws ++ ys) = downs ws + downs ys := by\n  intro ws\n  induction ws with\n  | nil => simp [downs]\n  | cons x ws ih => cases x <;> simp only [List.cons_append, downs, ih] <;> omega\ninduction xs with\n| nil => simp [area, rights]\n| cons x xs ih => cases x <;> simp only [List.cons_append, area, rights, ih, h, Nat.succ_mul] <;> omega",
+    "intro": "intro xs ys"
+  },
+  {
+    "id": "chain_identity",
+    "tier": "transfer",
+    "family": "indexed_chain",
+    "statement": "\u2200 {xs ys : List Step}, Chain 0 xs ys \u2192 xs = ys",
+    "proof": "cases h\nrfl",
+    "intro": "intro xs ys h"
+  },
+  {
+    "id": "chain_compose",
+    "tier": "transfer",
+    "family": "indexed_chain",
+    "statement": "\u2200 {m n : Nat} {xs ys zs : List Step}, Chain m xs ys \u2192 Chain n ys zs \u2192 Chain (n + m) xs zs",
+    "proof": "induction h with\n| zero => intro h'; simpa using h'\n| step turn _ ih => intro h'; exact Chain.step turn (ih h')",
+    "intro": "intro m n xs ys zs h"
+  }
+]

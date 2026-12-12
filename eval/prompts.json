@@ -1,0 +1,74 @@
+[
+  {
+    "id": "area_tail_down",
+    "tier": "near",
+    "family": "constructor",
+    "prompt": "Lean 4 goal state:\nxs : List Step\n⊢ area (down :: xs) = area xs\n\nNext tactic:\n"
+  },
+  {
+    "id": "area_tail_right",
+    "tier": "near",
+    "family": "constructor",
+    "prompt": "Lean 4 goal state:\nxs : List Step\n⊢ area (right :: xs) = area xs + downs xs\n\nNext tactic:\n"
+  },
+  {
+    "id": "corner_delta",
+    "tier": "near",
+    "family": "corner",
+    "prompt": "Lean 4 goal state:\nxs : List Step\n⊢ area (right :: down :: xs) = area (down :: right :: xs) + 1\n\nNext tactic:\n"
+  },
+  {
+    "id": "corner_strict",
+    "tier": "near",
+    "family": "corner",
+    "prompt": "Lean 4 goal state:\nxs : List Step\n⊢ area (down :: right :: xs) < area (right :: down :: xs)\n\nNext tactic:\n"
+  },
+  {
+    "id": "down_extends_no_area",
+    "tier": "near",
+    "family": "boundary",
+    "prompt": "Lean 4 goal state:\nn : Nat\n⊢ area (List.replicate n down) = 0\n\nNext tactic:\n"
+  },
+  {
+    "id": "right_extends_no_area",
+    "tier": "near",
+    "family": "boundary",
+    "prompt": "Lean 4 goal state:\nn : Nat\n⊢ area (List.replicate n right) = 0\n\nNext tactic:\n"
+  },
+  {
+    "id": "step_conservation",
+    "tier": "transfer",
+    "family": "conservation",
+    "prompt": "Lean 4 goal state:\nxs : List Step\n⊢ rights xs + downs xs = xs.length\n\nNext tactic:\n"
+  },
+  {
+    "id": "area_upper_bound",
+    "tier": "transfer",
+    "family": "bound",
+    "prompt": "Lean 4 goal state:\nxs : List Step\n⊢ area xs ≤ rights xs * downs xs\n\nNext tactic:\n"
+  },
+  {
+    "id": "downs_append",
+    "tier": "transfer",
+    "family": "append",
+    "prompt": "Lean 4 goal state:\nxs ys : List Step\n⊢ downs (xs ++ ys) = downs xs + downs ys\n\nNext tactic:\n"
+  },
+  {
+    "id": "area_append",
+    "tier": "transfer",
+    "family": "append",
+    "prompt": "Lean 4 goal state:\nxs ys : List Step\n⊢ area (xs ++ ys) = area xs + area ys + rights xs * downs ys\n\nNext tactic:\n"
+  },
+  {
+    "id": "chain_identity",
+    "tier": "transfer",
+    "family": "indexed_chain",
+    "prompt": "Lean 4 goal state:\nxs ys : List Step\nh : Chain 0 xs ys\n⊢ xs = ys\n\nNext tactic:\n"
+  },
+  {
+    "id": "chain_compose",
+    "tier": "transfer",
+    "family": "indexed_chain",
+    "prompt": "Lean 4 goal state:\nm n : Nat\nxs ys zs : List Step\nh : Chain m xs ys\n⊢ Chain n ys zs → Chain (n + m) xs zs\n\nNext tactic:\n"
+  }
+]
