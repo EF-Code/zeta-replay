@@ -84,3 +84,8 @@ the exact same Lean-checked rows, and receive the same evaluation budget.
 The wide ranker adds fixed interactions between features, not additional
 proof signals. The promotion check is unchanged, with the smaller model
 preferred if both pass and tie. This is still the CPU conjecture ranker.
+
+The [area-probe diagnosis](../experiments/area-probe-diagnosis) holds
+those checkpoints fixed and varies only the area probes. The original
+pair aliases many coefficients, while probes that identify the
+coefficients recover the proofs without any new training.
