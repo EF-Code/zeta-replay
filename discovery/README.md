@@ -130,3 +130,8 @@ The [residue-period selection experiment](../experiments/residue-period-selectio
 searches periods 1 to 4 and constructs a universal residue-induction
 proof once a candidate survives its checks. The fixture still
 requires abstention when no supported period fits.
+
+The [period escalation test](../experiments/period-escalation)
+uses Lean-checked third finite differences to rule out a supported
+period before widening the search. It separates a failed fit from
+an unproved conjecture; only the first can trigger expansion.

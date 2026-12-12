@@ -73,7 +73,7 @@ def source_expr(rows,arg="n"):
                    for r,v in enumerate(outputs[:-1]))+outputs[-1]
 
 
-def proof(name,rows,key):
+def proof(name,rows,key,*,cover_divisors=False):
     m=len(rows)
     if m==1:
         return parity.plain_proof(name,rows[0],key)
@@ -89,10 +89,17 @@ def proof(name,rows,key):
     facts.extend(["    have ite_yes (u v : Nat) : (if True then u else v) = u := rfl\n",
                   "    have ite_no (u v : Nat) : (if False then u else v) = v := rfl\n"])
     seen=["square","ite_yes","ite_no"]
+    def just_k():
+        return "clear "+ " ".join([*ims,*seen])+"; " if cover_divisors else ""
     for j in range(2*m):
-        facts.append(f"    have mod_{j} : ({arg(j)}) % {m} = {j%m} := by omega\n")
-        facts.append(f"    have div_{j} : ({arg(j)}) / {m} = k + {j//m} := by omega\n")
-        seen.extend((f"mod_{j}",f"div_{j}"))
+        facts.append(f"    have mod_{j} : ({arg(j)}) % {m} = {j%m} := by {just_k()}omega\n")
+        seen.append(f"mod_{j}")
+        denominators = [d for d in range(2,m+1) if m%d==0] if cover_divisors else [m]
+        for d in denominators:
+            tag=f"div_{j}_{d}"
+            factor="k" if m==d else f"{m//d} * k"
+            facts.append(f"    have {tag} : ({arg(j)}) / {d} = {factor} + {j//d} := by {just_k()}omega\n")
+            seen.append(tag)
     for x in range(m):
         for y in range(m):
             truth = x==y
@@ -106,8 +113,9 @@ def proof(name,rows,key):
     body=(f"theorem {pair} (k : Nat) : {conjs} := by\n"
           "  induction k with\n  | zero => decide\n  | succ k ih =>\n"
           f"    rcases ih with ⟨{', '.join(ims)}⟩\n"+"".join(facts)+
-          f"    rw [show {m} * (k + 1) = {m} * k + {m} by omega]\n"
-          f"    simp only [{hints}] <;> omega\n\n")
+          f"    rw [show {m} * (k + 1) = {m} * k + {m} by {just_k()}omega]\n"
+          f"    simp only [{hints}] <;> "
+          + (f"(clear {' '.join(seen)}; omega)" if cover_divisors else "omega") + "\n\n")
     body+=f"theorem {key} (n : Nat) : {name} n = {source_expr(rows)} := by\n"
     body+=f"  have hm : n % {m} < {m} := Nat.mod_lt n (by decide)\n"
     body+=f"  have hr : {' ∨ '.join(f'n % {m} = {j}' for j in range(m))} := by omega\n"
