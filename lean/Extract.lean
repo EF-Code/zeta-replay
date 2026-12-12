@@ -24,14 +24,20 @@ private def traceStep (source : String) (ctx : ContextInfo) (info : Info)
     ("goal_after", toJson after.pretty), ("remaining_goals", toJson ti.goalsAfter.length)]
 
 unsafe def main (args : List String) : IO UInt32 := do
-  let [path, mod, output] := args |
-    throw (IO.userError "usage: lean --run lean/Extract.lean SOURCE.lean MODULE OUTPUT.jsonl")
+  let path :: mod :: output :: extra := args |
+    throw (IO.userError "usage: lean --run Extract.lean SOURCE.lean MODULE OUTPUT.jsonl [--upstream]")
+  if extra != [] && extra != ["--upstream"] then
+    throw (IO.userError "unknown extraction option")
   let source ← IO.FS.readFile path
   initSearchPath (← findSysroot)
   enableInitializersExecution
   let input := Parser.mkInputContext source path
   let (header, parser, messages) ← Parser.parseHeader input
   let opts := ({} : Options).setBool `Elab.async false
+  let opts := if extra.isEmpty then opts else
+    opts.setBool `autoImplicit false |>.setBool `relaxedAutoImplicit false
+      |>.set `maxSynthPendingDepth 3 |>.setBool `pp.unicode.fun true
+      |>.set `maxHeartbeats 200000
   let moduleName := mod.toName
   let (env, messages) ← processHeader header opts messages input (mainModule := moduleName)
   let state ← IO.processCommands input parser { Command.mkState env messages opts with infoState.enabled := true }

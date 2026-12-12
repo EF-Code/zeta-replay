@@ -1,0 +1,47 @@
+name: Upstream proof trace pilot
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$RUNNER_TEMP/lean-toolchain"
+          mkdir -p "$toolchain"
+          curl -fsSL --retry 3 --max-time 600 -o "$RUNNER_TEMP/lean.tar.zst" \
+            https://github.com/leanprover/lean4/releases/download/v4.37.0-rc1/lean-4.37.0-rc1-linux.tar.zst
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" --strip-components=1 -C "$toolchain"
+          rm -- "$RUNNER_TEMP/lean.tar.zst"
+          echo "$toolchain/bin" >> "$GITHUB_PATH"
+      - name: Check fixtures
+        run: |
+          python -m unittest discover -s tests
+          python scripts/smoke.py
+      - name: Build and extract the real proof slice
+        shell: bash
+        run: bash scripts/run_upstream_pilot.sh "$RUNNER_TEMP/zetareplay" "$RUNNER_TEMP/zetareplay-export"
+      - name: Store the pilot dataset and provenance
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: zetareplay-gridpaths-pilot
+          path: |
+            ${{ runner.temp }}/zetareplay-export/train.jsonl
+            ${{ runner.temp }}/zetareplay-export/manifest.json
+            ${{ runner.temp }}/zetareplay-export/summary.json
+            ${{ runner.temp }}/zetareplay-export/upstream-notices/
+          retention-days: 7
+          if-no-files-found: error

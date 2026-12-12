@@ -21,3 +21,13 @@ Start with a narrow, buildable dependency slice before choosing training modules
 The builder consumes a locked manifest with `source_repository`, `source_commit`, and a `modules` map. Each entry sets `split` (train, validation, test, or context) and `imports`. Entries that yield traces also set `file` and `sha256`. Explicit external trust roots may be declared as context with empty edges; generate and review the actual in-project import closure before a release. Each trace input is named `<Module.Name>.jsonl`.
 
 Keep training traces, original upstream test splits, and newly authored transfer tasks distinct in the release. The model card must name the base model and training configuration and must not call the model proof-trained from scratch.
+
+## First source slice
+
+The first extraction target is `New.Determinant.AuxiliaryForms.GridPaths`, which develops the monotone-path and corner-turn combinatorics used in the determinant argument. The runner obtains the in-project import closure using Lean's parser; Mathlib and other locked dependencies are external context. This is a training-only pilot. It is separate from any holdout, and no transfer result should be inferred from its training loss.
+
+The GitHub Actions workflow uses a standard runner for the CPU trace job. Model training is reserved for Colab. To reproduce the trace job outside Actions with the pinned Lean executable on PATH:
+
+```sh
+bash scripts/run_upstream_pilot.sh /path/to/scratch /path/to/new-export
+```
