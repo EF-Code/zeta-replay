@@ -89,3 +89,8 @@ The [area-probe diagnosis](../experiments/area-probe-diagnosis) holds
 those checkpoints fixed and varies only the area probes. The original
 pair aliases many coefficients, while probes that identify the
 coefficients recover the proofs without any new training.
+
+The [quadratic probe experiment](../experiments/quadratic-probes)
+extends the area grammar to seven terms. It contrasts an identifying
+fixed probe basis with adaptive screening and includes a certified
+out-of-grammar control.
