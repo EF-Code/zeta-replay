@@ -74,3 +74,13 @@ and independently rechecked Lean certificates. Training, checkpoints
 and certificates are linked by content hashes. It is a CPU proof of
 concept for a small conjecture ranker, not a recursive fine-tune of the
 published language model or evidence of mathematical novelty.
+
+## Scaling the recursive ranker
+
+`python -m discovery.scale --lean lean --out scale-run` expands the
+candidate grammar and compares a new 11-weight update with a 171-weight
+update. Both start with the first promoted checkpoint's scores, consume
+the exact same Lean-checked rows, and receive the same evaluation budget.
+The wide ranker adds fixed interactions between features, not additional
+proof signals. The promotion check is unchanged, with the smaller model
+preferred if both pass and tie. This is still the CPU conjecture ranker.
