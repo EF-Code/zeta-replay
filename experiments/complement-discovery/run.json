@@ -1,0 +1,429 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "refutations_sha256": "2e373c85c28ba649cd399e117628f5d1511c3a21760798b523132846bdd3eb1c",
+  "certificate_sha256": "047a75f1e4e833cb718144555f42327bd73528492ab04af863bc2dabe5668297",
+  "cold": {
+    "screen_max_length": 6,
+    "challenge_max_length": 8,
+    "screen_checks": 548,
+    "proof_attempts": 8,
+    "verified": [
+      "law_flip_rights_eq_downs",
+      "law_flip_downs_eq_rights",
+      "law_area_pair_eq_capacity"
+    ],
+    "screen_witnesses": [
+      "D",
+      "R",
+      "DR",
+      "RD"
+    ],
+    "candidates": [
+      {
+        "id": "law_flip_rights_eq_rights",
+        "statement": "rights (swapSteps xs) = rights xs",
+        "screen_checks": 2,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "D",
+          "lhs": 1,
+          "rhs": 0
+        }
+      },
+      {
+        "id": "law_flip_rights_eq_downs",
+        "statement": "rights (swapSteps xs) = downs xs",
+        "screen_checks": 127,
+        "proof_attempts": 2,
+        "status": "lean_verified",
+        "strategy": "induction"
+      },
+      {
+        "id": "law_flip_rights_eq_area",
+        "statement": "rights (swapSteps xs) = area xs",
+        "screen_checks": 2,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "D",
+          "lhs": 1,
+          "rhs": 0
+        }
+      },
+      {
+        "id": "law_flip_rights_eq_capacity",
+        "statement": "rights (swapSteps xs) = rights xs * downs xs",
+        "screen_checks": 2,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "D",
+          "lhs": 1,
+          "rhs": 0
+        }
+      },
+      {
+        "id": "law_flip_downs_eq_rights",
+        "statement": "downs (swapSteps xs) = rights xs",
+        "screen_checks": 127,
+        "proof_attempts": 2,
+        "status": "lean_verified",
+        "strategy": "induction"
+      },
+      {
+        "id": "law_flip_downs_eq_downs",
+        "statement": "downs (swapSteps xs) = downs xs",
+        "screen_checks": 2,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "D",
+          "lhs": 0,
+          "rhs": 1
+        }
+      },
+      {
+        "id": "law_flip_downs_eq_area",
+        "statement": "downs (swapSteps xs) = area xs",
+        "screen_checks": 3,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "R",
+          "lhs": 1,
+          "rhs": 0
+        }
+      },
+      {
+        "id": "law_flip_downs_eq_capacity",
+        "statement": "downs (swapSteps xs) = rights xs * downs xs",
+        "screen_checks": 3,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "R",
+          "lhs": 1,
+          "rhs": 0
+        }
+      },
+      {
+        "id": "law_flip_area_eq_rights",
+        "statement": "area (swapSteps xs) = rights xs",
+        "screen_checks": 3,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "R",
+          "lhs": 0,
+          "rhs": 1
+        }
+      },
+      {
+        "id": "law_flip_area_eq_downs",
+        "statement": "area (swapSteps xs) = downs xs",
+        "screen_checks": 2,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "D",
+          "lhs": 0,
+          "rhs": 1
+        }
+      },
+      {
+        "id": "law_flip_area_eq_area",
+        "statement": "area (swapSteps xs) = area xs",
+        "screen_checks": 5,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "DR",
+          "lhs": 1,
+          "rhs": 0
+        }
+      },
+      {
+        "id": "law_flip_area_eq_capacity",
+        "statement": "area (swapSteps xs) = rights xs * downs xs",
+        "screen_checks": 6,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "RD",
+          "lhs": 0,
+          "rhs": 1
+        }
+      },
+      {
+        "id": "law_area_pair_eq_rights",
+        "statement": "area (swapSteps xs) + area xs = rights xs",
+        "screen_checks": 3,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "R",
+          "lhs": 0,
+          "rhs": 1
+        }
+      },
+      {
+        "id": "law_area_pair_eq_downs",
+        "statement": "area (swapSteps xs) + area xs = downs xs",
+        "screen_checks": 2,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "D",
+          "lhs": 0,
+          "rhs": 1
+        }
+      },
+      {
+        "id": "law_area_pair_eq_area",
+        "statement": "area (swapSteps xs) + area xs = area xs",
+        "screen_checks": 5,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "DR",
+          "lhs": 1,
+          "rhs": 0
+        }
+      },
+      {
+        "id": "law_area_pair_eq_capacity",
+        "statement": "area (swapSteps xs) + area xs = rights xs * downs xs",
+        "screen_checks": 127,
+        "proof_attempts": 2,
+        "status": "lean_verified",
+        "strategy": "induction"
+      },
+      {
+        "id": "law_area_pair_le_nine",
+        "statement": "area (swapSteps xs) + area xs ≤ 9",
+        "screen_checks": 127,
+        "proof_attempts": 2,
+        "status": "challenge_refuted",
+        "challenge_checks": 4,
+        "witness": {
+          "word": "DDDDDRR",
+          "lhs": 10,
+          "rhs": 9
+        }
+      }
+    ]
+  },
+  "replay": {
+    "screen_max_length": 6,
+    "challenge_max_length": 8,
+    "screen_checks": 532,
+    "proof_attempts": 8,
+    "verified": [
+      "law_flip_rights_eq_downs",
+      "law_flip_downs_eq_rights",
+      "law_area_pair_eq_capacity"
+    ],
+    "screen_witnesses": [
+      "D",
+      "R",
+      "DR",
+      "RD"
+    ],
+    "candidates": [
+      {
+        "id": "law_flip_rights_eq_rights",
+        "statement": "rights (swapSteps xs) = rights xs",
+        "screen_checks": 1,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "D",
+          "lhs": 1,
+          "rhs": 0
+        }
+      },
+      {
+        "id": "law_flip_rights_eq_downs",
+        "statement": "rights (swapSteps xs) = downs xs",
+        "screen_checks": 127,
+        "proof_attempts": 2,
+        "status": "lean_verified",
+        "strategy": "induction"
+      },
+      {
+        "id": "law_flip_rights_eq_area",
+        "statement": "rights (swapSteps xs) = area xs",
+        "screen_checks": 1,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "D",
+          "lhs": 1,
+          "rhs": 0
+        }
+      },
+      {
+        "id": "law_flip_rights_eq_capacity",
+        "statement": "rights (swapSteps xs) = rights xs * downs xs",
+        "screen_checks": 1,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "D",
+          "lhs": 1,
+          "rhs": 0
+        }
+      },
+      {
+        "id": "law_flip_downs_eq_rights",
+        "statement": "downs (swapSteps xs) = rights xs",
+        "screen_checks": 127,
+        "proof_attempts": 2,
+        "status": "lean_verified",
+        "strategy": "induction"
+      },
+      {
+        "id": "law_flip_downs_eq_downs",
+        "statement": "downs (swapSteps xs) = downs xs",
+        "screen_checks": 1,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "D",
+          "lhs": 0,
+          "rhs": 1
+        }
+      },
+      {
+        "id": "law_flip_downs_eq_area",
+        "statement": "downs (swapSteps xs) = area xs",
+        "screen_checks": 2,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "R",
+          "lhs": 1,
+          "rhs": 0
+        }
+      },
+      {
+        "id": "law_flip_downs_eq_capacity",
+        "statement": "downs (swapSteps xs) = rights xs * downs xs",
+        "screen_checks": 2,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "R",
+          "lhs": 1,
+          "rhs": 0
+        }
+      },
+      {
+        "id": "law_flip_area_eq_rights",
+        "statement": "area (swapSteps xs) = rights xs",
+        "screen_checks": 2,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "R",
+          "lhs": 0,
+          "rhs": 1
+        }
+      },
+      {
+        "id": "law_flip_area_eq_downs",
+        "statement": "area (swapSteps xs) = downs xs",
+        "screen_checks": 1,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "D",
+          "lhs": 0,
+          "rhs": 1
+        }
+      },
+      {
+        "id": "law_flip_area_eq_area",
+        "statement": "area (swapSteps xs) = area xs",
+        "screen_checks": 3,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "DR",
+          "lhs": 1,
+          "rhs": 0
+        }
+      },
+      {
+        "id": "law_flip_area_eq_capacity",
+        "statement": "area (swapSteps xs) = rights xs * downs xs",
+        "screen_checks": 4,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "RD",
+          "lhs": 0,
+          "rhs": 1
+        }
+      },
+      {
+        "id": "law_area_pair_eq_rights",
+        "statement": "area (swapSteps xs) + area xs = rights xs",
+        "screen_checks": 2,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "R",
+          "lhs": 0,
+          "rhs": 1
+        }
+      },
+      {
+        "id": "law_area_pair_eq_downs",
+        "statement": "area (swapSteps xs) + area xs = downs xs",
+        "screen_checks": 1,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "D",
+          "lhs": 0,
+          "rhs": 1
+        }
+      },
+      {
+        "id": "law_area_pair_eq_area",
+        "statement": "area (swapSteps xs) + area xs = area xs",
+        "screen_checks": 3,
+        "proof_attempts": 0,
+        "status": "screen_refuted",
+        "witness": {
+          "word": "DR",
+          "lhs": 1,
+          "rhs": 0
+        }
+      },
+      {
+        "id": "law_area_pair_eq_capacity",
+        "statement": "area (swapSteps xs) + area xs = rights xs * downs xs",
+        "screen_checks": 127,
+        "proof_attempts": 2,
+        "status": "lean_verified",
+        "strategy": "induction"
+      },
+      {
+        "id": "law_area_pair_le_nine",
+        "statement": "area (swapSteps xs) + area xs ≤ 9",
+        "screen_checks": 127,
+        "proof_attempts": 2,
+        "status": "challenge_refuted",
+        "challenge_checks": 4,
+        "witness": {
+          "word": "DDDDDRR",
+          "lhs": 10,
+          "rhs": 9
+        }
+      }
+    ]
+  }
+}

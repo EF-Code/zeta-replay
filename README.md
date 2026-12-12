@@ -15,6 +15,10 @@ python scripts/smoke.py
 
 The smoke runner requires Lean 4.36.0 on PATH. The pilot upstream revision and its distinct Lean toolchain are recorded in [the experiment protocol](docs/protocol.md).
 
+## Mathematical discovery
+
+The [conjecture and certification loop](discovery) is a deterministic baseline for an autonomous mathematical researcher. It proposes statements, searches for counterexamples, and records only Lean-checked proofs as certified. The [complement identities experiment](experiments/complement-discovery) produced three verified rediscoveries and shows how witness reuse changes search cost. It did not use or train the adapter.
+
 ## What a row represents
 
 A row records the declaration, source byte span, tactic text, and Lean's goals before and after the tactic. The exporter re-elaborates the source file with Lean and refuses files containing elaboration errors or `sorry` diagnostics. This is **source-level replay**, not an assertion that each tactic works in isolation or that pretty-printed goals recover the full Lean context. The dataset builder checks tactic text against the pinned UTF-8 source, keeps compound steps atomic, and rejects exact duplicates across splits.
