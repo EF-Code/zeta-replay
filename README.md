@@ -6,7 +6,7 @@ ZetaReplay extracts Lean goal transitions from a pinned edition of the formaliza
 
 ## Status
 
-The extractor and dataset checks run end to end on small Lean fixtures. No Riemann Hypothesis traces, benchmark scores or weights are released yet. The first upstream slice must be traced in its pinned toolchain before any training run.
+The first [GridPaths dataset](https://huggingface.co/datasets/NewSonnet/ZetaReplay-ProofSteps) contains 41 source-elaborated proof transitions. The matching [Qwen LoRA adapter](https://huggingface.co/NewSonnet/ZetaReplay-Lean-1.5B) was trained for 20 optimizer steps. In the [matched evaluation](experiments/gridpaths-transfer), it solved two of six near variants versus zero for the base; neither solved any of the six transfer problems.
 
 ```sh
 python -m unittest discover -s tests -v
@@ -26,4 +26,4 @@ The mathematics and formal proof are upstream work. ZetaReplay contributes extra
 ## Colab training
 
 [Open the pilot notebook in Colab](https://colab.research.google.com/github/EF-Code/zeta-replay/blob/main/notebooks/ZetaReplay_Colab.ipynb).
-The planned base is [Qwen2.5-Coder-1.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B), pinned in the trainer. The notebook uses a 4-bit base with a LoRA adapter and requires reviewed RH JSONL as input. It does not train on fixtures or publish automatically. Compare the tuned and untuned checkpoint at the same inference precision and proof-search budget.
+The base is [Qwen2.5-Coder-1.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B), pinned in the trainer. The notebook uses a 4-bit base with a LoRA adapter and requires reviewed RH JSONL as input. It does not train on fixtures or publish automatically. Compare the tuned and untuned checkpoint at the same inference precision and proof-search budget.

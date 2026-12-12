@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/leanprover-community/riemann-hypothesis",
+  "commit": "d2b019fd1a88c07003e3c33d0c2e890bf5d7190e",
+  "lean": "4.37.0-rc1",
+  "status": "Source bytes verified; trace extraction and clearance pending.",
+  "candidates": [
+    {
+      "file": "src/New/Determinant/AuxiliaryForms/InterlacingBranching.lean",
+      "sha256": "195a5cdccb722e4c1cb91f064d276701fe79a1f5b0751a7c6b122390a521de75",
+      "family": "Finite ordered combinatorics and constructive interlacing inequalities",
+      "example_declaration": "boxes_le_boxes_of_interlace"
+    },
+    {
+      "file": "src/New/Determinant/Chain/SquareLaw.lean",
+      "sha256": "4b0d9df6e88569282a04106f2d3a92844a29720103f815524c52d437511ebe78",
+      "family": "Block-matrix decomposition and finite sums",
+      "example_declaration": "sum_eq_sum_fromBlocks"
+    },
+    {
+      "file": "src/New/Determinant/Exchange/RealVectors.lean",
+      "sha256": "0f93a9bbd2b12f60672c959a2ab64e47f33857063c8aa73a1a1c583da863e6f0",
+      "family": "Continuity and differentiability of matrix maps",
+      "example_declaration": "exists_contDiff_eventuallyEq_inv"
+    }
+  ],
+  "release_gates": [
+    "Re-elaborate every selected module with the pinned toolchain and imported dependency manifest.",
+    "Apply the existing attribution exclusions and review module-specific restrictions before releasing derived rows.",
+    "Review yields by whole declaration and proof family; limit any one family to avoid replicating the GridPaths concentration.",
+    "Keep all files under eval and all current evaluation statements out of future training.",
+    "Freeze new transfer problems by independent declaration families before another optimizer run."
+  ]
+}
