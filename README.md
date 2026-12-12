@@ -22,3 +22,8 @@ A row records the declaration, source byte span, tactic text, and Lean's goals b
 ## Attribution
 
 The mathematics and formal proof are upstream work. ZetaReplay contributes extraction code, trace curation, and the evaluation design. The [community edition](https://github.com/leanprover-community/riemann-hypothesis) provides upstream LICENSE, NOTICE and Mathlib attribution files. A derived release must ship the applicable notices and identify the exact source revision and transformation. No upstream proof files are vendored here.
+
+## Colab training
+
+[Open the pilot notebook in Colab](https://colab.research.google.com/github/EF-Code/zeta-replay/blob/main/notebooks/ZetaReplay_Colab.ipynb).
+The planned base is [Qwen2.5-Coder-1.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B), pinned in the trainer. The notebook uses a 4-bit base with a LoRA adapter and requires reviewed RH JSONL as input. It does not train on fixtures or publish automatically. Compare the tuned and untuned checkpoint at the same inference precision and proof-search budget.
