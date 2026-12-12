@@ -99,3 +99,8 @@ The [counterexample-guided revision experiment](../experiments/counterexample-re
 uses a checked refutation to move from a linear coefficient model to
 an induction-certified law for any copy count. A matched two-query
 fixed-width repair certifies only its two individual counts.
+
+The [program-cost transfer test](../experiments/program-cost-transfer)
+keeps the finite-difference proposer pinned and measures a new domain.
+It separately records automatic proofs, synthesis refutations, and
+correct candidates that exceed the current proof template.
