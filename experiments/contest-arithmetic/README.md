@@ -37,7 +37,14 @@ inequalities, applicable to exactly two residuals. This is proof-search
 engineering, not evidence of general mathematical reasoning, new
 theorem discovery, or an improvement to trained weights.
 
-[Residual list](residual.json) · [Modulus traces and rejected controls](modular.json) ·
+The unchanged direct, decomposed and retrieved policies each proved
+**0/24** residual goals under their original three-check cap. The
+specialized modular pass proved **2/24 overall**, both supported
+goals. This additional pass uses cheap finite enumeration followed by
+one kernel check per proposed certificate; it is not an equal-compute
+general prover comparison. The other 22 are out of this tactic's scope.
+
+[Baseline and staged policy scores](summary.json) · [Residual list](residual.json) · [Modulus traces and rejected controls](modular.json) ·
 [Lean proof sources](modular-certificates.json)
 
 ```sh
