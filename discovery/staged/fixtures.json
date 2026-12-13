@@ -1,0 +1,301 @@
+{
+  "repository": "https://github.com/leanprover/lean4",
+  "revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "license": "Apache-2.0 (upstream files)",
+  "sources": [
+    {
+      "path": "tests/elab/bv_decide_shift_symbolic.lean",
+      "sha256": "5a1a9996e1f7a2796efd374c6a85e5f56522478fe0ba415c6c831e5043f93c15",
+      "family": "symbolic_bitvector",
+      "prelude_lines": null,
+      "goals": [
+        {
+          "id": "bv_decide_shift_symbolic_26",
+          "lines": [
+            26,
+            27
+          ],
+          "partition": "legacy"
+        },
+        {
+          "id": "bv_decide_shift_symbolic_47",
+          "lines": [
+            47,
+            48
+          ],
+          "partition": "legacy"
+        },
+        {
+          "id": "bv_decide_shift_symbolic_17",
+          "lines": [
+            17,
+            18
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "bv_decide_shift_symbolic_23",
+          "lines": [
+            23,
+            24
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "bv_decide_shift_symbolic_33",
+          "lines": [
+            33,
+            34
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "bv_decide_shift_symbolic_36",
+          "lines": [
+            36,
+            37
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "bv_decide_shift_symbolic_50",
+          "lines": [
+            50,
+            51
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "bv_decide_shift_symbolic_53",
+          "lines": [
+            53,
+            54
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "bv_decide_shift_symbolic_64",
+          "lines": [
+            64,
+            65
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "bv_decide_shift_symbolic_67",
+          "lines": [
+            67,
+            68
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "bv_decide_shift_symbolic_70",
+          "lines": [
+            70,
+            71
+          ],
+          "partition": "new"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/bv_decide_shift_to_nat.lean",
+      "sha256": "b71f39237fe3ca44bb386f711c274be6da1f2dfad3e0ba706c1b3447a873a4bb",
+      "family": "bitvector_to_nat",
+      "prelude_lines": null,
+      "goals": [
+        {
+          "id": "bv_decide_shift_to_nat_3",
+          "lines": [
+            3,
+            5
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "bv_decide_shift_to_nat_7",
+          "lines": [
+            7,
+            9
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "bv_decide_shift_to_nat_11",
+          "lines": [
+            11,
+            13
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "bv_decide_shift_to_nat_15",
+          "lines": [
+            15,
+            17
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "bv_decide_shift_to_nat_19",
+          "lines": [
+            19,
+            21
+          ],
+          "partition": "new"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_list_erase.lean",
+      "sha256": "be797adbbbdfaf6efd5a896a86c5ab35a889d0e5bfbaa82bbabebdc1cebf8edc",
+      "family": "collection_decomposition",
+      "prelude_lines": [
+        3,
+        3
+      ],
+      "goals": [
+        {
+          "id": "grind_list_erase_5",
+          "lines": [
+            5,
+            6
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "grind_list_erase_8",
+          "lines": [
+            8,
+            9
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "grind_list_erase_11",
+          "lines": [
+            11,
+            13
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "grind_list_erase_15",
+          "lines": [
+            15,
+            17
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "grind_list_erase_19",
+          "lines": [
+            19,
+            20
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "grind_list_erase_22",
+          "lines": [
+            22,
+            24
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "grind_list_erase_26",
+          "lines": [
+            26,
+            29
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "grind_list_erase_31",
+          "lines": [
+            31,
+            33
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "grind_list_erase_35",
+          "lines": [
+            35,
+            38
+          ],
+          "partition": "new"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/norm_cast.lean",
+      "sha256": "0bdf4023d2712c2485518edea7931b2366a63d12f31efa2a18bf1b5b6bbf3d37",
+      "family": "integer_cast",
+      "prelude_lines": [
+        26,
+        26
+      ],
+      "goals": [
+        {
+          "id": "norm_cast_29",
+          "lines": [
+            29,
+            29
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "norm_cast_32",
+          "lines": [
+            32,
+            32
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "norm_cast_35",
+          "lines": [
+            35,
+            35
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "norm_cast_36",
+          "lines": [
+            36,
+            36
+          ],
+          "partition": "new"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/funext.lean",
+      "sha256": "a837edb05d2664ba50f037b623fc2f53de3cebe71670363aa0dc2886b414036a",
+      "family": "function_extensionality",
+      "prelude_lines": null,
+      "goals": [
+        {
+          "id": "funext_1",
+          "lines": [
+            1,
+            3
+          ],
+          "partition": "new"
+        },
+        {
+          "id": "funext_19",
+          "lines": [
+            19,
+            22
+          ],
+          "partition": "new"
+        }
+      ]
+    }
+  ]
+}
