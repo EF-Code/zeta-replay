@@ -1,0 +1,10 @@
+[
+  {"id":"warmup_62","bases":[3,4],"value":62,"expected_absent":true,"partition":"warmup"},
+  {"id":"next_gap_63","bases":[3,4],"value":63,"expected_absent":true,"partition":"same_family"},
+  {"id":"gap_35","bases":[4,4],"value":35,"expected_absent":true,"partition":"changed_bases"},
+  {"id":"gap_47","bases":[3,5],"value":47,"expected_absent":true,"partition":"changed_bases"},
+  {"id":"gap_72","bases":[3,5],"value":72,"expected_absent":true,"partition":"changed_bases"},
+  {"id":"at_power_27","bases":[3,4],"value":27,"expected_absent":false,"partition":"control"},
+  {"id":"adjacent_61","bases":[3,4],"value":61,"expected_absent":false,"partition":"control"},
+  {"id":"present_46","bases":[3,5],"value":46,"expected_absent":false,"partition":"control"}
+]
