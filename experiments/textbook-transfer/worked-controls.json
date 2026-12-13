@@ -1,0 +1,6 @@
+{
+  "proofnet-17": "  obtain ⟨c, hc, _⟩ := LinearMap.existsUnique_eq_smul_id_of_finrank_eq_one hT T\n  refine ⟨c, ?_⟩\n  intro v\n  rw [hc]\n  rfl",
+  "proofnet-184": "  refine ⟨b, ?_⟩\n  simp [mul_assoc]",
+  "proofnet-30": "  rw [← orderOf_dvd_iff_pow_eq_one]\n  exact Nat.dvd_prime Nat.prime_two",
+  "proofnet-82": "  intro Q\n  letI : (P : Subgroup G).Normal := hP\n  apply Sylow.ext\n  exact (P.is_maximal' Q.isPGroup' (P.isPGroup'.le_sylow_of_normal Q)).symm"
+}

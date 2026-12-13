@@ -1,0 +1,326 @@
+[
+  {
+    "baseline": "rejected",
+    "case": "proofnet-13",
+    "elaboration": "elaborated",
+    "family": "Artin",
+    "first_elaboration_error": null,
+    "name": "Artin_exercise_11_4_8",
+    "source_sha256": "068e4ab678f1022e2a9e3cd1ee4efbf492ddafc620c141bc79f12784eaca01a7"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-184",
+    "elaboration": "elaborated",
+    "family": "Artin",
+    "first_elaboration_error": null,
+    "name": "Artin_exercise_2_3_2",
+    "source_sha256": "738de14685b4ad2e572c6f93165a1941c9f1a8cd1091f4f8f3246cf3832c07cf"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-187",
+    "elaboration": "elaborated",
+    "family": "Artin",
+    "first_elaboration_error": null,
+    "name": "Artin_exercise_3_7_2",
+    "source_sha256": "2e4036231374e1835664e41b1c81474cbc1a24af6602be2f9cb0e2382086cd15"
+  },
+  {
+    "baseline": "timeout",
+    "case": "proofnet-195",
+    "elaboration": "elaborated",
+    "family": "Artin",
+    "first_elaboration_error": null,
+    "name": "Artin_exercise_11_4_6c",
+    "source_sha256": "9b99972e84e19ec8ab6f175e1e353f9d44764a4253ca11a25cb74f73a28c07b4"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-7",
+    "elaboration": "elaborated",
+    "family": "Artin",
+    "first_elaboration_error": null,
+    "name": "Artin_exercise_6_8_1",
+    "source_sha256": "58f38ed5d0cd6c90eea13f2a7f1fe6a4f94d07bf1b08b40161b753bfebb11210"
+  },
+  {
+    "baseline": "proved",
+    "case": "proofnet-193",
+    "elaboration": "elaborated",
+    "family": "Artin",
+    "first_elaboration_error": null,
+    "name": "Artin_exercise_11_2_13",
+    "source_sha256": "dc7b2df2391e2a2e8920c25ff49a8226c3ba03c5d5b55c5be7e89a1c9daff466"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-205",
+    "elaboration": "elaborated",
+    "family": "Axler",
+    "first_elaboration_error": null,
+    "name": "Axler_exercise_5_24",
+    "source_sha256": "f7690e0a2c1eaccfeb289a4adb1c382b4ca408ad9c09b3b7dfca7c7b62c33075"
+  },
+  {
+    "baseline": null,
+    "case": "proofnet-27",
+    "elaboration": "rejected",
+    "family": "Axler",
+    "first_elaboration_error": "failed to synthesize instance of type class",
+    "name": "Axler_exercise_7_14",
+    "source_sha256": "73bb2ab4c2bd1512d089c5aaa6a29924c31b175beb6d1d1e98d5fea217f99330"
+  },
+  {
+    "baseline": null,
+    "case": "proofnet-18",
+    "elaboration": "rejected",
+    "family": "Axler",
+    "first_elaboration_error": "Unknown constant `Polynomial.derivative`",
+    "name": "Axler_exercise_4_4",
+    "source_sha256": "0c61f549a984bad4465b39871c175025886504e86a25e8b458d64fc4659f715a"
+  },
+  {
+    "baseline": "proved",
+    "case": "proofnet-15",
+    "elaboration": "elaborated",
+    "family": "Axler",
+    "first_elaboration_error": null,
+    "name": "Axler_exercise_1_3",
+    "source_sha256": "9a2417c394bb36bbc0839db46e987e7204c884db341267311f0c5db1919c5adc"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-17",
+    "elaboration": "elaborated",
+    "family": "Axler",
+    "first_elaboration_error": null,
+    "name": "Axler_exercise_3_1",
+    "source_sha256": "113541710a754369d35cce8713e49a16f3bbcfbb6fc8e8d79e90b24a4d211446"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-22",
+    "elaboration": "elaborated",
+    "family": "Axler",
+    "first_elaboration_error": null,
+    "name": "Axler_exercise_6_2",
+    "source_sha256": "e3ab31d342d0fe2de74602a93d0243a3ea505bb60c375aa377aec4d8f1b233fb"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-244",
+    "elaboration": "elaborated",
+    "family": "Dummit",
+    "first_elaboration_error": null,
+    "name": "Dummit_Foote_exercise_7_2_2",
+    "source_sha256": "b8b617411c60250a0f451680c739ca8d02f152bc7e238dafadd6b86756429399"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-31",
+    "elaboration": "elaborated",
+    "family": "Dummit",
+    "first_elaboration_error": null,
+    "name": "Dummit_Foote_exercise_1_1_18",
+    "source_sha256": "22e0df697dd009ae70c2cc61bea71d06c7fb97eb2ceac3b9aa539e72b14dcf81"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-240",
+    "elaboration": "elaborated",
+    "family": "Dummit",
+    "first_elaboration_error": null,
+    "name": "Dummit_Foote_exercise_4_5_23",
+    "source_sha256": "d6d836aa0f5cd0eae664f1becf7a5079577d98d8d86fef9b3bde1af72f96370b"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-44",
+    "elaboration": "elaborated",
+    "family": "Dummit",
+    "first_elaboration_error": null,
+    "name": "Dummit_Foote_exercise_3_4_1",
+    "source_sha256": "ad876cafb9240abd093fbf471fe2c2cae7ea9b34bb7ac08193e55f1de3cb34cd"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-30",
+    "elaboration": "elaborated",
+    "family": "Dummit",
+    "first_elaboration_error": null,
+    "name": "Dummit_Foote_exercise_1_1_16",
+    "source_sha256": "43f8df440b1cd2b7e920d0e63c1e1946c746bc2ec451edc63ad8af495826f6b2"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-29",
+    "elaboration": "elaborated",
+    "family": "Dummit",
+    "first_elaboration_error": null,
+    "name": "Dummit_Foote_exercise_1_1_5",
+    "source_sha256": "05050ac4a4214525f5b9fb8a81c2ee1afbf4a1727e93092d4fe428913a3361d4"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-89",
+    "elaboration": "elaborated",
+    "family": "Herstein",
+    "first_elaboration_error": null,
+    "name": "Herstein_exercise_4_5_25",
+    "source_sha256": "c2e1b0fbd0fdf842c9f0ea90b140e833dbb5d7b05225fc552118a6f405e8bb70"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-74",
+    "elaboration": "elaborated",
+    "family": "Herstein",
+    "first_elaboration_error": null,
+    "name": "Herstein_exercise_2_3_17",
+    "source_sha256": "6f9448ccbef3ec81b75772bca0bdcf70fae883dcfca10ce2eb88202c92bc9d67"
+  },
+  {
+    "baseline": null,
+    "case": "proofnet-269",
+    "elaboration": "rejected",
+    "family": "Herstein",
+    "first_elaboration_error": "Unknown constant `Matrix.GeneralLinearGroup`",
+    "name": "Herstein_exercise_4_1_34",
+    "source_sha256": "7538feeb797d6cf37d2fc96f585c24478e544704c258f5e8aa559ce2e6a5e61d"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-93",
+    "elaboration": "elaborated",
+    "family": "Herstein",
+    "first_elaboration_error": null,
+    "name": "Herstein_exercise_5_5_2",
+    "source_sha256": "e5b3a607230956b1e0bd8d0555e2f4740ca2e21de7b57c15888ab550b7f9b56d"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-82",
+    "elaboration": "elaborated",
+    "family": "Herstein",
+    "first_elaboration_error": null,
+    "name": "Herstein_exercise_2_11_6",
+    "source_sha256": "234dd1e89ec6cf7aa28b68e1b698e70bae59751ad99349e3b2f84d5f2fc82eb1"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-91",
+    "elaboration": "elaborated",
+    "family": "Herstein",
+    "first_elaboration_error": null,
+    "name": "Herstein_exercise_5_2_20",
+    "source_sha256": "66a0dc6e34613a81f42f6b21d5aa3bb92104d93fd0462cb6726333845ede69c0"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-302",
+    "elaboration": "elaborated",
+    "family": "Munkres",
+    "first_elaboration_error": null,
+    "name": "Munkres_exercise_23_3",
+    "source_sha256": "f98076fcb242ffa48e76d151359c9fe8e9f4f79418948e927571e1ac83f44c7b"
+  },
+  {
+    "baseline": "timeout",
+    "case": "proofnet-303",
+    "elaboration": "elaborated",
+    "family": "Munkres",
+    "first_elaboration_error": null,
+    "name": "Munkres_exercise_23_6",
+    "source_sha256": "4252b7d6c0dcd6fd3932e289d00017723d5796b52bae0ce6be6fbb45e847777b"
+  },
+  {
+    "baseline": "proved",
+    "case": "proofnet-313",
+    "elaboration": "elaborated",
+    "family": "Munkres",
+    "first_elaboration_error": null,
+    "name": "Munkres_exercise_31_3",
+    "source_sha256": "1f4944ce5204f67e97f422b2800181585297529612b6475f78653b68ebbbb046"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-311",
+    "elaboration": "elaborated",
+    "family": "Munkres",
+    "first_elaboration_error": null,
+    "name": "Munkres_exercise_30_10",
+    "source_sha256": "9478d211e50e88783ce3a7d7c4527a8de20e1cf29ff4e02a1e63cd7dd9847e01"
+  },
+  {
+    "baseline": "timeout",
+    "case": "proofnet-110",
+    "elaboration": "elaborated",
+    "family": "Munkres",
+    "first_elaboration_error": null,
+    "name": "Munkres_exercise_13_8b",
+    "source_sha256": "6a6e8ac454e0ae117ae4118552592aaddb405478b948ec0087055f34420705d4"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-290",
+    "elaboration": "elaborated",
+    "family": "Munkres",
+    "first_elaboration_error": null,
+    "name": "Munkres_exercise_13_4a2",
+    "source_sha256": "5eeb36598b7ee6e7df9983c5770cfffe834f1a129a8fe353d7fe716863b1d651"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-359",
+    "elaboration": "elaborated",
+    "family": "Rudin",
+    "first_elaboration_error": null,
+    "name": "Rudin_exercise_5_17",
+    "source_sha256": "0a6babb1ce8db92d4f0aa9b3ae1bf0f50a83b340cefad2efa9d39dd45f27f263"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-161",
+    "elaboration": "elaborated",
+    "family": "Rudin",
+    "first_elaboration_error": null,
+    "name": "Rudin_exercise_3_8",
+    "source_sha256": "38c20dd08f80f9413306b6a14cb1ea206f70e4af259d2944258800c05c08a28a"
+  },
+  {
+    "baseline": "timeout",
+    "case": "proofnet-343",
+    "elaboration": "elaborated",
+    "family": "Rudin",
+    "first_elaboration_error": null,
+    "name": "Rudin_exercise_3_5",
+    "source_sha256": "73c72bc79405e9c7b72dd87d76f78a86422dad9c379486cec9070d3ece446fff"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-355",
+    "elaboration": "elaborated",
+    "family": "Rudin",
+    "first_elaboration_error": null,
+    "name": "Rudin_exercise_5_1",
+    "source_sha256": "5a952c356499664ab16227510512dea995fcbcb478568fc72af9fa7075420489"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-352",
+    "elaboration": "elaborated",
+    "family": "Rudin",
+    "first_elaboration_error": null,
+    "name": "Rudin_exercise_4_11a",
+    "source_sha256": "4315a4dcaba18a65179de9b72fd03ae9772a0a3fa2ceed09cd84f922055db9a3"
+  },
+  {
+    "baseline": "rejected",
+    "case": "proofnet-155",
+    "elaboration": "elaborated",
+    "family": "Rudin",
+    "first_elaboration_error": null,
+    "name": "Rudin_exercise_2_24",
+    "source_sha256": "845d7bce0045a5da9e82ada49b3593e7f8a5bd4c9f1a70b95ea8732317be04e6"
+  }
+]

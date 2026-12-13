@@ -1,0 +1,179 @@
+{
+  "automated_certificates": {
+    "proofnet-352": {
+      "directed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tactic": "  first\n    | (intros; apply UniformContinuous.comp_cauchySeq <;> first | assumption | solve_by_elim; done)\n    | (intros; simp_all only [UniformContinuous.comp_cauchySeq]; done)\n    | (intros; grind [UniformContinuous.comp_cauchySeq]; done)"
+      },
+      "given": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tactic": "  first\n    | (intros; have zr_given := @UniformContinuous.comp_cauchySeq; assumption; done)\n    | (intros; have zr_given := @UniformContinuous.comp_cauchySeq; solve_by_elim; done)\n    | (intros; have zr_given := @UniformContinuous.comp_cauchySeq; aesop; done)\n    | (intros; have zr_given := @UniformContinuous.comp_cauchySeq; grind; done)"
+      }
+    }
+  },
+  "benchmark_type": "CPU Lean tactics only; no weight changes, no neural inference",
+  "counts": {
+    "directed": {
+      "proved": 1,
+      "rejected": 12
+    },
+    "given": {
+      "budget": 1,
+      "proved": 1,
+      "rejected": 11
+    },
+    "irrelevant": {
+      "budget": 1,
+      "rejected": 12
+    },
+    "ordinary": {
+      "budget": 1,
+      "rejected": 12
+    }
+  },
+  "hints_sha256": "8c931ca866f612c9a8a4729ba1c2ff52869303453b1d389994ece70a1b337ca7",
+  "lean": "4.34.0",
+  "local_screen_sha256": "f903ac5099b9b6b1e20cc9a996666326a6f0e104d4815a9cacd8cfe2dd2e2b74",
+  "matched": [
+    {
+      "arms": {
+        "directed": "rejected",
+        "given": "rejected",
+        "irrelevant": "rejected",
+        "ordinary": "rejected"
+      },
+      "case": "proofnet-184",
+      "family": "Artin"
+    },
+    {
+      "arms": {
+        "directed": "rejected",
+        "given": "budget",
+        "irrelevant": "budget",
+        "ordinary": "budget"
+      },
+      "case": "proofnet-7",
+      "family": "Artin"
+    },
+    {
+      "arms": {
+        "directed": "rejected",
+        "given": "rejected",
+        "irrelevant": "rejected",
+        "ordinary": "rejected"
+      },
+      "case": "proofnet-17",
+      "family": "Axler"
+    },
+    {
+      "arms": {
+        "directed": "rejected",
+        "given": "rejected",
+        "irrelevant": "rejected",
+        "ordinary": "rejected"
+      },
+      "case": "proofnet-22",
+      "family": "Axler"
+    },
+    {
+      "arms": {
+        "directed": "rejected",
+        "given": "rejected",
+        "irrelevant": "rejected",
+        "ordinary": "rejected"
+      },
+      "case": "proofnet-44",
+      "family": "Dummit"
+    },
+    {
+      "arms": {
+        "directed": "rejected",
+        "given": "rejected",
+        "irrelevant": "rejected",
+        "ordinary": "rejected"
+      },
+      "case": "proofnet-30",
+      "family": "Dummit"
+    },
+    {
+      "arms": {
+        "directed": "rejected",
+        "given": "rejected",
+        "irrelevant": "rejected",
+        "ordinary": "rejected"
+      },
+      "case": "proofnet-29",
+      "family": "Dummit"
+    },
+    {
+      "arms": {
+        "directed": "rejected",
+        "given": "rejected",
+        "irrelevant": "rejected",
+        "ordinary": "rejected"
+      },
+      "case": "proofnet-74",
+      "family": "Herstein"
+    },
+    {
+      "arms": {
+        "directed": "rejected",
+        "given": "rejected",
+        "irrelevant": "rejected",
+        "ordinary": "rejected"
+      },
+      "case": "proofnet-82",
+      "family": "Herstein"
+    },
+    {
+      "arms": {
+        "directed": "rejected",
+        "given": "rejected",
+        "irrelevant": "rejected",
+        "ordinary": "rejected"
+      },
+      "case": "proofnet-302",
+      "family": "Munkres"
+    },
+    {
+      "arms": {
+        "directed": "rejected",
+        "given": "rejected",
+        "irrelevant": "rejected",
+        "ordinary": "rejected"
+      },
+      "case": "proofnet-303",
+      "family": "Munkres"
+    },
+    {
+      "arms": {
+        "directed": "rejected",
+        "given": "rejected",
+        "irrelevant": "rejected",
+        "ordinary": "rejected"
+      },
+      "case": "proofnet-311",
+      "family": "Munkres"
+    },
+    {
+      "arms": {
+        "directed": "proved",
+        "given": "proved",
+        "irrelevant": "rejected",
+        "ordinary": "rejected"
+      },
+      "case": "proofnet-352",
+      "family": "Rudin"
+    }
+  ],
+  "mathlib_revision": "5ed2965256430c3649e86755f9576b54eca72435",
+  "source_revision": "57c4e00534b242138713909050dcaf2162e34c4b"
+}

@@ -1,0 +1,54 @@
+{
+  "proofnet-17": {
+    "lemma": "LinearMap.existsUnique_eq_smul_id_of_finrank_eq_one",
+    "reason": "Obtains a scalar identity representation; the target still requires instantiating it on each vector."
+  },
+  "proofnet-184": {
+    "lemma": "mul_inv_cancel_right",
+    "reason": "Cancels the trailing inverse after choosing the conjugating element."
+  },
+  "proofnet-22": {
+    "lemma": "norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero",
+    "reason": "Converts orthogonality into a norm relation for the forward implication."
+  },
+  "proofnet-29": {
+    "lemma": "zero_mul",
+    "reason": "Supplies the obstruction when considering whether zero has a multiplicative inverse."
+  },
+  "proofnet-30": {
+    "lemma": "orderOf_dvd_iff_pow_eq_one",
+    "reason": "Changes the power equation into a divisibility statement about the order."
+  },
+  "proofnet-302": {
+    "lemma": "IsConnected.iUnion_of_reflTransGen",
+    "reason": "Combines connected sets whose intersection graph is connected."
+  },
+  "proofnet-303": {
+    "lemma": "IsPreconnected.subset_or_subset",
+    "reason": "Extracts the disjoint-open separation obstruction from connectedness."
+  },
+  "proofnet-311": {
+    "lemma": "dense_pi",
+    "reason": "Relates density in a product to density in each coordinate."
+  },
+  "proofnet-352": {
+    "lemma": "UniformContinuous.comp_cauchySeq",
+    "reason": "Preserves the Cauchy sequence property under uniform continuity."
+  },
+  "proofnet-44": {
+    "lemma": "CommGroup.is_simple_iff_prime_card",
+    "reason": "Converts commutative simplicity into a prime cardinality statement; cyclicity is separate."
+  },
+  "proofnet-7": {
+    "lemma": "Subgroup.closure_le",
+    "reason": "Reduces subgroup closure containment to a condition on the generators."
+  },
+  "proofnet-74": {
+    "lemma": "Subgroup.mem_centralizer_iff",
+    "reason": "Unfolds the centralizer property to commutation."
+  },
+  "proofnet-82": {
+    "lemma": "Sylow.unique_of_normal",
+    "reason": "Provides uniqueness from normality; the target still needs the prime fact, a finite instance and equality extraction."
+  }
+}
