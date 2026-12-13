@@ -1,0 +1,12 @@
+[
+  {"id":"word_count","tier":"structural","statement":"∀ (d b : Nat), (zrDigits b d).length = 2 ^ d"},
+  {"id":"zero_word","tier":"structural","statement":"∀ (d b : Nat), 0 ∈ zrDigits b d"},
+  {"id":"sum_intro","tier":"structural","statement":"∀ (xs ys : List Nat) (x y : Nat), x ∈ xs → y ∈ ys → x + y ∈ zrSums xs ys"},
+  {"id":"sum_elim","tier":"structural","statement":"∀ (xs ys : List Nat) (z : Nat), z ∈ zrSums xs ys → ∃ x ∈ xs, ∃ y ∈ ys, z = x + y"},
+  {"id":"ternary_bound","tier":"structural","statement":"∀ (d x : Nat), x ∈ zrDigits 3 d → x < 3 ^ d"},
+  {"id":"finite_cover","tier":"finite","statement":"∀ x : Fin 35, x.val ∈ zrMixed 3 3"},
+  {"id":"finite_gap","tier":"finite","statement":"62 ∉ zrMixed 4 4"},
+  {"id":"low_stability","tier":"structural","statement":"∀ (d k b x : Nat), 1 ≤ b → x < b ^ k → x ∈ zrDigits b d → x ∈ zrDigits b k"},
+  {"id":"all_depth_gap","tier":"structural","statement":"∀ (m n : Nat), 62 ∉ zrMixed m n"},
+  {"id":"false_gap_reversal","tier":"negative_control","statement":"62 ∈ zrMixed 4 4"}
+]

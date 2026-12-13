@@ -1,0 +1,21 @@
+{
+  "upstream": "https://github.com/google-deepmind/formal-conjectures",
+  "revision": "fcc65ae968f10a4a6309eeb2197d2f566f4d41c4",
+  "anchors": [
+    {
+      "erdos_id": 125,
+      "declaration": "Erdos125.erdos_125",
+      "path": "FormalConjectures/ErdosProblems/125.lean",
+      "source_sha256": "f206abf27f07a99d596111acfc2e635c4692aff1d650ca194f29704dab7dfbb8",
+      "scope": "Pinned source marks the positive-density claim solved negatively; our warm-up concerns finite digit-word structure, not density."
+    },
+    {
+      "erdos_id": 728,
+      "declaration": "Erdos728.erdos_728",
+      "path": "FormalConjectures/ErdosProblems/728.lean",
+      "source_sha256": "488f99907f76297a7c257ba9096459353d2ecbdc5346ccb4a62437210c3e32d3",
+      "scope": "Pinned source includes the logarithmic displacement requirement, not the simpler variant discussed in its docstring."
+    }
+  ],
+  "full_anchor_execution": "Not run. This commit pins statement sources and scope for a subsequent full-statement benchmark."
+}
