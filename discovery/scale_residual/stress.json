@@ -1,0 +1,592 @@
+{
+  "repository": "https://github.com/leanprover/lean4",
+  "revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "seed": "zetareplay-residual-v1",
+  "sources": [
+    {
+      "path": "tests/elab/bv_decide_rewriter_ac_nf.lean",
+      "family": "bit_vectors",
+      "sha256": "ab5c3125bf3d178eddfc6eb933ce0d75536740c74a67f758766c4c4ce9e54182",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "bv_decide_rewriter_ac_nf_34",
+          "lines": [
+            34,
+            36
+          ],
+          "statement_sha256": "80d8e289c0697eb6809ab66a7f575a142d0988b9aad3ecf37e325d2e38b7afbe"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/bv_decide_enums_two.lean",
+      "family": "bit_vectors",
+      "sha256": "b79b6b6e29e92c193f0bb95c561b159a31cc0571f2f125d81d25cd631d916e44",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "bv_decide_enums_two_13",
+          "lines": [
+            13,
+            15
+          ],
+          "statement_sha256": "7fbcb8254858ce6f586fd4712c2068e7dffd4fb0a1b00b451c260913d08b2394"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/bv_decide_enum_dependent.lean",
+      "family": "bit_vectors",
+      "sha256": "c56695b7adbc5e1c499ea38da2c911eedb93a52a3b1898c769c568692a55d197",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "bv_decide_enum_dependent_32",
+          "lines": [
+            32,
+            34
+          ],
+          "statement_sha256": "97ed549adef8cd2de947eec26906c840936c001122c866b9135d269422d87590"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/int_toBitVec.lean",
+      "family": "bit_vectors",
+      "sha256": "a6ed4ce968c7f5f761830273700bc418e139befa812c295cfe77474fcfd27266",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "int_toBitVec_1",
+          "lines": [
+            1,
+            2
+          ],
+          "statement_sha256": "d83cd02fa980678f6140a4cf8faf68441dad548a5347b995922acaacf820a2a1"
+        },
+        {
+          "id": "int_toBitVec_4",
+          "lines": [
+            4,
+            5
+          ],
+          "statement_sha256": "4afedc4bb87de5364bff2d5a5c98f5abc29455b9d484d162f177a6e389ca1577"
+        },
+        {
+          "id": "int_toBitVec_37",
+          "lines": [
+            37,
+            38
+          ],
+          "statement_sha256": "8465ed3ef6878a7d53d37d849b6a3f31be0e0d5f7833bac59d5bb82fa69c5962"
+        },
+        {
+          "id": "int_toBitVec_28",
+          "lines": [
+            28,
+            29
+          ],
+          "statement_sha256": "484b1d1f7648df2116c025d06ee07ce8b0daf190f15118b9dbf9919d36ebcfb1"
+        },
+        {
+          "id": "int_toBitVec_43",
+          "lines": [
+            43,
+            44
+          ],
+          "statement_sha256": "1305e60e5b2b22351cc4bdc926c51d9c5de93bc06149f3f24e42cd08cca4ad70"
+        },
+        {
+          "id": "int_toBitVec_31",
+          "lines": [
+            31,
+            32
+          ],
+          "statement_sha256": "74e751284d724741e814b38f5ccea13a1091d5d9bdcfd60d69a38f3fbca1444e"
+        },
+        {
+          "id": "int_toBitVec_19",
+          "lines": [
+            19,
+            20
+          ],
+          "statement_sha256": "68280b747d33ce4b650a3bc4d1a48ce4c4ecdf3b6626323a65c7a3775114baf3"
+        },
+        {
+          "id": "int_toBitVec_16",
+          "lines": [
+            16,
+            17
+          ],
+          "statement_sha256": "fbc8fa43c7efd72be49e44598ef8788b3a4683d0cef08fa67959b83c41ea5ae2"
+        },
+        {
+          "id": "int_toBitVec_40",
+          "lines": [
+            40,
+            41
+          ],
+          "statement_sha256": "96576ffb6a2f47c02cee17688f27b669f7ccaccb38f141a03079cefde8e5e71c"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/bitvec_ofNatClamp.lean",
+      "family": "bit_vectors",
+      "sha256": "49a92b9113c44f6094aef741be8d5cda73ff669f0b81771b8281e2b7ff5ef7cf",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "bitvec_ofNatClamp_25",
+          "lines": [
+            25,
+            28
+          ],
+          "statement_sha256": "698ea668e7c7f138899b5e91ce6601faeb94bb85896d437f95c0bf6df2f5f5e2"
+        },
+        {
+          "id": "bitvec_ofNatClamp_17",
+          "lines": [
+            17,
+            17
+          ],
+          "statement_sha256": "3fb820863745c3140e88c7691706795f878d1a3d71317bca0ad963af57bce24b"
+        },
+        {
+          "id": "bitvec_ofNatClamp_30",
+          "lines": [
+            30,
+            30
+          ],
+          "statement_sha256": "2f0b750b9d4841f9b1b1ddd105957af923bcfd21cf779f70bef297dd6984f8ba"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_ring_coeff_dvd.lean",
+      "family": "arithmetic",
+      "sha256": "22e1a22dcfba52d7a332ff3b7d2d6fdb28d2281fa378472cb2e6959bd3c33800",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "grind_ring_coeff_dvd_35",
+          "lines": [
+            35,
+            36
+          ],
+          "statement_sha256": "f7974dab0459c9aeed78931a1d3f1b585e0f6415287a983e41ca5ad022249dba"
+        },
+        {
+          "id": "grind_ring_coeff_dvd_29",
+          "lines": [
+            29,
+            31
+          ],
+          "statement_sha256": "fc2828e9228e3381b0d035f9d341e2a7c69ff749869ffaad12591b2e3cd01730"
+        },
+        {
+          "id": "grind_ring_coeff_dvd_18",
+          "lines": [
+            18,
+            20
+          ],
+          "statement_sha256": "34c7b6846ab0147845130f2455164e1aff7e318ce4bccf857a19df337b3615cc"
+        },
+        {
+          "id": "grind_ring_coeff_dvd_24",
+          "lines": [
+            24,
+            26
+          ],
+          "statement_sha256": "1e0492252e985a902419a513e14fc73a5564722b93196ddc173ecae086c5b4e6"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/omegaCanon.lean",
+      "family": "arithmetic",
+      "sha256": "ae51f3a8c773900691d9f26cea5fe273e8eefdbd8167af0cc3c91dd4746c3386",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "omegaCanon_27",
+          "lines": [
+            27,
+            35
+          ],
+          "statement_sha256": "cd70abcfd2ce4f3f1bca9565e7258b7100d764ccdd8638ade5a2756952463a7a"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/array_isEqvAux.lean",
+      "family": "collections",
+      "sha256": "9a55d6fe071a8d44aef944fcc50157d75d77b7bfd817fbaa72f53e144d9a45c6",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "array_isEqvAux_37",
+          "lines": [
+            37,
+            37
+          ],
+          "statement_sha256": "f8f2a86da929ce2c87b0b1cbd9bb2c50546fe84def392cd87e74977accc634ee"
+        },
+        {
+          "id": "array_isEqvAux_51",
+          "lines": [
+            51,
+            51
+          ],
+          "statement_sha256": "52bd03b932524e0c9e3df779dc2f7ae1c534094be9601cdeada369fc6072ae0e"
+        },
+        {
+          "id": "array_isEqvAux_40",
+          "lines": [
+            40,
+            40
+          ],
+          "statement_sha256": "83eb471a98035dc9128eab614afaa84259998d7afb3f1c648ca6a06e75e856df"
+        },
+        {
+          "id": "array_isEqvAux_30",
+          "lines": [
+            30,
+            30
+          ],
+          "statement_sha256": "4718b6a15907e78bb2b2ab50f697e66d5bd8bcfe5630f8038838c9e0709fb8ae"
+        },
+        {
+          "id": "array_isEqvAux_46",
+          "lines": [
+            46,
+            46
+          ],
+          "statement_sha256": "3311193b03b3d8fa5e2ff2401b1ad77020ec97f7d707328b53340402e5a82651"
+        },
+        {
+          "id": "array_isEqvAux_42",
+          "lines": [
+            42,
+            42
+          ],
+          "statement_sha256": "5f666c8616dcb584a987fa8aa64b4f1812d659e9223cb8089485234969de628e"
+        },
+        {
+          "id": "array_isEqvAux_57",
+          "lines": [
+            57,
+            57
+          ],
+          "statement_sha256": "9d8240d8c8eced136053408d8229152512bbd68575a4ebc2c58eb61a544abb1f"
+        },
+        {
+          "id": "array_isEqvAux_33",
+          "lines": [
+            33,
+            33
+          ],
+          "statement_sha256": "8d6b4ede1e65787df78172e9645138102eecbf0eefc74a932b722398b5a95a2a"
+        },
+        {
+          "id": "array_isEqvAux_55",
+          "lines": [
+            55,
+            55
+          ],
+          "statement_sha256": "eb5596c6f82a7a0ad22a684f45943d6b46a4d876802e91320fc314fe13901f8f"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_list3.lean",
+      "family": "collections",
+      "sha256": "00c95e7021f1d20b93802171ad48244fb652db0f27deecfae2a6b89acd1c7e66",
+      "context": "open List Nat\n",
+      "goals": [
+        {
+          "id": "grind_list3_214",
+          "lines": [
+            214,
+            214
+          ],
+          "statement_sha256": "9e357fb8cfbe05267c8b77d7efe1b78b64f4928dc0a9e66442dd792901280677"
+        },
+        {
+          "id": "grind_list3_41",
+          "lines": [
+            41,
+            41
+          ],
+          "statement_sha256": "5b10d7c9c2c695628e16b8d44c872f3b9b50e31813e8bbaa57e3a76fae0555a0"
+        },
+        {
+          "id": "grind_list3_132",
+          "lines": [
+            132,
+            133
+          ],
+          "statement_sha256": "d12026a82b05ff7d8441b0f3b3c8334075c89312a3f0457fe26985a121b08dcc"
+        },
+        {
+          "id": "grind_list3_130",
+          "lines": [
+            130,
+            130
+          ],
+          "statement_sha256": "2c8deec5f6e3753ef965313e782725f6f2ae24e4f31af3d13ab53dd1edb79545"
+        },
+        {
+          "id": "grind_list3_294",
+          "lines": [
+            294,
+            296
+          ],
+          "statement_sha256": "47392605be3e0fa4242ab2985469fe341a8ea03a9f24c869e56ef463adaa0188"
+        },
+        {
+          "id": "grind_list3_118",
+          "lines": [
+            118,
+            120
+          ],
+          "statement_sha256": "1644194a194260a0121e0a2392cac62ecd89c943de7bda1b0c3977575e6bf801"
+        },
+        {
+          "id": "grind_list3_257",
+          "lines": [
+            257,
+            258
+          ],
+          "statement_sha256": "be42d83763eb360bb05f391eab8b38d3f34e21630ff07359e3a43e21b546fbc4"
+        },
+        {
+          "id": "grind_list3_319",
+          "lines": [
+            319,
+            321
+          ],
+          "statement_sha256": "5a7660f6538d1c0b33f7bf521ce4ab5d1bb364c53752b303806b3c53d96d7426"
+        },
+        {
+          "id": "grind_list3_323",
+          "lines": [
+            323,
+            325
+          ],
+          "statement_sha256": "13ccba5eaed42ba6620ed39c2a33b222bcaf73bb5cebca1b14cb5ae883da82bf"
+        },
+        {
+          "id": "grind_list3_109",
+          "lines": [
+            109,
+            110
+          ],
+          "statement_sha256": "de61e546e7640b87132ba1f2842a7c89141515610634557036cc88536fd8889f"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/list_simp.lean",
+      "family": "collections",
+      "sha256": "ce4f63cec01c88a4eee8143da4e903ed5200d90fed3b82628363daa3cbfb1ca1",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "list_simp_457",
+          "lines": [
+            457,
+            457
+          ],
+          "statement_sha256": "bb0bd41917124e2fe87ff343f97e5d39761b67f954da670b01e4695d35230997"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/inductionComplexMotive.lean",
+      "family": "logic",
+      "sha256": "489639698a50702dd9e5f0e9151e0e0239cea3883ff2a48d4a6cc1e5d0167b66",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "inductionComplexMotive_185",
+          "lines": [
+            185,
+            187
+          ],
+          "statement_sha256": "4fc5940256db0f20ddbcab8591fd4e64f222be8176a62c3f87912685b46d86e7"
+        },
+        {
+          "id": "inductionComplexMotive_42",
+          "lines": [
+            42,
+            45
+          ],
+          "statement_sha256": "11a10854826d1f65e31e0b340bce2f3ac44ae40c15e18e8a97725af736eb4bd2"
+        },
+        {
+          "id": "inductionComplexMotive_171",
+          "lines": [
+            171,
+            173
+          ],
+          "statement_sha256": "2413609d4ae40d883d461fdf6344b86ab685e5f3475c8da9c713025a44e4fa30"
+        },
+        {
+          "id": "inductionComplexMotive_113",
+          "lines": [
+            113,
+            115
+          ],
+          "statement_sha256": "24e4071abae400ff771e650ec051aba6737e9d483df47dc11e23a040ede2b907"
+        },
+        {
+          "id": "inductionComplexMotive_138",
+          "lines": [
+            138,
+            140
+          ],
+          "statement_sha256": "bebb38e99e542467e9cf133abedc873b9c6f0e7db20fc8d72ba34ce3e8942a92"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/decideTacticKernel.lean",
+      "family": "logic",
+      "sha256": "bc5284c7bbbcf84f620bd14208519918f88866acba527e3188a463e42e767e85",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "decideTacticKernel_46",
+          "lines": [
+            46,
+            46
+          ],
+          "statement_sha256": "ec6a64ca13acaf29775e3825428c4124b9ec7d6303d891e39d8da86392cc5cd6"
+        },
+        {
+          "id": "decideTacticKernel_9",
+          "lines": [
+            9,
+            9
+          ],
+          "statement_sha256": "6dd041b911d48debde5b9c9d4ba118f045fb30d075db3b2d2f06e17a38355a01"
+        },
+        {
+          "id": "decideTacticKernel_82",
+          "lines": [
+            82,
+            82
+          ],
+          "statement_sha256": "22fcceb088d3bff7e7f0bf2f69ac13edc045d9d34ff0cb9bad1ed1fc86d0d260"
+        },
+        {
+          "id": "decideTacticKernel_92",
+          "lines": [
+            92,
+            92
+          ],
+          "statement_sha256": "0c9c4a95286052495816807d516997d47afe14bb4e41a73bc63840a497a7266f"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/constructor_ambiguous.lean",
+      "family": "logic",
+      "sha256": "9dc165f3374d68420dc4442044f205df55657cacab4a339bf20ec8e606f5b1f1",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "constructor_ambiguous_122",
+          "lines": [
+            122,
+            122
+          ],
+          "statement_sha256": "a63bd06098cddf467372a4a8c12463afcb681de51f5a88349edb98f643c160b2"
+        },
+        {
+          "id": "constructor_ambiguous_27",
+          "lines": [
+            27,
+            30
+          ],
+          "statement_sha256": "36c448456268862c6701e31060bd300be7e7dec7ff566a38d9f1ec8c10615195"
+        },
+        {
+          "id": "constructor_ambiguous_39",
+          "lines": [
+            39,
+            41
+          ],
+          "statement_sha256": "7ba82d9d43ad611e2031c244ecc03b68e3b8fe3d7b2f725798001ae71180b38a"
+        },
+        {
+          "id": "constructor_ambiguous_106",
+          "lines": [
+            106,
+            106
+          ],
+          "statement_sha256": "53465fe5ebd601ced4accb6bd2e1ec3ba54980393a33a383ba9390293ed8d4b6"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_forall_refuted_ematch.lean",
+      "family": "logic",
+      "sha256": "2d4f97e4af89f2e8480d57490d36f0874c6f703a5a1c70e61c9717bed3b496d8",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "grind_forall_refuted_ematch_26",
+          "lines": [
+            26,
+            30
+          ],
+          "statement_sha256": "10091538788abee7b16fe5fc4f1099829a29cb5f3f6c8bad7409cc8f7e89cf77"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/funinduction_generalize.lean",
+      "family": "functions",
+      "sha256": "19058a62fcb7f8bd3b7a2e341c05b2a90dc0f41fb5f0134a3ee24192f43bc548",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "funinduction_generalize_162",
+          "lines": [
+            162,
+            163
+          ],
+          "statement_sha256": "c433eeae34e56641457364e45bf913a970f439a2b5e59c665a88e619577066e5"
+        },
+        {
+          "id": "funinduction_generalize_35",
+          "lines": [
+            35,
+            36
+          ],
+          "statement_sha256": "efb0448de5a69ef747c18279b07de507e114f56f02b7bcbeaa2af0b1f819765c"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_congr_over_applied.lean",
+      "family": "functions",
+      "sha256": "301d7c28edd069fdc2460efd36714b665aea3a4e772f873a0d088439936e5b5d",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "grind_congr_over_applied_2",
+          "lines": [
+            2,
+            4
+          ],
+          "statement_sha256": "6f924c92d34666555c86024684de75111808d0e999af2dc35eabe8e89ead134a"
+        }
+      ]
+    }
+  ],
+  "planned_count": 57
+}

@@ -1,0 +1,7 @@
+{
+  "bit_vectors": {"bv_decide_rewriter_ac_nf":5, "bv_decide_enums_two":5, "bv_decide_enum_dependent":5, "int_toBitVec":9, "bitvec_ofNatClamp":5},
+  "arithmetic": {"grind_ring_coeff_dvd":6, "grind_ring_degree_explosion":6, "omegaCanon":7, "intModBug":4},
+  "collections": {"array_isEqvAux":9, "array_simp":8, "grind_list3":10, "list_simp":8},
+  "logic": {"inductionComplexMotive":7, "decideTacticKernel":4, "constructor_ambiguous":4, "grind_forall_refuted_ematch":4},
+  "functions": {"inductionCheckAltNames":4, "inductionAltExplicit":4, "funinduction_generalize":4, "grind_congr_over_applied":4}
+}

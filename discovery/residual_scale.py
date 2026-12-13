@@ -77,13 +77,14 @@ def main():
     p.add_argument("--sources", required=True, type=Path)
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--workers", type=int, default=6)
+    p.add_argument("--pool", type=Path, default=ROOT / "pool.json")
     a = p.parse_args()
     lean = shutil.which(a.lean)
     if not lean:
         p.error("Lean executable not found")
     lean = str(Path(lean).absolute())
     version = subprocess.check_output([lean, "--version"], text=True).strip()
-    manifest = ROOT / "pool.json"
+    manifest = a.pool
     definition = json.loads(manifest.read_text())
     if definition["revision"] not in version:
         p.error("Lean toolchain differs from the frozen revision")

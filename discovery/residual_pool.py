@@ -15,7 +15,7 @@ DELIM = re.compile(r"\s*:= by\b")
 REVISION = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 SEED = "zetareplay-residual-v1"
 EXTRAS = {
-    "norm_cast": (26,), "grind_list_count": (3,), "grind_list_find": (2,),
+    "norm_cast": (26,), "grind_list3": (9,), "grind_list_count": (3,), "grind_list_find": (2,),
     "grind_list_perm": (2,), "grind_list_sublist": (2,4),
 }
 
@@ -108,7 +108,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--sources", required=True, type=Path)
     p.add_argument("--out", required=True, type=Path)
+    p.add_argument("--plan", type=Path, default=PLAN)
     a = p.parse_args()
-    pool = make(a.sources, json.loads(PLAN.read_text()))
+    pool = make(a.sources, json.loads(a.plan.read_text()))
     a.out.write_text(json.dumps(pool, indent=2, ensure_ascii=False) + "\n")
     print(pool["planned_count"], "frozen candidates")
