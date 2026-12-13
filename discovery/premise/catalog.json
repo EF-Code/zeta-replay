@@ -1,0 +1,122 @@
+[
+  {
+    "id": "premise_01",
+    "statement": "∀ (a b : Nat), a < b → a + 1 ≤ b",
+    "proof": "omega"
+  },
+  {
+    "id": "premise_02",
+    "statement": "∀ (a b : Nat), a ≤ b → a < b + 1",
+    "proof": "omega"
+  },
+  {
+    "id": "premise_03",
+    "statement": "∀ (a b k : Nat), a + k ≤ b + k → a ≤ b",
+    "proof": "omega"
+  },
+  {
+    "id": "premise_04",
+    "statement": "∀ (a b : Nat), a + 1 ≤ b → a < b",
+    "proof": "omega"
+  },
+  {
+    "id": "premise_05",
+    "statement": "∀ (a b : Nat), a < b + 1 → a ≤ b",
+    "proof": "omega"
+  },
+  {
+    "id": "premise_06",
+    "statement": "∀ (a b k : Nat), a ≤ b → a + k ≤ b + k",
+    "proof": "omega"
+  },
+  {
+    "id": "premise_07",
+    "statement": "∀ (f : Nat → Nat) (xs ys : List Nat), List.map f (xs ++ ys) = List.map f xs ++ List.map f ys",
+    "proof": "intros; simp"
+  },
+  {
+    "id": "premise_08",
+    "statement": "∀ (xs ys : List Nat), List.reverse (xs ++ ys) = List.reverse ys ++ List.reverse xs",
+    "proof": "intros; simp"
+  },
+  {
+    "id": "premise_09",
+    "statement": "∀ (xs ys : List Nat), List.length (xs ++ ys) = List.length xs + List.length ys",
+    "proof": "intros; simp"
+  },
+  {
+    "id": "premise_10",
+    "statement": "∀ (f : Nat → Nat) (xs ys : List Nat), List.map f xs ++ List.map f ys = List.map f (xs ++ ys)",
+    "proof": "intros; simp"
+  },
+  {
+    "id": "premise_11",
+    "statement": "∀ (xs ys : List Nat), List.reverse ys ++ List.reverse xs = List.reverse (xs ++ ys)",
+    "proof": "intros; simp"
+  },
+  {
+    "id": "premise_12",
+    "statement": "∀ (xs ys : List Nat), List.length xs + List.length ys = List.length (xs ++ ys)",
+    "proof": "intros; simp"
+  },
+  {
+    "id": "premise_13",
+    "statement": "∀ (f : Nat → Nat) (x : Nat), Option.map f (some x) = some (f x)",
+    "proof": "intros; rfl"
+  },
+  {
+    "id": "premise_14",
+    "statement": "∀ (f : Nat → Option Nat) (x : Nat), Option.bind (some x) f = f x",
+    "proof": "intros; rfl"
+  },
+  {
+    "id": "premise_15",
+    "statement": "∀ (f : Nat → Nat), Option.map f (none : Option Nat) = none",
+    "proof": "intro f; rfl"
+  },
+  {
+    "id": "premise_16",
+    "statement": "∀ (f : Nat → Nat) (x : Nat), some (f x) = Option.map f (some x)",
+    "proof": "intros; rfl"
+  },
+  {
+    "id": "premise_17",
+    "statement": "∀ (f : Nat → Option Nat) (x : Nat), f x = Option.bind (some x) f",
+    "proof": "intros; rfl"
+  },
+  {
+    "id": "premise_18",
+    "statement": "∀ (f : Nat → Option Nat), Option.bind (none : Option Nat) f = none",
+    "proof": "intros; rfl"
+  },
+  {
+    "id": "premise_19",
+    "statement": "∀ (a b : Bool), Bool.not (Bool.and a b) = Bool.or (Bool.not a) (Bool.not b)",
+    "proof": "intro a b; cases a <;> cases b <;> rfl"
+  },
+  {
+    "id": "premise_20",
+    "statement": "∀ (a b : Bool), Bool.not (Bool.or a b) = Bool.and (Bool.not a) (Bool.not b)",
+    "proof": "intro a b; cases a <;> cases b <;> rfl"
+  },
+  {
+    "id": "premise_21",
+    "statement": "∀ (a : Bool), Bool.not (Bool.not a) = a",
+    "proof": "intro a; cases a <;> rfl"
+  },
+  {
+    "id": "premise_22",
+    "statement": "∀ (a b : Bool), Bool.or (Bool.not a) (Bool.not b) = Bool.not (Bool.and a b)",
+    "proof": "intro a b; cases a <;> cases b <;> rfl"
+  },
+  {
+    "id": "premise_23",
+    "statement": "∀ (a b : Bool), Bool.and (Bool.not a) (Bool.not b) = Bool.not (Bool.or a b)",
+    "proof": "intro a b; cases a <;> cases b <;> rfl"
+  },
+  {
+    "id": "premise_24",
+    "statement": "∀ (a b : Bool), Bool.or a b = Bool.or b a",
+    "proof": "intro a b; cases a <;> cases b <;> rfl"
+  }
+]

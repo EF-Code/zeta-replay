@@ -1,0 +1,74 @@
+[
+  {
+    "id": "order_1",
+    "family": "order",
+    "statement": "∀ (x y : Nat), x < y → 1 + x ≤ y",
+    "reference": "omega"
+  },
+  {
+    "id": "order_2",
+    "family": "order",
+    "statement": "∀ (x y : Nat), (x + 2) ≤ y → x + 2 < y + 1",
+    "reference": "omega"
+  },
+  {
+    "id": "order_3",
+    "family": "order",
+    "statement": "∀ (x y : Nat), x + 7 ≤ y + 7 → x ≤ y",
+    "reference": "omega"
+  },
+  {
+    "id": "list_1",
+    "family": "list",
+    "statement": "∀ (g : Nat → Nat) (xs : List Nat), List.map g (xs ++ [4, 6]) = List.map g xs ++ List.map g [4, 6]",
+    "reference": "intros; simp"
+  },
+  {
+    "id": "list_2",
+    "family": "list",
+    "statement": "∀ (xs : List Nat), List.reverse ([1, 4] ++ xs) = List.reverse xs ++ List.reverse [1, 4]",
+    "reference": "intros; simp"
+  },
+  {
+    "id": "list_3",
+    "family": "list",
+    "statement": "∀ (xs : List Nat), List.length (xs ++ [5]) = List.length xs + 1",
+    "reference": "intros; simp"
+  },
+  {
+    "id": "option_1",
+    "family": "option",
+    "statement": "∀ (g : Nat → Nat) (x : Nat), Option.map g (some (x + 4)) = some (g (x + 4))",
+    "reference": "intros; rfl"
+  },
+  {
+    "id": "option_2",
+    "family": "option",
+    "statement": "∀ (g : Nat → Option Nat), Option.bind (some 42) g = g 42",
+    "reference": "intros; rfl"
+  },
+  {
+    "id": "option_3",
+    "family": "option",
+    "statement": "∀ (a : Nat), Option.map (fun x : Nat => x + a) (none : Option Nat) = none",
+    "reference": "intros; rfl"
+  },
+  {
+    "id": "boolean_1",
+    "family": "boolean",
+    "statement": "∀ (a b : Bool), Bool.not (Bool.and (Bool.not a) b) = Bool.or (Bool.not (Bool.not a)) (Bool.not b)",
+    "reference": "intro a b; cases a <;> cases b <;> rfl"
+  },
+  {
+    "id": "boolean_2",
+    "family": "boolean",
+    "statement": "∀ (a b : Bool), Bool.not (Bool.or a (Bool.not b)) = Bool.and (Bool.not a) (Bool.not (Bool.not b))",
+    "reference": "intro a b; cases a <;> cases b <;> rfl"
+  },
+  {
+    "id": "boolean_3",
+    "family": "boolean",
+    "statement": "∀ (a b : Bool), Bool.not (Bool.not (Bool.or a b)) = Bool.or a b",
+    "reference": "intro a b; cases a <;> cases b <;> rfl"
+  }
+]
