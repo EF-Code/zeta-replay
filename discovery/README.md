@@ -135,3 +135,8 @@ The [period escalation test](../experiments/period-escalation)
 uses Lean-checked third finite differences to rule out a supported
 period before widening the search. It separates a failed fit from
 an unproved conjecture; only the first can trigger expansion.
+
+The [Erdős proof-search warm-up](../experiments/erdos-proof-warmup)
+moves from numerical conjecture fitting to proving fixed Lean
+statements. It separates bounded checks from structural lemmas and
+excludes independent references from the proof-search context.
