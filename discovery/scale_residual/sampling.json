@@ -1,0 +1,7 @@
+{
+  "bit_vectors": {"bv_decide_rewriter":12, "bv_decide_shift_symbolic":8, "bv_decide_bool":3, "bv_decide_nat":2, "bv_decide_types":6, "bv_decide_mdata":3},
+  "arithmetic": {"omega":9, "omega_examples":5, "norm_cast":8, "grind_nat_bitwise":4, "grind_rat":5, "grind_ring_3":4},
+  "collections": {"grind_list_count":9, "grind_list_find":8, "grind_list_perm":5, "grind_list_sublist":6, "grind_array":2, "grind_array_attach":4, "grind_list_drop_take":5},
+  "logic": {"library_search_grind":6, "congrTactic":8, "congrThm":5, "grind_forall_true_imp":5, "grind_forall_imp_and":5, "simp_all_contextual":2, "decideTactic":5},
+  "functions": {"funext":6, "funInduction":6, "induction1":6, "inductionAltExplicit":6, "grind_funext":5, "simp_all":5}
+}

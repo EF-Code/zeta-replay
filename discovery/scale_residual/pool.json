@@ -1,0 +1,1328 @@
+{
+  "repository": "https://github.com/leanprover/lean4",
+  "revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "seed": "zetareplay-residual-v1",
+  "sources": [
+    {
+      "path": "tests/elab/bv_decide_rewriter.lean",
+      "family": "bit_vectors",
+      "sha256": "044e197309e673307c3838332a6cfefee3ce483106b3115bde88b2d1e247ae3e",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "bv_decide_rewriter_71",
+          "lines": [
+            71,
+            71
+          ],
+          "statement_sha256": "777f1e5e634842a446e60c3abca858d9b2f5646c765837a2b85a3674f1328c3c"
+        },
+        {
+          "id": "bv_decide_rewriter_110",
+          "lines": [
+            110,
+            110
+          ],
+          "statement_sha256": "db9a19bc920930b7e837ecb21acc7a2a4a8c4d44d39d11dd88d26122650ad0b2"
+        },
+        {
+          "id": "bv_decide_rewriter_119",
+          "lines": [
+            119,
+            119
+          ],
+          "statement_sha256": "8eaa8043b8e324ab3beb2855d189f5746f220c4ea6eef4697c2db952c23056f4"
+        },
+        {
+          "id": "bv_decide_rewriter_240",
+          "lines": [
+            240,
+            242
+          ],
+          "statement_sha256": "2c6cd8ca38aa72e53e7e1c64472c8b199d39f3b35978f968e08a7861d7c389c3"
+        },
+        {
+          "id": "bv_decide_rewriter_42",
+          "lines": [
+            42,
+            42
+          ],
+          "statement_sha256": "178d92e6e67dfb7ea13460a66d0ff9ddd8a72562610aa86e38efd84bb073386a"
+        },
+        {
+          "id": "bv_decide_rewriter_73",
+          "lines": [
+            73,
+            73
+          ],
+          "statement_sha256": "53c7ecc3b5684da55e38f72745c504c0b8108ee821d4639979206ee07de992d9"
+        },
+        {
+          "id": "bv_decide_rewriter_49",
+          "lines": [
+            49,
+            49
+          ],
+          "statement_sha256": "121b03e323d427fdecb6431695e063eb43c7351908f945d1c48c9dd328864895"
+        },
+        {
+          "id": "bv_decide_rewriter_101",
+          "lines": [
+            101,
+            101
+          ],
+          "statement_sha256": "904872cdd995907cdd17d853190cd1edc826df8a94bb624f4e51e37bc08eee25"
+        },
+        {
+          "id": "bv_decide_rewriter_678",
+          "lines": [
+            678,
+            678
+          ],
+          "statement_sha256": "fb8be3513ac131083ecb57bc1007e906aeb1e6672c596adf93a9d64e710554fc"
+        },
+        {
+          "id": "bv_decide_rewriter_246",
+          "lines": [
+            246,
+            246
+          ],
+          "statement_sha256": "adc1dbbd8aa08c238928c7139992432cf730d06f499060c6e3541489ad816bb3"
+        },
+        {
+          "id": "bv_decide_rewriter_624",
+          "lines": [
+            624,
+            625
+          ],
+          "statement_sha256": "8372e9f26bf5b1a9ee5a68217e0506bc1dce75d0ee8b86e56c9cb48777287247"
+        },
+        {
+          "id": "bv_decide_rewriter_114",
+          "lines": [
+            114,
+            114
+          ],
+          "statement_sha256": "fd5a0a842b0ef08041af8e4d4187250802ce40866f4b8eb9ca4ddc0d6bed3db7"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/bv_decide_shift_symbolic.lean",
+      "family": "bit_vectors",
+      "sha256": "5a1a9996e1f7a2796efd374c6a85e5f56522478fe0ba415c6c831e5043f93c15",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "bv_decide_shift_symbolic_78",
+          "lines": [
+            78,
+            78
+          ],
+          "statement_sha256": "0439c59ee5829c08dba9f5d6562585dd0bd5ae4cdfe53ad8454ad6f70902ee77"
+        },
+        {
+          "id": "bv_decide_shift_symbolic_84",
+          "lines": [
+            84,
+            84
+          ],
+          "statement_sha256": "2ae581f409d2a2ef439b64f116d1133e77a946a5a150e54cce57c30731119594"
+        },
+        {
+          "id": "bv_decide_shift_symbolic_85",
+          "lines": [
+            85,
+            85
+          ],
+          "statement_sha256": "1d9d01321e050f7084fe9181117797b60f4d28bd40bcbf314a7a54842fdb2230"
+        },
+        {
+          "id": "bv_decide_shift_symbolic_83",
+          "lines": [
+            83,
+            83
+          ],
+          "statement_sha256": "f1d879009a14cd3d973e17a1f5af495a703b8d1853115aa16c44933f4f4caca1"
+        },
+        {
+          "id": "bv_decide_shift_symbolic_99",
+          "lines": [
+            99,
+            100
+          ],
+          "statement_sha256": "4c57a08984fc0136a68056539e58972ca09cfb617484d628d14a7aeaeda356ea"
+        },
+        {
+          "id": "bv_decide_shift_symbolic_79",
+          "lines": [
+            79,
+            79
+          ],
+          "statement_sha256": "672c4b1c927067da5c9a61e0a02b4ff91bbc4eabe01d762b219a7fb8d8dc6044"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/bv_decide_bool.lean",
+      "family": "bit_vectors",
+      "sha256": "2152c5666e1ca2e3f1318a518b37bbc9d20c021b9124dc140c60db9789d15ae5",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "bv_decide_bool_7",
+          "lines": [
+            7,
+            7
+          ],
+          "statement_sha256": "42ce731228f746c7ccf2a2fdb1863db0a1ebfb5fe3524815293cf81729c8a558"
+        },
+        {
+          "id": "bv_decide_bool_3",
+          "lines": [
+            3,
+            3
+          ],
+          "statement_sha256": "61ac8990d5b4b80451f5a7c125d0b756e1deb567b2a7edd6804f1b76fb71473c"
+        },
+        {
+          "id": "bv_decide_bool_4",
+          "lines": [
+            4,
+            5
+          ],
+          "statement_sha256": "35e82fcaa0edc535ef3170efef9f97b441e89fe4e2d383b8d406148a4bba8267"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/bv_decide_nat.lean",
+      "family": "bit_vectors",
+      "sha256": "ecfbc536af11fa79e8a73a89a183b790e10bd856a59b1ebbf1bbbf55595056dc",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "bv_decide_nat_3",
+          "lines": [
+            3,
+            4
+          ],
+          "statement_sha256": "246fe666470905eb6e3079e1c195800393219c6e8a1f4f46f6478f00a04af226"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/bv_decide_types.lean",
+      "family": "bit_vectors",
+      "sha256": "8e189d4176cd738d4ca3200bab3a96860a708c544a5ffff3948ba7f72dcc9a46",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "bv_decide_types_36",
+          "lines": [
+            36,
+            37
+          ],
+          "statement_sha256": "939bc0bcf3a54d1637d7543d29f6def56fdf6e0691a303a9184277c1f46c1107"
+        },
+        {
+          "id": "bv_decide_types_39",
+          "lines": [
+            39,
+            40
+          ],
+          "statement_sha256": "3907ed8b3e34aecd9b4fba20a25096646c490867047f93900ee290c658326899"
+        },
+        {
+          "id": "bv_decide_types_63",
+          "lines": [
+            63,
+            64
+          ],
+          "statement_sha256": "f61c7a194a081d56f4521b36627357837d7ea12f157460c086926394826bb007"
+        },
+        {
+          "id": "bv_decide_types_32",
+          "lines": [
+            32,
+            34
+          ],
+          "statement_sha256": "7c157b9e96019f37323c039c55d6175740c15b419b41454d6aeb550d65b36e02"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/bv_decide_mdata.lean",
+      "family": "bit_vectors",
+      "sha256": "1ff09a92d3e8bec0969c54731202e2cecb298492885046494e29e8e2b96722bd",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "bv_decide_mdata_15",
+          "lines": [
+            15,
+            17
+          ],
+          "statement_sha256": "21f2292f55eb341f729a51c807327f8da8655636fabb71edc903e1b503a7b95b"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/omega.lean",
+      "family": "arithmetic",
+      "sha256": "b3a5217392aea318d73758d267b24ba83c5cc6bc293b4dee1caf4370b139a8d6",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "omega_280",
+          "lines": [
+            280,
+            280
+          ],
+          "statement_sha256": "fe1d62d5984e0d14658b138a05af9ab94c4a96b70823d19e33b02990dd9e04bb"
+        },
+        {
+          "id": "omega_610",
+          "lines": [
+            610,
+            611
+          ],
+          "statement_sha256": "6d1c29c71d1ab469899ac363f7c19f02fc515b8a0153c4ae1e623b6febebff70"
+        },
+        {
+          "id": "omega_135",
+          "lines": [
+            135,
+            135
+          ],
+          "statement_sha256": "71c2b9746de7cf1248bf615b3a6f334b234cd717ea9f2dcae9e64601b005d0fe"
+        },
+        {
+          "id": "omega_119",
+          "lines": [
+            119,
+            119
+          ],
+          "statement_sha256": "f11be3aae3e9110b4d5f9f4547758882201c69e2c18d1f22d377b155d7e0492f"
+        },
+        {
+          "id": "omega_106",
+          "lines": [
+            106,
+            106
+          ],
+          "statement_sha256": "8682723083450cd105c6f8d660866ca66e736f9d5f59b60f21e8c5e9b5b4270d"
+        },
+        {
+          "id": "omega_437",
+          "lines": [
+            437,
+            437
+          ],
+          "statement_sha256": "454a5ca2450927e35f7bc6ab99e76e64e3987bb730fe66f33c975d36ae257f20"
+        },
+        {
+          "id": "omega_47",
+          "lines": [
+            47,
+            47
+          ],
+          "statement_sha256": "f3bb9192b295bb5c06ea3d99e753e0ad4c0f4612aec538906e4e74c67bcf6aa2"
+        },
+        {
+          "id": "omega_142",
+          "lines": [
+            142,
+            143
+          ],
+          "statement_sha256": "0e294feec6af5d7fad86b1a77af9f4a51c33e8f224e8bb76be353813dea0d889"
+        },
+        {
+          "id": "omega_396",
+          "lines": [
+            396,
+            396
+          ],
+          "statement_sha256": "ab6d2182410b459f07a4d61d48971e8287eb589c4a70f32dd070949127d04010"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/omega_examples.lean",
+      "family": "arithmetic",
+      "sha256": "50bfea48be3eedfd2aec0a3bce301555f1ef1bc41e60fc8ab65378e577466925",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "omega_examples_34",
+          "lines": [
+            34,
+            39
+          ],
+          "statement_sha256": "82bbe14afb3ef605f0f50a5a5dc4c496f8788a2be8c34207148ceb49aee5107b"
+        },
+        {
+          "id": "omega_examples_50",
+          "lines": [
+            50,
+            51
+          ],
+          "statement_sha256": "25e169cd2d7e68631af4431532b6f60936cc9f230e0fc747a61e04643253ea4b"
+        },
+        {
+          "id": "omega_examples_31",
+          "lines": [
+            31,
+            31
+          ],
+          "statement_sha256": "e49cee3718305371b2f1a5de2fe74290dd9f27a6d629f06e6bfb704c54c8a7be"
+        },
+        {
+          "id": "omega_examples_7",
+          "lines": [
+            7,
+            7
+          ],
+          "statement_sha256": "d7761eabc69e035fe133c2fb07cb10141ce0d70726842fed1b229d3c3e504866"
+        },
+        {
+          "id": "omega_examples_13",
+          "lines": [
+            13,
+            13
+          ],
+          "statement_sha256": "dd8fc8cf8b5ce6cc3d074e3c426abaf11c15ddf76322538c9ae2debe927db630"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/norm_cast.lean",
+      "family": "arithmetic",
+      "sha256": "0bdf4023d2712c2485518edea7931b2366a63d12f31efa2a18bf1b5b6bbf3d37",
+      "context": "variable (an bn cn dn : Nat) (az bz cz dz : Int)\n",
+      "goals": [
+        {
+          "id": "norm_cast_81",
+          "lines": [
+            81,
+            84
+          ],
+          "statement_sha256": "cc98b914c18834c5c53471e66cbaa7a106a0e3f113c0a8e9713329d557a88aba"
+        },
+        {
+          "id": "norm_cast_52",
+          "lines": [
+            52,
+            55
+          ],
+          "statement_sha256": "657a1bc2acfc874e163abda76749b03ade0bb3b78959291db04a841d7e79076c"
+        },
+        {
+          "id": "norm_cast_70",
+          "lines": [
+            70,
+            73
+          ],
+          "statement_sha256": "1b2883fe071c200a041069080bdfaa59422df68d11c45377cef890e51249ae7e"
+        },
+        {
+          "id": "norm_cast_75",
+          "lines": [
+            75,
+            79
+          ],
+          "statement_sha256": "99842b8d1e653896e4777df164f4f7bb2e3c0cb852823ed29a3921b5c00a25be"
+        },
+        {
+          "id": "norm_cast_11",
+          "lines": [
+            11,
+            15
+          ],
+          "statement_sha256": "a653838bc2d66fd790d14f95cd00a3a04435a387239e0bf0a44bef53ec228121"
+        },
+        {
+          "id": "norm_cast_40",
+          "lines": [
+            40,
+            43
+          ],
+          "statement_sha256": "a7db40806a778fbc28b8f33eeb29583af49fdd42da2abaade40dfcc6b3a92eba"
+        },
+        {
+          "id": "norm_cast_17",
+          "lines": [
+            17,
+            21
+          ],
+          "statement_sha256": "5da2f9de198ba15e32be0bfcb59799f18c98a3c8588f7583f5795fecdd1169b1"
+        },
+        {
+          "id": "norm_cast_90",
+          "lines": [
+            90,
+            91
+          ],
+          "statement_sha256": "711bf5ce2c3de0db4a1ae070e455aa00d9c67c4b20904811c477758186c57f89"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_nat_bitwise.lean",
+      "family": "arithmetic",
+      "sha256": "0104517dbd4050957240e63bdd15711c651e8d1818735a1834696f426fb791ab",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "grind_nat_bitwise_6",
+          "lines": [
+            6,
+            6
+          ],
+          "statement_sha256": "43a497631072ef1e33d46562a24508dd6c2a615d94896dfa40064907205cf600"
+        },
+        {
+          "id": "grind_nat_bitwise_5",
+          "lines": [
+            5,
+            5
+          ],
+          "statement_sha256": "896af93301a92f802dea465cde97159b9a8db8885c1479fe9774a7f799b25115"
+        },
+        {
+          "id": "grind_nat_bitwise_2",
+          "lines": [
+            2,
+            2
+          ],
+          "statement_sha256": "dc6d154f2fc011b540a3d4e226e61cef96f70947ec6a8195a188e3a4ca1fed02"
+        },
+        {
+          "id": "grind_nat_bitwise_3",
+          "lines": [
+            3,
+            3
+          ],
+          "statement_sha256": "2395ec98f9a3021b05d4056e9cc1ebb55913c9b3bebed94ee2d631f144d6bdd6"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_rat.lean",
+      "family": "arithmetic",
+      "sha256": "5661128892abc1515f89895e939a81ef4a4a1569974905fc7b2603c7ab15ef62",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "grind_rat_1",
+          "lines": [
+            1,
+            1
+          ],
+          "statement_sha256": "fcd542b28a26893614ea590f7099eefa473caa3ef345581ceba11d28468accb3"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_ring_3.lean",
+      "family": "arithmetic",
+      "sha256": "98e94e471dfbc53eb557068285719bf8ec11db1fa1db91a35e6671ea3a77742f",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "grind_ring_3_4",
+          "lines": [
+            4,
+            8
+          ],
+          "statement_sha256": "abb79c713f0a7ef0913f0cc4d5a36a7ba53754c5c721b579d8083d83e33967bf"
+        },
+        {
+          "id": "grind_ring_3_19",
+          "lines": [
+            19,
+            23
+          ],
+          "statement_sha256": "2139ed33ca618f8695d68cc3b410864f004aaaf0624ac42cf0f67e99519a5167"
+        },
+        {
+          "id": "grind_ring_3_25",
+          "lines": [
+            25,
+            30
+          ],
+          "statement_sha256": "164ca553ac94c5ea20b8e16bfae4a7dea2e75d39e1b38e06553b2c72e3c789c5"
+        },
+        {
+          "id": "grind_ring_3_10",
+          "lines": [
+            10,
+            15
+          ],
+          "statement_sha256": "ef5cd2d92f79cb046157b899b149d5d60995737a2fb45f57e0d68da65c438d4b"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_list_count.lean",
+      "family": "collections",
+      "sha256": "4ea8c1e3c7cb174c2a23d15a922416e44fed8f6dcbf29fbd0bda1213f11b631b",
+      "context": "open List Nat\n",
+      "goals": [
+        {
+          "id": "grind_list_count_14",
+          "lines": [
+            14,
+            15
+          ],
+          "statement_sha256": "18f331d42478ec141ef534e44fa3ee6ddaba1fbccab494e5c72e1956fc79f93d"
+        },
+        {
+          "id": "grind_list_count_205",
+          "lines": [
+            205,
+            206
+          ],
+          "statement_sha256": "87c32ca99648f15becde2f6ca864722474f778a7cc1cf1601103d6c35182877d"
+        },
+        {
+          "id": "grind_list_count_121",
+          "lines": [
+            121,
+            122
+          ],
+          "statement_sha256": "7e2ae9e4b51df6c5a249420e58fb185d8bdfb0beac3ae68277e23594c0ca899d"
+        },
+        {
+          "id": "grind_list_count_59",
+          "lines": [
+            59,
+            59
+          ],
+          "statement_sha256": "7d7271d1a273339149c06a66a96ff3880539b0a23e914251f6bd8b6aff0ba140"
+        },
+        {
+          "id": "grind_list_count_96",
+          "lines": [
+            96,
+            98
+          ],
+          "statement_sha256": "63e17738267078f9538aba80224010fd40af634139babe852b52d5120588a790"
+        },
+        {
+          "id": "grind_list_count_37",
+          "lines": [
+            37,
+            38
+          ],
+          "statement_sha256": "17629373206d2d5c9cd59e353c8f676aa1862fbf4f12ca4d0716a47ea6d4457c"
+        },
+        {
+          "id": "grind_list_count_22",
+          "lines": [
+            22,
+            22
+          ],
+          "statement_sha256": "c9f705d022e8b9ebe47589a9d21931ff5ec4c223f23066800e6c130f8c550605"
+        },
+        {
+          "id": "grind_list_count_49",
+          "lines": [
+            49,
+            51
+          ],
+          "statement_sha256": "25a433e0ec999fd8940700015ea622fda3c3bbfd312813e01476f3a732b383b8"
+        },
+        {
+          "id": "grind_list_count_46",
+          "lines": [
+            46,
+            47
+          ],
+          "statement_sha256": "5c1ab6c9104cf2772e1774a3c6b560024cdd2d314cded23703f7139b84e8a228"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_list_find.lean",
+      "family": "collections",
+      "sha256": "4718aa7becf112bb27fd183a6bf5fa6979161f3a6f87886bba5995fb22e7f841",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "grind_list_find_29",
+          "lines": [
+            29,
+            31
+          ],
+          "statement_sha256": "8bbff2bd98f4988db0a89ce69f1756695c796206269811a8218436a9df767bb2"
+        },
+        {
+          "id": "grind_list_find_52",
+          "lines": [
+            52,
+            54
+          ],
+          "statement_sha256": "f7bd71094501f1f9e6f2b972f38407f650af46d1ab442f140da9ed4575a44a62"
+        },
+        {
+          "id": "grind_list_find_37",
+          "lines": [
+            37,
+            37
+          ],
+          "statement_sha256": "6c6fd3a461e6ab2fe4649cbbd4b97b124f42bf9ea3a5fc20bb4ed8a521c3e2de"
+        },
+        {
+          "id": "grind_list_find_4",
+          "lines": [
+            4,
+            5
+          ],
+          "statement_sha256": "50d94bf36e415bc16e3ccb5c65fb2fd7ab3c6a4c6c7e427186c7d04e48416ebc"
+        },
+        {
+          "id": "grind_list_find_56",
+          "lines": [
+            56,
+            58
+          ],
+          "statement_sha256": "4e753c2d7644c10efea63a70ac8ed1c567d69ecabb05b564384784181967d605"
+        },
+        {
+          "id": "grind_list_find_7",
+          "lines": [
+            7,
+            9
+          ],
+          "statement_sha256": "be8ffa9ac2d085b47e42b45dc324e8f6fc94b9b8505c1eba58a6ca31e19a7e08"
+        },
+        {
+          "id": "grind_list_find_39",
+          "lines": [
+            39,
+            40
+          ],
+          "statement_sha256": "4cdf7897ad66f7621c34aa18a3bfdff8ef9b207148cabb9e4d5daf99ae994599"
+        },
+        {
+          "id": "grind_list_find_48",
+          "lines": [
+            48,
+            50
+          ],
+          "statement_sha256": "4d5595c4e9cdb2f1666f50dcf19f0a274da75f44b1fb8d0a07435d0dd8d7cc2f"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_list_perm.lean",
+      "family": "collections",
+      "sha256": "ce96f75daf61322fde078563a30b924938be29c7a8af603b7e0ccdf39aa21573",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "grind_list_perm_14",
+          "lines": [
+            14,
+            14
+          ],
+          "statement_sha256": "a7b547d9ca32c6f5cce39160d3e594308ef9122e2fd0279d07f3b971a261f64b"
+        },
+        {
+          "id": "grind_list_perm_8",
+          "lines": [
+            8,
+            8
+          ],
+          "statement_sha256": "ccd975b7d6cc61c5b3b6fa18aea17d6a97ae3a3e40f3aa9a641efdac5add1d25"
+        },
+        {
+          "id": "grind_list_perm_6",
+          "lines": [
+            6,
+            6
+          ],
+          "statement_sha256": "ff608fa7febc49f358381187d42fec1a6da14c7fa4e77d28c7c2754778f65f03"
+        },
+        {
+          "id": "grind_list_perm_7",
+          "lines": [
+            7,
+            7
+          ],
+          "statement_sha256": "3411a3401308eaf019fefd8130e4a56539d157f25b3bbf31b6dc83b2db70f93b"
+        },
+        {
+          "id": "grind_list_perm_18",
+          "lines": [
+            18,
+            19
+          ],
+          "statement_sha256": "be32f08f4892c8f6723250fd7ddbb2dd2130fccfb7fab71afb165f7173780fbd"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_list_sublist.lean",
+      "family": "collections",
+      "sha256": "e04582d8f007bba38569bf7c9d26f418c6dab4a33e82799f4df08abbfcf96a00",
+      "context": "open List\nvariable {α} {l₁ l₂ l₃ l₄ l₅ : List α}\n",
+      "goals": [
+        {
+          "id": "grind_list_sublist_31",
+          "lines": [
+            31,
+            31
+          ],
+          "statement_sha256": "dde6b8319ba618a1153a40e809e574204dad878054b28cec3231ce1974384811"
+        },
+        {
+          "id": "grind_list_sublist_12",
+          "lines": [
+            12,
+            13
+          ],
+          "statement_sha256": "22152586316a4329fab3360f97a56fe314a2eee1cf1f30972d083e00a2f6a9c5"
+        },
+        {
+          "id": "grind_list_sublist_33",
+          "lines": [
+            33,
+            33
+          ],
+          "statement_sha256": "0eaa499e21014e04f87dcb81bf58aa365b461542598006fd52d313ffffbd77dd"
+        },
+        {
+          "id": "grind_list_sublist_9",
+          "lines": [
+            9,
+            10
+          ],
+          "statement_sha256": "d50463336a9fb5e294ac14e551e80dbefe495c17c29ab32ed1d7a956e1ebad46"
+        },
+        {
+          "id": "grind_list_sublist_27",
+          "lines": [
+            27,
+            27
+          ],
+          "statement_sha256": "7051f5edd00f70e6a607698fdb0883b8468368fd49fc29f61feaaf42b11414d1"
+        },
+        {
+          "id": "grind_list_sublist_24",
+          "lines": [
+            24,
+            25
+          ],
+          "statement_sha256": "a207835b8f4442b4417702a07f21509673379b74d8b7b333dd280f5b798d580e"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_array.lean",
+      "family": "collections",
+      "sha256": "5538e33076e04220d4a7775fcc3c0e5efb33777492c6def7a92bab015e83fe44",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "grind_array_2",
+          "lines": [
+            2,
+            3
+          ],
+          "statement_sha256": "780e6d8a0c669be8bc7ae4fa6a0da028790bacc72991fc9b5bffbcaef3ba7d5a"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_list_drop_take.lean",
+      "family": "collections",
+      "sha256": "151a59d7e781768f72fb378fd49f0dd68e028114e3c3a56a27b872e0fbd19377",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "grind_list_drop_take_3",
+          "lines": [
+            3,
+            3
+          ],
+          "statement_sha256": "b1295cee3f3316af8a520d83b6c0056c56ce01a402102ea3a1c2e4e9a27cc4a8"
+        },
+        {
+          "id": "grind_list_drop_take_4",
+          "lines": [
+            4,
+            4
+          ],
+          "statement_sha256": "ac38641063eaf3f7c372fca2d19ce1e41ca385ec11a286cd2c6a76f4a522a2db"
+        },
+        {
+          "id": "grind_list_drop_take_6",
+          "lines": [
+            6,
+            6
+          ],
+          "statement_sha256": "db7d6466163a4391371bfaee5d5fd995b5f8bd82451724336bba130f840f61cb"
+        },
+        {
+          "id": "grind_list_drop_take_7",
+          "lines": [
+            7,
+            7
+          ],
+          "statement_sha256": "2a5890d7825157003d87e3edc59ade4ec7726166a09b5f845393edab5373ae4e"
+        },
+        {
+          "id": "grind_list_drop_take_2",
+          "lines": [
+            2,
+            2
+          ],
+          "statement_sha256": "e219f4a5450f4104627d2e82e31a3fffa69485434eddc5590b8aa10445e72dd5"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/library_search_grind.lean",
+      "family": "logic",
+      "sha256": "b76fae826e4dbcdbfa239d4c76e2521f73ae27fc3747ef23188a1834af580972",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "library_search_grind_86",
+          "lines": [
+            86,
+            87
+          ],
+          "statement_sha256": "428429aa6f15b43ce163e02cc626219de661b3177c1446ae8bfca6410b2948cc"
+        },
+        {
+          "id": "library_search_grind_47",
+          "lines": [
+            47,
+            48
+          ],
+          "statement_sha256": "c3cd759c5d6d2f079ccaac99ed9807a958897d9017cbc476b612ee0efcdec5e1"
+        },
+        {
+          "id": "library_search_grind_71",
+          "lines": [
+            71,
+            72
+          ],
+          "statement_sha256": "b6d5265c303ff1db676580bbbad58ada0ba6681c6ce7b4fe70a5aeb3928ecf30"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/congrTactic.lean",
+      "family": "logic",
+      "sha256": "9d71590c4a882bcccceeaef82fe1cfacb2494de179a2ea1e2d15d8f06dd5893c",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "congrTactic_8",
+          "lines": [
+            8,
+            11
+          ],
+          "statement_sha256": "02ddd72bdc1b3857242067987ab67c444e71b4901732c06c373381286a8115f4"
+        },
+        {
+          "id": "congrTactic_70",
+          "lines": [
+            70,
+            71
+          ],
+          "statement_sha256": "a66e488451fc4296299c52d56ec656a0edf1c98470430713ac3a1b70f17cb991"
+        },
+        {
+          "id": "congrTactic_58",
+          "lines": [
+            58,
+            59
+          ],
+          "statement_sha256": "ac923852346239f27f5f6047e1a906e218a90a5e57e174f1a4effcd6df4230a3"
+        },
+        {
+          "id": "congrTactic_64",
+          "lines": [
+            64,
+            65
+          ],
+          "statement_sha256": "ed4565f47a55550d0c49ee2c80bd60886ad4f360e1eba923de5275ac24812565"
+        },
+        {
+          "id": "congrTactic_29",
+          "lines": [
+            29,
+            32
+          ],
+          "statement_sha256": "a1a850ba30d7ed1e440830bc6c4eed503c228318fa1f1df6c365a5ca0ce23fa5"
+        },
+        {
+          "id": "congrTactic_34",
+          "lines": [
+            34,
+            36
+          ],
+          "statement_sha256": "2cddde41a7e118e14518a18f74feb0fd84412fc2a312f9d76ce7e8c350cc183d"
+        },
+        {
+          "id": "congrTactic_38",
+          "lines": [
+            38,
+            39
+          ],
+          "statement_sha256": "44677171ad1331594cb1fdbe4bc07b22f0c69cc4d3642657ddde1cc5d93a17ba"
+        },
+        {
+          "id": "congrTactic_23",
+          "lines": [
+            23,
+            27
+          ],
+          "statement_sha256": "cdb677df4c189e42f1be3089f6a2898a1b56c4b8fe56028018c5ba3c0ff273ba"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_forall_true_imp.lean",
+      "family": "logic",
+      "sha256": "52fe727725fc6c3fc9d1e258d12dea66e252859cb47742f802365d5760ceafc2",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "grind_forall_true_imp_65",
+          "lines": [
+            65,
+            69
+          ],
+          "statement_sha256": "7d687067e904322c4a98711d1a1aebaab6b70f34e73db592e41ae3d8a2da2921"
+        },
+        {
+          "id": "grind_forall_true_imp_9",
+          "lines": [
+            9,
+            12
+          ],
+          "statement_sha256": "bb2e1aec71b2e159ffb3600d170bb16048d7d6ba4e520289dca34a545929b7eb"
+        },
+        {
+          "id": "grind_forall_true_imp_75",
+          "lines": [
+            75,
+            79
+          ],
+          "statement_sha256": "557321f1c2ca6353def1e0b085a8aa38d2846ae9b5d0ffa5dceb806dcb18659a"
+        },
+        {
+          "id": "grind_forall_true_imp_39",
+          "lines": [
+            39,
+            41
+          ],
+          "statement_sha256": "47ce3448dfedb228ede5c6e325bda553cb18b27fcfeb27f59e82ade02c2bf15d"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_forall_imp_and.lean",
+      "family": "logic",
+      "sha256": "ae092b7a9935807b7767ba33ebefa4a6de2b8fc8267f70d803140eec3a7e1ee5",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "grind_forall_imp_and_34",
+          "lines": [
+            34,
+            34
+          ],
+          "statement_sha256": "04a83369adf732e15bf09ea60c3f5631b8560b22d986235fc34015e077842e61"
+        },
+        {
+          "id": "grind_forall_imp_and_84",
+          "lines": [
+            84,
+            84
+          ],
+          "statement_sha256": "18c4df6aee13f1467ed2ba7b9ccfbd1df066db649906592c5c83d105fd2e50d1"
+        },
+        {
+          "id": "grind_forall_imp_and_46",
+          "lines": [
+            46,
+            46
+          ],
+          "statement_sha256": "929c89466305c2a79bb9ee8b4910a23ad5f8655f3d5e0f69330037aefb32988e"
+        },
+        {
+          "id": "grind_forall_imp_and_72",
+          "lines": [
+            72,
+            72
+          ],
+          "statement_sha256": "08093c107840fa9676c1854fa9ab3e32cd17d09225e6b4615103598db30c5be5"
+        },
+        {
+          "id": "grind_forall_imp_and_26",
+          "lines": [
+            26,
+            26
+          ],
+          "statement_sha256": "d425e5742581a7554965db305b50dbb8bd85becf56957fd2b4b572da77346d6f"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/simp_all_contextual.lean",
+      "family": "logic",
+      "sha256": "e4a6e94882a1d4ff57f2f25c14abcb62abe6bbd4f34aedb2ca35ec42a2f89393",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "simp_all_contextual_1",
+          "lines": [
+            1,
+            2
+          ],
+          "statement_sha256": "de0f6fc772c934df27a4652798c659f0276388b4facd00cab11298d251db6a76"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/decideTactic.lean",
+      "family": "logic",
+      "sha256": "fc89e73925aa4d3d9c2c5dd6e376c7d76a83514034b2ba673fd57a57e017701f",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "decideTactic_42",
+          "lines": [
+            42,
+            42
+          ],
+          "statement_sha256": "3928120a27e8e185908030a506d0a7e65bcde9e2c9c9602227e4ca29f417b713"
+        },
+        {
+          "id": "decideTactic_105",
+          "lines": [
+            105,
+            105
+          ],
+          "statement_sha256": "22fcceb088d3bff7e7f0bf2f69ac13edc045d9d34ff0cb9bad1ed1fc86d0d260"
+        },
+        {
+          "id": "decideTactic_89",
+          "lines": [
+            89,
+            89
+          ],
+          "statement_sha256": "c31818b5b6c950b430368b8e19f9695a5a55bf576d0f70d2d67752ceb250659a"
+        },
+        {
+          "id": "decideTactic_9",
+          "lines": [
+            9,
+            9
+          ],
+          "statement_sha256": "20bfda008e328df7484983591c928ee763f8e76ca7607e108d954bf5232c1236"
+        },
+        {
+          "id": "decideTactic_71",
+          "lines": [
+            71,
+            71
+          ],
+          "statement_sha256": "8a0689e463e0435f7e8e9db70bb0ee62f492a24ac55d793944cd6f42a410a932"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/funInduction.lean",
+      "family": "functions",
+      "sha256": "84265bad8270aa7213f32452b9d4570e34bba7c7986785d63f1309e61d60f815",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "funInduction_258",
+          "lines": [
+            258,
+            260
+          ],
+          "statement_sha256": "e7ad600c3b3d5fd5e5cfda2bd348cde6448424402699e3211c6dc0d78085c6bf"
+        },
+        {
+          "id": "funInduction_262",
+          "lines": [
+            262,
+            266
+          ],
+          "statement_sha256": "d9777b511b90bcab8a917ecc106e3556ea5187443c7b8b07755ef6cc401626d0"
+        },
+        {
+          "id": "funInduction_418",
+          "lines": [
+            418,
+            419
+          ],
+          "statement_sha256": "27688d0f1296be5bce85998ae446b473e2d3a3e93ec241b4ea6378cc84cb6bbc"
+        },
+        {
+          "id": "funInduction_79",
+          "lines": [
+            79,
+            80
+          ],
+          "statement_sha256": "7f07b38e83492dab64de37381b53fe1d1cff9f1b87f5218939822b446ceaed18"
+        },
+        {
+          "id": "funInduction_380",
+          "lines": [
+            380,
+            381
+          ],
+          "statement_sha256": "dca7861eb55a5ee766630d50473ae8748cc8acc8b5cfe8149ac953a4bfc10982"
+        },
+        {
+          "id": "funInduction_377",
+          "lines": [
+            377,
+            378
+          ],
+          "statement_sha256": "ca774149bca96d68a436cd318f3dbed7b9d30fcce592d52eadd5d2ef72e7c8e2"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/induction1.lean",
+      "family": "functions",
+      "sha256": "eecf8885dd951a9753ef86add6b17f6a0a21c3907a7563b9462bf5c00c6532e4",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "induction1_57",
+          "lines": [
+            57,
+            61
+          ],
+          "statement_sha256": "ff854fb72a5bdb8790b2845b33f0326d30945123e406f93c352a6aedc4cd07ed"
+        },
+        {
+          "id": "induction1_17",
+          "lines": [
+            17,
+            20
+          ],
+          "statement_sha256": "de61ccfa792d2ca7a2818330922218683aca6079bf6925dec005637f93f3bebc"
+        },
+        {
+          "id": "induction1_77",
+          "lines": [
+            77,
+            80
+          ],
+          "statement_sha256": "4b9e500872961b44b5c633fd920b45f75016c2679aed06892c279e47eb5f2d2c"
+        },
+        {
+          "id": "induction1_250",
+          "lines": [
+            250,
+            254
+          ],
+          "statement_sha256": "ef2b08142338a1f892f68db3523cf824c5b5a9812555f456e5fd4affde86d37f"
+        },
+        {
+          "id": "induction1_225",
+          "lines": [
+            225,
+            228
+          ],
+          "statement_sha256": "a3676a103e3ce7bf47ddf9bf77b0a956e2ada83d269b7ce110ac994f2ab05df5"
+        },
+        {
+          "id": "induction1_123",
+          "lines": [
+            123,
+            126
+          ],
+          "statement_sha256": "57f12a99f4f3696bb0664188cc6ef20c39ee222837b7276caba502679f9abbed"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_funext.lean",
+      "family": "functions",
+      "sha256": "5ccb33ac2c78320eeae1a24e84e3003ca97cab81dd4b5ddb37d88b40dc1c0c3f",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "grind_funext_2",
+          "lines": [
+            2,
+            3
+          ],
+          "statement_sha256": "4acce2020759382739bbfd1908e50c636c338491ee75fd439e3a034bc21e2fc8"
+        },
+        {
+          "id": "grind_funext_11",
+          "lines": [
+            11,
+            13
+          ],
+          "statement_sha256": "0f496643f1e31f4c253cbe6faf80d9cd3e64d7f271d24186c28cadc74d8b1e84"
+        },
+        {
+          "id": "grind_funext_5",
+          "lines": [
+            5,
+            9
+          ],
+          "statement_sha256": "431c16ebe1696e6055f73d2dbd1ab0bd21b7e6839c96db66f7a808648ecd2a40"
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/simp_all.lean",
+      "family": "functions",
+      "sha256": "b0baf9c6b12c6c92e830652edd23a2a82e0ee649f6ab5f84164d2e52e08d9c66",
+      "context": "\n",
+      "goals": [
+        {
+          "id": "simp_all_15",
+          "lines": [
+            15,
+            16
+          ],
+          "statement_sha256": "3770d2fe91d72762dac61b3b97e6660ec13f3769ea54b718242bb6546a454d09"
+        },
+        {
+          "id": "simp_all_18",
+          "lines": [
+            18,
+            19
+          ],
+          "statement_sha256": "a1ae7295d9e1b3e001e00daf029ef4f75fec8976c5171b0b8bc0a20752b08476"
+        },
+        {
+          "id": "simp_all_3",
+          "lines": [
+            3,
+            5
+          ],
+          "statement_sha256": "74d9ae50f0641cf730b4b22fd93789b3f6007f8df5f7ad3a2ac33ebb69e247b7"
+        },
+        {
+          "id": "simp_all_29",
+          "lines": [
+            29,
+            33
+          ],
+          "statement_sha256": "007f0a3fd8dcccbc3764e964588ad1ebe9281d6453bbacaeef79aeca57373dc3"
+        }
+      ]
+    }
+  ],
+  "planned_count": 137
+}
