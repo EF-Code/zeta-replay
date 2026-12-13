@@ -140,3 +140,13 @@ The [Erdős proof-search warm-up](../experiments/erdos-proof-warmup)
 moves from numerical conjecture fitting to proving fixed Lean
 statements. It separates bounded checks from structural lemmas and
 excludes independent references from the proof-search context.
+
+### Erdős digit-set composition
+
+`python -m discovery.erdos_compose --lean /path/to/lean --out /tmp/erdos-composition`
+compares the fixed tactic slate with an authored, reusable truncation
+rule. The reduction chooses the first power of each base strictly above
+the target, checks finite absence, and lifts it to every digit depth.
+The library-removal control reruns the same tactic without the checked rule.
+This is a targeted experiment, not a learned proof planner or a solution
+to the density problem.
