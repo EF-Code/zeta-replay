@@ -93,7 +93,7 @@ def main():
     lean = shutil.which(args.lean)
     if not lean:
         p.error("Lean executable not found")
-    lean = str(Path(lean).resolve())
+    lean = str(Path(lean).absolute())
     version = subprocess.check_output([lean, "--version"], text=True).strip()
     if not re.search(rf"\bversion {re.escape(run.VERSION)},", version):
         p.error(f"requires Lean {run.VERSION}")
