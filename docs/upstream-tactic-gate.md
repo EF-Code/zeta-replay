@@ -15,3 +15,8 @@ Proof terms must pass Lean's axiom audit. Score all examples and
 the subset not solved in the shared first three slots. The independent
 problems are public regression tests designed around specific tactics;
 this is a tactic-dispatch experiment, not a sealed model benchmark.
+
+Upstream proofs establish that the extracted statements and contexts
+elaborate. They are not credited as benchmark proofs and can use native
+decision procedures. Candidate scores are stricter: keep the existing
+axiom allowlist even when a native checker elaborates successfully.

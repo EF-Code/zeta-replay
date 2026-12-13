@@ -62,7 +62,7 @@ def render(row, script, key):
     return HEADER + row["context"] + f"\ntheorem {key} {row['statement']} := by\n" + script + "\n"
 
 
-def check(lean, code, key):
+def check(lean, code, key, *, audit=True):
     with tempfile.TemporaryDirectory(prefix="zr-upstream-") as d:
         path = Path(d) / "Attempt.lean"
         path.write_text(code + f"\n#print axioms {key}\n", encoding="utf-8")
@@ -71,14 +71,16 @@ def check(lean, code, key):
         except subprocess.TimeoutExpired:
             return False, "wall timeout"
     out = (r.stdout + r.stderr).replace(str(path), "Attempt.lean").strip()
-    ok = r.returncode == 0 and not r.stderr and gate.accept_output(out, key)
+    compiled = r.returncode == 0 and not r.stderr and not re.search(r"\b(?:error|warning):", out)
+    normalized = re.sub(r",\s+", ", ", out)
+    ok = compiled and (not audit or gate.accept_output(normalized, key))
     return ok, "accepted" if ok else out[:600]
 
 
 def trial(lean, row):
     key = "proof_" + row["id"]
     ref = render(row, row["reference"], key)
-    okay, detail = check(lean, ref, key)
+    okay, detail = check(lean, ref, key, audit=False)
     if not okay:
         raise RuntimeError(f"upstream proof failed on {row['id']}: {detail}")
     common, extra, certs = [], {}, {}
@@ -101,7 +103,7 @@ def trial(lean, row):
     status["routed"] = status[routed]
     print(row["id"], common_ok, routed, status["routed"], flush=True)
     return ({k:v for k,v in row.items() if k != "reference"} |
-            {"reference_verified": True, "shared_attempts": common, "shared_solved": common_ok,
+            {"reference_elaborated": True, "shared_attempts": common, "shared_solved": common_ok,
              "extra": extra, "routed_slot": routed, "solved": status}), certs
 
 
