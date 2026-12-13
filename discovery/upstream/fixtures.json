@@ -1,0 +1,257 @@
+{
+  "repository": "https://github.com/leanprover/lean4",
+  "revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "license": "Apache-2.0 (upstream files)",
+  "sources": [
+    {
+      "path": "tests/elab/ac_rfl.lean",
+      "sha256": "49b0f31972bc3dbc49f0528391b2fadd3a43545992ac9e4eb49fd1f693de6094",
+      "family": "associative_commutative",
+      "prelude_lines": null,
+      "goals": [
+        {
+          "id": "ac_rfl_1",
+          "lines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "ac_rfl_5",
+          "lines": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "ac_rfl_7",
+          "lines": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": "ac_rfl_15",
+          "lines": [
+            15,
+            15
+          ]
+        },
+        {
+          "id": "ac_rfl_33",
+          "lines": [
+            33,
+            34
+          ]
+        },
+        {
+          "id": "ac_rfl_79",
+          "lines": [
+            79,
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/bv_decide_shift_symbolic.lean",
+      "sha256": "5a1a9996e1f7a2796efd374c6a85e5f56522478fe0ba415c6c831e5043f93c15",
+      "family": "bitvector_shift",
+      "prelude_lines": null,
+      "goals": [
+        {
+          "id": "bv_decide_shift_symbolic_14",
+          "lines": [
+            14,
+            15
+          ]
+        },
+        {
+          "id": "bv_decide_shift_symbolic_20",
+          "lines": [
+            20,
+            21
+          ]
+        },
+        {
+          "id": "bv_decide_shift_symbolic_26",
+          "lines": [
+            26,
+            27
+          ]
+        },
+        {
+          "id": "bv_decide_shift_symbolic_43",
+          "lines": [
+            43,
+            45
+          ]
+        },
+        {
+          "id": "bv_decide_shift_symbolic_47",
+          "lines": [
+            47,
+            48
+          ]
+        },
+        {
+          "id": "bv_decide_shift_symbolic_60",
+          "lines": [
+            60,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/library_search_grind.lean",
+      "sha256": "b76fae826e4dbcdbfa239d4c76e2521f73ae27fc3747ef23188a1834af580972",
+      "family": "premise_application",
+      "prelude_lines": null,
+      "goals": [
+        {
+          "id": "library_search_grind_13",
+          "lines": [
+            13,
+            13
+          ]
+        },
+        {
+          "id": "library_search_grind_20",
+          "lines": [
+            20,
+            20
+          ]
+        },
+        {
+          "id": "library_search_grind_22",
+          "lines": [
+            22,
+            22
+          ]
+        },
+        {
+          "id": "library_search_grind_37",
+          "lines": [
+            37,
+            38
+          ]
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/funext.lean",
+      "sha256": "a837edb05d2664ba50f037b623fc2f53de3cebe71670363aa0dc2886b414036a",
+      "family": "function_extensionality",
+      "prelude_lines": null,
+      "goals": [
+        {
+          "id": "funext_5",
+          "lines": [
+            5,
+            7
+          ]
+        },
+        {
+          "id": "funext_9",
+          "lines": [
+            9,
+            12
+          ]
+        },
+        {
+          "id": "funext_14",
+          "lines": [
+            14,
+            17
+          ]
+        },
+        {
+          "id": "funext_24",
+          "lines": [
+            24,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/norm_cast.lean",
+      "sha256": "0bdf4023d2712c2485518edea7931b2366a63d12f31efa2a18bf1b5b6bbf3d37",
+      "family": "integer_cast",
+      "prelude_lines": [
+        26,
+        26
+      ],
+      "goals": [
+        {
+          "id": "norm_cast_28",
+          "lines": [
+            28,
+            28
+          ]
+        },
+        {
+          "id": "norm_cast_31",
+          "lines": [
+            31,
+            31
+          ]
+        },
+        {
+          "id": "norm_cast_38",
+          "lines": [
+            38,
+            38
+          ]
+        },
+        {
+          "id": "norm_cast_45",
+          "lines": [
+            45,
+            45
+          ]
+        }
+      ]
+    },
+    {
+      "path": "tests/elab/grind_list_sublist.lean",
+      "sha256": "e04582d8f007bba38569bf7c9d26f418c6dab4a33e82799f4df08abbfcf96a00",
+      "family": "list_structure",
+      "prelude_lines": [
+        2,
+        4
+      ],
+      "goals": [
+        {
+          "id": "grind_list_sublist_6",
+          "lines": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "grind_list_sublist_18",
+          "lines": [
+            18,
+            19
+          ]
+        },
+        {
+          "id": "grind_list_sublist_29",
+          "lines": [
+            29,
+            29
+          ]
+        },
+        {
+          "id": "grind_list_sublist_36",
+          "lines": [
+            36,
+            36
+          ]
+        }
+      ]
+    }
+  ]
+}
