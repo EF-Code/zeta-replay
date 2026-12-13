@@ -16,3 +16,16 @@ remaining subgoals with local assumptions), three logical attempts,
 and the same proof gate. Report at-one and at-three results; do not
 tune the rule on these outcomes and call the same set a holdout.
 The harness records hashes of the inputs. No weights are changed.
+
+## Next evaluation gate
+
+Select goals from independently authored proof families, with exact
+statements and library revision frozen before running the selectors.
+Exclude each target declaration from its own candidate environment and
+remove direct restatements. Keep proofs for adjudication, not retrieval
+or ranking. Run ordinary Lean automation as a first-class baseline and
+report total scores alongside the subset it does not already solve.
+Run equal-budget lexical and candidate selectors on the same goals and
+catalog. For each failure, distinguish whether a useful premise was
+retrieved from whether the prover could use it. Only replace lexical
+ranking if the new approach wins on the independently selected suite.
