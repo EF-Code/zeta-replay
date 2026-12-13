@@ -647,7 +647,7 @@
       "path": "tests/elab/grind_list_find.lean",
       "family": "collections",
       "sha256": "4718aa7becf112bb27fd183a6bf5fa6979161f3a6f87886bba5995fb22e7f841",
-      "context": "\n",
+      "context": "open List\n",
       "goals": [
         {
           "id": "grind_list_find_29",
@@ -719,7 +719,7 @@
       "path": "tests/elab/grind_list_perm.lean",
       "family": "collections",
       "sha256": "ce96f75daf61322fde078563a30b924938be29c7a8af603b7e0ccdf39aa21573",
-      "context": "\n",
+      "context": "open List\n",
       "goals": [
         {
           "id": "grind_list_perm_14",

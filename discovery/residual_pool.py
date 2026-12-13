@@ -15,8 +15,8 @@ DELIM = re.compile(r"\s*:= by\b")
 REVISION = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 SEED = "zetareplay-residual-v1"
 EXTRAS = {
-    "norm_cast": (26,), "grind_list_count": (3,), "grind_list_find": (3,),
-    "grind_list_perm": (3,), "grind_list_sublist": (2,4),
+    "norm_cast": (26,), "grind_list_count": (3,), "grind_list_find": (2,),
+    "grind_list_perm": (2,), "grind_list_sublist": (2,4),
 }
 
 
