@@ -124,7 +124,7 @@ def main():
     lean=str(Path(lean).absolute())
     gate=json.loads((a.run/"residual.json").read_text())
     rows=[r for f in gate["screens"].values() for r in json.loads((a.run/f["file"]).read_text())]
-    result, proofs = [], {}
+    result, proofs, controls = [], {}, []
     for row in rows:
         if row["id"] not in gate["ids"]:
             continue
@@ -140,6 +140,14 @@ def main():
             accepted, reason=staged_gate.check(lean,code,key)
             if accepted:
                 proofs[key+".lean"]=code
+                rejected = next((x["modulus"] for x in trace if x["collision"] is not None), None)
+                if rejected is not None:
+                    guard = key + "_incorrect_modulus"
+                    bad_code = contest.render(row,guard,prove(pos,rejected),LIB.read_text())+f"\n#print axioms {guard}\n"
+                    false_accepted, why = staged_gate.check(lean,bad_code,guard)
+                    if false_accepted:
+                        raise RuntimeError("a modulus with a recorded collision passed")
+                    controls.append({"id":row["id"],"incorrect_modulus":rejected,"accepted":False,"message":why})
         result.append({"id":row["id"],"modulus":m,"trace":trace,"proved":accepted,"message":reason})
         print(row["id"],m,accepted,reason,flush=True)
     bad=parse("(x y : ℤ) : x ^ 2 ≠ y ^ 2")
@@ -148,7 +156,8 @@ def main():
     a.out.mkdir(parents=True,exist_ok=True)
     cert=core.write(a.out,"modular-certificates.json",core.canonical(proofs))
     core.write(a.out,"modular.json",core.canonical({"cases":result,"certificate":cert,
-        "tested_moduli":MODULI,"residual_count":len(gate["ids"]),"false_control_rejected":True}))
+        "tested_moduli":MODULI,"residual_count":len(gate["ids"]),"false_control_rejected":True,
+        "incorrect_modulus_controls": controls}))
 
 
 if __name__ == "__main__":
