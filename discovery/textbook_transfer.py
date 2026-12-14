@@ -106,8 +106,8 @@ def source(root, *, salt=SALT, count=COUNT):
         key=lambda x: digest(f"{salt}:{x['case']}".encode()))[:count]]
 
 
-def render(row, proof):
-    head = row["prelude"] + f"\nset_option maxHeartbeats {HEARTBEATS}\n"
+def render(row, proof, *, heartbeats=HEARTBEATS):
+    head = row["prelude"] + f"\nset_option maxHeartbeats {heartbeats}\n"
     if proof is None:
         # Separate process only. Never present as a local fact to any proof arm.
         return head + f"axiom {ID} {row['statement']}\n"
@@ -115,13 +115,13 @@ def render(row, proof):
         "  " + line for line in proof.splitlines()) + f"\n#print axioms {ID}\n"
 
 
-def check(lean, root, contents, audited):
+def check(lean, root, contents, audited, *, seconds=SECONDS):
     with tempfile.TemporaryDirectory() as work:
         f = Path(work) / "Check.lean"
         f.write_text(contents)
         try:
             proc = subprocess.run([lean, "--json", str(f)], cwd=root,
-                                  capture_output=True, text=True, timeout=SECONDS)
+                                  capture_output=True, text=True, timeout=seconds)
         except subprocess.TimeoutExpired:
             return {"state": "timeout"}
     messages = []
@@ -200,13 +200,13 @@ def forward(name):
     return "\n".join(lines)
 
 
-def render_forward(row, name):
+def render_forward(row, name, *, heartbeats=HEARTBEATS):
     """Inline the tactic in each isolated Lean subprocess without a cache."""
     imported, body = FORWARD_SOURCE.read_text().split("\n", 1)
     prelude = imported + "\n" + row["prelude"] + "\n" + body
     if re.search(r"(?m)^import Mathlib(?:\.|\s|$)", row["prelude"]):
         prelude += "\nset_option linter.unusedTactic false\nset_option linter.unreachableTactic false\n"
-    return render({**row, "prelude": prelude}, forward(name))
+    return render({**row, "prelude": prelude}, forward(name), heartbeats=heartbeats)
 
 
 def reuse_cohort(expected, recorded):
