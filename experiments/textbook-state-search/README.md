@@ -63,3 +63,37 @@ python -m discovery.textbook_premise_probe --lean "$LEAN" --proofnet "$PROOFNET"
 python -m discovery.textbook_premise_probe --lean "$LEAN" --proofnet "$PROOFNET" \
   --frozen "$M" --control --out /tmp/zeta-irrelevant.json
 ```
+
+## Premise source intervention
+
+On the **same** 24 goals, we then replaced the chosen declaration with
+either an irrelevant closed fact or the top theorem picked from the
+imported environment by symbol overlap. The ranker inspected theorem
+types, not bodies, and had no access to the chosen hints or official
+proofs. Ranking time counted against the same overall Lean budget.
+
+| State-search input | Accepted | Heartbeat-limited |
+|---|---:|---:|
+| Chosen hint | 6/24 | 0 |
+| Top automatic premise | 4/24 | 8 |
+| Irrelevant closed fact | 2/24 | 0 |
+
+The automatic arm retained ProofNet 3 by independently retrieving its
+Cauchy-theorem hint. It also solved ProofNet 225, which the manual arm
+missed, by selecting `Subgroup.inf_eq_bot_of_coprime` instead of the
+nominated subgroup-cardinality lemma. Both proofs used a retrieved
+premise. The other two successes also occurred with the irrelevant fact.
+The chosen hint was top-ranked on three goals and appeared in the top
+five on four. This is overlap with a human nomination, not an estimate of
+retrieval recall against reference proofs.
+
+Separate cost probes on ProofNet 3, 16, and 201 counted approximately
+68,646, 235,816, and 288,962 Lean heartbeat units just in ranking, using
+the IO heartbeat counter divided by 1,000. These are diagnostic readings,
+not extra benchmark trials. ProofNet 23 illustrates a second useful case:
+the nominated lemma was ranked first, but the automatic arm exhausted
+the budget while the supplied-hint arm succeeded. The ranker can find
+useful lemmas, but it is too expensive and too imprecise to make it the
+default. Precompute postings from declaration types rather than scanning
+the environment for each query, then compare the same ranker at matched
+budget before adding further search or training.
