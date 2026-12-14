@@ -1,0 +1,24 @@
+{
+  "case": "proofnet-16",
+  "state": "rejected",
+  "trace": {
+    "expanded": 16,
+    "hint_moves": 14,
+    "residual_moves": 14,
+    "phase": "residual_search",
+    "first_useful_rank": 1,
+    "probes_useful": 0,
+    "reused": 0,
+    "shortlist_order": [
+      1
+    ],
+    "probe_raw_heartbeats": 0,
+    "search_raw_heartbeats": 70969615,
+    "late_status": "lookup_cap",
+    "late_name": null,
+    "late_depth": 2,
+    "late_raw_heartbeats": 55074194,
+    "late_moves": 0,
+    "proof_used_late": null
+  }
+}

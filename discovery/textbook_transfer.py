@@ -74,7 +74,7 @@ def dump(path, value):
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
 
 
-def source(root):
+def source(root, *, salt=SALT, count=COUNT):
     rev = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
     if rev != REV:
         raise ValueError(f"expected ProofNet-Verified {REV}, got {rev}")
@@ -103,11 +103,11 @@ def source(root):
                          sha256=digest(raw), prelude=before, statement=stmt))
     return [r for family in FAMILIES for r in sorted(
         (r for r in rows if r["family"] == family),
-        key=lambda x: digest(f"{SALT}:{x['case']}".encode()))[:COUNT]]
+        key=lambda x: digest(f"{salt}:{x['case']}".encode()))[:count]]
 
 
-def render(row, proof):
-    head = row["prelude"] + f"\nset_option maxHeartbeats {HEARTBEATS}\n"
+def render(row, proof, *, heartbeats=HEARTBEATS):
+    head = row["prelude"] + f"\nset_option maxHeartbeats {heartbeats}\n"
     if proof is None:
         # Separate process only. Never present as a local fact to any proof arm.
         return head + f"axiom {ID} {row['statement']}\n"
@@ -115,13 +115,13 @@ def render(row, proof):
         "  " + line for line in proof.splitlines()) + f"\n#print axioms {ID}\n"
 
 
-def check(lean, root, contents, audited):
+def check(lean, root, contents, audited, *, seconds=SECONDS, include_messages=False):
     with tempfile.TemporaryDirectory() as work:
         f = Path(work) / "Check.lean"
         f.write_text(contents)
         try:
             proc = subprocess.run([lean, "--json", str(f)], cwd=root,
-                                  capture_output=True, text=True, timeout=SECONDS)
+                                  capture_output=True, text=True, timeout=seconds)
         except subprocess.TimeoutExpired:
             return {"state": "timeout"}
     messages = []
@@ -145,7 +145,10 @@ def check(lean, root, contents, audited):
     if (not deps and f"'{ID}' does not depend on any axioms" not in joined
             or not axioms <= ALLOWED or re.search(r"\bsorry(?:Ax)?\b", joined)):
         return {"state": "audit_rejected", "messages": messages}
-    return {"state": "proved", "axioms": sorted(axioms)}
+    result = {"state": "proved", "axioms": sorted(axioms)}
+    if include_messages:
+        result["messages"] = messages
+    return result
 
 
 def applications(name=""):
@@ -163,6 +166,72 @@ def directed(name):
   | (intros; grind [{name}]; done)"""
 
 
+FORWARD_SOURCE = Path(__file__).resolve().parents[1] / "lean" / "ForwardApply.lean"
+FORWARD_CLOSE = """first
+  | (assumption; done)
+  | (solve_by_elim; done)
+  | (intros; simp_all; done)
+  | (grind; done)"""
+
+
+def forward(name):
+    """Specialize one supplied lemma, then test a bounded set of eliminations."""
+    if not NAME.fullmatch(name):
+        raise ValueError(f"not a declaration name: {name}")
+    finish = FORWARD_CLOSE.replace("\n", "\n        ")
+    choices = (
+        "exact zr_fact",
+        "apply zr_fact",
+        "apply zr_fact.mp",
+        "apply zr_fact.mpr",
+        "rw [zr_fact]",
+        "rw [← zr_fact]",
+        "rcases zr_fact with ⟨zr_left, zr_right⟩",
+        "rcases zr_fact with ⟨zr_left, zr_right⟩; refine ⟨zr_left, ?_⟩",
+        "rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩",
+        "rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩; refine ⟨zr_witness, ?_⟩",
+    )
+    lines = ["first"]
+    for index in range(4):
+        lines.extend(("  | intros", f"    zr_forward {name} as zr_fact candidate {index}",
+                      "    first"))
+        for action in choices:
+            lines.append(f"      | {action}")
+            if action != "exact zr_fact":
+                lines.append(f"        all_goals ({finish})")
+            lines.append("        done")
+    return "\n".join(lines)
+
+
+def render_forward(row, name, *, heartbeats=HEARTBEATS):
+    """Inline the tactic in each isolated Lean subprocess without a cache."""
+    imported, body = FORWARD_SOURCE.read_text().split("\n", 1)
+    prelude = imported + "\n" + row["prelude"] + "\n" + body
+    if re.search(r"(?m)^import Mathlib(?:\.|\s|$)", row["prelude"]):
+        prelude += "\nset_option linter.unusedTactic false\nset_option linter.unreachableTactic false\n"
+    return render({**row, "prelude": prelude}, forward(name), heartbeats=heartbeats)
+
+
+def reuse_cohort(expected, recorded):
+    """Attach published screening states only to exact pinned source rows."""
+    if [r["case"] for r in recorded] != list(expected):
+        raise ValueError("recorded cohort does not match the pinned source order")
+    out = []
+    for row in recorded:
+        src = expected[row["case"]]
+        if row["source_sha256"] != src["sha256"]:
+            raise ValueError(f"recorded cohort source drift: {row['case']}")
+        b, e = row["baseline"], row["elaboration"]
+        if e == "elaborated" and b in {"proved", "rejected", "budget", "timeout", "audit_rejected"}:
+            baseline = {"state": b}
+        elif e in {"rejected", "budget", "timeout"} and b is None:
+            baseline = None
+        else:
+            raise ValueError(f"inconsistent screening states: {row['case']}")
+        out.append({**src, "baseline": baseline, "elaboration": {"state": e}})
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lean", required=True)
@@ -170,7 +239,11 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--hints", type=Path)
+    parser.add_argument("--reuse-cohort", type=Path, help="reuse recorded screening states from a pinned cohort")
+    parser.add_argument("--forward", action="store_true", help="compare bounded forward application on the frozen hints")
     a = parser.parse_args()
+    if a.reuse_cohort is not None and a.hints is None:
+        parser.error("--reuse-cohort requires --hints")
     root, out = a.proofnet.resolve(), a.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     if a.hints is None:
@@ -195,7 +268,11 @@ def main():
     else:
         expected = {r["case"]:r for r in source(root)}
         screen_path = out / "screen.json"
-        rows = json.loads(screen_path.read_text())
+        if a.reuse_cohort is not None:
+            rows = reuse_cohort(expected, json.loads(a.reuse_cohort.read_text()))
+            dump(screen_path, rows)
+        else:
+            rows = json.loads(screen_path.read_text())
         if [r["case"] for r in rows] != list(expected):
             raise ValueError("screen does not contain the exact frozen cohort in order")
         hints = json.loads(a.hints.read_text())
@@ -215,9 +292,11 @@ def main():
                 scripts["directed"] = directed(hint)
             records = {}
             available = check(a.lean, root, row["prelude"] + f"\n#check {hint}\n", False) if hint else None
+            if hint and a.forward:
+                scripts["forward"] = None
             for arm, tactic in scripts.items():
-                src = render(row, tactic)
-                if arm in ("given", "directed"):
+                src = render_forward(row, hint) if arm == "forward" else render(row, tactic)
+                if arm in ("given", "directed", "forward"):
                     if available["state"] != "elaborated":
                         records[arm] = {"state": "hint_unavailable", "details": available}
                         continue

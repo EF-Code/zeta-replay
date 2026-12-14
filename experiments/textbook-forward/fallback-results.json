@@ -1,0 +1,863 @@
+{
+  "heartbeats_per_arm": 125000,
+  "seconds_per_arm": 25,
+  "source_revision": "57c4e00534b242138713909050dcaf2162e34c4b",
+  "trials": [
+    {
+      "case": "proofnet-184",
+      "cohort": "development",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "`grind` failed\ncase grind\nG : Type u_1\ninst : Group G\na b : G\nh : ∀ (a_1 : G), ¬b * a = a_1 * a * b * a_1⁻¹\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] ∀ (a_1 : G), ¬b * a = a_1 * a * b * a_1⁻¹\n  [eqc] True propositions\n    [prop] ∀ (a_1 : G), ¬b * a = a_1 * a * b * a_1⁻¹\n  [ematch] E-matching patterns\n    [thm] mul_inv_cancel_right: [@HMul.hMul #3 _ _ _ #1 #0]\n    [thm] h: [@Inv.inv `[G] `[DivisionMonoid.toDivInvOneMonoid.toInvOneClass.toInv] #0]"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx]"
+              ]
+            ],
+            "state": "rejected"
+          },
+          {
+            "arm": "forward",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "certificate": "import Lean\nimport Mathlib.GroupTheory.SpecificGroups.Cyclic\nimport Mathlib.RingTheory.Ideal.Operations\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.Topology.Separation.Basic\nimport Mathlib.Topology.MetricSpace.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Convert\nimport Mathlib.GroupTheory.Sylow\nimport Mathlib.NumberTheory.Zsqrtd.GaussianInt\nimport Mathlib.LinearAlgebra.Eigenspace.Basic\nimport Mathlib.Analysis.InnerProductSpace.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Topology.Connected.Basic\nimport Mathlib.Topology.Order.OrderClosed\nimport Mathlib.Topology.Bases\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Data.Complex.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.RingTheory.Ideal.Basic\n\nopen Function Fintype Subgroup Ideal Polynomial Submodule Zsqrtd\nopen scoped BigOperators\n\nopen Lean Meta Elab Tactic Term\n\nnamespace ZetaReplay\n\nprivate def MAX_STATES : Nat := 128\nprivate def MAX_FACTS : Nat := 8\nprivate def MAX_BINDERS : Nat := 12\n\n/-- Enumerate a small prefix of closed instances of one supplied declaration.\n    Candidates come only from the local context and typeclass synthesis.\n    Type and proposition parameters are inferred from later arguments. -/\nprivate partial def search (candidateDecl : Expr) (args : Array Expr) (infos : Array BinderInfo)\n    (locals : Array Expr) (i : Nat) (limit : Nat) :\n    StateRefT (Nat × Array Expr) MetaM Unit := do\n  let (visited, found) ← get\n  if visited >= MAX_STATES || found.size >= limit then return\n  set (visited + 1, found)\n  if i == args.size then\n    for j in [:args.size] do\n      if infos[j]!.isInstImplicit then\n        let current ← instantiateMVars args[j]!\n        if current.isMVar then\n          let instanceType ← instantiateMVars (← inferType current)\n          if instanceType.hasExprMVar then return\n          let some instanceProof ← synthInstance? instanceType | return\n          unless ← isDefEq current instanceProof do return\n    let proof ← instantiateMVars (mkAppN candidateDecl args)\n    let conclusion ← instantiateMVars (← inferType proof)\n    if !proof.hasMVar && !conclusion.hasMVar && (← isProp conclusion) then\n      modify fun (count, seen) => (count, if seen.contains proof then seen else seen.push proof)\n    return\n  let arg := args[i]!\n  let val ← instantiateMVars arg\n  if !val.isMVar then\n    search candidateDecl args infos locals (i + 1) limit\n    return\n  if infos[i]!.isInstImplicit then\n    -- A later term may determine the instance type. Resolve instances only\n    -- after all non-instance argument choices have been explored.\n    let saved ← getMCtx\n    search candidateDecl args infos locals (i + 1) limit\n    setMCtx saved\n    return\n  -- Try inferring data and predicate parameters from later proof\n  -- arguments before enumerating explicit witnesses. Restore failed choices.\n  let ty ← instantiateMVars (← inferType arg)\n  if !(← isProp ty) || infos[i]!.isImplicit || infos[i]!.isStrictImplicit then\n    let saved ← getMCtx\n    search candidateDecl args infos locals (i + 1) limit\n    setMCtx saved\n  let mut tried := 0\n  for fact in locals.reverse[:40] do\n    let (count, seen) ← get\n    if count >= MAX_STATES || seen.size >= limit || tried >= MAX_FACTS then break\n    let saved ← getMCtx\n    if ← isDefEq arg fact then\n      tried := tried + 1\n      search candidateDecl args infos locals (i + 1) limit\n    setMCtx saved\n\nelab \"zr_forward \" candidateDecl:ident \" as \" fact:ident \" candidate \" idx:num : tactic =>\n  liftMetaTactic1 fun goal => goal.withContext do\n    let lemmaName ← realizeGlobalConstNoOverloadWithInfo candidateDecl\n    let expr ← mkConstWithFreshMVarLevels lemmaName\n    let (args, infos, _) ← forallMetaTelescopeReducing (← inferType expr)\n    if args.size > MAX_BINDERS then throwError \"supplied lemma exceeds binder limit\"\n    let locals := (← getLCtx).getFVarIds.map mkFVar\n    let (_, (_, proofs)) ← (search expr args infos locals 0 (min (idx.getNat + 1) 4)).run (0, #[])\n    let some proof := proofs[idx.getNat]?\n      | throwError \"no closed specialization at candidate {idx.getNat}\"\n    let (_, next) ← goal.note fact.getId proof\n    return next\n\nend ZetaReplay\n\nset_option linter.unusedTactic false\nset_option linter.unreachableTactic false\n\nset_option maxHeartbeats 125000\ntheorem zr_textbook_test {G : Type*} [Group G] (a b : G) :\n  ∃ g : G, b* a = g * a * b * g⁻¹ := by\n  first\n    | intros\n      zr_forward mul_inv_cancel_right as zr_fact candidate 0\n      first\n        | exact zr_fact\n          done\n        | apply zr_fact\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | apply zr_fact.mp\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | apply zr_fact.mpr\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rw [zr_fact]\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rw [← zr_fact]\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_left, zr_right⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_left, zr_right⟩; refine ⟨zr_left, ?_⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩; refine ⟨zr_witness, ?_⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n    | intros\n      zr_forward mul_inv_cancel_right as zr_fact candidate 1\n      first\n        | exact zr_fact\n          done\n        | apply zr_fact\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | apply zr_fact.mp\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | apply zr_fact.mpr\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rw [zr_fact]\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rw [← zr_fact]\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_left, zr_right⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_left, zr_right⟩; refine ⟨zr_left, ?_⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩; refine ⟨zr_witness, ?_⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n    | intros\n      zr_forward mul_inv_cancel_right as zr_fact candidate 2\n      first\n        | exact zr_fact\n          done\n        | apply zr_fact\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | apply zr_fact.mp\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | apply zr_fact.mpr\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rw [zr_fact]\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rw [← zr_fact]\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_left, zr_right⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_left, zr_right⟩; refine ⟨zr_left, ?_⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩; refine ⟨zr_witness, ?_⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n    | intros\n      zr_forward mul_inv_cancel_right as zr_fact candidate 3\n      first\n        | exact zr_fact\n          done\n        | apply zr_fact\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | apply zr_fact.mp\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | apply zr_fact.mpr\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rw [zr_fact]\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rw [← zr_fact]\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_left, zr_right⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_left, zr_right⟩; refine ⟨zr_left, ?_⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩; refine ⟨zr_witness, ?_⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n#print axioms zr_textbook_test\n",
+            "state": "proved"
+          }
+        ],
+        "state": "proved",
+        "winner": "forward"
+      },
+      "full_budget_directed": "rejected",
+      "full_budget_forward": "proved",
+      "hint": "mul_inv_cancel_right",
+      "sha256": "738de14685b4ad2e572c6f93165a1941c9f1a8cd1091f4f8f3246cf3832c07cf"
+    },
+    {
+      "case": "proofnet-7",
+      "cohort": "development",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "`grind` failed\ncase grind\nG : Type u_1\ninst : Group G\na b : G\nh : ¬Subgroup.closure {a, b} = Subgroup.closure {b * a * b ^ 2, b * a * b ^ 3}\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] ¬Subgroup.closure {a, b} = Subgroup.closure {b * a * b ^ 2, b * a * b ^ 3}\n    [prop] {b * a * b ^ 3} ⊆ {b * a * b ^ 2, b * a * b ^ 3}\n    [prop] {b} ⊆ {a, b}\n    [prop] ({b} ⊆ {a, b}) = (b ∈ {a, b})\n    [prop] ({b * a * b ^ 3} ⊆ {b * a * b ^ 2, b * a * b ^ 3}) = (b * a * b ^ 3 ∈ {b * a * b ^ 2, b * a * b ^ 3})\n    [prop] ({b} ⊆ {a, b}) = ∀ x ∈ {b}, x ∈ {a, b}\n    [prop] ({b * a * b ^ 3} ⊆ {b * a * b ^ 2, b * a * b ^ 3}) =\n          ∀ x ∈ {b * a * b ^ 3}, x ∈ {b * a * b ^ 2, b * a * b ^ 3}\n    [prop] (b * a * b ^ 3 ∈ {b * a * b ^ 2, b * a * b ^ 3}) =\n          (b * a * b ^ 3 = b * a * b ^ 2 ∨ b * a * b ^ 3 ∈ {b * a * b ^ 3})\n    [prop] (b ∈ {a, b}) = (b = a ∨ b ∈ {b})\n    [prop] b ∈ {b} → b ∈ {a, b}\n    [prop] b * a * b ^ 3 ∈ {b * a * b ^ 3} → b * a * b ^ 3 ∈ {b * a * b ^ 2, b * a * b ^ 3}\n    [prop] b ∈ {b}\n    [prop] b * a * b ^ 3 ∈ {b * a * b ^ 3}\n  [eqc] True propositions\n    [prop] {b} ⊆ {a, b}\n    [prop] {b * a * b ^ 3} ⊆ {b * a * b ^ 2, b * a * b ^ 3}\n    [prop] ({b} ⊆ {a, b}) = (b ∈ {a, b})\n    [prop] ({b} ⊆ {a, b}) = ∀ x ∈ {b}, x ∈ {a, b}\n    [prop] ({b * a * b ^ 3} ⊆ {b * a * b ^ 2, b * a * b ^ 3}) = (b * a * b ^ 3 ∈ {b * a * b ^ 2, b * a * b ^ 3})\n    [prop] ({b * a * b ^ 3} ⊆ {b * a * b ^ 2, b * a * b ^ 3}) =\n          ∀ x ∈ {b * a * b ^ 3}, x ∈ {b * a * b ^ 2, b * a * b ^ 3}\n    [prop] b ∈ {a, b}\n    [prop] b * a * b ^ 3 ∈ {b * a * b ^ 2, b * a * b ^ 3}\n    [prop] ∀ x ∈ {b}, x ∈ {a, b}\n    [prop] ∀ x ∈ {b * a * b ^ 3}, x ∈ {b * a * b ^ 2, b * a * b ^ 3}\n    [prop] b = a ∨ b ∈ {b}\n    [prop] b * a * b ^ 3 = b * a * b ^ 2 ∨ b * a * b ^ 3 ∈ {b * a * b ^ 3}\n    [prop] (b ∈ {a, b}) = (b = a ∨ b ∈ {b})\n    [prop] (b * a * b ^ 3 ∈ {b * a * b ^ 2, b * a * b ^ 3}) =\n          (b * a * b ^ 3 = b * a * b ^ 2 ∨ b * a * b ^ 3 ∈ {b * a * b ^ 3})\n    [prop] b ∈ {b}\n    [prop] b * a * b ^ 3 ∈ {b * a * b ^ 3}\n    [prop] b ∈ {b} → b ∈ {a, b}\n    [prop] b * a * b ^ 3 ∈ {b * a * b ^ 3} → b * a * b ^ 3 ∈ {b * a * b ^ 2, b * a * b ^ 3}\n  [eqc] False propositions\n    [prop] Subgroup.closure {a, b} = Subgroup.closure {b * a * b ^ 2, b * a * b ^ 3}\n  [ematch] E-matching patterns\n    [thm] Subgroup.closure_le: [@LE.le (Subgroup #3 #2) _ (@Subgroup.closure _ _ #0) #1]\n    [thm] Set.subset_insert: [@insert #2 _ _ #1 #0]\n    [thm] Nat.pow_pos: [@HPow.hPow `[ℕ] `[ℕ] `[ℕ] `[instHPow] #2 #1]\n    [thm] Nat.div_pow_of_pos: [@HPow.hPow `[ℕ] `[ℕ] `[ℕ] `[instHPow] #2 #1]\n    [thm] Set.singleton_subset_iff: [@LE.le _ _ (@singleton #2 _ _ #1) #0]\n    [thm] Set.subset_def: [@LE.le _ _ #1 #0]\n    [thm] Multiset.notMem_zero: [@Membership.mem #1 _ _ (@OfNat.ofNat _ `[0] _) #0]\n    [thm] Set.mem_singleton_iff: [@Membership.mem #2 _ _ (@singleton _ _ _ #0) #1]\n    [thm] Set.mem_insert_iff: [@Membership.mem #3 _ _ (@insert _ _ _ #1 #0) #2]\n    [thm] local_0: [@Membership.mem `[G] `[Set G] `[Set.instMembership] `[{b}] #1]\n    [thm] local_0: [@Membership.mem `[G] `[Set G] `[Set.instMembership] `[{a, b}] #1]\n    [thm] local_1: [@Membership.mem `[G] `[Set G] `[Set.instMembership] `[{b * a * b ^ 3}] #1]\n    [thm] local_1: [@Membership.mem `[G] `[Set G] `[Set.instMembership] `[{b * a * b ^ 2, b * a * b ^ 3}] #1]\n[grind] Diagnostics\n  [thm] E-Matching instances\n    [thm] Set.mem_insert_iff ↦ 2\n    [thm] Set.mem_singleton_iff ↦ 2\n    [thm] Set.singleton_subset_iff ↦ 2\n    [thm] Set.subset_def ↦ 2\n    [thm] Set.subset_insert ↦ 2\n    [thm] local_0 ↦ 1\n    [thm] local_1 ↦ 1"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          },
+          {
+            "arm": "forward",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "no closed specialization at candidate 3"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          }
+        ],
+        "state": "unsolved",
+        "winner": null
+      },
+      "full_budget_directed": "rejected",
+      "full_budget_forward": "rejected",
+      "hint": "Subgroup.closure_le",
+      "sha256": "58f38ed5d0cd6c90eea13f2a7f1fe6a4f94d07bf1b08b40161b753bfebb11210"
+    },
+    {
+      "case": "proofnet-17",
+      "cohort": "development",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "invalid `grind` theorem, failed to find an usable pattern using different modifiers"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          },
+          {
+            "arm": "forward",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "certificate": "import Lean\nimport Mathlib.GroupTheory.SpecificGroups.Cyclic\nimport Mathlib.RingTheory.Ideal.Operations\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.Topology.Separation.Basic\nimport Mathlib.Topology.MetricSpace.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Convert\nimport Mathlib.GroupTheory.Sylow\nimport Mathlib.NumberTheory.Zsqrtd.GaussianInt\nimport Mathlib.LinearAlgebra.Eigenspace.Basic\nimport Mathlib.Analysis.InnerProductSpace.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Topology.Connected.Basic\nimport Mathlib.Topology.Order.OrderClosed\nimport Mathlib.Topology.Bases\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Data.Complex.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.RingTheory.Ideal.Basic\n\nopen Fintype Complex Polynomial LinearMap FiniteDimensional Module Module.End\nopen scoped BigOperators\n\nopen Lean Meta Elab Tactic Term\n\nnamespace ZetaReplay\n\nprivate def MAX_STATES : Nat := 128\nprivate def MAX_FACTS : Nat := 8\nprivate def MAX_BINDERS : Nat := 12\n\n/-- Enumerate a small prefix of closed instances of one supplied declaration.\n    Candidates come only from the local context and typeclass synthesis.\n    Type and proposition parameters are inferred from later arguments. -/\nprivate partial def search (candidateDecl : Expr) (args : Array Expr) (infos : Array BinderInfo)\n    (locals : Array Expr) (i : Nat) (limit : Nat) :\n    StateRefT (Nat × Array Expr) MetaM Unit := do\n  let (visited, found) ← get\n  if visited >= MAX_STATES || found.size >= limit then return\n  set (visited + 1, found)\n  if i == args.size then\n    for j in [:args.size] do\n      if infos[j]!.isInstImplicit then\n        let current ← instantiateMVars args[j]!\n        if current.isMVar then\n          let instanceType ← instantiateMVars (← inferType current)\n          if instanceType.hasExprMVar then return\n          let some instanceProof ← synthInstance? instanceType | return\n          unless ← isDefEq current instanceProof do return\n    let proof ← instantiateMVars (mkAppN candidateDecl args)\n    let conclusion ← instantiateMVars (← inferType proof)\n    if !proof.hasMVar && !conclusion.hasMVar && (← isProp conclusion) then\n      modify fun (count, seen) => (count, if seen.contains proof then seen else seen.push proof)\n    return\n  let arg := args[i]!\n  let val ← instantiateMVars arg\n  if !val.isMVar then\n    search candidateDecl args infos locals (i + 1) limit\n    return\n  if infos[i]!.isInstImplicit then\n    -- A later term may determine the instance type. Resolve instances only\n    -- after all non-instance argument choices have been explored.\n    let saved ← getMCtx\n    search candidateDecl args infos locals (i + 1) limit\n    setMCtx saved\n    return\n  -- Try inferring data and predicate parameters from later proof\n  -- arguments before enumerating explicit witnesses. Restore failed choices.\n  let ty ← instantiateMVars (← inferType arg)\n  if !(← isProp ty) || infos[i]!.isImplicit || infos[i]!.isStrictImplicit then\n    let saved ← getMCtx\n    search candidateDecl args infos locals (i + 1) limit\n    setMCtx saved\n  let mut tried := 0\n  for fact in locals.reverse[:40] do\n    let (count, seen) ← get\n    if count >= MAX_STATES || seen.size >= limit || tried >= MAX_FACTS then break\n    let saved ← getMCtx\n    if ← isDefEq arg fact then\n      tried := tried + 1\n      search candidateDecl args infos locals (i + 1) limit\n    setMCtx saved\n\nelab \"zr_forward \" candidateDecl:ident \" as \" fact:ident \" candidate \" idx:num : tactic =>\n  liftMetaTactic1 fun goal => goal.withContext do\n    let lemmaName ← realizeGlobalConstNoOverloadWithInfo candidateDecl\n    let expr ← mkConstWithFreshMVarLevels lemmaName\n    let (args, infos, _) ← forallMetaTelescopeReducing (← inferType expr)\n    if args.size > MAX_BINDERS then throwError \"supplied lemma exceeds binder limit\"\n    let locals := (← getLCtx).getFVarIds.map mkFVar\n    let (_, (_, proofs)) ← (search expr args infos locals 0 (min (idx.getNat + 1) 4)).run (0, #[])\n    let some proof := proofs[idx.getNat]?\n      | throwError \"no closed specialization at candidate {idx.getNat}\"\n    let (_, next) ← goal.note fact.getId proof\n    return next\n\nend ZetaReplay\n\nset_option linter.unusedTactic false\nset_option linter.unreachableTactic false\n\nset_option maxHeartbeats 125000\ntheorem zr_textbook_test {F V : Type*}\n  [AddCommGroup V] [Field F] [Module F V] [FiniteDimensional F V]\n  (T : V →ₗ[F] V) (hT : finrank F V = 1) :\n  ∃ c : F, ∀ v : V, T v = c • v := by\n  first\n    | intros\n      zr_forward LinearMap.existsUnique_eq_smul_id_of_finrank_eq_one as zr_fact candidate 0\n      first\n        | exact zr_fact\n          done\n        | apply zr_fact\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | apply zr_fact.mp\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | apply zr_fact.mpr\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rw [zr_fact]\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rw [← zr_fact]\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_left, zr_right⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_left, zr_right⟩; refine ⟨zr_left, ?_⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩; refine ⟨zr_witness, ?_⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n    | intros\n      zr_forward LinearMap.existsUnique_eq_smul_id_of_finrank_eq_one as zr_fact candidate 1\n      first\n        | exact zr_fact\n          done\n        | apply zr_fact\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | apply zr_fact.mp\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | apply zr_fact.mpr\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rw [zr_fact]\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rw [← zr_fact]\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_left, zr_right⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_left, zr_right⟩; refine ⟨zr_left, ?_⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩; refine ⟨zr_witness, ?_⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n    | intros\n      zr_forward LinearMap.existsUnique_eq_smul_id_of_finrank_eq_one as zr_fact candidate 2\n      first\n        | exact zr_fact\n          done\n        | apply zr_fact\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | apply zr_fact.mp\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | apply zr_fact.mpr\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rw [zr_fact]\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rw [← zr_fact]\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_left, zr_right⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_left, zr_right⟩; refine ⟨zr_left, ?_⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩; refine ⟨zr_witness, ?_⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n    | intros\n      zr_forward LinearMap.existsUnique_eq_smul_id_of_finrank_eq_one as zr_fact candidate 3\n      first\n        | exact zr_fact\n          done\n        | apply zr_fact\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | apply zr_fact.mp\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | apply zr_fact.mpr\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rw [zr_fact]\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rw [← zr_fact]\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_left, zr_right⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_left, zr_right⟩; refine ⟨zr_left, ?_⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n        | rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩; refine ⟨zr_witness, ?_⟩\n          all_goals (first\n            | (assumption; done)\n            | (solve_by_elim; done)\n            | (intros; simp_all; done)\n            | (grind; done))\n          done\n#print axioms zr_textbook_test\n",
+            "state": "proved"
+          }
+        ],
+        "state": "proved",
+        "winner": "forward"
+      },
+      "full_budget_directed": "rejected",
+      "full_budget_forward": "proved",
+      "hint": "LinearMap.existsUnique_eq_smul_id_of_finrank_eq_one",
+      "sha256": "113541710a754369d35cce8713e49a16f3bbcfbb6fc8e8d79e90b24a4d211446"
+    },
+    {
+      "case": "proofnet-22",
+      "cohort": "development",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "`grind` failed\ncase grind.1\nV : Type u_1\ninst : NormedAddCommGroup V\nF : Type u_2\ninst_1 : RCLike F\ninst_2 : InnerProductSpace F V\nu v : V\nh : (⟪u, v⟫_F = 0) = ¬∀ (a : F), ‖u‖ ≤ ‖u + a • v‖\nleft : ⟪u, v⟫_F = 0\nright : ¬∀ (a : F), ‖u‖ ≤ ‖u + a • v‖\nw : F\nh_3 : ¬‖u‖ ≤ ‖u + w • v‖\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] (⟪u, v⟫_F = 0) = ¬∀ (a : F), ‖u‖ ≤ ‖u + a • v‖\n    [prop] ⟪u, v⟫_F = 0\n    [prop] ¬∀ (a : F), ‖u‖ ≤ ‖u + a • v‖\n    [prop] ¬‖u‖ ≤ ‖u + w • v‖\n  [eqc] True propositions\n    [prop] ¬∀ (a : F), ‖u‖ ≤ ‖u + a • v‖\n    [prop] (⟪u, v⟫_F = 0) = ¬∀ (a : F), ‖u‖ ≤ ‖u + a • v‖\n    [prop] ⟪u, v⟫_F = 0\n  [eqc] False propositions\n    [prop] ‖u‖ ≤ ‖u + w • v‖\n    [prop] ∀ (a : F), ‖u‖ ≤ ‖u + a • v‖\n  [eqc] Equivalence classes\n    [eqc] {0, ⟪u, v⟫_F}\n  [cases] Case analyses\n    [cases] [1/2]: (⟪u, v⟫_F = 0) = ¬∀ (a : F), ‖u‖ ≤ ‖u + a • v‖\n      [cases] source: Initial goal\n  [ematch] E-matching patterns\n    [thm] norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero: [@norm #6 _ (@HAdd.hAdd _ _ _ _ #2 #1)]\n    [thm] Set.subset_def: [@LE.le _ _ #1 #0]\n    [thm] norm_nonneg: [@LE.le `[ℝ] `[Real.instLE] `[0] (@norm #2 _ #0)]\n  [linarith] Linarith\n    [linarith] Linarith assignment for `V`\n      [assign] u := 0\n      [assign] v := 1\n    [linarith] Linarith assignment for `ℝ`\n      [assign] ‖u‖ := 0\n      [assign] ‖u + w • v‖ := -1"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          },
+          {
+            "arm": "forward",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "no closed specialization at candidate 3"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          }
+        ],
+        "state": "unsolved",
+        "winner": null
+      },
+      "full_budget_directed": "rejected",
+      "full_budget_forward": "rejected",
+      "hint": "norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero",
+      "sha256": "e3ab31d342d0fe2de74602a93d0243a3ea505bb60c375aa377aec4d8f1b233fb"
+    },
+    {
+      "case": "proofnet-44",
+      "cohort": "development",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "`grind` failed\ncase grind.1\nG : Type u_1\ninst : CommGroup G\ninst_1 : IsSimpleGroup G\nh_1 : ¬IsCyclic G\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] IsSimpleGroup G\n    [prop] ¬IsCyclic G ∨ ∀ (a : Fintype G), ¬Nat.Prime (card G)\n    [prop] IsSimpleGroup G = Nat.Prime (Nat.card G)\n    [prop] ¬IsCyclic G\n  [eqc] True propositions\n    [prop] ¬IsCyclic G\n    [prop] IsSimpleGroup G\n    [prop] ¬IsCyclic G ∨ ∀ (a : Fintype G), ¬Nat.Prime (card G)\n    [prop] Nat.Prime (Nat.card G)\n    [prop] IsSimpleGroup G = Nat.Prime (Nat.card G)\n  [eqc] False propositions\n    [prop] IsCyclic G\n  [cases] Case analyses\n    [cases] [1/2]: ¬IsCyclic G ∨ ∀ (a : Fintype G), ¬Nat.Prime (card G)\n      [cases] source: Initial goal\n  [ematch] E-matching patterns\n    [thm] CommGroup.is_simple_iff_prime_card: [IsSimpleGroup #1 _]\n[grind] Diagnostics\n  [thm] E-Matching instances\n    [thm] CommGroup.is_simple_iff_prime_card ↦ 1"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          },
+          {
+            "arm": "forward",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "no closed specialization at candidate 3"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          }
+        ],
+        "state": "unsolved",
+        "winner": null
+      },
+      "full_budget_directed": "rejected",
+      "full_budget_forward": "rejected",
+      "hint": "CommGroup.is_simple_iff_prime_card",
+      "sha256": "ad876cafb9240abd093fbf471fe2c2cae7ea9b34bb7ac08193e55f1de3cb34cd"
+    },
+    {
+      "case": "proofnet-30",
+      "cohort": "development",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "`grind` failed\ncase grind.1\nG : Type u_1\ninst : Group G\nx : G\nh : (x ^ 2 = 1) = (¬orderOf x = 1 ∧ ¬orderOf x = 2)\nleft : x ^ 2 = 1\nleft_1 : ¬orderOf x = 1\nright_1 : ¬orderOf x = 2\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] (x ^ 2 = 1) = (¬orderOf x = 1 ∧ ¬orderOf x = 2)\n    [prop] (orderOf x ∣ 2) = (x ^ 2 = 1)\n    [prop] x ^ 2 = 1\n    [prop] ¬orderOf x = 1\n    [prop] ¬orderOf x = 2\n  [eqc] True propositions\n    [prop] ¬orderOf x = 1\n    [prop] ¬orderOf x = 2\n    [prop] ¬orderOf x = 1 ∧ ¬orderOf x = 2\n    [prop] (x ^ 2 = 1) = (¬orderOf x = 1 ∧ ¬orderOf x = 2)\n    [prop] x ^ 2 = 1\n    [prop] (orderOf x ∣ 2) = (x ^ 2 = 1)\n    [prop] orderOf x ∣ 2\n  [eqc] False propositions\n    [prop] orderOf x = 1\n    [prop] orderOf x = 2\n  [eqc] Equivalence classes\n    [eqc] {1, x ^ 2}\n  [cases] Case analyses\n    [cases] [1/2]: (x ^ 2 = 1) = (¬orderOf x = 1 ∧ ¬orderOf x = 2)\n      [cases] source: Initial goal\n  [ematch] E-matching patterns\n    [thm] orderOf_dvd_iff_pow_eq_one: [@orderOf #3 #2 #1, @HPow.hPow _ `[ℕ] _ _ #1 #0]\n    [thm] Nat.pow_pos: [@HPow.hPow `[ℕ] `[ℕ] `[ℕ] `[instHPow] #2 #1]\n    [thm] Nat.div_pow_of_pos: [@HPow.hPow `[ℕ] `[ℕ] `[ℕ] `[instHPow] #2 #1]\n  [cutsat] Assignment satisfying linear constraints\n    [assign] orderOf x := 3\n[grind] Issues\n  [issue] non-linear divisibility constraint found\n        orderOf x ∣ 2\n  [issue] non-linear divisibility constraint found\n        orderOf x ∣ 2\n[grind] Diagnostics\n  [thm] E-Matching instances\n    [thm] orderOf_dvd_iff_pow_eq_one ↦ 1"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          },
+          {
+            "arm": "forward",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "no closed specialization at candidate 3"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          }
+        ],
+        "state": "unsolved",
+        "winner": null
+      },
+      "full_budget_directed": "rejected",
+      "full_budget_forward": "rejected",
+      "hint": "orderOf_dvd_iff_pow_eq_one",
+      "sha256": "43f8df440b1cd2b7e920d0e63c1e1946c746bc2ec451edc63ad8af495826f6b2"
+    },
+    {
+      "case": "proofnet-29",
+      "cohort": "development",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "`grind` failed\ncase grind\nn : ℕ\nhn : 1 < n\nh : ∀ (x : ZMod n), ∃ y, x * y = 1 ∧ y * x = 1\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] 2 ≤ n\n    [prop] ∀ (x : ZMod n), ∃ y, x * y = 1 ∧ y * x = 1\n  [eqc] True propositions\n    [prop] 2 ≤ n\n    [prop] ∀ (x : ZMod n), ∃ y, x * y = 1 ∧ y * x = 1\n  [ematch] E-matching patterns\n    [thm] subset_def: [@LE.le _ _ #1 #0]\n    [thm] zero_mul: [@HMul.hMul #2 _ _ _ (@OfNat.ofNat _ `[0] _) #0]\n  [cutsat] Assignment satisfying linear constraints\n    [assign] n := 2\n[grind] Issues\n  [issue] failed to create E-match local theorem for\n        ∀ (x : ZMod n), ∃ y, x * y = 1 ∧ y * x = 1"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          },
+          {
+            "arm": "forward",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "no closed specialization at candidate 3"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          }
+        ],
+        "state": "unsolved",
+        "winner": null
+      },
+      "full_budget_directed": "rejected",
+      "full_budget_forward": "rejected",
+      "hint": "zero_mul",
+      "sha256": "05050ac4a4214525f5b9fb8a81c2ee1afbf4a1727e93092d4fe428913a3361d4"
+    },
+    {
+      "case": "proofnet-74",
+      "cohort": "development",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "`grind` failed\ncase grind.1\nG : Type u_1\ninst : Group G\na x : G\nh : ¬{x⁻¹ * a * x}.centralizer = (fun g => x⁻¹ * g * x) '' {a}.centralizer\nw : G\nh_1 : (w ∈ {x⁻¹ * a * x}.centralizer) = (w ∉ (fun g => x⁻¹ * g * x) '' {a}.centralizer)\nleft : w ∈ {x⁻¹ * a * x}.centralizer\nright : w ∉ (fun g => x⁻¹ * g * x) '' {a}.centralizer\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] ¬{x⁻¹ * a * x}.centralizer = (fun g => x⁻¹ * g * x) '' {a}.centralizer\n    [prop] ∃ x_1, (x_1 ∈ {x⁻¹ * a * x}.centralizer) = (x_1 ∉ (fun g => x⁻¹ * g * x) '' {a}.centralizer)\n    [prop] (w ∈ {x⁻¹ * a * x}.centralizer) = (w ∉ (fun g => x⁻¹ * g * x) '' {a}.centralizer)\n    [prop] (w ∈ (fun g => x⁻¹ * g * x) '' {a}.centralizer) = ∃ x_1 ∈ {a}.centralizer, x⁻¹ * x_1 * x = w\n    [prop] w ∈ {x⁻¹ * a * x}.centralizer\n    [prop] w ∉ (fun g => x⁻¹ * g * x) '' {a}.centralizer\n    [prop] ∀ x_1 ∈ {a}.centralizer, ¬x⁻¹ * x_1 * x = w\n  [eqc] True propositions\n    [prop] w ∉ (fun g => x⁻¹ * g * x) '' {a}.centralizer\n    [prop] ∃ x_1, (x_1 ∈ {x⁻¹ * a * x}.centralizer) = (x_1 ∉ (fun g => x⁻¹ * g * x) '' {a}.centralizer)\n    [prop] (w ∈ {x⁻¹ * a * x}.centralizer) = (w ∉ (fun g => x⁻¹ * g * x) '' {a}.centralizer)\n    [prop] w ∈ {x⁻¹ * a * x}.centralizer\n    [prop] (w ∈ (fun g => x⁻¹ * g * x) '' {a}.centralizer) = ∃ x_1 ∈ {a}.centralizer, x⁻¹ * x_1 * x = w\n    [prop] ∀ x_1 ∈ {a}.centralizer, ¬x⁻¹ * x_1 * x = w\n  [eqc] False propositions\n    [prop] {x⁻¹ * a * x}.centralizer = (fun g => x⁻¹ * g * x) '' {a}.centralizer\n    [prop] w ∈ (fun g => x⁻¹ * g * x) '' {a}.centralizer\n    [prop] ∃ x_1 ∈ {a}.centralizer, x⁻¹ * x_1 * x = w\n  [cases] Case analyses\n    [cases] [1/1]: ∃ x_1, (x_1 ∈ {x⁻¹ * a * x}.centralizer) = (x_1 ∉ (fun g => x⁻¹ * g * x) '' {a}.centralizer)\n      [cases] source: Extensionality `Set.ext`\n    [cases] [1/2]: (w ∈ {x⁻¹ * a * x}.centralizer) = (w ∉ (fun g => x⁻¹ * g * x) '' {a}.centralizer)\n      [cases] source: Extensionality `Set.ext`\n  [ematch] E-matching patterns\n    [thm] Subgroup.mem_centralizer_iff: [@Membership.mem #3 (Subgroup _ #2) _ (@Subgroup.centralizer _ _ #0) #1]\n    [thm] image_image: [@image #4 #3 #2 (@image #5 _ #1 #0)]\n    [thm] Multiset.notMem_zero: [@Membership.mem #1 _ _ (@OfNat.ofNat _ `[0] _) #0]\n    [thm] mem_singleton_iff: [@Membership.mem #2 _ _ (@singleton _ _ _ #0) #1]\n    [thm] mem_image: [@Membership.mem #3 _ _ (@image #4 _ #2 #1) #0]\n    [thm] local_0: [@Membership.mem `[G] `[Set G] `[instMembership] `[{a}.centralizer] #1]\n[grind] Diagnostics\n  [thm] E-Matching instances\n    [thm] mem_image ↦ 1"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx]"
+              ]
+            ],
+            "state": "rejected"
+          },
+          {
+            "arm": "forward",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "no closed specialization at candidate 3"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx]"
+              ]
+            ],
+            "state": "rejected"
+          }
+        ],
+        "state": "unsolved",
+        "winner": null
+      },
+      "full_budget_directed": "rejected",
+      "full_budget_forward": "rejected",
+      "hint": "Subgroup.mem_centralizer_iff",
+      "sha256": "6f9448ccbef3ec81b75772bca0bdcf70fae883dcfca10ce2eb88202c92bc9d67"
+    },
+    {
+      "case": "proofnet-82",
+      "cohort": "development",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "`grind` failed\ncase grind\nG : Type u_1\ninst : Group G\np : ℕ\nhp : Nat.Prime p\nP : Sylow p G\nhP : (↑P).Normal\nQ : Sylow p G\nh : ¬P = Q\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] Nat.Prime p\n    [prop] (↑P).Normal\n    [prop] ¬P = Q\n  [eqc] True propositions\n    [prop] Nat.Prime p\n    [prop] (↑P).Normal\n  [eqc] False propositions\n    [prop] P = Q\n  [ematch] E-matching patterns\n    [thm] Sylow.unique_of_normal.eq_1: [@Sylow.unique_of_normal #6 #5 #4 #3 #2 #1 #0]"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          },
+          {
+            "arm": "forward",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "no closed specialization at candidate 3"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          }
+        ],
+        "state": "unsolved",
+        "winner": null
+      },
+      "full_budget_directed": "rejected",
+      "full_budget_forward": "rejected",
+      "hint": "Sylow.unique_of_normal",
+      "sha256": "234dd1e89ec6cf7aa28b68e1b698e70bae59751ad99349e3b2f84d5f2fc82eb1"
+    },
+    {
+      "case": "proofnet-302",
+      "cohort": "development",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "`grind` failed\ncase grind\nX : Type u_1\nα : Type u_2\ninst : TopologicalSpace X\nA : α → Set X\nhAa : ∀ (a : α), IsConnected (A a)\nA₀ : Set X\nhA : IsConnected A₀\nh : ∀ (a : α), A₀ ∩ A a ≠ ∅\nh_1 : ¬IsConnected (A₀ ∪ iUnion A)\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] ∀ (a : α), IsConnected (A a)\n    [prop] IsConnected A₀\n    [prop] ∀ (a : α), ¬A₀ ∩ A a = ∅\n    [prop] ¬IsConnected (A₀ ∪ iUnion A)\n  [eqc] True propositions\n    [prop] IsConnected A₀\n    [prop] ∀ (a : α), ¬A₀ ∩ A a = ∅\n    [prop] ∀ (a : α), IsConnected (A a)\n  [eqc] False propositions\n    [prop] IsConnected (A₀ ∪ iUnion A)\n  [ematch] E-matching patterns\n    [thm] hAa: [@IsConnected `[X] `[inst] (A #0)]\n    [thm] hAa: [A #0]\n    [thm] h: [@Ne `[Set X] (@Inter.inter `[Set X] `[instInter] `[A₀] (A #0)) `[∅]]\n    [thm] h: [@Inter.inter `[Set X] `[instInter] `[A₀] (A #0)]\n    [thm] h: [A #0]\n    [thm] IsConnected.iUnion_of_reflTransGen: [@IsConnected #6 #5 (@iUnion _ #4 #2)]"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [sorryAx]"
+              ]
+            ],
+            "state": "rejected"
+          },
+          {
+            "arm": "forward",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "no closed specialization at candidate 3"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [sorryAx]"
+              ]
+            ],
+            "state": "rejected"
+          }
+        ],
+        "state": "unsolved",
+        "winner": null
+      },
+      "full_budget_directed": "rejected",
+      "full_budget_forward": "rejected",
+      "hint": "IsConnected.iUnion_of_reflTransGen",
+      "sha256": "f98076fcb242ffa48e76d151359c9fe8e9f4f79418948e927571e1ac83f44c7b"
+    },
+    {
+      "case": "proofnet-303",
+      "cohort": "development",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "`grind` failed\ncase grind\nX : Type u_1\ninst : TopologicalSpace X\nA C : Set X\nhc : IsConnected C\nhCA : C ∩ A ≠ ∅\nhCXA : C ∩ Aᶜ ≠ ∅\nh : C ∩ frontier A = ∅\nw : X\nh_1 : (w ∈ C ∩ Aᶜ) = (w ∉ ∅)\nw_1 : X\nh_2 : (w_1 ∈ C ∩ A) = (w_1 ∉ ∅)\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] IsConnected C\n    [prop] ¬C ∩ A = ∅\n    [prop] ¬C ∩ Aᶜ = ∅\n    [prop] C ∩ frontier A = ∅\n    [prop] ∃ x, (x ∈ C ∩ A) = (x ∉ ∅)\n    [prop] ∃ x, (x ∈ C ∩ Aᶜ) = (x ∉ ∅)\n    [prop] (w ∈ C ∩ Aᶜ) = (w ∉ ∅)\n    [prop] (w ∈ C ∩ frontier A) = (w ∈ C ∧ w ∈ frontier A)\n    [prop] (w ∈ C ∩ Aᶜ) = (w ∈ C ∧ w ∈ Aᶜ)\n    [prop] w ∉ ∅\n    [prop] (w ∈ Aᶜ) = (w ∉ A)\n    [prop] (w_1 ∈ C ∩ A) = (w_1 ∉ ∅)\n    [prop] (w_1 ∈ C ∩ frontier A) = (w_1 ∈ C ∧ w_1 ∈ frontier A)\n    [prop] (w_1 ∈ C ∩ A) = (w_1 ∈ C ∧ w_1 ∈ A)\n    [prop] w_1 ∉ ∅\n  [eqc] True propositions\n    [prop] IsConnected C\n    [prop] w ∉ ∅\n    [prop] w_1 ∉ ∅\n    [prop] ∃ x, (x ∈ C ∩ A) = (x ∉ ∅)\n    [prop] ∃ x, (x ∈ C ∩ Aᶜ) = (x ∉ ∅)\n    [prop] (w_1 ∈ C ∩ A) = (w_1 ∉ ∅)\n    [prop] (w ∈ C ∩ Aᶜ) = (w ∉ ∅)\n    [prop] w_1 ∈ C ∩ A\n    [prop] w ∈ C ∩ Aᶜ\n    [prop] w ∈ C ∧ w ∈ Aᶜ\n    [prop] w_1 ∈ C ∧ w_1 ∈ A\n    [prop] (w_1 ∈ C ∩ A) = (w_1 ∈ C ∧ w_1 ∈ A)\n    [prop] (w ∈ C ∩ Aᶜ) = (w ∈ C ∧ w ∈ Aᶜ)\n    [prop] (w ∈ C ∩ frontier A) = (w ∈ C ∧ w ∈ frontier A)\n    [prop] (w_1 ∈ C ∩ frontier A) = (w_1 ∈ C ∧ w_1 ∈ frontier A)\n    [prop] w_1 ∈ A\n    [prop] w ∈ C\n    [prop] w_1 ∈ C\n    [prop] w ∈ Aᶜ\n    [prop] w ∉ A\n    [prop] (w ∈ Aᶜ) = (w ∉ A)\n  [eqc] False propositions\n    [prop] C ∩ A = ∅\n    [prop] C ∩ Aᶜ = ∅\n    [prop] w ∈ ∅\n    [prop] w_1 ∈ ∅\n    [prop] w ∈ C ∧ w ∈ frontier A\n    [prop] w_1 ∈ C ∧ w_1 ∈ frontier A\n    [prop] w ∈ frontier A\n    [prop] w_1 ∈ frontier A\n    [prop] w ∈ C ∩ frontier A\n    [prop] w_1 ∈ C ∩ frontier A\n    [prop] w ∈ A\n  [eqc] Equivalence classes\n    [eqc] {∅, C ∩ frontier A}\n  [cases] Case analyses\n    [cases] [1/1]: ∃ x, (x ∈ C ∩ Aᶜ) = (x ∉ ∅)\n      [cases] source: Extensionality `Set.ext`\n    [cases] [1/1]: ∃ x, (x ∈ C ∩ A) = (x ∉ ∅)\n      [cases] source: Extensionality `Set.ext`\n  [ematch] E-matching patterns\n    [thm] IsPreconnected.subset_or_subset: [@LE.le _ _ #7 #6, @LE.le _ _ #7 #5]\n    [thm] mem_inter_iff: [@Membership.mem #3 _ _ (@Inter.inter _ _ #1 #0) #2]\n    [thm] mem_empty_iff_false: [@Membership.mem #1 _ _ (@EmptyCollection.emptyCollection _ _) #0]\n    [thm] mem_compl_iff: [@Membership.mem #2 _ _ (@compl _ _ #1) #0]\n  [assoc] Operator `Inter.inter`\n    [diseqs] Disequalities\n      [_] C ∩ Aᶜ ≠ C ∩ frontier A\n      [_] C ∩ A ≠ C ∩ frontier A\n    [properties] Properties\n      [_] commutative\n[grind] Diagnostics\n  [thm] E-Matching instances\n    [thm] mem_inter_iff ↦ 4\n    [thm] mem_empty_iff_false ↦ 2\n    [thm] mem_compl_iff ↦ 1"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [sorryAx]"
+              ]
+            ],
+            "state": "rejected"
+          },
+          {
+            "arm": "forward",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "no closed specialization at candidate 3"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [sorryAx]"
+              ]
+            ],
+            "state": "rejected"
+          }
+        ],
+        "state": "unsolved",
+        "winner": null
+      },
+      "full_budget_directed": "rejected",
+      "full_budget_forward": "rejected",
+      "hint": "IsPreconnected.subset_or_subset",
+      "sha256": "4252b7d6c0dcd6fd3932e289d00017723d5796b52bae0ce6be6fbb45e847777b"
+    },
+    {
+      "case": "proofnet-311",
+      "cohort": "development",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "`grind` failed\ncase grind\nι : Type u_1\ninst : Countable ι\nX : ι → Type u_2\ninst_1 : (i : ι) → TopologicalSpace (X i)\nh : ∀ (i : ι), ∃ s, Countable ↑s ∧ Dense s\nh_1 : ∀ (a : Set ((i : ι) → X i)), Countable (Subtype (Membership.mem a)) → ¬Dense a\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] Countable ι\n    [prop] ∀ (i : ι), ∃ s, Countable (Subtype (Membership.mem s)) ∧ Dense s\n    [prop] ∀ (a : Set ((i : ι) → X i)), Countable (Subtype (Membership.mem a)) → ¬Dense a\n  [eqc] True propositions\n    [prop] Countable ι\n    [prop] ∀ (i : ι), ∃ s, Countable (Subtype (Membership.mem s)) ∧ Dense s\n    [prop] ∀ (a : Set ((i : ι) → X i)), Countable (Subtype (Membership.mem a)) → ¬Dense a\n  [ematch] E-matching patterns\n    [thm] dense_pi: [@Set.pi #5 #4 #1 #2]\n    [thm] h_1: [Countable (@Subtype `[(i : ι) →\n            X i] (@Membership.mem `[(i : ι) → X i] `[Set ((i : ι) → X i)] `[Set.instMembership] #1))]\n    [thm] h_1: [@Subtype `[(i : ι) →\n           X i] (@Membership.mem `[(i : ι) → X i] `[Set ((i : ι) → X i)] `[Set.instMembership] #1)]\n    [thm] h_1: [@Membership.mem `[(i : ι) → X i] `[Set ((i : ι) → X i)] `[Set.instMembership] #1]\n    [thm] h_1: [@Dense `[(i : ι) → X i] `[Pi.topologicalSpace] #1]\n[grind] Issues\n  [issue] failed to create E-match local theorem for\n        ∀ (i : ι), ∃ s, Countable (Subtype (Membership.mem s)) ∧ Dense s"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          },
+          {
+            "arm": "forward",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "no closed specialization at candidate 3"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          }
+        ],
+        "state": "unsolved",
+        "winner": null
+      },
+      "full_budget_directed": "rejected",
+      "full_budget_forward": "rejected",
+      "hint": "dense_pi",
+      "sha256": "9478d211e50e88783ce3a7d7c4527a8de20e1cf29ff4e02a1e63cd7dd9847e01"
+    },
+    {
+      "case": "proofnet-352",
+      "cohort": "development",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "certificate": "import Mathlib.GroupTheory.SpecificGroups.Cyclic\nimport Mathlib.RingTheory.Ideal.Operations\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.Topology.Separation.Basic\nimport Mathlib.Topology.MetricSpace.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Convert\nimport Mathlib.GroupTheory.Sylow\nimport Mathlib.NumberTheory.Zsqrtd.GaussianInt\nimport Mathlib.LinearAlgebra.Eigenspace.Basic\nimport Mathlib.Analysis.InnerProductSpace.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Topology.Connected.Basic\nimport Mathlib.Topology.Order.OrderClosed\nimport Mathlib.Topology.Bases\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Data.Complex.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.RingTheory.Ideal.Basic\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\nset_option maxHeartbeats 125000\ntheorem zr_textbook_test {X : Type*} [MetricSpace X]\n  {Y : Type*} [MetricSpace Y]\n  (f : X → Y) (hf : UniformContinuous f)\n  (x : ℕ → X) (hx : CauchySeq x) :\n  CauchySeq (λ n => f (x n)) := by\n  first\n    | (intros; apply UniformContinuous.comp_cauchySeq <;> first | assumption | solve_by_elim; done)\n    | (intros; simp_all only [UniformContinuous.comp_cauchySeq]; done)\n    | (intros; grind [UniformContinuous.comp_cauchySeq]; done)\n#print axioms zr_textbook_test\n",
+            "state": "proved"
+          }
+        ],
+        "state": "proved",
+        "winner": "directed"
+      },
+      "full_budget_directed": "proved",
+      "full_budget_forward": "proved",
+      "hint": "UniformContinuous.comp_cauchySeq",
+      "sha256": "4315a4dcaba18a65179de9b72fd03ae9772a0a3fa2ceed09cd84f922055db9a3"
+    },
+    {
+      "case": "proofnet-129",
+      "cohort": "prior_holdout",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "`grind` failed\ncase grind\nX : Type u_1\ninst : TopologicalSpace X\ninst_1 : NormalSpace X\nA B : Set X\nhA : IsClosed[inst] A\nhB : IsClosed[inst] B\nhAB : Disjoint A B\nh :\n  ∀ (a : Set X),\n    IsOpen[inst] a → ∀ (a_2 : Set X), IsOpen[inst] a_2 → A ⊆ a → B ⊆ a_2 → ¬closure[inst] a ∩ closure[inst] a_2 = ∅\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] NormalSpace X\n    [prop] IsClosed[inst] A\n    [prop] IsClosed[inst] B\n    [prop] Disjoint A B\n    [prop] ∀ (a : Set X),\n          IsOpen[inst] a →\n            ∀ (a_2 : Set X), IsOpen[inst] a_2 → A ⊆ a → B ⊆ a_2 → ¬closure[inst] a ∩ closure[inst] a_2 = ∅\n    [prop] Disjoint A B = ∀ ⦃a : X⦄, a ∈ A → a ∉ B\n    [prop] Disjoint A B = Disjoint B A\n    [prop] Disjoint B A = ∀ ⦃a : X⦄, a ∈ B → a ∉ A\n    [prop] Disjoint B A = Disjoint A B\n  [eqc] True propositions\n    [prop] NormalSpace X\n    [prop] IsClosed[inst] A\n    [prop] IsClosed[inst] B\n    [prop] Disjoint A B\n    [prop] ∀ (a : Set X),\n          IsOpen[inst] a →\n            ∀ (a_2 : Set X), IsOpen[inst] a_2 → A ⊆ a → B ⊆ a_2 → ¬closure[inst] a ∩ closure[inst] a_2 = ∅\n    [prop] Disjoint A B = Disjoint B A\n    [prop] Disjoint A B = ∀ ⦃a : X⦄, a ∈ A → a ∉ B\n    [prop] Disjoint B A\n    [prop] ∀ ⦃a : X⦄, a ∈ A → a ∉ B\n    [prop] Disjoint B A = Disjoint A B\n    [prop] Disjoint B A = ∀ ⦃a : X⦄, a ∈ B → a ∉ A\n    [prop] ∀ ⦃a : X⦄, a ∈ B → a ∉ A\n  [ematch] E-matching patterns\n    [thm] IsCompact.isClosed: [@IsClosed #4 #3 #1]\n    [thm] disjoint_left: [@Disjoint _ _ _ #1 #0]\n    [thm] disjoint_self: [@Disjoint #3 #2 #1 #0 #0]\n    [thm] disjoint_comm: [@Disjoint #4 #3 #2 #1 #0]\n    [thm] normal_separation: [@SeparatedNhds #7 #6 #4 #3]\n    [thm] h: [@Inter.inter `[Set X] `[instInter] (@closure `[X] `[inst] #5) (@closure `[X] `[inst] #3)]\n    [thm] h: [@IsOpen `[X] `[inst] #5, @IsOpen `[X] `[inst] #3]\n    [thm] local_0: [@Membership.mem `[X] `[Set X] `[Set.instMembership] `[A] #1]\n    [thm] local_0: [@Membership.mem `[X] `[Set X] `[Set.instMembership] `[B] #1]\n    [thm] local_1: [@Membership.mem `[X] `[Set X] `[Set.instMembership] `[B] #1]\n    [thm] local_1: [@Membership.mem `[X] `[Set X] `[Set.instMembership] `[A] #1]\n[grind] Diagnostics\n  [thm] E-Matching instances\n    [thm] disjoint_comm ↦ 2\n    [thm] disjoint_left ↦ 2"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          },
+          {
+            "arm": "forward",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "no closed specialization at candidate 3"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          }
+        ],
+        "state": "unsolved",
+        "winner": null
+      },
+      "full_budget_directed": "rejected",
+      "full_budget_forward": "rejected",
+      "hint": "normal_separation",
+      "sha256": "ecc79dd611382e947c55326751234085dfeed84fdd91e99f8cf73e134b5db669"
+    },
+    {
+      "case": "proofnet-165",
+      "cohort": "prior_holdout",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "`grind` failed\ncase grind\nα : Type\ninst : MetricSpace α\nβ : Type\ninst_1 : MetricSpace β\nf : α → β\ns : Set α\nh₁ :\n  Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] f\nh₂ : Dense s\nh : ¬f '' Set.univ ⊆ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (f '' s)\nw : β\nh_2 : ¬(w ∈ f '' Set.univ → w ∈ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (f '' s))\nw_1 : α\nleft : w_1 ∈ Set.univ\nright : f w_1 = w\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace,\n            PseudoMetricSpace.toUniformSpace.toTopologicalSpace]\n          f\n    [prop] Dense s\n    [prop] ¬f '' Set.univ ⊆ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (f '' s)\n    [prop] (f '' Set.univ ⊆ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (f '' s)) =\n          ∀ x ∈ f '' Set.univ, x ∈ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (f '' s)\n    [prop] ¬(w ∈ f '' Set.univ → w ∈ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (f '' s))\n    [prop] (w ∈ f '' Set.univ) = ∃ x ∈ Set.univ, f x = w\n    [prop] w_1 ∈ Set.univ\n    [prop] f w_1 = w\n    [prop] w_1 ∈ Set.univ\n  [eqc] True propositions\n    [prop] Dense s\n    [prop] Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace,\n            PseudoMetricSpace.toUniformSpace.toTopologicalSpace]\n          f\n    [prop] (f '' Set.univ ⊆ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (f '' s)) =\n          ∀ x ∈ f '' Set.univ, x ∈ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (f '' s)\n    [prop] w ∈ f '' Set.univ\n    [prop] ∃ x ∈ Set.univ, f x = w\n    [prop] (w ∈ f '' Set.univ) = ∃ x ∈ Set.univ, f x = w\n    [prop] w_1 ∈ Set.univ\n  [eqc] False propositions\n    [prop] f '' Set.univ ⊆ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (f '' s)\n    [prop] w ∈ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (f '' s)\n    [prop] ∀ x ∈ f '' Set.univ, x ∈ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (f '' s)\n    [prop] w ∈ f '' Set.univ → w ∈ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (f '' s)\n  [eqc] Equivalence classes\n    [eqc] {w, f w_1}\n  [cases] Case analyses\n    [cases] [1/1]: ∃ x ∈ Set.univ, f x = w\n      [cases] source: E-matching `Set.mem_image`\n  [ematch] E-matching patterns\n    [thm] image_closure_subset_closure_image: [@LE.le _ _ (@Set.image #6 #5 #2 (@closure _ #4 #1)) (@closure _ #3 (@Set.image _ _ #2 #1))]\n    [thm] Set.subset_def: [@LE.le _ _ #1 #0]\n    [thm] Set.image_image: [@Set.image #4 #3 #2 (@Set.image #5 _ #1 #0)]\n    [thm] Set.subset_univ: [@LE.le _ _ #0 (@Set.univ #1)]\n    [thm] Set.univ_subset_iff: [@LE.le _ _ (@Set.univ #1) #0]\n    [thm] Set.mem_image: [@Membership.mem #3 _ _ (@Set.image #4 _ #2 #1) #0]\n    [thm] Set.mem_univ: [@Membership.mem #1 _ _ (@Set.univ _) #0]\n[grind] Diagnostics\n  [thm] E-Matching instances\n    [thm] Set.mem_image ↦ 1\n    [thm] Set.mem_univ ↦ 1\n    [thm] Set.subset_def ↦ 1"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          },
+          {
+            "arm": "forward",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "no closed specialization at candidate 3"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          }
+        ],
+        "state": "unsolved",
+        "winner": null
+      },
+      "full_budget_directed": "rejected",
+      "full_budget_forward": "rejected",
+      "hint": "image_closure_subset_closure_image",
+      "sha256": "5b5ae9e5dbdff38d80a93553cca4f5f52d4b11f51e4dcb6b1b011d82c4ccb88b"
+    },
+    {
+      "case": "proofnet-169",
+      "cohort": "prior_holdout",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "certificate": "import Mathlib.GroupTheory.SpecificGroups.Cyclic\nimport Mathlib.RingTheory.Ideal.Operations\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.Topology.Separation.Basic\nimport Mathlib.Topology.MetricSpace.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Convert\nimport Mathlib.GroupTheory.Sylow\nimport Mathlib.NumberTheory.Zsqrtd.GaussianInt\nimport Mathlib.LinearAlgebra.Eigenspace.Basic\nimport Mathlib.Analysis.InnerProductSpace.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Topology.Connected.Basic\nimport Mathlib.Topology.Order.OrderClosed\nimport Mathlib.Topology.Bases\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Data.Complex.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.RingTheory.Ideal.Basic\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\nset_option maxHeartbeats 125000\ntheorem zr_textbook_test {α β γ : Type*} [UniformSpace α] [UniformSpace β] [UniformSpace γ]\n  {f : α → β} {g : β → γ}\n  (hf : UniformContinuous f) (hg : UniformContinuous g) :\n  UniformContinuous (g ∘ f) := by\n  first\n    | (intros; apply UniformContinuous.comp <;> first | assumption | solve_by_elim; done)\n    | (intros; simp_all only [UniformContinuous.comp]; done)\n    | (intros; grind [UniformContinuous.comp]; done)\n#print axioms zr_textbook_test\n",
+            "state": "proved"
+          }
+        ],
+        "state": "proved",
+        "winner": "directed"
+      },
+      "full_budget_directed": "proved",
+      "full_budget_forward": "rejected",
+      "hint": "UniformContinuous.comp",
+      "sha256": "16a33b93af5eaf6c1069f6c2d42d9642f7549b119401785c0546bc83f33455a7"
+    },
+    {
+      "case": "proofnet-185",
+      "cohort": "prior_holdout",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "certificate": "import Mathlib.GroupTheory.SpecificGroups.Cyclic\nimport Mathlib.RingTheory.Ideal.Operations\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.Topology.Separation.Basic\nimport Mathlib.Topology.MetricSpace.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Convert\nimport Mathlib.GroupTheory.Sylow\nimport Mathlib.NumberTheory.Zsqrtd.GaussianInt\nimport Mathlib.LinearAlgebra.Eigenspace.Basic\nimport Mathlib.Analysis.InnerProductSpace.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Topology.Connected.Basic\nimport Mathlib.Topology.Order.OrderClosed\nimport Mathlib.Topology.Bases\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Data.Complex.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.RingTheory.Ideal.Basic\n\nopen Function Fintype Subgroup Ideal Polynomial Submodule Zsqrtd\nopen scoped BigOperators\nset_option maxHeartbeats 125000\ntheorem zr_textbook_test {G H : Type*} [Group G] [Group H] :\n    Subgroup.center (G × H) = (Subgroup.center G).prod (Subgroup.center H) := by\n  first\n    | (intros; apply Subgroup.center_prod <;> first | assumption | solve_by_elim; done)\n    | (intros; simp_all only [Subgroup.center_prod]; done)\n    | (intros; grind [Subgroup.center_prod]; done)\n#print axioms zr_textbook_test\n",
+            "state": "proved"
+          }
+        ],
+        "state": "proved",
+        "winner": "directed"
+      },
+      "full_budget_directed": "proved",
+      "full_budget_forward": "proved",
+      "hint": "Subgroup.center_prod",
+      "sha256": "760fd87928fed56ba83f004c3c6eac787db0c1225b1de4629bdf80036f296e84"
+    },
+    {
+      "case": "proofnet-255",
+      "cohort": "prior_holdout",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "`grind` failed\ncase grind\nG : Type u_1\ninst : Group G\ninst_1 : Fintype G\nhG2 : Even (card G)\nh : ∀ (a : G), a = a⁻¹ → a = 1\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] Even (card G)\n    [prop] ∀ (a : G), a = a⁻¹ → a = 1\n    [prop] Even (card G) = (card G % 2 = 0)\n    [prop] ↑(card G) % 2 + -1 ≤ 0\n    [prop] -1 * (↑(card G) % 2) ≤ 0\n    [prop] -1 * ↑(card G) + 2 * (↑(card G) / 2) + ↑(card G) % 2 = 0\n    [prop] ↑(card G % 2) = ↑(card G)\n  [eqc] True propositions\n    [prop] Even (card G)\n    [prop] ↑(card G) % 2 + -1 ≤ 0\n    [prop] -1 * (↑(card G) % 2) ≤ 0\n    [prop] ∀ (a : G), a = a⁻¹ → a = 1\n    [prop] Even (card G) = (card G % 2 = 0)\n    [prop] card G % 2 = 0\n  [eqc] Equivalence classes\n    [eqc] {0, card G % 2}\n    [eqc] others\n      [eqc] {↑0, 0, -1 * ↑(card G) + 2 * (↑(card G) / 2) + ↑(card G) % 2, ↑(card G % 2)}\n      [eqc] {↑(card G), ↑(card G % 2)}\n  [ematch] E-matching patterns\n    [thm] Int.even_iff: [@Even `[ℤ] `[Int.instAdd] #0]\n    [thm] Nat.even_iff: [@Even `[ℕ] `[instAddNat] #0]\n    [thm] exists_prime_orderOf_dvd_card: [@Exists #5 _, Nat.Prime #2]\n    [thm] h: [@Inv.inv `[G] `[DivisionMonoid.toDivInvOneMonoid.toInvOneClass.toInv] #1]\n    [thm] Int.even_coe_nat: [@Even `[ℤ] `[Int.instAdd] (@NatCast.natCast `[ℤ] `[instNatCastInt] #0)]\n    [thm] ZMod.natCast_mod: [@NatCast.natCast _ _ (@HMod.hMod `[ℕ] `[ℕ] `[ℕ] `[instHMod] #1 #0)]\n    [thm] subset_def: [@LE.le _ _ #1 #0]\n    [thm] Nat.even_add: [@Even `[ℕ] `[instAddNat] (@HAdd.hAdd `[ℕ] `[ℕ] `[ℕ] `[instHAdd] #1 #0)]\n    [thm] Nat.even_mul: [@Even `[ℕ] `[instAddNat] (@HMul.hMul `[ℕ] `[ℕ] `[ℕ] `[instHMul] #1 #0)]\n    [thm] Int.even_mul: [@Even `[ℤ] `[Int.instAdd] (@HMul.hMul `[ℤ] `[ℤ] `[ℤ] `[instHMul] #1 #0)]\n  [cutsat] Assignment satisfying linear constraints\n    [assign] card G := 0\n  [ring] Ring `ℤ`\n    [basis] Basis\n      [_] ↑(card G) % 2 + -1 * ↑(card G) + 2 * (↑(card G) / 2) = 0\n[grind] Diagnostics\n  [thm] E-Matching instances\n    [thm] Nat.even_iff ↦ 1\n    [thm] ZMod.natCast_mod ↦ 1"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          },
+          {
+            "arm": "forward",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "no closed specialization at candidate 3"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          }
+        ],
+        "state": "unsolved",
+        "winner": null
+      },
+      "full_budget_directed": "rejected",
+      "full_budget_forward": "rejected",
+      "hint": "exists_prime_orderOf_dvd_card",
+      "sha256": "0f53fa6c8b2c05531d858abda0457452675f372b3308a0cec7f4db2f2a002d4e"
+    },
+    {
+      "case": "proofnet-72",
+      "cohort": "prior_holdout",
+      "fallback": {
+        "attempts": [
+          {
+            "arm": "directed",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "`grind` failed\ncase grind\nG : Type u_1\ninst : Group G\ninst_1 : Fintype G\nh : ∀ (a : ℕ), (∃ a_1, ¬a_1 ^ a = 1) ∨ a = 0\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] ∀ (a : ℕ), (∃ a_1, ¬a_1 ^ a = 1) ∨ a = 0\n  [eqc] True propositions\n    [prop] ∀ (a : ℕ), (∃ a_1, ¬a_1 ^ a = 1) ∨ a = 0\n  [ematch] E-matching patterns\n    [thm] pow_card_eq_one: [@HPow.hPow #3 `[ℕ] _ _ #0 (card _ #1)]\n[grind] Issues\n  [issue] failed to create E-match local theorem for\n        ∀ (a : ℕ), (∃ a_1, ¬a_1 ^ a = 1) ∨ a = 0"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          },
+          {
+            "arm": "forward",
+            "messages": [
+              [
+                "warning",
+                "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+              ],
+              [
+                "error",
+                "no closed specialization at candidate 3"
+              ],
+              [
+                "information",
+                "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+              ]
+            ],
+            "state": "rejected"
+          }
+        ],
+        "state": "unsolved",
+        "winner": null
+      },
+      "full_budget_directed": "rejected",
+      "full_budget_forward": "rejected",
+      "hint": "pow_card_eq_one",
+      "sha256": "44b391a7678274ecdb3a5b6a9ac4c80edc63242aef94e17ade64c6e63ef45e05"
+    }
+  ]
+}

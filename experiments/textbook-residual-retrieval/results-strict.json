@@ -1,0 +1,1937 @@
+{
+  "budget": {
+    "heartbeats": 250000,
+    "seconds": 50,
+    "soft_lookup_heartbeats": 55000,
+    "tactic_reserve_heartbeats": 20000
+  },
+  "frozen_sha256": "140797202a56a702c43b8f662edb8ea5be8a782c228010bdd1162104c7ce883d",
+  "index_stamp": "zr-postings-v2:4.34.0:2427181221847251152",
+  "trials": [
+    {
+      "arms": {
+        "late": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "certificate": "import Lean\nimport Mathlib.GroupTheory.SpecificGroups.Cyclic\nimport Mathlib.RingTheory.Ideal.Operations\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.Topology.Separation.Basic\nimport Mathlib.Topology.MetricSpace.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Convert\nimport Mathlib.GroupTheory.Sylow\nimport Mathlib.NumberTheory.Zsqrtd.GaussianInt\nimport Mathlib.LinearAlgebra.Eigenspace.Basic\nimport Mathlib.Analysis.InnerProductSpace.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Topology.Connected.Basic\nimport Mathlib.Topology.Order.OrderClosed\nimport Mathlib.Topology.Bases\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Data.Complex.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.RingTheory.Ideal.Basic\n\nopen Function Fintype Subgroup Ideal Polynomial Submodule Zsqrtd\nopen scoped BigOperators\n\nopen Lean Meta Elab Tactic Term\n\nnamespace ZetaReplay\n\nprivate def MAX_STATES : Nat := 128\nprivate def MAX_FACTS : Nat := 8\nprivate def MAX_BINDERS : Nat := 12\n\n/-- Enumerate a small prefix of closed instances of one supplied declaration.\n    Candidates come only from the local context and typeclass synthesis.\n    Type and proposition parameters are inferred from later arguments. -/\nprivate partial def search (candidateDecl : Expr) (args : Array Expr) (infos : Array BinderInfo)\n    (locals : Array Expr) (i : Nat) (limit : Nat) :\n    StateRefT (Nat × Array Expr) MetaM Unit := do\n  let (visited, found) ← get\n  if visited >= MAX_STATES || found.size >= limit then return\n  set (visited + 1, found)\n  if i == args.size then\n    for j in [:args.size] do\n      if infos[j]!.isInstImplicit then\n        let current ← instantiateMVars args[j]!\n        if current.isMVar then\n          let instanceType ← instantiateMVars (← inferType current)\n          if instanceType.hasExprMVar then return\n          let some instanceProof ← synthInstance? instanceType | return\n          unless ← isDefEq current instanceProof do return\n    let proof ← instantiateMVars (mkAppN candidateDecl args)\n    let conclusion ← instantiateMVars (← inferType proof)\n    if !proof.hasMVar && !conclusion.hasMVar && (← isProp conclusion) then\n      modify fun (count, seen) => (count, if seen.contains proof then seen else seen.push proof)\n    return\n  let arg := args[i]!\n  let val ← instantiateMVars arg\n  if !val.isMVar then\n    search candidateDecl args infos locals (i + 1) limit\n    return\n  if infos[i]!.isInstImplicit then\n    -- A later term may determine the instance type. Resolve instances only\n    -- after all non-instance argument choices have been explored.\n    let saved ← getMCtx\n    search candidateDecl args infos locals (i + 1) limit\n    setMCtx saved\n    return\n  -- Try inferring data and predicate parameters from later proof\n  -- arguments before enumerating explicit witnesses. Restore failed choices.\n  let ty ← instantiateMVars (← inferType arg)\n  if !(← isProp ty) || infos[i]!.isImplicit || infos[i]!.isStrictImplicit then\n    let saved ← getMCtx\n    search candidateDecl args infos locals (i + 1) limit\n    setMCtx saved\n  let mut tried := 0\n  for fact in locals.reverse[:40] do\n    let (count, seen) ← get\n    if count >= MAX_STATES || seen.size >= limit || tried >= MAX_FACTS then break\n    let saved ← getMCtx\n    if ← isDefEq arg fact then\n      tried := tried + 1\n      search candidateDecl args infos locals (i + 1) limit\n    setMCtx saved\n\nelab \"zr_forward \" candidateDecl:ident \" as \" fact:ident \" candidate \" idx:num : tactic =>\n  liftMetaTactic1 fun goal => goal.withContext do\n    let lemmaName ← realizeGlobalConstNoOverloadWithInfo candidateDecl\n    let expr ← mkConstWithFreshMVarLevels lemmaName\n    let (args, infos, _) ← forallMetaTelescopeReducing (← inferType expr)\n    if args.size > MAX_BINDERS then throwError \"supplied lemma exceeds binder limit\"\n    let locals := (← getLCtx).getFVarIds.map mkFVar\n    let (_, (_, proofs)) ← (search expr args infos locals 0 (min (idx.getNat + 1) 4)).run (0, #[])\n    let some proof := proofs[idx.getNat]?\n      | throwError \"no closed specialization at candidate {idx.getNat}\"\n    let (_, next) ← goal.note fact.getId proof\n    return next\n\nend ZetaReplay\n\n\nopen Lean Elab Tactic\n\nnamespace ZetaReplay\n\nprivate structure SearchNode where\n  saved : Tactic.SavedState\n  depth : Nat\n  goals : Nat\n  usedHint : Bool\n  usedResidual : Bool\n\nprivate structure ShortlistCandidate where\n  rank : Nat\n  hint : TSyntax `ident\n  cachedApply : Option Tactic.SavedState := none\n  goalsAfterApply : Nat := 0\n\nprivate structure SearchRule where\n  rank : Nat -- Zero for generic tactics.\n  tactic : TSyntax `tactic\n  cachedAtRoot : Option Tactic.SavedState := none\n\nprivate def applicationProbe (root : Tactic.SavedState) (hint : TSyntax `ident) :\n    TacticM (Option (Nat × Tactic.SavedState)) := do\n  root.restore true\n  let before ← getUnsolvedGoals\n  let start ← IO.getNumHeartbeats\n  let ctx ← readThe Core.Context\n  -- Rebase the local cap, but never increase the remaining theorem budget.\n  let remaining := if ctx.maxHeartbeats == 0 then 4_000_000\n                   else ctx.maxHeartbeats - (start - ctx.initHeartbeats)\n  if remaining == 0 then\n    Core.checkMaxHeartbeats \"zr-probe\"\n    return none\n  let applyRule ← `(tactic| apply $hint)\n  let ok ← withTheReader Core.Context\n      (fun c => {c with initHeartbeats := start, maxHeartbeats := min 4_000_000 remaining}) do\n    (do\n      withoutRecover <| focus (evalTactic applyRule)\n      Core.checkMaxHeartbeats \"zr-probe\"\n      pure true) <|> pure false\n  if !ok then return none\n  let after ← getUnsolvedGoals\n  if before == after then return none\n  return some (after.length, ← Tactic.saveState)\n\nprivate def premiseRules (rank : Nat) (hint : TSyntax `ident)\n    (cached : Option Tactic.SavedState := none) : TacticM (Array SearchRule) := do\n  let hterm : TSyntax `term := ⟨hint.raw⟩\n  return #[\n      ⟨rank, ← `(tactic| apply $hint), cached⟩,\n      ⟨rank, ← `(tactic| rw [$hterm:term]), none⟩,\n      ⟨rank, ← `(tactic| rw [← $hterm:term]), none⟩,\n      ⟨rank, ← `(tactic| (zr_forward $hint as hzr candidate 0; rcases hzr with ⟨wzr, pzr, uzr⟩; refine ⟨wzr, ?_⟩)), none⟩,\n      ⟨rank, ← `(tactic| (zr_forward $hint as hzr candidate 0; rcases hzr with ⟨azr, bzr⟩)), none⟩,\n      ⟨rank, ← `(tactic| zr_forward $hint as hzr candidate 0), none⟩]\n\n/-- All arms share the same proof-state queue and global theorem heartbeat budget.\n    A useful bounded probe is replayed from its complete saved state, not rerun. -/\ndef runPremiseSearch (hints : Array (TSyntax `ident)) (rerank : Bool := false)\n    (residual : Option (TacticM (String × Option Name)) := none) : TacticM Unit := do\n  let searchStart ← IO.getNumHeartbeats\n  let goalCount := (← getUnsolvedGoals).length\n  let root ← Tactic.saveState\n  let mut candidates : Array ShortlistCandidate := #[]\n  let mut probesUseful : Nat := 0\n  for idx in [:hints.size] do\n    let hint := hints[idx]!\n    let rank := idx + 1\n    let probe ← if rerank then applicationProbe root hint else pure none\n    Core.checkMaxHeartbeats \"zr-shortlist\"\n    if let some (n, saved) := probe then\n      probesUseful := probesUseful + 1\n      candidates := candidates.push ⟨rank, hint, some saved, n⟩\n    else\n      candidates := candidates.push ⟨rank, hint, none, 0⟩\n  let afterProbes ← IO.getNumHeartbeats\n  let probeCost := if rerank then afterProbes - searchStart else 0\n  root.restore true\n  if rerank then\n    candidates := candidates.qsort fun a b =>\n      match a.cachedApply.isSome, b.cachedApply.isSome with\n      | true, false => true\n      | false, true => false\n      | true, true =>\n        a.goalsAfterApply < b.goalsAfterApply ||\n          (a.goalsAfterApply == b.goalsAfterApply && a.rank < b.rank)\n      | false, false => a.rank < b.rank\n  let order := candidates.toList.map (·.rank)\n  let mut rules : Array SearchRule := #[\n    ⟨0, ← `(tactic| assumption), none⟩,\n    ⟨0, ← `(tactic| rfl), none⟩,\n    ⟨0, ← `(tactic| simp_all), none⟩]\n  for c in candidates do\n    rules := rules ++ (← premiseRules c.rank c.hint c.cachedApply)\n  rules := rules ++ #[\n    ⟨0, ← `(tactic| intro), none⟩,\n    ⟨0, ← `(tactic| constructor), none⟩,\n    ⟨0, ← `(tactic| (solve_by_elim; done)), none⟩,\n    ⟨0, ← `(tactic| (omega; done)), none⟩,\n    ⟨0, ← `(tactic| (grind; done)), none⟩]\n  let mut agenda : Array SearchNode := #[⟨root, 0, goalCount, false, false⟩]\n  let mut expanded : Nat := 0\n  let mut hintMoves : Nat := 0\n  let mut pendingAfterHint : Nat := 0\n  let mut firstUsefulRank : Nat := 0\n  let mut reused : Nat := 0\n  let mut lateStatus := \"not_attempted\"\n  let mut lateName := \"-\"\n  let mut lateMoves : Nat := 0\n  let mut lateDepth : Nat := 0\n  let mut lateCost : Nat := 0\n  while expanded < 16 && !agenda.isEmpty do\n    let mut best := 0\n    for j in [1:agenda.size] do\n      let some x := agenda[j]? | continue\n      let some y := agenda[best]? | continue\n      if 2 * x.goals + x.depth < 2 * y.goals + y.depth then best := j\n    let some node := agenda[best]? | break\n    agenda := agenda.extract 0 best ++ agenda.extract (best + 1) agenda.size\n    if node.depth >= 5 then continue\n    expanded := expanded + 1\n    let mut localRules := rules\n    let mut i := 0\n    while i < localRules.size ||\n        (node.usedHint && residual.isSome && lateStatus == \"not_attempted\") do\n      if i == localRules.size then\n        if let some retrieve := residual then\n          node.saved.restore true\n          let start ← IO.getNumHeartbeats\n          let (status, name) ← retrieve\n          lateCost := (← IO.getNumHeartbeats) - start\n          lateStatus := status\n          lateDepth := node.depth\n          if let some premise := name then\n            lateName := premise.toString\n            localRules := localRules ++ (← premiseRules (hints.size + 1) (mkIdent premise))\n        continue\n      let some rule := localRules[i]? | break\n      i := i + 1\n      let isLate := rule.rank > hints.size\n      Core.checkMaxHeartbeats \"zr-shortlist\"\n      let hintRule := rule.rank != 0\n      node.saved.restore true\n      let before ← getUnsolvedGoals\n      let mut ok := false\n      if node.depth == 0 && rule.cachedAtRoot.isSome then\n        if let some cached := rule.cachedAtRoot then\n          cached.restore true\n          reused := reused + 1\n          ok := true\n      else\n        ok ← (do\n          withoutRecover <| focus (evalTactic rule.tactic)\n          pure true) <|> pure false\n      Core.checkMaxHeartbeats \"zr-shortlist\"\n      if !ok then continue\n      let after ← getUnsolvedGoals\n      if after == before then continue\n      if isLate then lateMoves := lateMoves + 1\n      if hintRule then\n        if firstUsefulRank == 0 then firstUsefulRank := rule.rank\n        hintMoves := hintMoves + 1\n        if !after.isEmpty then pendingAfterHint := pendingAfterHint + 1\n      if after.isEmpty then\n        let searchCost := (← IO.getNumHeartbeats) - searchStart\n        logInfo m!\"zr-search expanded={expanded} hint_moves={hintMoves} residual_moves={pendingAfterHint} proof_depth={node.depth + 1} proof_used_hint={node.usedHint || hintRule} first_useful_rank={firstUsefulRank} probes_useful={probesUseful} reused={reused} order={order} probe_raw_heartbeats={probeCost} search_raw_heartbeats={searchCost} late_status={lateStatus} late_name={lateName} late_depth={lateDepth} late_raw_heartbeats={lateCost} late_moves={lateMoves} proof_used_late={node.usedResidual || isLate}\"\n        return\n      if agenda.size < 64 then\n        agenda := agenda.push ⟨← Tactic.saveState, node.depth + 1, after.length, node.usedHint || hintRule, node.usedResidual || isLate⟩\n  let searchCost := (← IO.getNumHeartbeats) - searchStart\n  root.restore true\n  throwError \"zr-search expanded={expanded} hint_moves={hintMoves} residual_moves={pendingAfterHint} first_useful_rank={firstUsefulRank} probes_useful={probesUseful} reused={reused} order={order} probe_raw_heartbeats={probeCost} search_raw_heartbeats={searchCost} late_status={lateStatus} late_name={lateName} late_depth={lateDepth} late_raw_heartbeats={lateCost} late_moves={lateMoves}\"\n\n/-- Retain the entire tactic state, including shared metavariable obligations. -/\nelab \"zr_search \" hint:ident : tactic => runPremiseSearch #[hint]\n\n/-- Test a specified shortlist (used for state reuse regression fixtures). -/\nelab \"zr_probe_search \" hints:ident,+ : tactic => runPremiseSearch hints.getElems true\n\nend ZetaReplay\n\nset_option linter.unusedTactic false\nset_option linter.unreachableTactic false\n\n\nopen Lean Meta Elab Tactic Command\n\nnamespace ZetaReplay\n\nprivate partial def resultType : Expr → Expr\n  | .forallE _ _ body _ => resultType body\n  | e => e\n\nprivate def informative (n : Name) : Bool :=\n  !([ `Eq, `HEq, `And, `Or, `Not, `Iff, `Exists, `ExistsUnique, `True, `False,\n      `OfNat.ofNat, `instOfNatNat, `LE.le, `LT.lt, `Membership.mem,\n      `HAdd.hAdd, `HMul.hMul, `HSMul.hSMul, `OfScientific.ofScientific,\n      `Nat, `Int, `Bool, `Prod, `SetLike.coe, `SetLike.instCoeTC ] : List Name).contains n\n\nprivate def features (e : Expr) : Array Name :=\n  e.getUsedConstants.filter informative\n\nprivate def overlap (xs ys : Array Name) : Nat :=\n  xs.foldl (fun n x => if ys.contains x then n + 1 else n) 0\n\nprivate def eligible (env : Environment) (name : Name) : Bool :=\n  !name.isInternalOrNum && (env.getModuleIdxFor? name).isSome\n\nprivate def finishRank (ranked : Array (Int × Name)) : Array Name :=\n  ((ranked.qsort fun (s, a) (t, b) =>\n    s > t || (s == t && a.toString < b.toString)).take 5).map Prod.snd\n\nprivate def score (targetSymbols contextSymbols : Array Name)\n    (name : Name) (type : Expr) : Option (Int × Name) := do\n  let result := features (resultType type)\n  let hits := overlap targetSymbols result\n  if hits == 0 then none else\n    let contexts := overlap contextSymbols (features type)\n    let weight := (8 * hits + min 12 contexts : Nat)\n    return (Int.ofNat weight - Int.ofNat (result.size - hits), name)\n\n-- Generic Name JSON uses pretty printing, which cannot round-trip arbitrary\n-- components (numeric and hygienic names do occur among type symbols).\nprivate def encodeName (n : Name) : Json :=\n  .arr (go n #[]).reverse\nwhere\n  go : Name → Array Json → Array Json\n    | .anonymous, acc => acc\n    | .str p s, acc => go p (acc.push (.str s))\n    | .num p k, acc => go p (acc.push (toJson k))\n\nprivate def decodeName (j : Json) : Except String Name := do\n  (← j.getArr?).foldlM (init := .anonymous) fun n p =>\n    match p with\n    | .str s => .ok (.str n s)\n    | other => return .num n (← fromJson? other)\n\nprivate def encodeBuckets (buckets : Array (Name × Array Name)) : Json :=\n  .arr (buckets.map fun (sym, names) => .arr #[encodeName sym, .arr (names.map encodeName)])\n\nprivate def decodeBuckets (payload : Json) : Except String (Array (Name × Array Name)) := do\n  (← payload.getArr?).mapM fun bucket => do\n    let fields ← bucket.getArr?\n    match fields with\n    | #[sym, names] => return (← decodeName sym, ← (← names.getArr?).mapM decodeName)\n    | _ => throw \"expected a symbol and posting list\"\n\nprivate def schema : String := \"zr-postings-v2\"\n\nprivate def indexStamp (env : Environment) : String :=\n  s!\"{schema}:{Lean.versionString}:{hash env.header.moduleNames}\"\n\nprivate def shard (dir : System.FilePath) (h : UInt64) : System.FilePath :=\n  dir / (toString h ++ \".json\")\n\n/-- Build postings from declaration types in a clean import environment.\n    A hash collision shares a file but not a posting list. -/\nelab \"#zr_build_index \" path:str : command => do\n  let env ← getEnv\n  let dir : System.FilePath := path.getString\n  IO.FS.createDirAll dir\n  if !(← dir.readDir).isEmpty then\n    throwError \"zr-index builder requires an empty directory\"\n  let mut postings : Std.HashMap Name (Array Name) := {}\n  let mut eligibleCount : Nat := 0\n  let mut edges : Nat := 0\n  for (name, info) in env.constants do\n    if let .thmInfo thm := info then\n      if eligible env name then\n        eligibleCount := eligibleCount + 1\n        for sym in features (resultType thm.type) do\n          postings := postings.alter sym (fun old => some ((old.getD #[]).push name))\n          edges := edges + 1\n  let mut shards : Std.HashMap UInt64 (Array (Name × Array Name)) := {}\n  for (sym, names) in postings.toArray do\n    shards := shards.alter (hash sym) (fun old => some ((old.getD #[]).push (sym, names)))\n  for (h, buckets) in shards.toArray do\n    let encoded := encodeBuckets buckets\n    match decodeBuckets encoded with\n    | .ok decoded =>\n      if decoded != buckets then\n        throwError \"zr-index could not round-trip a Lean declaration name\"\n    | .error err => throwError \"zr-index could not encode shard: {err}\"\n    IO.FS.writeFile (shard dir h) encoded.compress\n  -- Written last so partial index builds cannot be queried as complete.\n  IO.FS.writeFile (dir / \"stamp\") (indexStamp env)\n  logInfo m!\"zr-index theorems={eligibleCount} symbols={postings.size} postings={edges}\"\n\nprivate def readPostings (dir : System.FilePath) (sym : Name) : TacticM (Array Name) := do\n  let file := shard dir (hash sym)\n  if !(← file.pathExists) then return #[]\n  let payload ← IO.FS.readFile file\n  match (Json.parse payload >>= decodeBuckets) with\n  | .error err => throwError \"zr-index could not decode shard: {err}\"\n  | .ok buckets => return (buckets.find? (fun p => p.1 == sym)).map Prod.snd |>.getD #[]\n\nprivate def deadlineReached (deadline : Option Nat) : TacticM Bool := do\n  if let some limit := deadline then\n    return (← IO.getNumHeartbeats) >= limit\n  return false\n\nprivate def rankAccessiblePremisesRaw (indexed : Bool) (atRoot : Bool)\n    (deadline : Option Nat := none) : TacticM (Option (Array Name)) := do\n  let start ← IO.getNumHeartbeats\n  let time ← IO.monoNanosNow\n  if atRoot then evalTactic (← `(tactic| intros))\n  let goal ← getMainGoal\n  let ranked : Option (Array Name) ← goal.withContext (n := TacticM) do\n    let target ← instantiateMVars (← goal.getType)\n    let targetSymbols := features target\n    let mut contextSymbols : Array Name := #[]\n    for fvar in (← getLCtx).getFVarIds do\n      let syms := features (← instantiateMVars (← fvar.getType))\n      for s in syms do\n        if !contextSymbols.contains s then contextSymbols := contextSymbols.push s\n    let env ← getEnv\n    let mut ranked : Array (Int × Name) := #[]\n    if indexed then\n      let some path ← IO.getEnv \"ZETA_PREMISE_INDEX\" |\n        throwError \"zr-index: missing ZETA_PREMISE_INDEX\"\n      let dir : System.FilePath := path\n      if (← IO.FS.readFile (dir / \"stamp\")) != indexStamp env then\n        throwError \"zr-index: import or toolchain mismatch\"\n      let mut seen : Std.HashSet Name := {}\n      let mut visits : Nat := 0\n      for sym in targetSymbols do\n        if ← deadlineReached deadline then return none\n        let posting ← readPostings dir sym\n        if ← deadlineReached deadline then return none\n        for name in posting do\n          if deadline.isSome then\n            visits := visits + 1\n            if visits % 64 == 0 then\n              if ← deadlineReached deadline then return none\n          if seen.contains name then continue\n          seen := seen.insert name\n          if eligible env name then\n            if let some (.thmInfo thm) := env.find? name then\n              if let some pair := score targetSymbols contextSymbols name thm.type then\n                ranked := ranked.push pair\n    else\n      for (name, info) in env.constants do\n        if let .thmInfo thm := info then\n          if eligible env name then\n            if let some pair := score targetSymbols contextSymbols name thm.type then\n              ranked := ranked.push pair\n    if ← deadlineReached deadline then return none\n    let finished := finishRank ranked\n    if ← deadlineReached deadline then return none\n    return some finished\n  let some names := ranked | return none\n  let consumed := (← IO.getNumHeartbeats) - start\n  let ns := (← IO.monoNanosNow) - time\n  if atRoot then\n    logInfo m!\"zr-retrieval top={(names.toList.map Name.toString)}\"\n    logInfo m!\"zr-rank raw_heartbeats={consumed} elapsed_ns={ns}\"\n  return some names\n\nprivate def rankAccessiblePremises (indexed : Bool) : TacticM (Array Name) := do\n  return (← rankAccessiblePremisesRaw indexed true).getD #[]\n\nprivate def searchRetrievedPremise (indexed : Bool) : TacticM Unit := do\n  let candidates ← rankAccessiblePremises indexed\n  let some top := candidates[0]? | throwError \"zr-retrieval: no matching accessible theorem\"\n  let name := mkIdent top\n  evalTactic (← `(tactic| zr_search $name))\n\n/-- Rank accessible theorem declarations by symbols in their types. -/\nelab \"zr_retrieved_search\" : tactic => searchRetrievedPremise false\n\n/-- Identical scoring over candidates from precomputed symbol postings. -/\nelab \"zr_indexed_search\" : tactic => searchRetrievedPremise true\n\n/-- Stop the optional lookup cooperatively. Do not change Lean's global\n    heartbeat context: a local deadline is a normal miss, not a tactic error. -/\nprivate def retrieveLate (rootHint : Name) : TacticM (String × Option Name) := do\n  let start ← IO.getNumHeartbeats\n  let ctx ← readThe Core.Context\n  let remaining := if ctx.maxHeartbeats == 0 then 75_000_000\n                   else ctx.maxHeartbeats - (start - ctx.initHeartbeats)\n  let allowance := min 55_000_000 (remaining - 20_000_000)\n  if allowance < 5_000_000 then return (\"reserve\", none)\n  let names ← rankAccessiblePremisesRaw true false (some (start + allowance))\n  Core.checkMaxHeartbeats \"zr-late\"\n  let some names := names | return (\"lookup_cap\", none)\n  let some next := names.find? (· != rootHint) | return (\"no_new_premise\", none)\n  return (\"ranked\", some next)\n\nelab \"zr_indexed_residual\" : tactic => do\n  let some top := (← rankAccessiblePremises true)[0]? |\n    throwError \"zr-retrieval: no matching accessible theorem\"\n  runPremiseSearch #[mkIdent top] false (some (retrieveLate top))\n\nprivate def searchShortlist (rerank : Bool) : TacticM Unit := do\n  let names := (← rankAccessiblePremises true).take 3\n  if names.isEmpty then throwError \"zr-retrieval: no matching accessible theorem\"\n  runPremiseSearch (names.map mkIdent) rerank\n\nelab \"zr_indexed_top_three\" : tactic => searchShortlist false\nelab \"zr_indexed_probe_three\" : tactic => searchShortlist true\n\n-- These probes report rankings without running proof search or accepting a proof.\nelab \"zr_rank_report\" : tactic => discard (rankAccessiblePremises false)\nelab \"zr_index_rank_report\" : tactic => discard (rankAccessiblePremises true)\n\nend ZetaReplay\n\nset_option maxHeartbeats 250000\ntheorem zr_textbook_test {R : Type*} [Ring R] {x : R}\n  (hx : IsNilpotent x) : IsUnit (1 + x) := by\n  zr_indexed_residual\n#print axioms zr_textbook_test\n",
+          "elapsed_s": 20.47,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[IsNilpotent.isUnit_add_one,\n IsNilpotent.isUnit_one_add,\n isQuasiregular_iff_isUnit,\n Int.fract_add_one,\n Int.fract_one_add]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=87749901 elapsed_ns=8828646743"
+            ],
+            [
+              "information",
+              "zr-search expanded=3 hint_moves=6 residual_moves=6 proof_depth=2 proof_used_hint=true first_useful_rank=1 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=59633256 late_status=lookup_cap late_name=- late_depth=1 late_raw_heartbeats=55142165 late_moves=0 proof_used_late=false"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 8828646743,
+            "rank_raw_heartbeats": 87749901,
+            "ranked_names": [
+              "IsNilpotent.isUnit_add_one",
+              "IsNilpotent.isUnit_one_add",
+              "isQuasiregular_iff_isUnit",
+              "Int.fract_add_one",
+              "Int.fract_one_add"
+            ]
+          },
+          "search": {
+            "expanded": 3,
+            "first_useful_rank": 1,
+            "hint_moves": 6,
+            "late_depth": 1,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 55142165,
+            "late_status": "lookup_cap",
+            "phase": "solved",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_depth": 2,
+            "proof_used_hint": true,
+            "proof_used_late": false,
+            "residual_moves": 6,
+            "reused": 0,
+            "search_raw_heartbeats": 59633256,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "proved"
+        },
+        "one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "certificate": "import Lean\nimport Mathlib.GroupTheory.SpecificGroups.Cyclic\nimport Mathlib.RingTheory.Ideal.Operations\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.Topology.Separation.Basic\nimport Mathlib.Topology.MetricSpace.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Convert\nimport Mathlib.GroupTheory.Sylow\nimport Mathlib.NumberTheory.Zsqrtd.GaussianInt\nimport Mathlib.LinearAlgebra.Eigenspace.Basic\nimport Mathlib.Analysis.InnerProductSpace.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Topology.Connected.Basic\nimport Mathlib.Topology.Order.OrderClosed\nimport Mathlib.Topology.Bases\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Data.Complex.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.RingTheory.Ideal.Basic\n\nopen Function Fintype Subgroup Ideal Polynomial Submodule Zsqrtd\nopen scoped BigOperators\n\nopen Lean Meta Elab Tactic Term\n\nnamespace ZetaReplay\n\nprivate def MAX_STATES : Nat := 128\nprivate def MAX_FACTS : Nat := 8\nprivate def MAX_BINDERS : Nat := 12\n\n/-- Enumerate a small prefix of closed instances of one supplied declaration.\n    Candidates come only from the local context and typeclass synthesis.\n    Type and proposition parameters are inferred from later arguments. -/\nprivate partial def search (candidateDecl : Expr) (args : Array Expr) (infos : Array BinderInfo)\n    (locals : Array Expr) (i : Nat) (limit : Nat) :\n    StateRefT (Nat × Array Expr) MetaM Unit := do\n  let (visited, found) ← get\n  if visited >= MAX_STATES || found.size >= limit then return\n  set (visited + 1, found)\n  if i == args.size then\n    for j in [:args.size] do\n      if infos[j]!.isInstImplicit then\n        let current ← instantiateMVars args[j]!\n        if current.isMVar then\n          let instanceType ← instantiateMVars (← inferType current)\n          if instanceType.hasExprMVar then return\n          let some instanceProof ← synthInstance? instanceType | return\n          unless ← isDefEq current instanceProof do return\n    let proof ← instantiateMVars (mkAppN candidateDecl args)\n    let conclusion ← instantiateMVars (← inferType proof)\n    if !proof.hasMVar && !conclusion.hasMVar && (← isProp conclusion) then\n      modify fun (count, seen) => (count, if seen.contains proof then seen else seen.push proof)\n    return\n  let arg := args[i]!\n  let val ← instantiateMVars arg\n  if !val.isMVar then\n    search candidateDecl args infos locals (i + 1) limit\n    return\n  if infos[i]!.isInstImplicit then\n    -- A later term may determine the instance type. Resolve instances only\n    -- after all non-instance argument choices have been explored.\n    let saved ← getMCtx\n    search candidateDecl args infos locals (i + 1) limit\n    setMCtx saved\n    return\n  -- Try inferring data and predicate parameters from later proof\n  -- arguments before enumerating explicit witnesses. Restore failed choices.\n  let ty ← instantiateMVars (← inferType arg)\n  if !(← isProp ty) || infos[i]!.isImplicit || infos[i]!.isStrictImplicit then\n    let saved ← getMCtx\n    search candidateDecl args infos locals (i + 1) limit\n    setMCtx saved\n  let mut tried := 0\n  for fact in locals.reverse[:40] do\n    let (count, seen) ← get\n    if count >= MAX_STATES || seen.size >= limit || tried >= MAX_FACTS then break\n    let saved ← getMCtx\n    if ← isDefEq arg fact then\n      tried := tried + 1\n      search candidateDecl args infos locals (i + 1) limit\n    setMCtx saved\n\nelab \"zr_forward \" candidateDecl:ident \" as \" fact:ident \" candidate \" idx:num : tactic =>\n  liftMetaTactic1 fun goal => goal.withContext do\n    let lemmaName ← realizeGlobalConstNoOverloadWithInfo candidateDecl\n    let expr ← mkConstWithFreshMVarLevels lemmaName\n    let (args, infos, _) ← forallMetaTelescopeReducing (← inferType expr)\n    if args.size > MAX_BINDERS then throwError \"supplied lemma exceeds binder limit\"\n    let locals := (← getLCtx).getFVarIds.map mkFVar\n    let (_, (_, proofs)) ← (search expr args infos locals 0 (min (idx.getNat + 1) 4)).run (0, #[])\n    let some proof := proofs[idx.getNat]?\n      | throwError \"no closed specialization at candidate {idx.getNat}\"\n    let (_, next) ← goal.note fact.getId proof\n    return next\n\nend ZetaReplay\n\n\nopen Lean Elab Tactic\n\nnamespace ZetaReplay\n\nprivate structure SearchNode where\n  saved : Tactic.SavedState\n  depth : Nat\n  goals : Nat\n  usedHint : Bool\n  usedResidual : Bool\n\nprivate structure ShortlistCandidate where\n  rank : Nat\n  hint : TSyntax `ident\n  cachedApply : Option Tactic.SavedState := none\n  goalsAfterApply : Nat := 0\n\nprivate structure SearchRule where\n  rank : Nat -- Zero for generic tactics.\n  tactic : TSyntax `tactic\n  cachedAtRoot : Option Tactic.SavedState := none\n\nprivate def applicationProbe (root : Tactic.SavedState) (hint : TSyntax `ident) :\n    TacticM (Option (Nat × Tactic.SavedState)) := do\n  root.restore true\n  let before ← getUnsolvedGoals\n  let start ← IO.getNumHeartbeats\n  let ctx ← readThe Core.Context\n  -- Rebase the local cap, but never increase the remaining theorem budget.\n  let remaining := if ctx.maxHeartbeats == 0 then 4_000_000\n                   else ctx.maxHeartbeats - (start - ctx.initHeartbeats)\n  if remaining == 0 then\n    Core.checkMaxHeartbeats \"zr-probe\"\n    return none\n  let applyRule ← `(tactic| apply $hint)\n  let ok ← withTheReader Core.Context\n      (fun c => {c with initHeartbeats := start, maxHeartbeats := min 4_000_000 remaining}) do\n    (do\n      withoutRecover <| focus (evalTactic applyRule)\n      Core.checkMaxHeartbeats \"zr-probe\"\n      pure true) <|> pure false\n  if !ok then return none\n  let after ← getUnsolvedGoals\n  if before == after then return none\n  return some (after.length, ← Tactic.saveState)\n\nprivate def premiseRules (rank : Nat) (hint : TSyntax `ident)\n    (cached : Option Tactic.SavedState := none) : TacticM (Array SearchRule) := do\n  let hterm : TSyntax `term := ⟨hint.raw⟩\n  return #[\n      ⟨rank, ← `(tactic| apply $hint), cached⟩,\n      ⟨rank, ← `(tactic| rw [$hterm:term]), none⟩,\n      ⟨rank, ← `(tactic| rw [← $hterm:term]), none⟩,\n      ⟨rank, ← `(tactic| (zr_forward $hint as hzr candidate 0; rcases hzr with ⟨wzr, pzr, uzr⟩; refine ⟨wzr, ?_⟩)), none⟩,\n      ⟨rank, ← `(tactic| (zr_forward $hint as hzr candidate 0; rcases hzr with ⟨azr, bzr⟩)), none⟩,\n      ⟨rank, ← `(tactic| zr_forward $hint as hzr candidate 0), none⟩]\n\n/-- All arms share the same proof-state queue and global theorem heartbeat budget.\n    A useful bounded probe is replayed from its complete saved state, not rerun. -/\ndef runPremiseSearch (hints : Array (TSyntax `ident)) (rerank : Bool := false)\n    (residual : Option (TacticM (String × Option Name)) := none) : TacticM Unit := do\n  let searchStart ← IO.getNumHeartbeats\n  let goalCount := (← getUnsolvedGoals).length\n  let root ← Tactic.saveState\n  let mut candidates : Array ShortlistCandidate := #[]\n  let mut probesUseful : Nat := 0\n  for idx in [:hints.size] do\n    let hint := hints[idx]!\n    let rank := idx + 1\n    let probe ← if rerank then applicationProbe root hint else pure none\n    Core.checkMaxHeartbeats \"zr-shortlist\"\n    if let some (n, saved) := probe then\n      probesUseful := probesUseful + 1\n      candidates := candidates.push ⟨rank, hint, some saved, n⟩\n    else\n      candidates := candidates.push ⟨rank, hint, none, 0⟩\n  let afterProbes ← IO.getNumHeartbeats\n  let probeCost := if rerank then afterProbes - searchStart else 0\n  root.restore true\n  if rerank then\n    candidates := candidates.qsort fun a b =>\n      match a.cachedApply.isSome, b.cachedApply.isSome with\n      | true, false => true\n      | false, true => false\n      | true, true =>\n        a.goalsAfterApply < b.goalsAfterApply ||\n          (a.goalsAfterApply == b.goalsAfterApply && a.rank < b.rank)\n      | false, false => a.rank < b.rank\n  let order := candidates.toList.map (·.rank)\n  let mut rules : Array SearchRule := #[\n    ⟨0, ← `(tactic| assumption), none⟩,\n    ⟨0, ← `(tactic| rfl), none⟩,\n    ⟨0, ← `(tactic| simp_all), none⟩]\n  for c in candidates do\n    rules := rules ++ (← premiseRules c.rank c.hint c.cachedApply)\n  rules := rules ++ #[\n    ⟨0, ← `(tactic| intro), none⟩,\n    ⟨0, ← `(tactic| constructor), none⟩,\n    ⟨0, ← `(tactic| (solve_by_elim; done)), none⟩,\n    ⟨0, ← `(tactic| (omega; done)), none⟩,\n    ⟨0, ← `(tactic| (grind; done)), none⟩]\n  let mut agenda : Array SearchNode := #[⟨root, 0, goalCount, false, false⟩]\n  let mut expanded : Nat := 0\n  let mut hintMoves : Nat := 0\n  let mut pendingAfterHint : Nat := 0\n  let mut firstUsefulRank : Nat := 0\n  let mut reused : Nat := 0\n  let mut lateStatus := \"not_attempted\"\n  let mut lateName := \"-\"\n  let mut lateMoves : Nat := 0\n  let mut lateDepth : Nat := 0\n  let mut lateCost : Nat := 0\n  while expanded < 16 && !agenda.isEmpty do\n    let mut best := 0\n    for j in [1:agenda.size] do\n      let some x := agenda[j]? | continue\n      let some y := agenda[best]? | continue\n      if 2 * x.goals + x.depth < 2 * y.goals + y.depth then best := j\n    let some node := agenda[best]? | break\n    agenda := agenda.extract 0 best ++ agenda.extract (best + 1) agenda.size\n    if node.depth >= 5 then continue\n    expanded := expanded + 1\n    let mut localRules := rules\n    let mut i := 0\n    while i < localRules.size ||\n        (node.usedHint && residual.isSome && lateStatus == \"not_attempted\") do\n      if i == localRules.size then\n        if let some retrieve := residual then\n          node.saved.restore true\n          let start ← IO.getNumHeartbeats\n          let (status, name) ← retrieve\n          lateCost := (← IO.getNumHeartbeats) - start\n          lateStatus := status\n          lateDepth := node.depth\n          if let some premise := name then\n            lateName := premise.toString\n            localRules := localRules ++ (← premiseRules (hints.size + 1) (mkIdent premise))\n        continue\n      let some rule := localRules[i]? | break\n      i := i + 1\n      let isLate := rule.rank > hints.size\n      Core.checkMaxHeartbeats \"zr-shortlist\"\n      let hintRule := rule.rank != 0\n      node.saved.restore true\n      let before ← getUnsolvedGoals\n      let mut ok := false\n      if node.depth == 0 && rule.cachedAtRoot.isSome then\n        if let some cached := rule.cachedAtRoot then\n          cached.restore true\n          reused := reused + 1\n          ok := true\n      else\n        ok ← (do\n          withoutRecover <| focus (evalTactic rule.tactic)\n          pure true) <|> pure false\n      Core.checkMaxHeartbeats \"zr-shortlist\"\n      if !ok then continue\n      let after ← getUnsolvedGoals\n      if after == before then continue\n      if isLate then lateMoves := lateMoves + 1\n      if hintRule then\n        if firstUsefulRank == 0 then firstUsefulRank := rule.rank\n        hintMoves := hintMoves + 1\n        if !after.isEmpty then pendingAfterHint := pendingAfterHint + 1\n      if after.isEmpty then\n        let searchCost := (← IO.getNumHeartbeats) - searchStart\n        logInfo m!\"zr-search expanded={expanded} hint_moves={hintMoves} residual_moves={pendingAfterHint} proof_depth={node.depth + 1} proof_used_hint={node.usedHint || hintRule} first_useful_rank={firstUsefulRank} probes_useful={probesUseful} reused={reused} order={order} probe_raw_heartbeats={probeCost} search_raw_heartbeats={searchCost} late_status={lateStatus} late_name={lateName} late_depth={lateDepth} late_raw_heartbeats={lateCost} late_moves={lateMoves} proof_used_late={node.usedResidual || isLate}\"\n        return\n      if agenda.size < 64 then\n        agenda := agenda.push ⟨← Tactic.saveState, node.depth + 1, after.length, node.usedHint || hintRule, node.usedResidual || isLate⟩\n  let searchCost := (← IO.getNumHeartbeats) - searchStart\n  root.restore true\n  throwError \"zr-search expanded={expanded} hint_moves={hintMoves} residual_moves={pendingAfterHint} first_useful_rank={firstUsefulRank} probes_useful={probesUseful} reused={reused} order={order} probe_raw_heartbeats={probeCost} search_raw_heartbeats={searchCost} late_status={lateStatus} late_name={lateName} late_depth={lateDepth} late_raw_heartbeats={lateCost} late_moves={lateMoves}\"\n\n/-- Retain the entire tactic state, including shared metavariable obligations. -/\nelab \"zr_search \" hint:ident : tactic => runPremiseSearch #[hint]\n\n/-- Test a specified shortlist (used for state reuse regression fixtures). -/\nelab \"zr_probe_search \" hints:ident,+ : tactic => runPremiseSearch hints.getElems true\n\nend ZetaReplay\n\nset_option linter.unusedTactic false\nset_option linter.unreachableTactic false\n\n\nopen Lean Meta Elab Tactic Command\n\nnamespace ZetaReplay\n\nprivate partial def resultType : Expr → Expr\n  | .forallE _ _ body _ => resultType body\n  | e => e\n\nprivate def informative (n : Name) : Bool :=\n  !([ `Eq, `HEq, `And, `Or, `Not, `Iff, `Exists, `ExistsUnique, `True, `False,\n      `OfNat.ofNat, `instOfNatNat, `LE.le, `LT.lt, `Membership.mem,\n      `HAdd.hAdd, `HMul.hMul, `HSMul.hSMul, `OfScientific.ofScientific,\n      `Nat, `Int, `Bool, `Prod, `SetLike.coe, `SetLike.instCoeTC ] : List Name).contains n\n\nprivate def features (e : Expr) : Array Name :=\n  e.getUsedConstants.filter informative\n\nprivate def overlap (xs ys : Array Name) : Nat :=\n  xs.foldl (fun n x => if ys.contains x then n + 1 else n) 0\n\nprivate def eligible (env : Environment) (name : Name) : Bool :=\n  !name.isInternalOrNum && (env.getModuleIdxFor? name).isSome\n\nprivate def finishRank (ranked : Array (Int × Name)) : Array Name :=\n  ((ranked.qsort fun (s, a) (t, b) =>\n    s > t || (s == t && a.toString < b.toString)).take 5).map Prod.snd\n\nprivate def score (targetSymbols contextSymbols : Array Name)\n    (name : Name) (type : Expr) : Option (Int × Name) := do\n  let result := features (resultType type)\n  let hits := overlap targetSymbols result\n  if hits == 0 then none else\n    let contexts := overlap contextSymbols (features type)\n    let weight := (8 * hits + min 12 contexts : Nat)\n    return (Int.ofNat weight - Int.ofNat (result.size - hits), name)\n\n-- Generic Name JSON uses pretty printing, which cannot round-trip arbitrary\n-- components (numeric and hygienic names do occur among type symbols).\nprivate def encodeName (n : Name) : Json :=\n  .arr (go n #[]).reverse\nwhere\n  go : Name → Array Json → Array Json\n    | .anonymous, acc => acc\n    | .str p s, acc => go p (acc.push (.str s))\n    | .num p k, acc => go p (acc.push (toJson k))\n\nprivate def decodeName (j : Json) : Except String Name := do\n  (← j.getArr?).foldlM (init := .anonymous) fun n p =>\n    match p with\n    | .str s => .ok (.str n s)\n    | other => return .num n (← fromJson? other)\n\nprivate def encodeBuckets (buckets : Array (Name × Array Name)) : Json :=\n  .arr (buckets.map fun (sym, names) => .arr #[encodeName sym, .arr (names.map encodeName)])\n\nprivate def decodeBuckets (payload : Json) : Except String (Array (Name × Array Name)) := do\n  (← payload.getArr?).mapM fun bucket => do\n    let fields ← bucket.getArr?\n    match fields with\n    | #[sym, names] => return (← decodeName sym, ← (← names.getArr?).mapM decodeName)\n    | _ => throw \"expected a symbol and posting list\"\n\nprivate def schema : String := \"zr-postings-v2\"\n\nprivate def indexStamp (env : Environment) : String :=\n  s!\"{schema}:{Lean.versionString}:{hash env.header.moduleNames}\"\n\nprivate def shard (dir : System.FilePath) (h : UInt64) : System.FilePath :=\n  dir / (toString h ++ \".json\")\n\n/-- Build postings from declaration types in a clean import environment.\n    A hash collision shares a file but not a posting list. -/\nelab \"#zr_build_index \" path:str : command => do\n  let env ← getEnv\n  let dir : System.FilePath := path.getString\n  IO.FS.createDirAll dir\n  if !(← dir.readDir).isEmpty then\n    throwError \"zr-index builder requires an empty directory\"\n  let mut postings : Std.HashMap Name (Array Name) := {}\n  let mut eligibleCount : Nat := 0\n  let mut edges : Nat := 0\n  for (name, info) in env.constants do\n    if let .thmInfo thm := info then\n      if eligible env name then\n        eligibleCount := eligibleCount + 1\n        for sym in features (resultType thm.type) do\n          postings := postings.alter sym (fun old => some ((old.getD #[]).push name))\n          edges := edges + 1\n  let mut shards : Std.HashMap UInt64 (Array (Name × Array Name)) := {}\n  for (sym, names) in postings.toArray do\n    shards := shards.alter (hash sym) (fun old => some ((old.getD #[]).push (sym, names)))\n  for (h, buckets) in shards.toArray do\n    let encoded := encodeBuckets buckets\n    match decodeBuckets encoded with\n    | .ok decoded =>\n      if decoded != buckets then\n        throwError \"zr-index could not round-trip a Lean declaration name\"\n    | .error err => throwError \"zr-index could not encode shard: {err}\"\n    IO.FS.writeFile (shard dir h) encoded.compress\n  -- Written last so partial index builds cannot be queried as complete.\n  IO.FS.writeFile (dir / \"stamp\") (indexStamp env)\n  logInfo m!\"zr-index theorems={eligibleCount} symbols={postings.size} postings={edges}\"\n\nprivate def readPostings (dir : System.FilePath) (sym : Name) : TacticM (Array Name) := do\n  let file := shard dir (hash sym)\n  if !(← file.pathExists) then return #[]\n  let payload ← IO.FS.readFile file\n  match (Json.parse payload >>= decodeBuckets) with\n  | .error err => throwError \"zr-index could not decode shard: {err}\"\n  | .ok buckets => return (buckets.find? (fun p => p.1 == sym)).map Prod.snd |>.getD #[]\n\nprivate def deadlineReached (deadline : Option Nat) : TacticM Bool := do\n  if let some limit := deadline then\n    return (← IO.getNumHeartbeats) >= limit\n  return false\n\nprivate def rankAccessiblePremisesRaw (indexed : Bool) (atRoot : Bool)\n    (deadline : Option Nat := none) : TacticM (Option (Array Name)) := do\n  let start ← IO.getNumHeartbeats\n  let time ← IO.monoNanosNow\n  if atRoot then evalTactic (← `(tactic| intros))\n  let goal ← getMainGoal\n  let ranked : Option (Array Name) ← goal.withContext (n := TacticM) do\n    let target ← instantiateMVars (← goal.getType)\n    let targetSymbols := features target\n    let mut contextSymbols : Array Name := #[]\n    for fvar in (← getLCtx).getFVarIds do\n      let syms := features (← instantiateMVars (← fvar.getType))\n      for s in syms do\n        if !contextSymbols.contains s then contextSymbols := contextSymbols.push s\n    let env ← getEnv\n    let mut ranked : Array (Int × Name) := #[]\n    if indexed then\n      let some path ← IO.getEnv \"ZETA_PREMISE_INDEX\" |\n        throwError \"zr-index: missing ZETA_PREMISE_INDEX\"\n      let dir : System.FilePath := path\n      if (← IO.FS.readFile (dir / \"stamp\")) != indexStamp env then\n        throwError \"zr-index: import or toolchain mismatch\"\n      let mut seen : Std.HashSet Name := {}\n      let mut visits : Nat := 0\n      for sym in targetSymbols do\n        if ← deadlineReached deadline then return none\n        let posting ← readPostings dir sym\n        if ← deadlineReached deadline then return none\n        for name in posting do\n          if deadline.isSome then\n            visits := visits + 1\n            if visits % 64 == 0 then\n              if ← deadlineReached deadline then return none\n          if seen.contains name then continue\n          seen := seen.insert name\n          if eligible env name then\n            if let some (.thmInfo thm) := env.find? name then\n              if let some pair := score targetSymbols contextSymbols name thm.type then\n                ranked := ranked.push pair\n    else\n      for (name, info) in env.constants do\n        if let .thmInfo thm := info then\n          if eligible env name then\n            if let some pair := score targetSymbols contextSymbols name thm.type then\n              ranked := ranked.push pair\n    if ← deadlineReached deadline then return none\n    let finished := finishRank ranked\n    if ← deadlineReached deadline then return none\n    return some finished\n  let some names := ranked | return none\n  let consumed := (← IO.getNumHeartbeats) - start\n  let ns := (← IO.monoNanosNow) - time\n  if atRoot then\n    logInfo m!\"zr-retrieval top={(names.toList.map Name.toString)}\"\n    logInfo m!\"zr-rank raw_heartbeats={consumed} elapsed_ns={ns}\"\n  return some names\n\nprivate def rankAccessiblePremises (indexed : Bool) : TacticM (Array Name) := do\n  return (← rankAccessiblePremisesRaw indexed true).getD #[]\n\nprivate def searchRetrievedPremise (indexed : Bool) : TacticM Unit := do\n  let candidates ← rankAccessiblePremises indexed\n  let some top := candidates[0]? | throwError \"zr-retrieval: no matching accessible theorem\"\n  let name := mkIdent top\n  evalTactic (← `(tactic| zr_search $name))\n\n/-- Rank accessible theorem declarations by symbols in their types. -/\nelab \"zr_retrieved_search\" : tactic => searchRetrievedPremise false\n\n/-- Identical scoring over candidates from precomputed symbol postings. -/\nelab \"zr_indexed_search\" : tactic => searchRetrievedPremise true\n\n/-- Stop the optional lookup cooperatively. Do not change Lean's global\n    heartbeat context: a local deadline is a normal miss, not a tactic error. -/\nprivate def retrieveLate (rootHint : Name) : TacticM (String × Option Name) := do\n  let start ← IO.getNumHeartbeats\n  let ctx ← readThe Core.Context\n  let remaining := if ctx.maxHeartbeats == 0 then 75_000_000\n                   else ctx.maxHeartbeats - (start - ctx.initHeartbeats)\n  let allowance := min 55_000_000 (remaining - 20_000_000)\n  if allowance < 5_000_000 then return (\"reserve\", none)\n  let names ← rankAccessiblePremisesRaw true false (some (start + allowance))\n  Core.checkMaxHeartbeats \"zr-late\"\n  let some names := names | return (\"lookup_cap\", none)\n  let some next := names.find? (· != rootHint) | return (\"no_new_premise\", none)\n  return (\"ranked\", some next)\n\nelab \"zr_indexed_residual\" : tactic => do\n  let some top := (← rankAccessiblePremises true)[0]? |\n    throwError \"zr-retrieval: no matching accessible theorem\"\n  runPremiseSearch #[mkIdent top] false (some (retrieveLate top))\n\nprivate def searchShortlist (rerank : Bool) : TacticM Unit := do\n  let names := (← rankAccessiblePremises true).take 3\n  if names.isEmpty then throwError \"zr-retrieval: no matching accessible theorem\"\n  runPremiseSearch (names.map mkIdent) rerank\n\nelab \"zr_indexed_top_three\" : tactic => searchShortlist false\nelab \"zr_indexed_probe_three\" : tactic => searchShortlist true\n\n-- These probes report rankings without running proof search or accepting a proof.\nelab \"zr_rank_report\" : tactic => discard (rankAccessiblePremises false)\nelab \"zr_index_rank_report\" : tactic => discard (rankAccessiblePremises true)\n\nend ZetaReplay\n\nset_option maxHeartbeats 250000\ntheorem zr_textbook_test {R : Type*} [Ring R] {x : R}\n  (hx : IsNilpotent x) : IsUnit (1 + x) := by\n  zr_indexed_search\n#print axioms zr_textbook_test\n",
+          "elapsed_s": 13.291,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[IsNilpotent.isUnit_add_one,\n IsNilpotent.isUnit_one_add,\n isQuasiregular_iff_isUnit,\n Int.fract_add_one,\n Int.fract_one_add]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=87749901 elapsed_ns=7912582399"
+            ],
+            [
+              "information",
+              "zr-search expanded=3 hint_moves=6 residual_moves=6 proof_depth=2 proof_used_hint=true first_useful_rank=1 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=4491159 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0 proof_used_late=false"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 7912582399,
+            "rank_raw_heartbeats": 87749901,
+            "ranked_names": [
+              "IsNilpotent.isUnit_add_one",
+              "IsNilpotent.isUnit_one_add",
+              "isQuasiregular_iff_isUnit",
+              "Int.fract_add_one",
+              "Int.fract_one_add"
+            ]
+          },
+          "search": {
+            "expanded": 3,
+            "first_useful_rank": 1,
+            "hint_moves": 6,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "solved",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_depth": 2,
+            "proof_used_hint": true,
+            "proof_used_late": false,
+            "residual_moves": 6,
+            "reused": 0,
+            "search_raw_heartbeats": 4491159,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "proved"
+        }
+      },
+      "case": "proofnet-190",
+      "family": "Artin",
+      "name": "Artin_exercise_10_1_13",
+      "sha256": "c3cb759016a9a481900c9ccb9347aaef5ebeecea81c113bc660808533403d184"
+    },
+    {
+      "arms": {
+        "late": {
+          "elapsed_s": 7.018,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Ideal.bot_quotient_isMaximal_iff,\n Ideal.IsMaximal.map_of_surjective_of_ker_le,\n Ideal.comap_isMaximal_of_surjective,\n Ideal.exists_maximal,\n exists_max_ideal_of_mem_nonunits]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=9737830 elapsed_ns=1098232361"
+            ],
+            [
+              "error",
+              "zr-search expanded=6 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=4143553 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 1098232361,
+            "rank_raw_heartbeats": 9737830,
+            "ranked_names": [
+              "Ideal.bot_quotient_isMaximal_iff",
+              "Ideal.IsMaximal.map_of_surjective_of_ker_le",
+              "Ideal.comap_isMaximal_of_surjective",
+              "Ideal.exists_maximal",
+              "exists_max_ideal_of_mem_nonunits"
+            ]
+          },
+          "search": {
+            "expanded": 6,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 4143553,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        },
+        "one": {
+          "elapsed_s": 8.112,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Ideal.bot_quotient_isMaximal_iff,\n Ideal.IsMaximal.map_of_surjective_of_ker_le,\n Ideal.comap_isMaximal_of_surjective,\n Ideal.exists_maximal,\n exists_max_ideal_of_mem_nonunits]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=9737830 elapsed_ns=1492258488"
+            ],
+            [
+              "error",
+              "zr-search expanded=6 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=4143496 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 1492258488,
+            "rank_raw_heartbeats": 9737830,
+            "ranked_names": [
+              "Ideal.bot_quotient_isMaximal_iff",
+              "Ideal.IsMaximal.map_of_surjective_of_ker_le",
+              "Ideal.comap_isMaximal_of_surjective",
+              "Ideal.exists_maximal",
+              "exists_max_ideal_of_mem_nonunits"
+            ]
+          },
+          "search": {
+            "expanded": 6,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 4143496,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-10",
+      "family": "Artin",
+      "name": "Artin_exercise_10_7_10",
+      "sha256": "1cd8c118d33da337611657d456120810e3602c3cbd8e6cb57021d004766e65e9"
+    },
+    {
+      "arms": {
+        "late": {
+          "elapsed_s": 8.552,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[IsPGroup.center_nontrivial,\n Subgroup.center.isMulCommutative,\n Subgroup.mem_center_iff,\n Subgroup.centerCongr.eq_1,\n Subgroup.centerToMulOpposite.eq_1]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=14838369 elapsed_ns=2047469069"
+            ],
+            [
+              "error",
+              "zr-search expanded=3 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=3351194 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 2047469069,
+            "rank_raw_heartbeats": 14838369,
+            "ranked_names": [
+              "IsPGroup.center_nontrivial",
+              "Subgroup.center.isMulCommutative",
+              "Subgroup.mem_center_iff",
+              "Subgroup.centerCongr.eq_1",
+              "Subgroup.centerToMulOpposite.eq_1"
+            ]
+          },
+          "search": {
+            "expanded": 3,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 3351194,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        },
+        "one": {
+          "elapsed_s": 7.914,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[IsPGroup.center_nontrivial,\n Subgroup.center.isMulCommutative,\n Subgroup.mem_center_iff,\n Subgroup.centerCongr.eq_1,\n Subgroup.centerToMulOpposite.eq_1]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=14838369 elapsed_ns=2227570758"
+            ],
+            [
+              "error",
+              "zr-search expanded=3 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=3351361 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 2227570758,
+            "rank_raw_heartbeats": 14838369,
+            "ranked_names": [
+              "IsPGroup.center_nontrivial",
+              "Subgroup.center.isMulCommutative",
+              "Subgroup.mem_center_iff",
+              "Subgroup.centerCongr.eq_1",
+              "Subgroup.centerToMulOpposite.eq_1"
+            ]
+          },
+          "search": {
+            "expanded": 3,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 3351361,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-2",
+      "family": "Artin",
+      "name": "Artin_exercise_2_4_19",
+      "sha256": "71bb64393b60fca6b0ec1c0f5338414937a854286bce766554eec5cebfb75f1a"
+    },
+    {
+      "arms": {
+        "late": {
+          "elapsed_s": 23.907,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Submodule.carrier_eq_coe,\n Submodule.mem_carrier,\n Submodule.coe_toSubalgebra,\n Submodule.set_smul_le_iff,\n ClosedSubmodule.coe_iSup]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=182076200 elapsed_ns=13547093959"
+            ],
+            [
+              "error",
+              "(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+            ],
+            [
+              "information",
+              "'zr_textbook_test' does not depend on any axioms"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 13547093959,
+            "rank_raw_heartbeats": 182076200,
+            "ranked_names": [
+              "Submodule.carrier_eq_coe",
+              "Submodule.mem_carrier",
+              "Submodule.coe_toSubalgebra",
+              "Submodule.set_smul_le_iff",
+              "ClosedSubmodule.coe_iSup"
+            ]
+          },
+          "search": {
+            "phase": "unobserved"
+          },
+          "state": "budget"
+        },
+        "one": {
+          "elapsed_s": 25.251,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Submodule.carrier_eq_coe,\n Submodule.mem_carrier,\n Submodule.coe_toSubalgebra,\n Submodule.set_smul_le_iff,\n ClosedSubmodule.coe_iSup]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=182076200 elapsed_ns=16838708566"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=53 residual_moves=53 first_useful_rank=1 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=27850641 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 16838708566,
+            "rank_raw_heartbeats": 182076200,
+            "ranked_names": [
+              "Submodule.carrier_eq_coe",
+              "Submodule.mem_carrier",
+              "Submodule.coe_toSubalgebra",
+              "Submodule.set_smul_le_iff",
+              "ClosedSubmodule.coe_iSup"
+            ]
+          },
+          "search": {
+            "expanded": 16,
+            "first_useful_rank": 1,
+            "hint_moves": 53,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "residual_search",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 53,
+            "reused": 0,
+            "search_raw_heartbeats": 27850641,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-200",
+      "family": "Axler",
+      "name": "Axler_exercise_1_9",
+      "sha256": "00b182bbc33312daa5510392fee296f637ff445e24114d90f8aaf968efb12000"
+    },
+    {
+      "arms": {
+        "late": {
+          "elapsed_s": 28.238,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Subgroup.relIndex_mul_index,\n Subgroup.index_map_of_injective,\n Subgroup.index_prod,\n Subgroup.index_inf_le,\n Subgroup.card_mul_index]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=15983383 elapsed_ns=2411398410"
+            ],
+            [
+              "error",
+              "(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 2411398410,
+            "rank_raw_heartbeats": 15983383,
+            "ranked_names": [
+              "Subgroup.relIndex_mul_index",
+              "Subgroup.index_map_of_injective",
+              "Subgroup.index_prod",
+              "Subgroup.index_inf_le",
+              "Subgroup.card_mul_index"
+            ]
+          },
+          "search": {
+            "phase": "unobserved"
+          },
+          "state": "budget"
+        },
+        "one": {
+          "elapsed_s": 20.889,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Subgroup.relIndex_mul_index,\n Subgroup.index_map_of_injective,\n Subgroup.index_prod,\n Subgroup.index_inf_le,\n Subgroup.card_mul_index]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=15983383 elapsed_ns=1811681570"
+            ],
+            [
+              "error",
+              "(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 1811681570,
+            "rank_raw_heartbeats": 15983383,
+            "ranked_names": [
+              "Subgroup.relIndex_mul_index",
+              "Subgroup.index_map_of_injective",
+              "Subgroup.index_prod",
+              "Subgroup.index_inf_le",
+              "Subgroup.card_mul_index"
+            ]
+          },
+          "search": {
+            "phase": "unobserved"
+          },
+          "state": "budget"
+        }
+      },
+      "case": "proofnet-42",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_3_2_11",
+      "sha256": "ebb0add37c735c682be85bb035e63569eae093a18a38a35b44fd2665e8728c50"
+    },
+    {
+      "arms": {
+        "late": {
+          "elapsed_s": 17.232,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Polynomial.degree_cubic,\n Polynomial.degree_quadratic,\n Polynomial.degree_cubic_le,\n Polynomial.degree_cubic_lt,\n Polynomial.degree_quadratic_le]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=148742955 elapsed_ns=11779140745"
+            ],
+            [
+              "error",
+              "zr-search expanded=3 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=1857065 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 11779140745,
+            "rank_raw_heartbeats": 148742955,
+            "ranked_names": [
+              "Polynomial.degree_cubic",
+              "Polynomial.degree_quadratic",
+              "Polynomial.degree_cubic_le",
+              "Polynomial.degree_cubic_lt",
+              "Polynomial.degree_quadratic_le"
+            ]
+          },
+          "search": {
+            "expanded": 3,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 1857065,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        },
+        "one": {
+          "elapsed_s": 20.912,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Polynomial.degree_cubic,\n Polynomial.degree_quadratic,\n Polynomial.degree_cubic_le,\n Polynomial.degree_cubic_lt,\n Polynomial.degree_quadratic_le]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=148742955 elapsed_ns=14483575143"
+            ],
+            [
+              "error",
+              "zr-search expanded=3 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=1857153 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 14483575143,
+            "rank_raw_heartbeats": 148742955,
+            "ranked_names": [
+              "Polynomial.degree_cubic",
+              "Polynomial.degree_quadratic",
+              "Polynomial.degree_cubic_le",
+              "Polynomial.degree_cubic_lt",
+              "Polynomial.degree_quadratic_le"
+            ]
+          },
+          "search": {
+            "expanded": 3,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 1857153,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-251",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_9_4_2a",
+      "sha256": "1085e2c8e6f8db81ce26cfb313566ab8a601d4402c0c6f7dcb02268079cee4f5"
+    },
+    {
+      "arms": {
+        "late": {
+          "elapsed_s": 16.257,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Equiv.Perm.IsCycle.commute_iff',\n Equiv.Perm.commute_iff_of_mem_cycleFactorsFinset,\n Equiv.Perm.disjoint_ofSubtype_noncommPiCoprod,\n Equiv.Perm.IsCycle.commute_iff,\n Equiv.Perm.IsCycle.zpowersEquivSupport_apply]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=89378970 elapsed_ns=8028951319"
+            ],
+            [
+              "error",
+              "zr-search expanded=13 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=25080396 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 8028951319,
+            "rank_raw_heartbeats": 89378970,
+            "ranked_names": [
+              "Equiv.Perm.IsCycle.commute_iff'",
+              "Equiv.Perm.commute_iff_of_mem_cycleFactorsFinset",
+              "Equiv.Perm.disjoint_ofSubtype_noncommPiCoprod",
+              "Equiv.Perm.IsCycle.commute_iff",
+              "Equiv.Perm.IsCycle.zpowersEquivSupport_apply"
+            ]
+          },
+          "search": {
+            "expanded": 13,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 25080396,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        },
+        "one": {
+          "elapsed_s": 14.868,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Equiv.Perm.IsCycle.commute_iff',\n Equiv.Perm.commute_iff_of_mem_cycleFactorsFinset,\n Equiv.Perm.disjoint_ofSubtype_noncommPiCoprod,\n Equiv.Perm.IsCycle.commute_iff,\n Equiv.Perm.IsCycle.zpowersEquivSupport_apply]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=89378970 elapsed_ns=7674553249"
+            ],
+            [
+              "error",
+              "zr-search expanded=13 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=25080499 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 7674553249,
+            "rank_raw_heartbeats": 89378970,
+            "ranked_names": [
+              "Equiv.Perm.IsCycle.commute_iff'",
+              "Equiv.Perm.commute_iff_of_mem_cycleFactorsFinset",
+              "Equiv.Perm.disjoint_ofSubtype_noncommPiCoprod",
+              "Equiv.Perm.IsCycle.commute_iff",
+              "Equiv.Perm.IsCycle.zpowersEquivSupport_apply"
+            ]
+          },
+          "search": {
+            "expanded": 13,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 25080499,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-48",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_4_3_26",
+      "sha256": "0d9a32ad7cfe62da6dabe8cb8fa2f60b15b74e64acbdf3017a796e4ad74df2b4"
+    },
+    {
+      "arms": {
+        "late": {
+          "elapsed_s": 12.559,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Finite.exists_type_univ_nonempty_mulEquiv,\n MulEquiv.eq_iff_eq_on_generator,\n mulEquivOfPrimeCardEq.eq_1,\n Subgroup.characteristic_iff_comap_eq,\n Subgroup.characteristic_iff_map_eq]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=23559427 elapsed_ns=1757979743"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=66197329 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 1757979743,
+            "rank_raw_heartbeats": 23559427,
+            "ranked_names": [
+              "Finite.exists_type_univ_nonempty_mulEquiv",
+              "MulEquiv.eq_iff_eq_on_generator",
+              "mulEquivOfPrimeCardEq.eq_1",
+              "Subgroup.characteristic_iff_comap_eq",
+              "Subgroup.characteristic_iff_map_eq"
+            ]
+          },
+          "search": {
+            "expanded": 16,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 66197329,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        },
+        "one": {
+          "elapsed_s": 13.804,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Finite.exists_type_univ_nonempty_mulEquiv,\n MulEquiv.eq_iff_eq_on_generator,\n mulEquivOfPrimeCardEq.eq_1,\n Subgroup.characteristic_iff_comap_eq,\n Subgroup.characteristic_iff_map_eq]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=23559427 elapsed_ns=1893225195"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=66198993 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 1893225195,
+            "rank_raw_heartbeats": 23559427,
+            "ranked_names": [
+              "Finite.exists_type_univ_nonempty_mulEquiv",
+              "MulEquiv.eq_iff_eq_on_generator",
+              "mulEquivOfPrimeCardEq.eq_1",
+              "Subgroup.characteristic_iff_comap_eq",
+              "Subgroup.characteristic_iff_map_eq"
+            ]
+          },
+          "search": {
+            "expanded": 16,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 66198993,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-265",
+      "family": "Herstein",
+      "name": "Herstein_exercise_2_8_15",
+      "sha256": "665e3606902ae9abf8902881c0bed4892fb74bef6d4165d7800ae204977d560b"
+    },
+    {
+      "arms": {
+        "late": {
+          "elapsed_s": 19.954,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Polynomial.degree_cubic,\n Polynomial.degree_quadratic,\n Polynomial.degree_cubic_le,\n Polynomial.degree_cubic_lt,\n Polynomial.degree_quadratic_le]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=211142439 elapsed_ns=14180760982"
+            ],
+            [
+              "error",
+              "zr-search expanded=7 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=6417415 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 14180760982,
+            "rank_raw_heartbeats": 211142439,
+            "ranked_names": [
+              "Polynomial.degree_cubic",
+              "Polynomial.degree_quadratic",
+              "Polynomial.degree_cubic_le",
+              "Polynomial.degree_cubic_lt",
+              "Polynomial.degree_quadratic_le"
+            ]
+          },
+          "search": {
+            "expanded": 7,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 6417415,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        },
+        "one": {
+          "elapsed_s": 20.993,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Polynomial.degree_cubic,\n Polynomial.degree_quadratic,\n Polynomial.degree_cubic_le,\n Polynomial.degree_cubic_lt,\n Polynomial.degree_quadratic_le]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=211142439 elapsed_ns=14913851716"
+            ],
+            [
+              "error",
+              "zr-search expanded=7 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=6417665 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 14913851716,
+            "rank_raw_heartbeats": 211142439,
+            "ranked_names": [
+              "Polynomial.degree_cubic",
+              "Polynomial.degree_quadratic",
+              "Polynomial.degree_cubic_le",
+              "Polynomial.degree_cubic_lt",
+              "Polynomial.degree_quadratic_le"
+            ]
+          },
+          "search": {
+            "expanded": 7,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 6417665,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-90",
+      "family": "Herstein",
+      "name": "Herstein_exercise_4_6_3",
+      "sha256": "2b65ee66d27f4c7d38ca548770235112435173dbbbb8d061d1186b77ae1b231e"
+    },
+    {
+      "arms": {
+        "late": {
+          "elapsed_s": 9.745,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[IsPGroup.exists_pow_pow_eq_one,\n exists_pow_ne_one_of_isCyclic,\n pow_card_eq_one,\n pow_card_eq_one',\n IsPGroup.eq_1]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=48253516 elapsed_ns=3931520599"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=7978039 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 3931520599,
+            "rank_raw_heartbeats": 48253516,
+            "ranked_names": [
+              "IsPGroup.exists_pow_pow_eq_one",
+              "exists_pow_ne_one_of_isCyclic",
+              "pow_card_eq_one",
+              "pow_card_eq_one'",
+              "IsPGroup.eq_1"
+            ]
+          },
+          "search": {
+            "expanded": 16,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 7978039,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        },
+        "one": {
+          "elapsed_s": 9.681,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[IsPGroup.exists_pow_pow_eq_one,\n exists_pow_ne_one_of_isCyclic,\n pow_card_eq_one,\n pow_card_eq_one',\n IsPGroup.eq_1]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=48253516 elapsed_ns=4244556110"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=7978103 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 4244556110,
+            "rank_raw_heartbeats": 48253516,
+            "ranked_names": [
+              "IsPGroup.exists_pow_pow_eq_one",
+              "exists_pow_ne_one_of_isCyclic",
+              "pow_card_eq_one",
+              "pow_card_eq_one'",
+              "IsPGroup.eq_1"
+            ]
+          },
+          "search": {
+            "expanded": 16,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 7978103,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-256",
+      "family": "Herstein",
+      "name": "Herstein_exercise_2_1_26",
+      "sha256": "a6cbec3f24950ba3fc7458d6c7db6e59f288be7753a7ea6992ca6e7e5486db10"
+    },
+    {
+      "arms": {
+        "late": {
+          "elapsed_s": 9.316,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Topology.IsQuotientMap.restrictPreimage_isOpen,\n isQuotientMap_projIcc,\n Continuous.codRestrict,\n Continuous.restrict,\n ContinuousAt.restrict]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=25892154 elapsed_ns=2941741142"
+            ],
+            [
+              "error",
+              "zr-search expanded=9 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=11345702 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 2941741142,
+            "rank_raw_heartbeats": 25892154,
+            "ranked_names": [
+              "Topology.IsQuotientMap.restrictPreimage_isOpen",
+              "isQuotientMap_projIcc",
+              "Continuous.codRestrict",
+              "Continuous.restrict",
+              "ContinuousAt.restrict"
+            ]
+          },
+          "search": {
+            "expanded": 9,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 11345702,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        },
+        "one": {
+          "elapsed_s": 8.51,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Topology.IsQuotientMap.restrictPreimage_isOpen,\n isQuotientMap_projIcc,\n Continuous.codRestrict,\n Continuous.restrict,\n ContinuousAt.restrict]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=25892154 elapsed_ns=2658791771"
+            ],
+            [
+              "error",
+              "zr-search expanded=9 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=11345820 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 2658791771,
+            "rank_raw_heartbeats": 25892154,
+            "ranked_names": [
+              "Topology.IsQuotientMap.restrictPreimage_isOpen",
+              "isQuotientMap_projIcc",
+              "Continuous.codRestrict",
+              "Continuous.restrict",
+              "ContinuousAt.restrict"
+            ]
+          },
+          "search": {
+            "expanded": 9,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 11345820,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-117",
+      "family": "Munkres",
+      "name": "Munkres_exercise_22_2b",
+      "sha256": "326b63ec45119ffdf400f46ba53a6ae6cfae910cde805630f01f1550b1e8d9a1"
+    },
+    {
+      "arms": {
+        "late": {
+          "elapsed_s": 11.574,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[IsClosed.sdiff, IsOpen.sdiff, isClosed_sdiff_of_codiscreteWithin, IsCompact.diff, IsLindelof.diff]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=23782477 elapsed_ns=3049973028"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=17 residual_moves=17 first_useful_rank=1 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=37786639 late_status=ranked late_name=IsOpen.sdiff late_depth=1 late_raw_heartbeats=23780782 late_moves=1"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [sorryAx]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 3049973028,
+            "rank_raw_heartbeats": 23782477,
+            "ranked_names": [
+              "IsClosed.sdiff",
+              "IsOpen.sdiff",
+              "isClosed_sdiff_of_codiscreteWithin",
+              "IsCompact.diff",
+              "IsLindelof.diff"
+            ]
+          },
+          "search": {
+            "expanded": 16,
+            "first_useful_rank": 1,
+            "hint_moves": 17,
+            "late_depth": 1,
+            "late_moves": 1,
+            "late_name": "IsOpen.sdiff",
+            "late_raw_heartbeats": 23780782,
+            "late_status": "ranked",
+            "phase": "residual_search",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 17,
+            "reused": 0,
+            "search_raw_heartbeats": 37786639,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        },
+        "one": {
+          "elapsed_s": 9.01,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[IsClosed.sdiff, IsOpen.sdiff, isClosed_sdiff_of_codiscreteWithin, IsCompact.diff, IsLindelof.diff]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=23782477 elapsed_ns=2651450033"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=16 residual_moves=16 first_useful_rank=1 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=14194249 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [sorryAx]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 2651450033,
+            "rank_raw_heartbeats": 23782477,
+            "ranked_names": [
+              "IsClosed.sdiff",
+              "IsOpen.sdiff",
+              "isClosed_sdiff_of_codiscreteWithin",
+              "IsCompact.diff",
+              "IsLindelof.diff"
+            ]
+          },
+          "search": {
+            "expanded": 16,
+            "first_useful_rank": 1,
+            "hint_moves": 16,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "residual_search",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 16,
+            "reused": 0,
+            "search_raw_heartbeats": 14194249,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-112",
+      "family": "Munkres",
+      "name": "Munkres_exercise_17_4",
+      "sha256": "1b7d1d6483c9fbdad3b750631c2300c80e222205a373a255fb59dd0413442a23"
+    },
+    {
+      "arms": {
+        "late": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "certificate": "import Lean\nimport Mathlib.GroupTheory.SpecificGroups.Cyclic\nimport Mathlib.RingTheory.Ideal.Operations\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.Topology.Separation.Basic\nimport Mathlib.Topology.MetricSpace.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Convert\nimport Mathlib.GroupTheory.Sylow\nimport Mathlib.NumberTheory.Zsqrtd.GaussianInt\nimport Mathlib.LinearAlgebra.Eigenspace.Basic\nimport Mathlib.Analysis.InnerProductSpace.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Topology.Connected.Basic\nimport Mathlib.Topology.Order.OrderClosed\nimport Mathlib.Topology.Bases\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Data.Complex.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.RingTheory.Ideal.Basic\n\nopen Filter Set TopologicalSpace\nopen scoped Topology\n\nopen Lean Meta Elab Tactic Term\n\nnamespace ZetaReplay\n\nprivate def MAX_STATES : Nat := 128\nprivate def MAX_FACTS : Nat := 8\nprivate def MAX_BINDERS : Nat := 12\n\n/-- Enumerate a small prefix of closed instances of one supplied declaration.\n    Candidates come only from the local context and typeclass synthesis.\n    Type and proposition parameters are inferred from later arguments. -/\nprivate partial def search (candidateDecl : Expr) (args : Array Expr) (infos : Array BinderInfo)\n    (locals : Array Expr) (i : Nat) (limit : Nat) :\n    StateRefT (Nat × Array Expr) MetaM Unit := do\n  let (visited, found) ← get\n  if visited >= MAX_STATES || found.size >= limit then return\n  set (visited + 1, found)\n  if i == args.size then\n    for j in [:args.size] do\n      if infos[j]!.isInstImplicit then\n        let current ← instantiateMVars args[j]!\n        if current.isMVar then\n          let instanceType ← instantiateMVars (← inferType current)\n          if instanceType.hasExprMVar then return\n          let some instanceProof ← synthInstance? instanceType | return\n          unless ← isDefEq current instanceProof do return\n    let proof ← instantiateMVars (mkAppN candidateDecl args)\n    let conclusion ← instantiateMVars (← inferType proof)\n    if !proof.hasMVar && !conclusion.hasMVar && (← isProp conclusion) then\n      modify fun (count, seen) => (count, if seen.contains proof then seen else seen.push proof)\n    return\n  let arg := args[i]!\n  let val ← instantiateMVars arg\n  if !val.isMVar then\n    search candidateDecl args infos locals (i + 1) limit\n    return\n  if infos[i]!.isInstImplicit then\n    -- A later term may determine the instance type. Resolve instances only\n    -- after all non-instance argument choices have been explored.\n    let saved ← getMCtx\n    search candidateDecl args infos locals (i + 1) limit\n    setMCtx saved\n    return\n  -- Try inferring data and predicate parameters from later proof\n  -- arguments before enumerating explicit witnesses. Restore failed choices.\n  let ty ← instantiateMVars (← inferType arg)\n  if !(← isProp ty) || infos[i]!.isImplicit || infos[i]!.isStrictImplicit then\n    let saved ← getMCtx\n    search candidateDecl args infos locals (i + 1) limit\n    setMCtx saved\n  let mut tried := 0\n  for fact in locals.reverse[:40] do\n    let (count, seen) ← get\n    if count >= MAX_STATES || seen.size >= limit || tried >= MAX_FACTS then break\n    let saved ← getMCtx\n    if ← isDefEq arg fact then\n      tried := tried + 1\n      search candidateDecl args infos locals (i + 1) limit\n    setMCtx saved\n\nelab \"zr_forward \" candidateDecl:ident \" as \" fact:ident \" candidate \" idx:num : tactic =>\n  liftMetaTactic1 fun goal => goal.withContext do\n    let lemmaName ← realizeGlobalConstNoOverloadWithInfo candidateDecl\n    let expr ← mkConstWithFreshMVarLevels lemmaName\n    let (args, infos, _) ← forallMetaTelescopeReducing (← inferType expr)\n    if args.size > MAX_BINDERS then throwError \"supplied lemma exceeds binder limit\"\n    let locals := (← getLCtx).getFVarIds.map mkFVar\n    let (_, (_, proofs)) ← (search expr args infos locals 0 (min (idx.getNat + 1) 4)).run (0, #[])\n    let some proof := proofs[idx.getNat]?\n      | throwError \"no closed specialization at candidate {idx.getNat}\"\n    let (_, next) ← goal.note fact.getId proof\n    return next\n\nend ZetaReplay\n\n\nopen Lean Elab Tactic\n\nnamespace ZetaReplay\n\nprivate structure SearchNode where\n  saved : Tactic.SavedState\n  depth : Nat\n  goals : Nat\n  usedHint : Bool\n  usedResidual : Bool\n\nprivate structure ShortlistCandidate where\n  rank : Nat\n  hint : TSyntax `ident\n  cachedApply : Option Tactic.SavedState := none\n  goalsAfterApply : Nat := 0\n\nprivate structure SearchRule where\n  rank : Nat -- Zero for generic tactics.\n  tactic : TSyntax `tactic\n  cachedAtRoot : Option Tactic.SavedState := none\n\nprivate def applicationProbe (root : Tactic.SavedState) (hint : TSyntax `ident) :\n    TacticM (Option (Nat × Tactic.SavedState)) := do\n  root.restore true\n  let before ← getUnsolvedGoals\n  let start ← IO.getNumHeartbeats\n  let ctx ← readThe Core.Context\n  -- Rebase the local cap, but never increase the remaining theorem budget.\n  let remaining := if ctx.maxHeartbeats == 0 then 4_000_000\n                   else ctx.maxHeartbeats - (start - ctx.initHeartbeats)\n  if remaining == 0 then\n    Core.checkMaxHeartbeats \"zr-probe\"\n    return none\n  let applyRule ← `(tactic| apply $hint)\n  let ok ← withTheReader Core.Context\n      (fun c => {c with initHeartbeats := start, maxHeartbeats := min 4_000_000 remaining}) do\n    (do\n      withoutRecover <| focus (evalTactic applyRule)\n      Core.checkMaxHeartbeats \"zr-probe\"\n      pure true) <|> pure false\n  if !ok then return none\n  let after ← getUnsolvedGoals\n  if before == after then return none\n  return some (after.length, ← Tactic.saveState)\n\nprivate def premiseRules (rank : Nat) (hint : TSyntax `ident)\n    (cached : Option Tactic.SavedState := none) : TacticM (Array SearchRule) := do\n  let hterm : TSyntax `term := ⟨hint.raw⟩\n  return #[\n      ⟨rank, ← `(tactic| apply $hint), cached⟩,\n      ⟨rank, ← `(tactic| rw [$hterm:term]), none⟩,\n      ⟨rank, ← `(tactic| rw [← $hterm:term]), none⟩,\n      ⟨rank, ← `(tactic| (zr_forward $hint as hzr candidate 0; rcases hzr with ⟨wzr, pzr, uzr⟩; refine ⟨wzr, ?_⟩)), none⟩,\n      ⟨rank, ← `(tactic| (zr_forward $hint as hzr candidate 0; rcases hzr with ⟨azr, bzr⟩)), none⟩,\n      ⟨rank, ← `(tactic| zr_forward $hint as hzr candidate 0), none⟩]\n\n/-- All arms share the same proof-state queue and global theorem heartbeat budget.\n    A useful bounded probe is replayed from its complete saved state, not rerun. -/\ndef runPremiseSearch (hints : Array (TSyntax `ident)) (rerank : Bool := false)\n    (residual : Option (TacticM (String × Option Name)) := none) : TacticM Unit := do\n  let searchStart ← IO.getNumHeartbeats\n  let goalCount := (← getUnsolvedGoals).length\n  let root ← Tactic.saveState\n  let mut candidates : Array ShortlistCandidate := #[]\n  let mut probesUseful : Nat := 0\n  for idx in [:hints.size] do\n    let hint := hints[idx]!\n    let rank := idx + 1\n    let probe ← if rerank then applicationProbe root hint else pure none\n    Core.checkMaxHeartbeats \"zr-shortlist\"\n    if let some (n, saved) := probe then\n      probesUseful := probesUseful + 1\n      candidates := candidates.push ⟨rank, hint, some saved, n⟩\n    else\n      candidates := candidates.push ⟨rank, hint, none, 0⟩\n  let afterProbes ← IO.getNumHeartbeats\n  let probeCost := if rerank then afterProbes - searchStart else 0\n  root.restore true\n  if rerank then\n    candidates := candidates.qsort fun a b =>\n      match a.cachedApply.isSome, b.cachedApply.isSome with\n      | true, false => true\n      | false, true => false\n      | true, true =>\n        a.goalsAfterApply < b.goalsAfterApply ||\n          (a.goalsAfterApply == b.goalsAfterApply && a.rank < b.rank)\n      | false, false => a.rank < b.rank\n  let order := candidates.toList.map (·.rank)\n  let mut rules : Array SearchRule := #[\n    ⟨0, ← `(tactic| assumption), none⟩,\n    ⟨0, ← `(tactic| rfl), none⟩,\n    ⟨0, ← `(tactic| simp_all), none⟩]\n  for c in candidates do\n    rules := rules ++ (← premiseRules c.rank c.hint c.cachedApply)\n  rules := rules ++ #[\n    ⟨0, ← `(tactic| intro), none⟩,\n    ⟨0, ← `(tactic| constructor), none⟩,\n    ⟨0, ← `(tactic| (solve_by_elim; done)), none⟩,\n    ⟨0, ← `(tactic| (omega; done)), none⟩,\n    ⟨0, ← `(tactic| (grind; done)), none⟩]\n  let mut agenda : Array SearchNode := #[⟨root, 0, goalCount, false, false⟩]\n  let mut expanded : Nat := 0\n  let mut hintMoves : Nat := 0\n  let mut pendingAfterHint : Nat := 0\n  let mut firstUsefulRank : Nat := 0\n  let mut reused : Nat := 0\n  let mut lateStatus := \"not_attempted\"\n  let mut lateName := \"-\"\n  let mut lateMoves : Nat := 0\n  let mut lateDepth : Nat := 0\n  let mut lateCost : Nat := 0\n  while expanded < 16 && !agenda.isEmpty do\n    let mut best := 0\n    for j in [1:agenda.size] do\n      let some x := agenda[j]? | continue\n      let some y := agenda[best]? | continue\n      if 2 * x.goals + x.depth < 2 * y.goals + y.depth then best := j\n    let some node := agenda[best]? | break\n    agenda := agenda.extract 0 best ++ agenda.extract (best + 1) agenda.size\n    if node.depth >= 5 then continue\n    expanded := expanded + 1\n    let mut localRules := rules\n    let mut i := 0\n    while i < localRules.size ||\n        (node.usedHint && residual.isSome && lateStatus == \"not_attempted\") do\n      if i == localRules.size then\n        if let some retrieve := residual then\n          node.saved.restore true\n          let start ← IO.getNumHeartbeats\n          let (status, name) ← retrieve\n          lateCost := (← IO.getNumHeartbeats) - start\n          lateStatus := status\n          lateDepth := node.depth\n          if let some premise := name then\n            lateName := premise.toString\n            localRules := localRules ++ (← premiseRules (hints.size + 1) (mkIdent premise))\n        continue\n      let some rule := localRules[i]? | break\n      i := i + 1\n      let isLate := rule.rank > hints.size\n      Core.checkMaxHeartbeats \"zr-shortlist\"\n      let hintRule := rule.rank != 0\n      node.saved.restore true\n      let before ← getUnsolvedGoals\n      let mut ok := false\n      if node.depth == 0 && rule.cachedAtRoot.isSome then\n        if let some cached := rule.cachedAtRoot then\n          cached.restore true\n          reused := reused + 1\n          ok := true\n      else\n        ok ← (do\n          withoutRecover <| focus (evalTactic rule.tactic)\n          pure true) <|> pure false\n      Core.checkMaxHeartbeats \"zr-shortlist\"\n      if !ok then continue\n      let after ← getUnsolvedGoals\n      if after == before then continue\n      if isLate then lateMoves := lateMoves + 1\n      if hintRule then\n        if firstUsefulRank == 0 then firstUsefulRank := rule.rank\n        hintMoves := hintMoves + 1\n        if !after.isEmpty then pendingAfterHint := pendingAfterHint + 1\n      if after.isEmpty then\n        let searchCost := (← IO.getNumHeartbeats) - searchStart\n        logInfo m!\"zr-search expanded={expanded} hint_moves={hintMoves} residual_moves={pendingAfterHint} proof_depth={node.depth + 1} proof_used_hint={node.usedHint || hintRule} first_useful_rank={firstUsefulRank} probes_useful={probesUseful} reused={reused} order={order} probe_raw_heartbeats={probeCost} search_raw_heartbeats={searchCost} late_status={lateStatus} late_name={lateName} late_depth={lateDepth} late_raw_heartbeats={lateCost} late_moves={lateMoves} proof_used_late={node.usedResidual || isLate}\"\n        return\n      if agenda.size < 64 then\n        agenda := agenda.push ⟨← Tactic.saveState, node.depth + 1, after.length, node.usedHint || hintRule, node.usedResidual || isLate⟩\n  let searchCost := (← IO.getNumHeartbeats) - searchStart\n  root.restore true\n  throwError \"zr-search expanded={expanded} hint_moves={hintMoves} residual_moves={pendingAfterHint} first_useful_rank={firstUsefulRank} probes_useful={probesUseful} reused={reused} order={order} probe_raw_heartbeats={probeCost} search_raw_heartbeats={searchCost} late_status={lateStatus} late_name={lateName} late_depth={lateDepth} late_raw_heartbeats={lateCost} late_moves={lateMoves}\"\n\n/-- Retain the entire tactic state, including shared metavariable obligations. -/\nelab \"zr_search \" hint:ident : tactic => runPremiseSearch #[hint]\n\n/-- Test a specified shortlist (used for state reuse regression fixtures). -/\nelab \"zr_probe_search \" hints:ident,+ : tactic => runPremiseSearch hints.getElems true\n\nend ZetaReplay\n\nset_option linter.unusedTactic false\nset_option linter.unreachableTactic false\n\n\nopen Lean Meta Elab Tactic Command\n\nnamespace ZetaReplay\n\nprivate partial def resultType : Expr → Expr\n  | .forallE _ _ body _ => resultType body\n  | e => e\n\nprivate def informative (n : Name) : Bool :=\n  !([ `Eq, `HEq, `And, `Or, `Not, `Iff, `Exists, `ExistsUnique, `True, `False,\n      `OfNat.ofNat, `instOfNatNat, `LE.le, `LT.lt, `Membership.mem,\n      `HAdd.hAdd, `HMul.hMul, `HSMul.hSMul, `OfScientific.ofScientific,\n      `Nat, `Int, `Bool, `Prod, `SetLike.coe, `SetLike.instCoeTC ] : List Name).contains n\n\nprivate def features (e : Expr) : Array Name :=\n  e.getUsedConstants.filter informative\n\nprivate def overlap (xs ys : Array Name) : Nat :=\n  xs.foldl (fun n x => if ys.contains x then n + 1 else n) 0\n\nprivate def eligible (env : Environment) (name : Name) : Bool :=\n  !name.isInternalOrNum && (env.getModuleIdxFor? name).isSome\n\nprivate def finishRank (ranked : Array (Int × Name)) : Array Name :=\n  ((ranked.qsort fun (s, a) (t, b) =>\n    s > t || (s == t && a.toString < b.toString)).take 5).map Prod.snd\n\nprivate def score (targetSymbols contextSymbols : Array Name)\n    (name : Name) (type : Expr) : Option (Int × Name) := do\n  let result := features (resultType type)\n  let hits := overlap targetSymbols result\n  if hits == 0 then none else\n    let contexts := overlap contextSymbols (features type)\n    let weight := (8 * hits + min 12 contexts : Nat)\n    return (Int.ofNat weight - Int.ofNat (result.size - hits), name)\n\n-- Generic Name JSON uses pretty printing, which cannot round-trip arbitrary\n-- components (numeric and hygienic names do occur among type symbols).\nprivate def encodeName (n : Name) : Json :=\n  .arr (go n #[]).reverse\nwhere\n  go : Name → Array Json → Array Json\n    | .anonymous, acc => acc\n    | .str p s, acc => go p (acc.push (.str s))\n    | .num p k, acc => go p (acc.push (toJson k))\n\nprivate def decodeName (j : Json) : Except String Name := do\n  (← j.getArr?).foldlM (init := .anonymous) fun n p =>\n    match p with\n    | .str s => .ok (.str n s)\n    | other => return .num n (← fromJson? other)\n\nprivate def encodeBuckets (buckets : Array (Name × Array Name)) : Json :=\n  .arr (buckets.map fun (sym, names) => .arr #[encodeName sym, .arr (names.map encodeName)])\n\nprivate def decodeBuckets (payload : Json) : Except String (Array (Name × Array Name)) := do\n  (← payload.getArr?).mapM fun bucket => do\n    let fields ← bucket.getArr?\n    match fields with\n    | #[sym, names] => return (← decodeName sym, ← (← names.getArr?).mapM decodeName)\n    | _ => throw \"expected a symbol and posting list\"\n\nprivate def schema : String := \"zr-postings-v2\"\n\nprivate def indexStamp (env : Environment) : String :=\n  s!\"{schema}:{Lean.versionString}:{hash env.header.moduleNames}\"\n\nprivate def shard (dir : System.FilePath) (h : UInt64) : System.FilePath :=\n  dir / (toString h ++ \".json\")\n\n/-- Build postings from declaration types in a clean import environment.\n    A hash collision shares a file but not a posting list. -/\nelab \"#zr_build_index \" path:str : command => do\n  let env ← getEnv\n  let dir : System.FilePath := path.getString\n  IO.FS.createDirAll dir\n  if !(← dir.readDir).isEmpty then\n    throwError \"zr-index builder requires an empty directory\"\n  let mut postings : Std.HashMap Name (Array Name) := {}\n  let mut eligibleCount : Nat := 0\n  let mut edges : Nat := 0\n  for (name, info) in env.constants do\n    if let .thmInfo thm := info then\n      if eligible env name then\n        eligibleCount := eligibleCount + 1\n        for sym in features (resultType thm.type) do\n          postings := postings.alter sym (fun old => some ((old.getD #[]).push name))\n          edges := edges + 1\n  let mut shards : Std.HashMap UInt64 (Array (Name × Array Name)) := {}\n  for (sym, names) in postings.toArray do\n    shards := shards.alter (hash sym) (fun old => some ((old.getD #[]).push (sym, names)))\n  for (h, buckets) in shards.toArray do\n    let encoded := encodeBuckets buckets\n    match decodeBuckets encoded with\n    | .ok decoded =>\n      if decoded != buckets then\n        throwError \"zr-index could not round-trip a Lean declaration name\"\n    | .error err => throwError \"zr-index could not encode shard: {err}\"\n    IO.FS.writeFile (shard dir h) encoded.compress\n  -- Written last so partial index builds cannot be queried as complete.\n  IO.FS.writeFile (dir / \"stamp\") (indexStamp env)\n  logInfo m!\"zr-index theorems={eligibleCount} symbols={postings.size} postings={edges}\"\n\nprivate def readPostings (dir : System.FilePath) (sym : Name) : TacticM (Array Name) := do\n  let file := shard dir (hash sym)\n  if !(← file.pathExists) then return #[]\n  let payload ← IO.FS.readFile file\n  match (Json.parse payload >>= decodeBuckets) with\n  | .error err => throwError \"zr-index could not decode shard: {err}\"\n  | .ok buckets => return (buckets.find? (fun p => p.1 == sym)).map Prod.snd |>.getD #[]\n\nprivate def deadlineReached (deadline : Option Nat) : TacticM Bool := do\n  if let some limit := deadline then\n    return (← IO.getNumHeartbeats) >= limit\n  return false\n\nprivate def rankAccessiblePremisesRaw (indexed : Bool) (atRoot : Bool)\n    (deadline : Option Nat := none) : TacticM (Option (Array Name)) := do\n  let start ← IO.getNumHeartbeats\n  let time ← IO.monoNanosNow\n  if atRoot then evalTactic (← `(tactic| intros))\n  let goal ← getMainGoal\n  let ranked : Option (Array Name) ← goal.withContext (n := TacticM) do\n    let target ← instantiateMVars (← goal.getType)\n    let targetSymbols := features target\n    let mut contextSymbols : Array Name := #[]\n    for fvar in (← getLCtx).getFVarIds do\n      let syms := features (← instantiateMVars (← fvar.getType))\n      for s in syms do\n        if !contextSymbols.contains s then contextSymbols := contextSymbols.push s\n    let env ← getEnv\n    let mut ranked : Array (Int × Name) := #[]\n    if indexed then\n      let some path ← IO.getEnv \"ZETA_PREMISE_INDEX\" |\n        throwError \"zr-index: missing ZETA_PREMISE_INDEX\"\n      let dir : System.FilePath := path\n      if (← IO.FS.readFile (dir / \"stamp\")) != indexStamp env then\n        throwError \"zr-index: import or toolchain mismatch\"\n      let mut seen : Std.HashSet Name := {}\n      let mut visits : Nat := 0\n      for sym in targetSymbols do\n        if ← deadlineReached deadline then return none\n        let posting ← readPostings dir sym\n        if ← deadlineReached deadline then return none\n        for name in posting do\n          if deadline.isSome then\n            visits := visits + 1\n            if visits % 64 == 0 then\n              if ← deadlineReached deadline then return none\n          if seen.contains name then continue\n          seen := seen.insert name\n          if eligible env name then\n            if let some (.thmInfo thm) := env.find? name then\n              if let some pair := score targetSymbols contextSymbols name thm.type then\n                ranked := ranked.push pair\n    else\n      for (name, info) in env.constants do\n        if let .thmInfo thm := info then\n          if eligible env name then\n            if let some pair := score targetSymbols contextSymbols name thm.type then\n              ranked := ranked.push pair\n    if ← deadlineReached deadline then return none\n    let finished := finishRank ranked\n    if ← deadlineReached deadline then return none\n    return some finished\n  let some names := ranked | return none\n  let consumed := (← IO.getNumHeartbeats) - start\n  let ns := (← IO.monoNanosNow) - time\n  if atRoot then\n    logInfo m!\"zr-retrieval top={(names.toList.map Name.toString)}\"\n    logInfo m!\"zr-rank raw_heartbeats={consumed} elapsed_ns={ns}\"\n  return some names\n\nprivate def rankAccessiblePremises (indexed : Bool) : TacticM (Array Name) := do\n  return (← rankAccessiblePremisesRaw indexed true).getD #[]\n\nprivate def searchRetrievedPremise (indexed : Bool) : TacticM Unit := do\n  let candidates ← rankAccessiblePremises indexed\n  let some top := candidates[0]? | throwError \"zr-retrieval: no matching accessible theorem\"\n  let name := mkIdent top\n  evalTactic (← `(tactic| zr_search $name))\n\n/-- Rank accessible theorem declarations by symbols in their types. -/\nelab \"zr_retrieved_search\" : tactic => searchRetrievedPremise false\n\n/-- Identical scoring over candidates from precomputed symbol postings. -/\nelab \"zr_indexed_search\" : tactic => searchRetrievedPremise true\n\n/-- Stop the optional lookup cooperatively. Do not change Lean's global\n    heartbeat context: a local deadline is a normal miss, not a tactic error. -/\nprivate def retrieveLate (rootHint : Name) : TacticM (String × Option Name) := do\n  let start ← IO.getNumHeartbeats\n  let ctx ← readThe Core.Context\n  let remaining := if ctx.maxHeartbeats == 0 then 75_000_000\n                   else ctx.maxHeartbeats - (start - ctx.initHeartbeats)\n  let allowance := min 55_000_000 (remaining - 20_000_000)\n  if allowance < 5_000_000 then return (\"reserve\", none)\n  let names ← rankAccessiblePremisesRaw true false (some (start + allowance))\n  Core.checkMaxHeartbeats \"zr-late\"\n  let some names := names | return (\"lookup_cap\", none)\n  let some next := names.find? (· != rootHint) | return (\"no_new_premise\", none)\n  return (\"ranked\", some next)\n\nelab \"zr_indexed_residual\" : tactic => do\n  let some top := (← rankAccessiblePremises true)[0]? |\n    throwError \"zr-retrieval: no matching accessible theorem\"\n  runPremiseSearch #[mkIdent top] false (some (retrieveLate top))\n\nprivate def searchShortlist (rerank : Bool) : TacticM Unit := do\n  let names := (← rankAccessiblePremises true).take 3\n  if names.isEmpty then throwError \"zr-retrieval: no matching accessible theorem\"\n  runPremiseSearch (names.map mkIdent) rerank\n\nelab \"zr_indexed_top_three\" : tactic => searchShortlist false\nelab \"zr_indexed_probe_three\" : tactic => searchShortlist true\n\n-- These probes report rankings without running proof search or accepting a proof.\nelab \"zr_rank_report\" : tactic => discard (rankAccessiblePremises false)\nelab \"zr_index_rank_report\" : tactic => discard (rankAccessiblePremises true)\n\nend ZetaReplay\n\nset_option maxHeartbeats 250000\ntheorem zr_textbook_test {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]\n  (π₁ : X × Y → X)\n  (π₂ : X × Y → Y)\n  (h₁ : π₁ = Prod.fst)\n  (h₂ : π₂ = Prod.snd) :\n  IsOpenMap π₁ ∧ IsOpenMap π₂ := by\n  zr_indexed_residual\n#print axioms zr_textbook_test\n",
+          "elapsed_s": 6.083,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[isOpenMap_fst,\n isOpenMap_snd,\n IsOpenMap.prodMap,\n isOpenMap_prodMap_iff,\n isOpenMap_prod_of_discrete_left]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=721280 elapsed_ns=88729184"
+            ],
+            [
+              "information",
+              "zr-search expanded=5 hint_moves=2 residual_moves=1 proof_depth=4 proof_used_hint=true first_useful_rank=1 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=9113898 late_status=ranked late_name=isOpenMap_snd late_depth=3 late_raw_heartbeats=3449853 late_moves=1 proof_used_late=true"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 88729184,
+            "rank_raw_heartbeats": 721280,
+            "ranked_names": [
+              "isOpenMap_fst",
+              "isOpenMap_snd",
+              "IsOpenMap.prodMap",
+              "isOpenMap_prodMap_iff",
+              "isOpenMap_prod_of_discrete_left"
+            ]
+          },
+          "search": {
+            "expanded": 5,
+            "first_useful_rank": 1,
+            "hint_moves": 2,
+            "late_depth": 3,
+            "late_moves": 1,
+            "late_name": "isOpenMap_snd",
+            "late_raw_heartbeats": 3449853,
+            "late_status": "ranked",
+            "phase": "solved",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_depth": 4,
+            "proof_used_hint": true,
+            "proof_used_late": true,
+            "residual_moves": 1,
+            "reused": 0,
+            "search_raw_heartbeats": 9113898,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "proved"
+        },
+        "one": {
+          "elapsed_s": 7.283,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[isOpenMap_fst,\n isOpenMap_snd,\n IsOpenMap.prodMap,\n isOpenMap_prodMap_iff,\n isOpenMap_prod_of_discrete_left]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=721280 elapsed_ns=111137658"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=5 residual_moves=5 first_useful_rank=1 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=25281675 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 111137658,
+            "rank_raw_heartbeats": 721280,
+            "ranked_names": [
+              "isOpenMap_fst",
+              "isOpenMap_snd",
+              "IsOpenMap.prodMap",
+              "isOpenMap_prodMap_iff",
+              "isOpenMap_prod_of_discrete_left"
+            ]
+          },
+          "search": {
+            "expanded": 16,
+            "first_useful_rank": 1,
+            "hint_moves": 5,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "residual_search",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 5,
+            "reused": 0,
+            "search_raw_heartbeats": 25281675,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-111",
+      "family": "Munkres",
+      "name": "Munkres_exercise_16_4",
+      "sha256": "f3095a81610e11ba3e12501235511f33b49a05076e93a9c705b1aa2a8c960b4e"
+    },
+    {
+      "arms": {
+        "late": {
+          "elapsed_s": 20.433,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Real.sinh_three_mul, Real.cos_three_mul, Real.cosh_three_mul, Real.cosh_two_mul, Real.sin_three_mul]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=87632126 elapsed_ns=6457096323"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=16 residual_moves=16 first_useful_rank=1 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=108022243 late_status=lookup_cap late_name=- late_depth=1 late_raw_heartbeats=55093102 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 6457096323,
+            "rank_raw_heartbeats": 87632126,
+            "ranked_names": [
+              "Real.sinh_three_mul",
+              "Real.cos_three_mul",
+              "Real.cosh_three_mul",
+              "Real.cosh_two_mul",
+              "Real.sin_three_mul"
+            ]
+          },
+          "search": {
+            "expanded": 16,
+            "first_useful_rank": 1,
+            "hint_moves": 16,
+            "late_depth": 1,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 55093102,
+            "late_status": "lookup_cap",
+            "phase": "residual_search",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 16,
+            "reused": 0,
+            "search_raw_heartbeats": 108022243,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        },
+        "one": {
+          "elapsed_s": 16.291,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Real.sinh_three_mul, Real.cos_three_mul, Real.cosh_three_mul, Real.cosh_two_mul, Real.sin_three_mul]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=87632126 elapsed_ns=5821928451"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=16 residual_moves=16 first_useful_rank=1 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=52928549 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 5821928451,
+            "rank_raw_heartbeats": 87632126,
+            "ranked_names": [
+              "Real.sinh_three_mul",
+              "Real.cos_three_mul",
+              "Real.cosh_three_mul",
+              "Real.cosh_two_mul",
+              "Real.sin_three_mul"
+            ]
+          },
+          "search": {
+            "expanded": 16,
+            "first_useful_rank": 1,
+            "hint_moves": 16,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "residual_search",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 16,
+            "reused": 0,
+            "search_raw_heartbeats": 52928549,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-175",
+      "family": "Rudin",
+      "name": "Rudin_exercise_5_15",
+      "sha256": "605d4d693c700568514046a62c6d0d43722e010a92dbec31c0e4c1e14807da69"
+    },
+    {
+      "arms": {
+        "late": {
+          "elapsed_s": 7.986,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Dense.exists_mem_open,\n mem_of_egauge_lt_one,\n DenseRange.exists_mem_open,\n Directed.finite_set_le,\n Inseparable.mem_open_iff]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=24669315 elapsed_ns=2757321930"
+            ],
+            [
+              "error",
+              "zr-search expanded=3 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=1137793 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 2757321930,
+            "rank_raw_heartbeats": 24669315,
+            "ranked_names": [
+              "Dense.exists_mem_open",
+              "mem_of_egauge_lt_one",
+              "DenseRange.exists_mem_open",
+              "Directed.finite_set_le",
+              "Inseparable.mem_open_iff"
+            ]
+          },
+          "search": {
+            "expanded": 3,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 1137793,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        },
+        "one": {
+          "elapsed_s": 8.161,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Dense.exists_mem_open,\n mem_of_egauge_lt_one,\n DenseRange.exists_mem_open,\n Directed.finite_set_le,\n Inseparable.mem_open_iff]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=24669315 elapsed_ns=2651915779"
+            ],
+            [
+              "error",
+              "zr-search expanded=3 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=1137945 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 2651915779,
+            "rank_raw_heartbeats": 24669315,
+            "ranked_names": [
+              "Dense.exists_mem_open",
+              "mem_of_egauge_lt_one",
+              "DenseRange.exists_mem_open",
+              "Directed.finite_set_le",
+              "Inseparable.mem_open_iff"
+            ]
+          },
+          "search": {
+            "expanded": 3,
+            "first_useful_rank": null,
+            "hint_moves": 0,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "no_hint_transition",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 0,
+            "reused": 0,
+            "search_raw_heartbeats": 1137945,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-163",
+      "family": "Rudin",
+      "name": "Rudin_exercise_3_22",
+      "sha256": "07a7a9adfc6e17285abc3f420627f233487142deb0b9098fef32911b869b845e"
+    },
+    {
+      "arms": {
+        "late": {
+          "elapsed_s": 6.768,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Real.antitone_arccos,\n Real.exp_monotone,\n Real.monotone_arcsin,\n Real.sqrt_monotone,\n Real.antitone_rpow_of_base_le_one]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=9349975 elapsed_ns=948037917"
+            ],
+            [
+              "error",
+              "zr-search expanded=5 hint_moves=1 residual_moves=1 first_useful_rank=1 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=2134559 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 948037917,
+            "rank_raw_heartbeats": 9349975,
+            "ranked_names": [
+              "Real.antitone_arccos",
+              "Real.exp_monotone",
+              "Real.monotone_arcsin",
+              "Real.sqrt_monotone",
+              "Real.antitone_rpow_of_base_le_one"
+            ]
+          },
+          "search": {
+            "expanded": 5,
+            "first_useful_rank": 1,
+            "hint_moves": 1,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "residual_search",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 1,
+            "reused": 0,
+            "search_raw_heartbeats": 2134559,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        },
+        "one": {
+          "elapsed_s": 6.324,
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Real.antitone_arccos,\n Real.exp_monotone,\n Real.monotone_arcsin,\n Real.sqrt_monotone,\n Real.antitone_rpow_of_base_le_one]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=9349975 elapsed_ns=1161012061"
+            ],
+            [
+              "error",
+              "zr-search expanded=5 hint_moves=1 residual_moves=1 first_useful_rank=1 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=2134698 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "retrieval": {
+            "rank_elapsed_ns": 1161012061,
+            "rank_raw_heartbeats": 9349975,
+            "ranked_names": [
+              "Real.antitone_arccos",
+              "Real.exp_monotone",
+              "Real.monotone_arcsin",
+              "Real.sqrt_monotone",
+              "Real.antitone_rpow_of_base_le_one"
+            ]
+          },
+          "search": {
+            "expanded": 5,
+            "first_useful_rank": 1,
+            "hint_moves": 1,
+            "late_depth": 0,
+            "late_moves": 0,
+            "late_name": null,
+            "late_raw_heartbeats": 0,
+            "late_status": "not_attempted",
+            "phase": "residual_search",
+            "probe_raw_heartbeats": 0,
+            "probes_useful": 0,
+            "proof_used_late": null,
+            "residual_moves": 1,
+            "reused": 0,
+            "search_raw_heartbeats": 2134698,
+            "shortlist_order": [
+              1
+            ]
+          },
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-353",
+      "family": "Rudin",
+      "name": "Rudin_exercise_4_15",
+      "sha256": "feec95b24fef6a6f9662055a78427d6020336a44d667baecdc77689757dab200"
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "cases": [
+    {
+      "case": "proofnet-3",
+      "elaboration": "elaborated",
+      "family": "Artin",
+      "hint": "exists_prime_orderOf_dvd_card",
+      "name": "Artin_exercise_2_11_3",
+      "selected": true,
+      "sha256": "e70e8a2f0cd8399da898825320d6ffbfedcbacb57606ce6656a069610ab12f86"
+    },
+    {
+      "case": "proofnet-12",
+      "elaboration": "elaborated",
+      "family": "Artin",
+      "name": "Artin_exercise_11_4_6b",
+      "selected": false,
+      "sha256": "4fc12c294e0a0aabc1c5a0bf556b1e29a134c9a22bff5c27bcbba000bc55118f"
+    },
+    {
+      "case": "proofnet-9",
+      "elaboration": "elaborated",
+      "family": "Artin",
+      "hint": "Ideal.Quotient.eq_zero_iff_mem",
+      "name": "Artin_exercise_10_4_6",
+      "selected": true,
+      "sha256": "b29041795d245c1de7eeeba7260a211bdc53888e7ea35088c37acaacdb5e3835"
+    },
+    {
+      "case": "proofnet-192",
+      "elaboration": "elaborated",
+      "family": "Artin",
+      "hint": "Ideal.mul_mem_left",
+      "name": "Artin_exercise_10_6_7",
+      "selected": true,
+      "sha256": "77ef9e9ab7f58d75de772369db4ff82b7d866843c4b4384bea272e75fab8241f"
+    },
+    {
+      "case": "proofnet-5",
+      "elaboration": "elaborated",
+      "family": "Artin",
+      "hint": "Subgroup.eq_top_iff'",
+      "name": "Artin_exercise_6_1_14",
+      "selected": true,
+      "sha256": "417ccaf65a8f29913b4f2fdb215fa32642af3504c1dc2b32af3d7d5e011aaf80"
+    },
+    {
+      "case": "proofnet-8",
+      "elaboration": "elaborated",
+      "family": "Artin",
+      "hint": "Ideal.span_singleton_mul_span_singleton",
+      "name": "Artin_exercise_10_2_4",
+      "selected": false,
+      "sha256": "d6a66bef39e89b77ef48d9ec276a48f777b018e21b2bc4deb670af20bde1f13d"
+    },
+    {
+      "case": "proofnet-14",
+      "elaboration": "elaborated",
+      "family": "Artin",
+      "hint": "Nat.Prime.eq_one_or_self_of_dvd",
+      "name": "Artin_exercise_13_4_10",
+      "selected": false,
+      "sha256": "4a7ec2698b680a053ec4bd268e9f5b6912c03b5db0d4700955ac91854cf89ad2"
+    },
+    {
+      "case": "proofnet-16",
+      "elaboration": "elaborated",
+      "family": "Axler",
+      "hint": "Submodule.coe_iInf",
+      "name": "Axler_exercise_1_8",
+      "selected": true,
+      "sha256": "18f21f8fe5e20a8928036e9ed111a097763cd6e131d6952f478f9682884407ae"
+    },
+    {
+      "case": "proofnet-201",
+      "elaboration": "elaborated",
+      "family": "Axler",
+      "hint": "Submodule.exists_isCompl",
+      "name": "Axler_exercise_3_8",
+      "selected": true,
+      "sha256": "510c70b34d22c9b6011f0fa4bbb1ec17c1071d14c338973caa813660bb05420c"
+    },
+    {
+      "case": "proofnet-25",
+      "elaboration": "rejected",
+      "family": "Axler",
+      "name": "Axler_exercise_7_6",
+      "selected": false,
+      "sha256": "a3537d1c2ee85d0ecd888f3af852b62e68dc7b1b8350fc5ced2a12a81eefe5ad"
+    },
+    {
+      "case": "proofnet-203",
+      "elaboration": "elaborated",
+      "family": "Axler",
+      "name": "Axler_exercise_5_11",
+      "selected": false,
+      "sha256": "5e44ab36c5b4ce3cc506adc4b91d6c8febe6f152bd3ba46a83f140c1b77358a8"
+    },
+    {
+      "case": "proofnet-24",
+      "elaboration": "rejected",
+      "family": "Axler",
+      "name": "Axler_exercise_6_16",
+      "selected": false,
+      "sha256": "710d515b239f40d742f98a805b8ce1c9c68453f02d89ffa690fbf01fac4468b4"
+    },
+    {
+      "case": "proofnet-199",
+      "elaboration": "elaborated",
+      "family": "Axler",
+      "hint": "smul_eq_zero",
+      "name": "Axler_exercise_1_4",
+      "selected": true,
+      "sha256": "0020a054108c9f0eb43da51c12eccc98075d44f296c64b018f44bd7bfd4a0bc8"
+    },
+    {
+      "case": "proofnet-23",
+      "elaboration": "elaborated",
+      "family": "Axler",
+      "hint": "inner_eq_sum_norm_sq_div_four",
+      "name": "Axler_exercise_6_7",
+      "selected": true,
+      "sha256": "e93ec05d0ffd543b141a420c088063663ef09a7f3f73019fa24911f614c5735e"
+    },
+    {
+      "case": "proofnet-254",
+      "elaboration": "elaborated",
+      "family": "Dummit",
+      "hint": "LinearEquiv.ofFinrankEq",
+      "name": "Dummit_Foote_exercise_11_1_13",
+      "selected": true,
+      "sha256": "1f9461f200931a2c7b3120ff558e9f69d4d83b106e1d68221bd619c27502d8d1"
+    },
+    {
+      "case": "proofnet-215",
+      "elaboration": "elaborated",
+      "family": "Dummit",
+      "hint": "orderOf_inv",
+      "name": "Dummit_Foote_exercise_1_1_20",
+      "selected": true,
+      "sha256": "a3f71f0810bd47dd439089f95f61d0aa59865965df5904e5e37078551ed553f2"
+    },
+    {
+      "case": "proofnet-39",
+      "elaboration": "rejected",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_2_4_16b",
+      "selected": false,
+      "sha256": "a303c539c66ce33d52112daa32d2d36e868a3f506e8cc7e9e49e49174b1834a1"
+    },
+    {
+      "case": "proofnet-55",
+      "elaboration": "elaborated",
+      "family": "Dummit",
+      "hint": "Sylow.normal_of_subsingleton",
+      "name": "Dummit_Foote_exercise_4_5_20",
+      "selected": true,
+      "sha256": "da701bc6b96023ae8a33a6bd682c46f6f41470e29b52ef8b09b00c6157463d7b"
+    },
+    {
+      "case": "proofnet-225",
+      "elaboration": "elaborated",
+      "family": "Dummit",
+      "hint": "Subgroup.card_subgroup_dvd_card",
+      "name": "Dummit_Foote_exercise_3_2_8",
+      "selected": true,
+      "sha256": "37aeff7ce08e842abc42720c8c02d13b78226150148adedd08d98e6f7bbe9db1"
+    },
+    {
+      "case": "proofnet-232",
+      "elaboration": "elaborated",
+      "family": "Dummit",
+      "hint": "isCyclic_of_prime_card",
+      "name": "Dummit_Foote_exercise_4_4_2",
+      "selected": false,
+      "sha256": "bb68958c8f267e5786c53ccffd5621a7acb2575988fa8f3e96a2219ca71a1768"
+    },
+    {
+      "case": "proofnet-239",
+      "elaboration": "elaborated",
+      "family": "Dummit",
+      "hint": "Sylow.normal_of_subsingleton",
+      "name": "Dummit_Foote_exercise_4_5_21",
+      "selected": false,
+      "sha256": "94987f95f55813d0d4a3f58335a940e8d1fdbadd1ecdd9a10bc56fe868d6d92d"
+    },
+    {
+      "case": "proofnet-271",
+      "elaboration": "elaborated",
+      "family": "Herstein",
+      "hint": "LinearMap.mem_ker",
+      "name": "Herstein_exercise_4_3_1",
+      "selected": true,
+      "sha256": "6fb75ec9e5e8706f6b2368a7eaf1d1c36fabca7bd6289215adcf01ba3720420c"
+    },
+    {
+      "case": "proofnet-77",
+      "elaboration": "elaborated",
+      "family": "Herstein",
+      "hint": "Subgroup.card_subgroup_dvd_card",
+      "name": "Herstein_exercise_2_5_37",
+      "selected": true,
+      "sha256": "9bb65dec7f63da7b579fe2e95dd1c7873ac4ea17b8965dd3aaea08c4bf346888"
+    },
+    {
+      "case": "proofnet-258",
+      "elaboration": "elaborated",
+      "family": "Herstein",
+      "hint": "Commute.mul_pow",
+      "name": "Herstein_exercise_2_2_6c",
+      "selected": true,
+      "sha256": "31b2fe9d04da6315812a65ec8b03c8b7b4bfbc2f4646d08807fad15efbad312e"
+    },
+    {
+      "case": "proofnet-270",
+      "elaboration": "elaborated",
+      "family": "Herstein",
+      "hint": "pow_two",
+      "name": "Herstein_exercise_4_2_6",
+      "selected": true,
+      "sha256": "9eb586a2019daf2795ed339c90f2d9f49dd6707c1ae277bac0e5680d08e13a70"
+    },
+    {
+      "case": "proofnet-262",
+      "elaboration": "elaborated",
+      "family": "Herstein",
+      "hint": "isCyclic_of_prime_card",
+      "name": "Herstein_exercise_2_5_43",
+      "selected": false,
+      "sha256": "14d452b8161996cce8dd2f52ccb3c138ed12be199c8bf436f3749e13105802bb"
+    },
+    {
+      "case": "proofnet-86",
+      "elaboration": "elaborated",
+      "family": "Herstein",
+      "hint": "Rat.num_div_den",
+      "name": "Herstein_exercise_4_2_9",
+      "selected": false,
+      "sha256": "1f56e74396315bb50b26b952e2bf1ba3a16754f5233fac137b19defd1b437211"
+    },
+    {
+      "case": "proofnet-266",
+      "elaboration": "elaborated",
+      "family": "Herstein",
+      "hint": "Subgroup.closure_le",
+      "name": "Herstein_exercise_2_10_1",
+      "selected": false,
+      "sha256": "557ec1aeca8df08f80ad2e0252b439a372d207f7cf057ac563705f490369247e"
+    },
+    {
+      "case": "proofnet-297",
+      "elaboration": "elaborated",
+      "family": "Munkres",
+      "hint": "Set.EqOn.closure",
+      "name": "Munkres_exercise_18_13",
+      "selected": true,
+      "sha256": "fbb3f4e5b1acce13836c9562bbb1d60744399718e105f57eb3cc79a90fb7ba2d"
+    },
+    {
+      "case": "proofnet-309",
+      "elaboration": "elaborated",
+      "family": "Munkres",
+      "hint": "Isometry.injective",
+      "name": "Munkres_exercise_28_6",
+      "selected": true,
+      "sha256": "45ab38e596a8b4f627f3875fba28ea7af8a0ddf471779bc66a6d4564ddfd3d17"
+    },
+    {
+      "case": "proofnet-128",
+      "elaboration": "elaborated",
+      "family": "Munkres",
+      "hint": "Pairwise.countable_of_isOpen_disjoint",
+      "name": "Munkres_exercise_30_13",
+      "selected": true,
+      "sha256": "4a6ec057fc4e59a2e54d7593232f408bac3c833754a49720027b88b9e1f87359"
+    },
+    {
+      "case": "proofnet-292",
+      "elaboration": "elaborated",
+      "family": "Munkres",
+      "hint": "TopologicalSpace.isOpen_generateFrom_of_mem",
+      "name": "Munkres_exercise_13_5b",
+      "selected": true,
+      "sha256": "7a4534fb2131be98a604b7afd2d5a07e1ad63bdad4083b005085d0da0a077b01"
+    },
+    {
+      "case": "proofnet-310",
+      "elaboration": "rejected",
+      "family": "Munkres",
+      "name": "Munkres_exercise_29_4",
+      "selected": false,
+      "sha256": "b0304931335f392e6b9e2bf2430e1e87ffe5a19c415c9c3098391b2c9a382b92"
+    },
+    {
+      "case": "proofnet-118",
+      "elaboration": "elaborated",
+      "family": "Munkres",
+      "hint": "IsConnected.iUnion_of_reflTransGen",
+      "name": "Munkres_exercise_23_2",
+      "selected": false,
+      "sha256": "0626df0cfd7e3e18f7f1a483c89f5bc34d2f59f3fd3a14cddedcefc5314c1c36"
+    },
+    {
+      "case": "proofnet-125",
+      "elaboration": "elaborated",
+      "family": "Munkres",
+      "hint": "IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed",
+      "name": "Munkres_exercise_28_5",
+      "selected": false,
+      "sha256": "4ee7848b84db0e4b785a7302177147a6d9c36f1c4ec64bdd53e89008637f3dfe"
+    },
+    {
+      "case": "proofnet-345",
+      "elaboration": "elaborated",
+      "family": "Rudin",
+      "hint": "Summable.mul_norm",
+      "name": "Rudin_exercise_3_13",
+      "selected": true,
+      "sha256": "22ae6eca161b71468946eb64d9cf392a2ea1a54c91dd8312f82f1c122bc95f87"
+    },
+    {
+      "case": "proofnet-336",
+      "elaboration": "rejected",
+      "family": "Rudin",
+      "name": "Rudin_exercise_1_17",
+      "selected": false,
+      "sha256": "42703fd4ed7ed2c00635b3db41d18f0c5389c461d50ff650b68dae6beda36836"
+    },
+    {
+      "case": "proofnet-339",
+      "elaboration": "elaborated",
+      "family": "Rudin",
+      "hint": "TopologicalSpace.isBasis_countableBasis",
+      "name": "Rudin_exercise_2_25",
+      "selected": true,
+      "sha256": "8b893e56983eae682b55a8cabbb2e0ea282bfde7e8809cdecd74a21349b566ec"
+    },
+    {
+      "case": "proofnet-170",
+      "elaboration": "elaborated",
+      "family": "Rudin",
+      "hint": "continuous_iff_isClosed",
+      "name": "Rudin_exercise_4_19",
+      "selected": true,
+      "sha256": "bbba0302b2714461cb35cc2671f6df624b7f993bb2f03255d4465b95d8c21dc0"
+    },
+    {
+      "case": "proofnet-156",
+      "elaboration": "rejected",
+      "family": "Rudin",
+      "name": "Rudin_exercise_2_27a",
+      "selected": false,
+      "sha256": "24c4efdeac06d5374743c9fc681b2051c893cf98f00d5baf877f15f8a65e1a82"
+    },
+    {
+      "case": "proofnet-348",
+      "elaboration": "elaborated",
+      "family": "Rudin",
+      "hint": "IsClosed.preimage",
+      "name": "Rudin_exercise_4_3",
+      "selected": true,
+      "sha256": "53cef972adc343f571034281b230db1e274ffb7bb1e3eb88713c4e8681840f91"
+    },
+    {
+      "case": "proofnet-159",
+      "elaboration": "elaborated",
+      "family": "Rudin",
+      "hint": "tendsto_atTop_ciSup",
+      "name": "Rudin_exercise_3_3",
+      "selected": false,
+      "sha256": "0e94fa5ff3fcbc5a36cb584a4ba8315a3dfc8f890fcc78adc876133214b23be5"
+    }
+  ],
+  "nominees_sha256": "ef26462c4d891dc5c894fb1c2c07c56b8af8bf9c0a0e81b7070db6a7173bb878",
+  "salt": "zeta-proof-state24-v1",
+  "source_revision": "57c4e00534b242138713909050dcaf2162e34c4b"
+}

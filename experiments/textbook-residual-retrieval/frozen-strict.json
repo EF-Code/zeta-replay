@@ -1,0 +1,182 @@
+{
+  "goals": [
+    {
+      "case": "proofnet-190",
+      "family": "Artin",
+      "name": "Artin_exercise_10_1_13",
+      "sha256": "c3cb759016a9a481900c9ccb9347aaef5ebeecea81c113bc660808533403d184"
+    },
+    {
+      "case": "proofnet-10",
+      "family": "Artin",
+      "name": "Artin_exercise_10_7_10",
+      "sha256": "1cd8c118d33da337611657d456120810e3602c3cbd8e6cb57021d004766e65e9"
+    },
+    {
+      "case": "proofnet-2",
+      "family": "Artin",
+      "name": "Artin_exercise_2_4_19",
+      "sha256": "71bb64393b60fca6b0ec1c0f5338414937a854286bce766554eec5cebfb75f1a"
+    },
+    {
+      "case": "proofnet-200",
+      "family": "Axler",
+      "name": "Axler_exercise_1_9",
+      "sha256": "00b182bbc33312daa5510392fee296f637ff445e24114d90f8aaf968efb12000"
+    },
+    {
+      "case": "proofnet-42",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_3_2_11",
+      "sha256": "ebb0add37c735c682be85bb035e63569eae093a18a38a35b44fd2665e8728c50"
+    },
+    {
+      "case": "proofnet-251",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_9_4_2a",
+      "sha256": "1085e2c8e6f8db81ce26cfb313566ab8a601d4402c0c6f7dcb02268079cee4f5"
+    },
+    {
+      "case": "proofnet-48",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_4_3_26",
+      "sha256": "0d9a32ad7cfe62da6dabe8cb8fa2f60b15b74e64acbdf3017a796e4ad74df2b4"
+    },
+    {
+      "case": "proofnet-265",
+      "family": "Herstein",
+      "name": "Herstein_exercise_2_8_15",
+      "sha256": "665e3606902ae9abf8902881c0bed4892fb74bef6d4165d7800ae204977d560b"
+    },
+    {
+      "case": "proofnet-90",
+      "family": "Herstein",
+      "name": "Herstein_exercise_4_6_3",
+      "sha256": "2b65ee66d27f4c7d38ca548770235112435173dbbbb8d061d1186b77ae1b231e"
+    },
+    {
+      "case": "proofnet-256",
+      "family": "Herstein",
+      "name": "Herstein_exercise_2_1_26",
+      "sha256": "a6cbec3f24950ba3fc7458d6c7db6e59f288be7753a7ea6992ca6e7e5486db10"
+    },
+    {
+      "case": "proofnet-117",
+      "family": "Munkres",
+      "name": "Munkres_exercise_22_2b",
+      "sha256": "326b63ec45119ffdf400f46ba53a6ae6cfae910cde805630f01f1550b1e8d9a1"
+    },
+    {
+      "case": "proofnet-112",
+      "family": "Munkres",
+      "name": "Munkres_exercise_17_4",
+      "sha256": "1b7d1d6483c9fbdad3b750631c2300c80e222205a373a255fb59dd0413442a23"
+    },
+    {
+      "case": "proofnet-111",
+      "family": "Munkres",
+      "name": "Munkres_exercise_16_4",
+      "sha256": "f3095a81610e11ba3e12501235511f33b49a05076e93a9c705b1aa2a8c960b4e"
+    },
+    {
+      "case": "proofnet-175",
+      "family": "Rudin",
+      "name": "Rudin_exercise_5_15",
+      "sha256": "605d4d693c700568514046a62c6d0d43722e010a92dbec31c0e4c1e14807da69"
+    },
+    {
+      "case": "proofnet-163",
+      "family": "Rudin",
+      "name": "Rudin_exercise_3_22",
+      "sha256": "07a7a9adfc6e17285abc3f420627f233487142deb0b9098fef32911b869b845e"
+    },
+    {
+      "case": "proofnet-353",
+      "family": "Rudin",
+      "name": "Rudin_exercise_4_15",
+      "sha256": "feec95b24fef6a6f9662055a78427d6020336a44d667baecdc77689757dab200"
+    }
+  ],
+  "mathlib_revision": "5ed2965256430c3649e86755f9576b54eca72435",
+  "prior_case_count": 144,
+  "salt": "zr-residual-retrieval-v2",
+  "screening": [
+    {
+      "case": "proofnet-190",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-10",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-2",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-200",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-56",
+      "duplicate_of": "proofnet-239"
+    },
+    {
+      "case": "proofnet-229",
+      "duplicate_of": "proofnet-45"
+    },
+    {
+      "case": "proofnet-42",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-251",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-48",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-265",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-90",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-256",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-117",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-112",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-111",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-340",
+      "duplicate_of": "proofnet-156"
+    },
+    {
+      "case": "proofnet-175",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-163",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-353",
+      "elaboration": "elaborated"
+    }
+  ],
+  "source_revision": "57c4e00534b242138713909050dcaf2162e34c4b"
+}
