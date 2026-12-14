@@ -271,4 +271,43 @@ elab "zr_bounded_rank_six" : tactic =>
 elab "zr_rank_report" : tactic => discard (rankAccessiblePremises false)
 elab "zr_index_rank_report" : tactic => discard (rankAccessiblePremises true)
 
+/-- A failed or budget-limited exact search must not starve retrieval.
+    Work already spent still counts against the enclosing tactic budget. -/
+private def tryNativeExact (allowance : Nat) : TacticM Bool := do
+  let saved ← Tactic.saveState
+  let start ← IO.getNumHeartbeats
+  let ctx ← readThe Core.Context
+  let used := start - ctx.initHeartbeats
+  let available := if ctx.maxHeartbeats == 0 then allowance else ctx.maxHeartbeats - used
+  let localLimit := min allowance available
+  if localLimit == 0 then return false
+  let done ← (do
+    withTheReader Core.Context (fun c => {c with initHeartbeats := start, maxHeartbeats := localLimit}) do
+      withoutRecover <| evalTactic (← `(tactic| (exact?; done)))
+      Core.checkMaxHeartbeats "zr-native-exact"
+    pure true) <|> pure false
+  if !done then saved.restore true
+  Core.checkMaxHeartbeats "zr-portfolio"
+  let spent := (← IO.getNumHeartbeats) - start
+  logInfo m!"zr-native solved={done} spent={spent} local_limit={localLimit}"
+  return done
+
+private def boundedOne : TacticM Unit := do
+  let names := (← rankAccessiblePremisesRaw true true none 6 true).getD #[]
+  runPremiseSearch ((names.take 1).map mkIdent)
+
+elab "zr_bounded_one" : tactic => boundedOne
+
+elab "zr_portfolio" : tactic => do
+  evalTactic (← `(tactic| intros))
+  if ← tryNativeExact 50_000_000 then
+    logInfo "zr-portfolio solved_by=native"
+  else
+    boundedOne
+    logInfo "zr-portfolio solved_by=retrieval"
+
+-- A recovery fixture checks that a missed exact search returns a live goal.
+elab "zr_test_native_miss" : tactic => do
+  if ← tryNativeExact 1000 then throwError "unexpected proof in recovery fixture"
+
 end ZetaReplay
