@@ -28,12 +28,12 @@ def balanced_order(sha):
     return WIDTHS[offset:] + WIDTHS[:offset]
 
 
-def freeze(rows, old, elaborate):
+def freeze(rows, old, elaborate, *, salt=SALT, quotas=QUOTAS):
     refs = [rows[i] for i in sorted(old & rows.keys())]
     goals, checks, counts = [], [], Counter()
     for row in rows.values():
         family = row["family"]
-        if row["case"] in old or counts[family] >= QUOTAS[family]:
+        if row["case"] in old or counts[family] >= quotas[family]:
             continue
         key = row["case"]
         dup = next((r["case"] for r in refs if screen.overlapping(row, r)), None)
@@ -49,21 +49,21 @@ def freeze(rows, old, elaborate):
             counts[family] += 1
             goals.append({k: row[k] for k in KEYS})
             refs.append(row)
-    return dict(source_revision=base.REV, mathlib_revision=index.MATHLIB_REV, salt=SALT,
-                prior_case_count=len(old), goals=goals, screening=checks, quotas=QUOTAS,
-                shortfalls={f: n - counts[f] for f, n in QUOTAS.items() if counts[f] < n})
+    return dict(source_revision=base.REV, mathlib_revision=index.MATHLIB_REV, salt=salt,
+                prior_case_count=len(old), goals=goals, screening=checks, quotas=quotas,
+                shortfalls={f: n - counts[f] for f, n in quotas.items() if counts[f] < n})
 
 
-def validate(manifest, rows, old):
+def validate(manifest, rows, old, *, salt=SALT, quotas=QUOTAS):
     if (manifest["source_revision"], manifest["mathlib_revision"], manifest["salt"],
         manifest["prior_case_count"], manifest["quotas"]) != (
-        base.REV, index.MATHLIB_REV, SALT, len(old), QUOTAS
+        base.REV, index.MATHLIB_REV, salt, len(old), quotas
     ):
         raise ValueError("manifest provenance drift")
     goals = manifest["goals"]
     counts = Counter(x["family"] for x in goals)
-    if not goals or any(counts[f] > n for f, n in QUOTAS.items()) or manifest["shortfalls"] != {
-        f: n - counts[f] for f, n in QUOTAS.items() if counts[f] < n
+    if not goals or any(counts[f] > n for f, n in quotas.items()) or manifest["shortfalls"] != {
+        f: n - counts[f] for f, n in quotas.items() if counts[f] < n
     }:
         raise ValueError("invalid cohort quotas")
     refs = [rows[i] for i in sorted(old & rows.keys())]
