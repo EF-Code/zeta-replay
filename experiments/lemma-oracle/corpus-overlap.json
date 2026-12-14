@@ -1,0 +1,11 @@
+{
+  "hf_dataset": "NewSonnet/ZetaReplay-ProofSteps",
+  "revision": "2915058ff5385bc55d679f6530a17156220e680e",
+  "sha256": "5156d5602700c26dcb7cc1e565a1083ee6f943aed44fd0db1fd524fc38897404",
+  "rows": 41,
+  "modules": [
+    "New.Determinant.AuxiliaryForms.GridPaths"
+  ],
+  "comparison": "exact match after splitting at the first turnstile and removing whitespace; not a semantic or pretraining overlap check",
+  "matching_ids": []
+}
