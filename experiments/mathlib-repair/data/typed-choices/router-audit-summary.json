@@ -1,0 +1,9 @@
+{
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "goals": 8,
+  "candidates": 22,
+  "by_class": {
+    "unavailable_lemma": 8,
+    "in_scope_but_inapplicable": 14
+  }
+}

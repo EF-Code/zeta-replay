@@ -78,3 +78,9 @@ hypothesis type rather than names or text alone.
 python cardinality_oracle.py --mathlib "$MATHLIB" --lean "$LEAN" --out /tmp/zr-oracle
 python scoped_cardinality.py --mathlib "$MATHLIB" --lean "$LEAN" --out /tmp/zr-oracle
 ```
+
+A separate scope-only Lean probe resolved each routed declaration before
+trying it on the goal. Of 22 candidates, **8** named an unavailable lemma;
+the other **14** were in scope but did not apply. The scope probe does
+not require the lemma's conclusion to match the target. Raw diagnostics
+are in the router-audit receipt.

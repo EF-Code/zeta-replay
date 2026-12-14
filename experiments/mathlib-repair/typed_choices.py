@@ -28,7 +28,7 @@ def write(path, value):
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
 
 
-def inspect(lean, source, cases, audit=False):
+def inspect(lean, source, cases, audit=False, details=False):
     rows = [r | {"id": str(i)} for i, (r, _) in enumerate(cases)]
     bodies = {str(i): tactic for i, (_, tactic) in enumerate(cases)}
     code, spans = instrument(source, rows, bodies, audit)
@@ -81,7 +81,11 @@ def inspect(lean, source, cases, audit=False):
                 if match and len(match[1]) <= 300 and not re.search(
                         r"\b(sorry|admit|native_decide|zrProbe\w*)\b|_private|--|/-|[;#]", match[1]):
                     hints.append(match[1])
-        results.append(dict(state=states[0], label=label, residual=residual, hints=hints))
+        out = dict(state=states[0], label=label, residual=residual, hints=hints)
+        if details:
+            out["errors"] = [{"kind": m["kind"], "data": m["data"]} for m in errors]
+            out["infos"] = [m["data"] for m in ms if m["severity"]=="information" and m["kind"]!="trace"]
+        results.append(out)
     return results
 
 
