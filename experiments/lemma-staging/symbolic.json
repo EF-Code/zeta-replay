@@ -1,0 +1,181 @@
+{
+  "tactic": "first | assumption | rfl | omega | (simp_all <;> done) | (grind <;> done)",
+  "rows": [
+    {
+      "id": "list-image-filter",
+      "original": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "staged": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    {
+      "id": "list-filter-union",
+      "original": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+      },
+      "staged": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+      }
+    },
+    {
+      "id": "list-shifted-index",
+      "original": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "staged": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext, Quot.sound]\n"
+      }
+    },
+    {
+      "id": "list-mapped-tail",
+      "original": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "staged": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext, Quot.sound]\n"
+      }
+    },
+    {
+      "id": "nat-gcd-projection",
+      "original": {
+        "accepted": false,
+        "checker_log": "/tmp/zeta-oracle-91qpxo9x/Probe.lean:6:60: error: `grind` failed\ncase grind\nk a b t : Nat\nh : k ∣ a.gcd b\nh_1 : ¬k ∣ a + a * t\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] k ∣ a.gcd b\n    [prop] ¬k ∣ a + a * t\n  [eqc] True propositions\n    [prop] k ∣ a.gcd b\n  [eqc] False propositions\n    [prop] k ∣ a + a * t\n  [ematch] E-matching patterns\n    [thm] Nat.dvd_mul_left_of_dvd: [@Dvd.dvd `[Nat] `[Nat.instDvd] #3 #2,\n         @HMul.hMul `[Nat] `[Nat] `[Nat] `[instHMul] #0 #2]\n    [thm] Nat.dvd_mul_right_of_dvd: [@Dvd.dvd `[Nat] `[Nat.instDvd] #3 #2,\n         @HMul.hMul `[Nat] `[Nat] `[Nat] `[instHMul] #2 #0]\n  [cutsat] Assignment satisfying linear constraints\n    [assign] k := 1\n    [assign] a := 0\n    [assign] b := 2\n    [assign] t := 0\n    [assign] a.gcd b := 3\n[grind] Issues\n  [issue] non-linear divisibility constraint found\n        k ∣ a.gcd b\n  [issue] non-linear divisibility constraint found\n        k ∣ a + a * t\n'zetaOracle' depends on axioms: [sorryAx]\n"
+      },
+      "staged": {
+        "accepted": false,
+        "checker_log": "/tmp/zeta-oracle-96_5q6f9/Probe.lean:7:60: error: `grind` failed\ncase grind\nk a b t : Nat\nh : k ∣ a.gcd b\nha : k ∣ a\nh_1 : ¬k ∣ a + a * t\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] k ∣ a.gcd b\n    [prop] k ∣ a\n    [prop] ¬k ∣ a + a * t\n    [prop] k ∣ a → k ∣ a * t\n  [eqc] True propositions\n    [prop] k ∣ a\n    [prop] k ∣ a.gcd b\n    [prop] k ∣ a * t\n    [prop] k ∣ a → k ∣ a * t\n  [eqc] False propositions\n    [prop] k ∣ a + a * t\n  [ematch] E-matching patterns\n    [thm] Nat.dvd_mul_left_of_dvd: [@Dvd.dvd `[Nat] `[Nat.instDvd] #3 #2,\n         @HMul.hMul `[Nat] `[Nat] `[Nat] `[instHMul] #0 #2]\n    [thm] Nat.dvd_mul_right_of_dvd: [@Dvd.dvd `[Nat] `[Nat.instDvd] #3 #2,\n         @HMul.hMul `[Nat] `[Nat] `[Nat] `[instHMul] #2 #0]\n  [cutsat] Assignment satisfying linear constraints\n    [assign] k := 1\n    [assign] a := 0\n    [assign] b := 2\n    [assign] t := 0\n    [assign] a.gcd b := 3\n[grind] Issues\n  [issue] non-linear divisibility constraint found\n        k ∣ a.gcd b\n  [issue] non-linear divisibility constraint found\n        k ∣ a\n  [issue] non-linear divisibility constraint found\n        k ∣ a + a * t\n  [issue] non-linear divisibility constraint found\n        k ∣ a * t\n[grind] Diagnostics\n  [ematch] E-matching Diagnostics\n    [thm] Theorem Instance Count\n      [thm] Nat.dvd_mul_right_of_dvd ↦ 1\n'zetaOracle' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+      }
+    },
+    {
+      "id": "nat-gcd-converse",
+      "original": {
+        "accepted": false,
+        "checker_log": "/tmp/zeta-oracle-sqt2xtf7/Probe.lean:6:60: error: `grind` failed\ncase grind\nk a b : Nat\nh₁ : k ∣ a\nh₂ : k ∣ b\nh₃ : a.gcd b ∣ k\nh : ¬a.gcd b = k\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] k ∣ a\n    [prop] k ∣ b\n    [prop] a.gcd b ∣ k\n    [prop] ¬a.gcd b = k\n  [eqc] True propositions\n    [prop] k ∣ a\n    [prop] k ∣ b\n    [prop] a.gcd b ∣ k\n  [eqc] False propositions\n    [prop] a.gcd b = k\n  [cutsat] Assignment satisfying linear constraints\n    [assign] k := 1\n    [assign] a := 2\n    [assign] b := 3\n    [assign] a.gcd b := 4\n[grind] Issues\n  [issue] non-linear divisibility constraint found\n        k ∣ a\n  [issue] non-linear divisibility constraint found\n        k ∣ b\n  [issue] non-linear divisibility constraint found\n        a.gcd b ∣ k\n'zetaOracle' depends on axioms: [sorryAx]\n"
+      },
+      "staged": {
+        "accepted": false,
+        "checker_log": "/tmp/zeta-oracle-18rth8xc/Probe.lean:7:60: error: `grind` failed\ncase grind\nk a b : Nat\nh₁ : k ∣ a\nh₂ : k ∣ b\nh₃ : a.gcd b ∣ k\nhk : k ∣ a.gcd b\nh : ¬a.gcd b = k\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] k ∣ a\n    [prop] k ∣ b\n    [prop] a.gcd b ∣ k\n    [prop] k ∣ a.gcd b\n    [prop] ¬a.gcd b = k\n  [eqc] True propositions\n    [prop] k ∣ a\n    [prop] k ∣ b\n    [prop] k ∣ a.gcd b\n    [prop] a.gcd b ∣ k\n  [eqc] False propositions\n    [prop] a.gcd b = k\n  [cutsat] Assignment satisfying linear constraints\n    [assign] k := 1\n    [assign] a := 2\n    [assign] b := 3\n    [assign] a.gcd b := 4\n[grind] Issues\n  [issue] non-linear divisibility constraint found\n        k ∣ a\n  [issue] non-linear divisibility constraint found\n        k ∣ b\n  [issue] non-linear divisibility constraint found\n        a.gcd b ∣ k\n  [issue] non-linear divisibility constraint found\n        k ∣ a.gcd b\n'zetaOracle' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+      }
+    },
+    {
+      "id": "nat-shifted-power",
+      "original": {
+        "accepted": false,
+        "checker_log": "/tmp/zeta-oracle-ozp548cv/Probe.lean:6:60: error: `grind` failed\ncase grind.1\na i j : Nat\nh : i < j\nh_1 : ¬a ^ (i + 1) ∣ a ^ j\nh_2 : j = i + 1\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] i + 1 ≤ j\n    [prop] ¬a ^ (i + 1) ∣ a ^ j\n    [prop] j = i + 1\n  [eqc] True propositions\n    [prop] j = i + 1\n    [prop] i + 1 ≤ j\n  [eqc] False propositions\n    [prop] a ^ (i + 1) ∣ a ^ j\n  [eqc] Equivalence classes\n    [eqc] {j, i + 1}\n    [eqc] {a ^ i * a, a ^ j, a ^ (i + 1)}\n    [eqc] others\n      [eqc] {↑j, ↑(i + 1), ↑i + 1}\n      [eqc] {↑(a ^ i * a), ↑(a ^ j), ↑(a ^ (i + 1))}\n      [eqc] {-1 * (↑a ^ i * ↑a) + ↑a ^ j, -1 * (↑a ^ i * ↑a) + ↑a ^ (i + 1)}\n      [eqc] {↑a ^ i * ↑a, ↑a ^ j, ↑a ^ (i + 1)}\n  [cases] Case analyses\n    [cases] [1/2]: j = i + 1\n      [cases] source: Model-based theory combination at argument #5 of\n            ↑a ^ j\n          and\n            ↑a ^ (i + 1)\n  [ematch] E-matching patterns\n    [thm] Nat.pow_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]\n    [thm] Nat.div_pow_of_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]\n    [thm] Nat.dvd_mul_left_of_dvd: [@Dvd.dvd `[Nat] `[Nat.instDvd] #3 #2,\n         @HMul.hMul `[Nat] `[Nat] `[Nat] `[instHMul] #0 #2]\n    [thm] Nat.dvd_mul_right_of_dvd: [@Dvd.dvd `[Nat] `[Nat.instDvd] #3 #2,\n         @HMul.hMul `[Nat] `[Nat] `[Nat] `[instHMul] #2 #0]\n  [cutsat] Assignment satisfying linear constraints\n    [assign] a := 0\n    [assign] i := 0\n    [assign] j := 1\n    [assign] 「↑a ^ i」 := 0\n    [assign] 「↑a ^ j」 := 0\n    [assign] 「↑a ^ (i + 1)」 := 0\n    [assign] 「a ^ i」 := 0\n    [assign] 「a ^ j」 := 0\n    [assign] 「a ^ (i + 1)」 := 0\n  [ring] Ring `Int`\n    [basis] Basis\n      [_] ↑a ^ i * ↑a + -1 * ↑a ^ (i + 1) = 0\n      [_] ↑i + -1 * ↑j + 1 = 0\n      [_] ↑a ^ (i + 1) + -1 * ↑a ^ j = 0\n[grind] Issues\n  [issue] ring term with unexpected instance\n        ↑a ^ (i + 1)\n  [issue] ring term with unexpected instance\n        ↑a ^ (i + 1)\n  [issue] ring term with unexpected instance\n        ↑a ^ j\n  [issue] ring term with unexpected instance\n        ↑a ^ j\n  [issue] non-linear divisibility constraint found\n        a ^ (i + 1) ∣ a ^ j\n  [issue] ring term with unexpected instance\n        ↑a ^ i\n  [issue] ring term with unexpected instance\n        ↑a ^ i\n  [issue] ring term with unexpected instance\n        ↑a ^ i\n'zetaOracle' depends on axioms: [sorryAx]\n"
+      },
+      "staged": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+      }
+    },
+    {
+      "id": "nat-small-mod-sum",
+      "original": {
+        "accepted": false,
+        "checker_log": "/tmp/zeta-oracle-rc8fl55p/Probe.lean:6:60: error: `grind` failed\ncase grind.1.1.1\na b m : Nat\nh : a + b < m\nh_1 : ¬(a + b) % m = a % m + b % m\nh_2 : b = a + b\nh_3 : a = a + b\nh_4 : ↑b = ↑a + ↑b\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] a + b + 1 ≤ m\n    [prop] ¬(a + b) % m = a % m + b % m\n    [prop] b = a + b\n    [prop] a = a + b\n    [prop] ↑b = ↑a + ↑b\n  [eqc] True propositions\n    [prop] ↑a = ↑b\n    [prop] ↑a = ↑a + ↑b\n    [prop] ↑b = ↑a + ↑b\n    [prop] a = b\n    [prop] a = a + b\n    [prop] b = a + b\n    [prop] a + b + 1 ≤ m\n  [eqc] False propositions\n    [prop] (a + b) % m = a % m + b % m\n  [eqc] Equivalence classes\n    [eqc] {a, b, a + b}\n    [eqc] {a % m, b % m, (a + b) % m}\n    [eqc] others\n      [eqc] {↑a, ↑b}\n      [eqc] {↑(a % m), ↑(b % m)}\n      [eqc] {↑a, ↑b, ↑(a + b), ↑a + ↑b}\n      [eqc] {↑(a % m), ↑(b % m), ↑((a + b) % m)}\n      [eqc] {↑a % ↑m, ↑b % ↑m, (↑a + ↑b) % ↑m}\n  [cases] Case analyses\n    [cases] [1/2]: b = a + b\n      [cases] source: Model-based theory combination at argument #4 of\n            b % m\n          and\n            (a + b) % m\n    [cases] [1/2]: a = a + b\n      [cases] source: Model-based theory combination at argument #4 of\n            a % m\n          and\n            (a + b) % m\n    [cases] [1/2]: ↑b = ↑a + ↑b\n      [cases] source: Model-based theory combination at argument #4 of\n            ↑b % ↑m\n          and\n            (↑a + ↑b) % ↑m\n  [cutsat] Assignment satisfying linear constraints\n    [assign] a := 0\n    [assign] b := 0\n    [assign] m := 1\n  [ring] Rings\n    [ring] Ring `Lean.Grind.Ring.OfSemiring.Q Nat`\n      [basis] Basis\n        [_] ↑b = 0\n        [_] ↑a = 0\n        [_] ↑(b % m) + -1 * ↑(a % m) = 0\n      [diseqs] Disequalities\n        [_] ¬-1 * ↑(a % m) = 0\n    [ring] Ring `Int`\n      [basis] Basis\n        [_] ↑a + -1 * ↑b = 0\n        [_] ↑b = 0\n        [_] ↑a % ↑m + -1 * (↑b % ↑m) = 0\n'zetaOracle' depends on axioms: [sorryAx]\n"
+      },
+      "staged": {
+        "accepted": false,
+        "checker_log": "/tmp/zeta-oracle-sbk639a6/Probe.lean:7:60: error: `grind` failed\ncase grind.1\na b m : Nat\nh : a + b < m\nh_1 : ¬a + b = a % m + b % m\nh_2 : a = b\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] a + b + 1 ≤ m\n    [prop] ¬a + b = a % m + b % m\n    [prop] a = b\n  [eqc] True propositions\n    [prop] ↑a = ↑b\n    [prop] a = b\n    [prop] a + b + 1 ≤ m\n  [eqc] False propositions\n    [prop] a + b = a % m + b % m\n  [eqc] Equivalence classes\n    [eqc] {a, b}\n    [eqc] {a % m, b % m}\n    [eqc] others\n      [eqc] {↑a, ↑b}\n      [eqc] {↑(a % m), ↑(b % m)}\n      [eqc] {↑a, ↑b}\n      [eqc] {↑(a % m), ↑(b % m)}\n      [eqc] {↑a % ↑m, ↑b % ↑m}\n  [cases] Case analyses\n    [cases] [1/2]: a = b\n      [cases] source: Model-based theory combination at argument #4 of\n            b % m\n          and\n            a % m\n  [cutsat] Assignment satisfying linear constraints\n    [assign] a := 0\n    [assign] b := 0\n    [assign] m := 1\n  [ring] Rings\n    [ring] Ring `Lean.Grind.Ring.OfSemiring.Q Nat`\n      [basis] Basis\n        [_] ↑a + -1 * ↑b = 0\n        [_] ↑(a % m) + -1 * ↑(b % m) = 0\n      [diseqs] Disequalities\n        [_] ¬2 * ↑b + -2 * ↑(b % m) = 0\n    [ring] Ring `Int`\n      [basis] Basis\n        [_] ↑a + -1 * ↑b = 0\n        [_] ↑a % ↑m + -1 * (↑b % ↑m) = 0\n'zetaOracle' depends on axioms: [propext, sorryAx]\n"
+      }
+    },
+    {
+      "id": "option-map-witness",
+      "original": {
+        "accepted": false,
+        "checker_log": "/tmp/zeta-oracle-8463tq91/Probe.lean:6:60: error: `grind` failed\ncase grind\nx : Option Nat\ny : Nat\nh : Option.map (fun n => n + 3) x = some y\nh_1 : y ≤ 2\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] Option.map (fun n => n + 3) x = some y\n    [prop] y ≤ 2\n  [eqc] True propositions\n    [prop] y ≤ 2\n  [eqc] Equivalence classes\n    [eqc] {some y, Option.map (fun n => n + 3) x}\n  [ematch] E-matching patterns\n    [thm] Option.map_some: [@Option.map #3 #2 #0 (@some _ #1)]\n  [cutsat] Assignment satisfying linear constraints\n    [assign] y := 0\n'zetaOracle' depends on axioms: [sorryAx]\n"
+      },
+      "staged": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext, Quot.sound]\n"
+      }
+    },
+    {
+      "id": "option-bind-total",
+      "original": {
+        "accepted": false,
+        "checker_log": "/tmp/zeta-oracle-_3d2xsta/Probe.lean:6:60: error: `grind` failed\ncase grind\nx : Option Nat\nf : Nat → Option Nat\ny : Nat\nh : x.bind f = some y\nhf : ∀ (k z : Nat), f k = some z → k ≤ z\nh_1 : ∀ (a : Nat), x = some a → y + 1 ≤ a\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] x.bind f = some y\n    [prop] ∀ (k z : Nat), f k = some z → k ≤ z\n    [prop] ∀ (a : Nat), x = some a → y + 1 ≤ a\n    [prop] ¬x = some y\n  [eqc] True propositions\n    [prop] ∀ (k z : Nat), f k = some z → k ≤ z\n    [prop] ∀ (a : Nat), x = some a → y + 1 ≤ a\n  [eqc] False propositions\n    [prop] x = some y\n  [eqc] Equivalence classes\n    [eqc] {some y, x.bind f}\n  [ematch] E-matching patterns\n    [thm] Option.bind_assoc: [@Option.bind #4 #3 (@Option.bind #5 _ #2 #1) #0]\n    [thm] Option.bind_some: [@Option.bind #3 #2 (@some _ #1) #0]\n    [thm] Option.bind_fun_some: [@Option.bind #1 _ #0 (@some _)]\n    [thm] Option.some_le_some: [@LE.le (Option #3) _ (@some _ #1) (@some _ #0)]\n    [thm] hf: [@LE.le `[Nat] `[instLENat] #2 #1]\n    [thm] hf: [f #2, @some `[Nat] #1]\n    [thm] h_1: [@some `[Nat] #1]\n    [thm] h_1: [@LE.le `[Nat] `[instLENat] `[y + 1] #1]\n  [cutsat] Assignment satisfying linear constraints\n    [assign] y := 0\n[grind] Diagnostics\n  [ematch] E-matching Diagnostics\n    [thm] Theorem Instance Count\n      [thm] h_1 ↦ 1\n'zetaOracle' depends on axioms: [sorryAx]\n"
+      },
+      "staged": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext, Quot.sound]\n"
+      }
+    },
+    {
+      "id": "option-bind-missing",
+      "original": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+      },
+      "staged": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext, Quot.sound]\n"
+      }
+    },
+    {
+      "id": "option-default",
+      "original": {
+        "accepted": false,
+        "checker_log": "/tmp/zeta-oracle-n2eqwhwq/Probe.lean:6:60: error: `grind` failed\ncase grind\nx : Option Nat\nd : Nat\nf : Nat → Nat\nhd : f d = d\nh : ¬(Option.map f x).getD d = f (x.getD d)\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] f d = d\n    [prop] ¬(Option.map f x).getD d = f (x.getD d)\n  [eqc] False propositions\n    [prop] (Option.map f x).getD d = f (x.getD d)\n  [eqc] Equivalence classes\n    [eqc] {d, f d}\n'zetaOracle' depends on axioms: [sorryAx]\n"
+      },
+      "staged": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+      }
+    },
+    {
+      "id": "fin-reversed-injective",
+      "original": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+      },
+      "staged": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext, Quot.sound]\n"
+      }
+    },
+    {
+      "id": "fin-unequal-projections",
+      "original": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext, Quot.sound]\n"
+      },
+      "staged": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext, Quot.sound]\n"
+      }
+    },
+    {
+      "id": "fin-bounded-add",
+      "original": {
+        "accepted": false,
+        "checker_log": "/tmp/zeta-oracle-phxuaxcf/Probe.lean:6:60: error: `grind` failed\ncase grind\nn : Nat\nx y : Fin n\nh : ↑x + ↑y < n\nh_1 : ¬↑(x + y) = ↑x + ↑y\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] ↑x + ↑y + 1 ≤ n\n    [prop] ↑y + 1 ≤ n\n    [prop] ↑x + 1 ≤ n\n    [prop] ¬↑(x + y) = ↑x + ↑y\n    [prop] ↑(x + y) + 1 ≤ n\n    [prop] ↑x + 1 ≤ n\n    [prop] ↑y + 1 ≤ n\n    [prop] ↑(x + y) + 1 ≤ n\n    [prop] ↑y + 1 ≤ n\n    [prop] ↑x + 1 ≤ n\n  [eqc] True propositions\n    [prop] ↑x + 1 ≤ n\n    [prop] ↑y + 1 ≤ n\n    [prop] ↑(x + y) + 1 ≤ n\n    [prop] ↑x + ↑y + 1 ≤ n\n  [eqc] False propositions\n    [prop] ↑(x + y) = ↑x + ↑y\n  [eqc] Equivalence classes\n    [eqc] {↑(x + y), (↑x + ↑y) % n}\n    [eqc] others\n      [eqc] {↑↑(x + y), ↑((↑x + ↑y) % n)}\n  [ematch] E-matching patterns\n    [thm] Fin.isLt: [@Fin.val #1 #0]\n  [cutsat] Assignment satisfying linear constraints\n    [assign] n := 2\n    [assign] x := 0\n    [assign] y := 0\n[grind] Diagnostics\n  [ematch] E-matching Diagnostics\n    [thm] Theorem Instance Count\n      [thm] Fin.isLt ↦ 3\n'zetaOracle' depends on axioms: [sorryAx]\n"
+      },
+      "staged": {
+        "accepted": false,
+        "checker_log": "/tmp/zeta-oracle-lfxybkux/Probe.lean:7:60: error: `grind` failed\ncase grind\nn : Nat\nx y : Fin n\nh : ↑x + ↑y < n\nh_1 : ¬(↑x + ↑y) % n = ↑x + ↑y\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] ↑x + ↑y + 1 ≤ n\n    [prop] ↑y + 1 ≤ n\n    [prop] ↑x + 1 ≤ n\n    [prop] ¬(↑x + ↑y) % n = ↑x + ↑y\n    [prop] ↑x + 1 ≤ n\n    [prop] ↑y + 1 ≤ n\n    [prop] ↑y + 1 ≤ n\n    [prop] ↑x + 1 ≤ n\n  [eqc] True propositions\n    [prop] ↑x + 1 ≤ n\n    [prop] ↑y + 1 ≤ n\n    [prop] ↑x + ↑y + 1 ≤ n\n  [eqc] False propositions\n    [prop] (↑x + ↑y) % n = ↑x + ↑y\n  [ematch] E-matching patterns\n    [thm] Fin.isLt: [@Fin.val #1 #0]\n  [cutsat] Assignment satisfying linear constraints\n    [assign] n := 1\n    [assign] x := 0\n    [assign] y := 0\n[grind] Diagnostics\n  [ematch] E-matching Diagnostics\n    [thm] Theorem Instance Count\n      [thm] Fin.isLt ↦ 2\n'zetaOracle' depends on axioms: [sorryAx]\n"
+      }
+    },
+    {
+      "id": "fin-reflection-sum",
+      "original": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "staged": {
+        "accepted": true,
+        "checker_log": "'zetaOracle' depends on axioms: [propext, Quot.sound]\n"
+      }
+    }
+  ]
+}

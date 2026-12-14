@@ -1,0 +1,533 @@
+{
+  "metadata": {
+    "base_revision": "df3ce67c0e24480f20468b6ef2894622d69eb73b",
+    "adapter_revision": "48679d2f79cead6bb205d1ad1353060295865d38",
+    "prompts_sha256": "fa6f30619352dbf4dbbe1ce06fc29e8bfa1128ce1b330e227ed26373b6c4a44f",
+    "dtype": "bfloat16",
+    "device": "cpu",
+    "threads": 6,
+    "batch_size": 16,
+    "stop_at_blank_line": false,
+    "max_new_tokens": 64,
+    "seeds": [
+      0
+    ],
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "peft": "0.18.1"
+  },
+  "rows": [
+    {
+      "id": "list-image-filter",
+      "family": "list",
+      "arm": "apply",
+      "model": "base",
+      "seed": 0,
+      "completion": "List.mem_filter.{u_1, u_2} {α : Type u_1} {β : Type u_2} {b : β} {f : α → β} {l : List α} :\n  b ∈ List.filter f l ↔ ∃ a, a ∈ l ∧ f"
+    },
+    {
+      "id": "list-image-filter",
+      "family": "list",
+      "arm": "residual",
+      "model": "base",
+      "seed": 0,
+      "completion": "next\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\n"
+    },
+    {
+      "id": "list-filter-union",
+      "family": "list",
+      "arm": "apply",
+      "model": "base",
+      "seed": 0,
+      "completion": "List.mem_filter.{u_1} {α✝ : Type u_1} {p : α✝ → Bool} {as : List α✝} {x : α✝} :\n  x ∈ List.filter p as ↔ x ∈ as ∧ p x = true\n⊢ x ∈ ys\n\nTactic:\n"
+    },
+    {
+      "id": "list-filter-union",
+      "family": "list",
+      "arm": "residual",
+      "model": "base",
+      "seed": 0,
+      "completion": "apply filter_included\n\nLean 4 goal state:\np : Nat → Bool\nxs ys : List Nat\nx : Nat\nh : x ∈ List.filter p (xs ++ ys)\nhx : ¬x ∈ xs\nha : x ∈ xs ++ ys\n⊢ x ∈ ys\n\nCandidate lemma:\nNone\n\n"
+    },
+    {
+      "id": "list-shifted-index",
+      "family": "list",
+      "arm": "apply",
+      "model": "base",
+      "seed": 0,
+      "completion": "List.getElem?_append_right.{u_1} {α : Type u_1} {l₁ l₂ : List α} {i : Nat} :\n  l₁.length ≤ i → (l₁ ++ l₂)[i]? = l₂[i - l₁.length]?\n\nWrite only the"
+    },
+    {
+      "id": "list-shifted-index",
+      "family": "list",
+      "arm": "residual",
+      "model": "base",
+      "seed": 0,
+      "completion": "next\n\nLean 4 goal state:\nxs ys : List Nat\nj : Nat\n⊢ ys[xs.length + j - xs.length]? = ys[j]?\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\nnext\n\nLean 4 goal state:\n"
+    },
+    {
+      "id": "list-mapped-tail",
+      "family": "list",
+      "arm": "apply",
+      "model": "base",
+      "seed": 0,
+      "completion": "List.getElem?_append_right.{u_1} {α : Type u_1} {l₁ l₂ : List α} {i : Nat} :\n  l₁.length ≤ i → (l₁ ++ l₂)[i]? = l₂[i - l₁.length]?\n\nWrite only the"
+    },
+    {
+      "id": "list-mapped-tail",
+      "family": "list",
+      "arm": "residual",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ None = None\n\nNext tactic:\n⊢ None = None\n\nNext tactic:\n⊢ None = None\n\nNext tactic:\n⊢ None = None\n\nNext tactic:\n⊢ None = None\n\nNext tactic:\n⊢ None = None\n\nNext tactic:\n⊢ None = None\n\nNext tactic:\n⊢ None = None\n\nNext tactic:\n"
+    },
+    {
+      "id": "nat-gcd-projection",
+      "family": "nat",
+      "arm": "apply",
+      "model": "base",
+      "seed": 0,
+      "completion": "Nat.gcd_dvd_left (m n : Nat) : m.gcd n ∣ m\n\nNext tactic:\nNat.gcd_dvd_left (m n : Nat) : m.gcd n ∣ m\n\nNext tactic:\nNat.gcd_dvd_left (m n : Nat) : m.gcd"
+    },
+    {
+      "id": "nat-gcd-projection",
+      "family": "nat",
+      "arm": "residual",
+      "model": "base",
+      "seed": 0,
+      "completion": "apply h\n\nLean 4 tactic proof body:\napply h\n\nNext tactic:\napply ha\n\nLean 4 tactic proof body:\napply ha\n\nNext tactic:\napply ha\n\nLean 4 tactic proof body:\napply ha\n\nNext tactic:\napply ha\n\nLean 4 tactic proof body:\napply ha\n\nNext tactic:\n"
+    },
+    {
+      "id": "nat-gcd-converse",
+      "family": "nat",
+      "arm": "apply",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ a.gcd b = k\n\nThe tactic that applies the lemma is:\n\napply Nat.dvd_gcd\n\nThe tactic that adds the consequence to the context is:\n\napply Nat.dvd_gcd; assumption\n\nThe tactic that applies the lemma and adds the consequence to the context is:\n\napply Nat.dvd_gcd"
+    },
+    {
+      "id": "nat-gcd-converse",
+      "family": "nat",
+      "arm": "residual",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ a.gcd b = k\n\nProof:\n⊢ a.gcd b = k\n⊢ a.gcd b = k\n⊢ a.gcd b = k\n⊢ a.gcd b = k\n⊢ a.gcd b = k\n⊢ a.gcd b = k\n⊢ a.gcd b ="
+    },
+    {
+      "id": "nat-shifted-power",
+      "family": "nat",
+      "arm": "apply",
+      "model": "base",
+      "seed": 0,
+      "completion": "Nat.pow_dvd_pow {m n : Nat} (a : Nat) (h : m ≤ n) : a ^ m ∣ a ^ n\n\nThis tactic applies the candidate lemma to the given inputs and adds its consequence to the context."
+    },
+    {
+      "id": "nat-shifted-power",
+      "family": "nat",
+      "arm": "residual",
+      "model": "base",
+      "seed": 0,
+      "completion": "apply: le_trans\n\nProof:\napply le_trans;\napply le_add_left;\napply h;"
+    },
+    {
+      "id": "nat-small-mod-sum",
+      "family": "nat",
+      "arm": "apply",
+      "model": "base",
+      "seed": 0,
+      "completion": "Nat.mod_eq_of_lt {a b : Nat} (h : a < b) : a % b = a\n\nThis tactic applies the candidate lemma to the given hypothesis h, which states that a is less than b. The tactic then uses the mod_eq_of_lt lemma to add the consequence of the lemma to"
+    },
+    {
+      "id": "nat-small-mod-sum",
+      "family": "nat",
+      "arm": "residual",
+      "model": "base",
+      "seed": 0,
+      "completion": "apply nat.add_comm\n\nLean 4 goal state:\na b m : Nat\nh : a + b < m\n⊢ a + b = a % m + b % m\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\napply nat.add_comm"
+    },
+    {
+      "id": "list-image-filter",
+      "family": "list",
+      "arm": "apply",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain ⟨a, ha⟩ := List.mem_map.mp h"
+    },
+    {
+      "id": "list-image-filter",
+      "family": "list",
+      "arm": "residual",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, heq]"
+    },
+    {
+      "id": "list-filter-union",
+      "family": "list",
+      "arm": "apply",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain ⟨hmem, hx⟩ := List.mem_filter_le"
+    },
+    {
+      "id": "list-filter-union",
+      "family": "list",
+      "arm": "residual",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [List.filter, List.mem, ha, hx]"
+    },
+    {
+      "id": "list-shifted-index",
+      "family": "list",
+      "arm": "apply",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain ⟨-hi, rfl⟩ := List.getElem?_append_right xs ys j"
+    },
+    {
+      "id": "list-shifted-index",
+      "family": "list",
+      "arm": "residual",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [List.get_at_index, List.length, Nat.add_le_add, Nat.le_add_left]"
+    },
+    {
+      "id": "list-mapped-tail",
+      "family": "list",
+      "arm": "apply",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain ⟨-h, rfl⟩ := List.getElem?_append_right xs ys j"
+    },
+    {
+      "id": "list-mapped-tail",
+      "family": "list",
+      "arm": "residual",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [map, Option.map, Option.some, Option.none, Option.map, Option.some, Option.none, Option.map, Option.some, Option.none, Option.map, Option.some, Option.none, Option.map, Option.some, Option.none, Option.map, Option.some, Option.none, Option.map, Option.some,"
+    },
+    {
+      "id": "nat-gcd-projection",
+      "family": "nat",
+      "arm": "apply",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain ⟨l, hl⟩ := Nat.gcd_dvd_left a b"
+    },
+    {
+      "id": "nat-gcd-projection",
+      "family": "nat",
+      "arm": "residual",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [gcd, h, ha]"
+    },
+    {
+      "id": "nat-gcd-converse",
+      "family": "nat",
+      "arm": "apply",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain ⟨h₄, rfl⟩ := Nat.dvd_gcd h₁ h₂"
+    },
+    {
+      "id": "nat-gcd-converse",
+      "family": "nat",
+      "arm": "residual",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [gcd, h₁, h₂, h₃, hk]"
+    },
+    {
+      "id": "nat-shifted-power",
+      "family": "nat",
+      "arm": "apply",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain ⟨l, hl⟩ := Nat.le_induction h fun i => Nat.pow_dvd_pow a (i + 1)"
+    },
+    {
+      "id": "nat-shifted-power",
+      "family": "nat",
+      "arm": "residual",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [le_add_left_self, h]"
+    },
+    {
+      "id": "nat-small-mod-sum",
+      "family": "nat",
+      "arm": "apply",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h]"
+    },
+    {
+      "id": "nat-small-mod-sum",
+      "family": "nat",
+      "arm": "residual",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [add, mod, le, h]"
+    },
+    {
+      "id": "option-map-witness",
+      "family": "option",
+      "arm": "apply",
+      "model": "base",
+      "seed": 0,
+      "completion": "apply Option.map_eq_some_iff.{u_1, u_2} {α✝ : Type u_1} {b : α✝} {α✝¹ : Type u_2} {x : Option α✝¹} {f : α✝¹ → α✝} (h : Option.map f"
+    },
+    {
+      "id": "option-map-witness",
+      "family": "option",
+      "arm": "residual",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ 3 ≤ y\n\nProof:\nby rewrite -he; rewrite -hn; rewrite -h; rewrite -x; rewrite -y; rewrite -x; rewrite -y; rewrite -x; rewrite -y; rewrite -x; rewrite -y; rewrite -x; rewrite -y; rewrite -x"
+    },
+    {
+      "id": "option-bind-total",
+      "family": "option",
+      "arm": "apply",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ ∃ n, x = some n ∧ n ≤ y\n\nLean 4 tactic:\n⊢ ∃ n, x = some n ∧ n ≤ y\n⊢ ∃ n, x = some n ∧ n ≤ y\n⊢ ∃ n, x = some n ∧ n ≤ y\n⊢ ∃"
+    },
+    {
+      "id": "option-bind-total",
+      "family": "option",
+      "arm": "residual",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ ∃ n, x = some n ∧ n ≤ y\n⊢ ∃ n, x = some n ∧ n ≤ y\n⊢ ∃ n, x = some n ∧ n ≤ y\n⊢ ∃ n, x = some n ∧ n ≤ y\n⊢ ∃ n, x = some"
+    },
+    {
+      "id": "option-bind-missing",
+      "family": "option",
+      "arm": "apply",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ f k = none\n\nTheorem:\n⊢ f k = none\n\nTheorem:\n⊢ f k = none\n\nTheorem:\n⊢ f k = none\n\nTheorem:\n⊢ f k = none\n\nTheorem:\n⊢ f k = none\n\nTheorem:\n⊢ f k = none\n\nTheorem:\n⊢"
+    },
+    {
+      "id": "option-bind-missing",
+      "family": "option",
+      "arm": "residual",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ x = some k\n\nNext tactic:\n⊢ x = some k\n\nNext tactic:\n⊢ x = some k\n\nNext tactic:\n⊢ x = some k\n\nNext tactic:\n⊢ x = some k\n\nNext tactic:\n⊢ x = some k\n\nNext tactic:\n⊢ x = some k\n\nNext tactic:\n⊢"
+    },
+    {
+      "id": "option-default",
+      "family": "option",
+      "arm": "apply",
+      "model": "base",
+      "seed": 0,
+      "completion": "apply Option.getD_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} (f : α → β) (x : α) (o : Option α)"
+    },
+    {
+      "id": "option-default",
+      "family": "option",
+      "arm": "residual",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ (Option.map f x).getD d = f (x.getD d)\n\nLean 4 tactic proof body:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n⊢ (Option.map f x).getD d = f (x.getD d)\n\nLean 4 tactic"
+    },
+    {
+      "id": "fin-reversed-injective",
+      "family": "fin",
+      "arm": "apply",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ ↑x = ↑y\n\nThe Lean 4 tactic that applies the lemma or adds its consequence to the context is:\n\n```lean\nimport data.fin.basic\n\nexample (n : Nat) (x y : Fin n) (h : x.rev = y.rev) : ↑x = ↑y :=\nbegin\n"
+    },
+    {
+      "id": "fin-reversed-injective",
+      "family": "fin",
+      "arm": "residual",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ ↑x = ↑y\n\nLean 4 tactic proof body:\nby rewrite hxy"
+    },
+    {
+      "id": "fin-unequal-projections",
+      "family": "fin",
+      "arm": "apply",
+      "model": "base",
+      "seed": 0,
+      "completion": "Fin.ext {n : Nat} {a b : Fin n} (h : ↑a = ↑b) : a = b\n\nThis tactic applies the Fin.ext lemma, which states that if two elements of a finite set are equal, then they are equal as well. In this case, we have two elements"
+    },
+    {
+      "id": "fin-unequal-projections",
+      "family": "fin",
+      "arm": "residual",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ False\n\nLean 4 goal state:\nn : Nat\nx y : Fin n\nh : x ≠ y\nhe : ↑x = ↑y\nheq : x = y\n⊢ False\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic"
+    },
+    {
+      "id": "fin-bounded-add",
+      "family": "fin",
+      "arm": "apply",
+      "model": "base",
+      "seed": 0,
+      "completion": "apply Fin.val_add\n\nThis tactic applies the lemma Fin.val_add to the given goal, which states that the value of the sum of two finite elements in a set of size n is equal to the sum of their values modulo n. The tactic then adds the resulting equality to the context, making it available for further reasoning"
+    },
+    {
+      "id": "fin-bounded-add",
+      "family": "fin",
+      "arm": "residual",
+      "model": "base",
+      "seed": 0,
+      "completion": "next\n\nLean 4 goal state:\nn : Nat\nx y : Fin n\nh : ↑x + ↑y < n\n⊢ (↑x + ↑y) % n = ↑x + ↑y\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\n"
+    },
+    {
+      "id": "fin-reflection-sum",
+      "family": "fin",
+      "arm": "apply",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ ↑x + ↑x.rev + 1 = n\n⊢ ↑x + ↑x.rev + 1 = n\n⊢ ↑x + ↑x.rev + 1 = n\n⊢ ↑x + ↑x.rev + 1 = n\n⊢ ↑x + ↑x.rev + 1 = n"
+    },
+    {
+      "id": "fin-reflection-sum",
+      "family": "fin",
+      "arm": "residual",
+      "model": "base",
+      "seed": 0,
+      "completion": "apply: add_comm\n\nLean 4 tactic proof body:\napply add_comm; apply add_comm; apply add_comm; apply add_comm; apply add_comm; apply add_comm; apply add_comm; apply add_comm; apply add_comm; apply add_comm; apply add_comm; apply add_comm; apply add_comm;"
+    },
+    {
+      "id": "option-map-witness",
+      "family": "option",
+      "arm": "apply",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, Option.map_eq_some_iff]"
+    },
+    {
+      "id": "option-map-witness",
+      "family": "option",
+      "arm": "residual",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, hn, he]"
+    },
+    {
+      "id": "option-bind-total",
+      "family": "option",
+      "arm": "apply",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain ⟨a, ha⟩ | habs := funext h"
+    },
+    {
+      "id": "option-bind-total",
+      "family": "option",
+      "arm": "residual",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, hf, hy, hn]"
+    },
+    {
+      "id": "option-bind-missing",
+      "family": "option",
+      "arm": "apply",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain rfl | ha := Option.bind_eq_none_iff x f h"
+    },
+    {
+      "id": "option-bind-missing",
+      "family": "option",
+      "arm": "residual",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, hx]"
+    },
+    {
+      "id": "option-default",
+      "family": "option",
+      "arm": "apply",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain ⟨h, rfl⟩ := Option.getD_map f x (some d)"
+    },
+    {
+      "id": "option-default",
+      "family": "option",
+      "arm": "residual",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [hd, Option.map, hh]"
+    },
+    {
+      "id": "fin-reversed-injective",
+      "family": "fin",
+      "arm": "apply",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain ⟨-hi, rfl⟩ := Fin.rev_inj h"
+    },
+    {
+      "id": "fin-reversed-injective",
+      "family": "fin",
+      "arm": "residual",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, hxy]"
+    },
+    {
+      "id": "fin-unequal-projections",
+      "family": "fin",
+      "arm": "apply",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain ⟨ha, hb⟩ := Fin.eq_to_leq h"
+    },
+    {
+      "id": "fin-unequal-projections",
+      "family": "fin",
+      "arm": "residual",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [heq, h]"
+    },
+    {
+      "id": "fin-bounded-add",
+      "family": "fin",
+      "arm": "apply",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, Fin.val_add]"
+    },
+    {
+      "id": "fin-bounded-add",
+      "family": "fin",
+      "arm": "residual",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h]"
+    },
+    {
+      "id": "fin-reflection-sum",
+      "family": "fin",
+      "arm": "apply",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "rw [↑x, ↑x.rev, add_one, Fin.val_rev]"
+    },
+    {
+      "id": "fin-reflection-sum",
+      "family": "fin",
+      "arm": "residual",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [↑, add, nat.decreasingInduction]"
+    }
+  ]
+}
