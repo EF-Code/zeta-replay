@@ -1,0 +1,406 @@
+{
+  "metadata": {
+    "base_revision": "df3ce67c0e24480f20468b6ef2894622d69eb73b",
+    "adapter_revision": "48679d2f79cead6bb205d1ad1353060295865d38",
+    "base_weights_sha256": "535485b26038ac24f4e8a86e1a73ed417d8992e3192f6305b7fcc4fb92efa210",
+    "adapter_weights_sha256": "4135a5176bd02e75d1e20167113bc25962bdfee5a44aa3fc270af6c905b1d441",
+    "prompts_sha256": "a4d9966c50347e5d32e73d3e7f6d5307e1a8f48a4a9b4557c5d0af2526ec5844",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "seeds": [
+      0
+    ],
+    "attempts_per_model": 1,
+    "batch": 4,
+    "max_new_tokens": 32,
+    "torch": "2.6.0+cpu",
+    "transformers": "4.51.3",
+    "peft": "0.15.2"
+  },
+  "rows": [
+    {
+      "id": "Mathlib/Data/List/Rotate.lean::rotate_eq_nil_iff",
+      "family": "Mathlib/Data/List/Rotate.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ l.rotate n = [] ↔ l = []\n⊢ l.rotate n = [] ↔ l = []\n⊢ l.rotate n = [] ↔ l = []\n⊢ l"
+    },
+    {
+      "id": "Mathlib/Data/List/Rotate.lean::IsRotated.reverse",
+      "family": "Mathlib/Data/List/Rotate.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "α : Type u\nl l' : List α\nh : l ~r l'\n⊢ l.reverse ~r l'.reverse\n\nProof.\n  by"
+    },
+    {
+      "id": "Mathlib/Data/List/Rotate.lean::isRotated_reverse_comm_iff",
+      "family": "Mathlib/Data/List/Rotate.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ l.reverse ~r l' ↔ l ~r l'.reverse\n⊢ l.reverse ~r l' ↔ l ~r l'.reverse\n⊢ l"
+    },
+    {
+      "id": "Mathlib/Data/List/Rotate.lean::rotate_append_length_eq",
+      "family": "Mathlib/Data/List/Rotate.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ (l ++ l').rotate l.length = l' ++ l\n⊢ (l ++ l').rotate l.length = l' ++ l\n⊢ ("
+    },
+    {
+      "id": "Mathlib/Data/List/Rotate.lean::rotate_eq_nil_iff",
+      "family": "Mathlib/Data/List/Rotate.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [rotate, lt_irrefl]"
+    },
+    {
+      "id": "Mathlib/Data/List/Rotate.lean::IsRotated.reverse",
+      "family": "Mathlib/Data/List/Rotate.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [reverse, h]"
+    },
+    {
+      "id": "Mathlib/Data/List/Rotate.lean::isRotated_reverse_comm_iff",
+      "family": "Mathlib/Data/List/Rotate.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [reverse, reverse, reverse, reverse, reverse, reverse, reverse, reverse, reverse, reverse, reverse, reverse, reverse, reverse, reverse,"
+    },
+    {
+      "id": "Mathlib/Data/List/Rotate.lean::rotate_append_length_eq",
+      "family": "Mathlib/Data/List/Rotate.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [rotate, add, length, add_le_add, le_of_lt, lt_of_le_of_suff, lt_irrefl]"
+    },
+    {
+      "id": "Mathlib/Data/List/Rotate.lean::rotate_injective",
+      "family": "Mathlib/Data/List/Rotate.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "α : Type u\nn : ℕ\n⊢ Injective fun l => l.rotate n\n\nProof.\nby exact: Injective.rotate.\nQed.\n\nLean "
+    },
+    {
+      "id": "Mathlib/Data/List/Rotate.lean::isRotated_iff_mem_map_range",
+      "family": "Mathlib/Data/List/Rotate.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ l ~r l' ↔ l' ∈ map l.rotate (range (l.length + 1))\n⊢ l ~r l' ↔ l' ∈"
+    },
+    {
+      "id": "Mathlib/Data/List/Rotate.lean::IsRotated.symm",
+      "family": "Mathlib/Data/List/Rotate.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ l' ~r l\n\nProof:\nmatch l with\n| [] => by exact h\n| x :: l' => by exact (h.trans ("
+    },
+    {
+      "id": "Mathlib/Data/List/Rotate.lean::isRotated_iff_mod",
+      "family": "Mathlib/Data/List/Rotate.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ l ~r l' ↔ ∃ n, n ≤ l.length ∧ l.rotate n = l'\n\nProof:\n⊢ l ~r l' ↔ �"
+    },
+    {
+      "id": "Mathlib/Data/List/Rotate.lean::rotate_injective",
+      "family": "Mathlib/Data/List/Rotate.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [rotate, funext]"
+    },
+    {
+      "id": "Mathlib/Data/List/Rotate.lean::isRotated_iff_mem_map_range",
+      "family": "Mathlib/Data/List/Rotate.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [eq_of_mem_map, mem_range]"
+    },
+    {
+      "id": "Mathlib/Data/List/Rotate.lean::IsRotated.symm",
+      "family": "Mathlib/Data/List/Rotate.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h]"
+    },
+    {
+      "id": "Mathlib/Data/List/Rotate.lean::isRotated_iff_mod",
+      "family": "Mathlib/Data/List/Rotate.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [rotate, length, lt_le, le_add_le_self]"
+    },
+    {
+      "id": "Mathlib/Data/Set/Prod.lean::disjoint_prod",
+      "family": "Mathlib/Data/Set/Prod.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ Disjoint (s₁ ×ˢ t₁) (s₂ ×ˢ t₂) ↔ Disjoint s₁ s₂ ∨ Disjoint t₁"
+    },
+    {
+      "id": "Mathlib/Data/Set/Prod.lean::subset_eval_image_pi",
+      "family": "Mathlib/Data/Set/Prod.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ t i ⊆ eval i '' s.pi t\n\nProof:\nby eval i '' s.pi t\n\nThis proof is correct and demonstrates the use of the"
+    },
+    {
+      "id": "Mathlib/Data/Set/Prod.lean::prod_singleton",
+      "family": "Mathlib/Data/Set/Prod.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "α : Type u_1\nβ : Type u_2\ns : Set α\nb : β\n⊢ s ×ˢ {b} = ("
+    },
+    {
+      "id": "Mathlib/Data/Set/Prod.lean::univ_pi_eq_singleton_iff",
+      "family": "Mathlib/Data/Set/Prod.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "univ.pi t = {a} ↔ ∀ (i : ι), t i = {a i}\n⊢ univ.pi t = {a}"
+    },
+    {
+      "id": "Mathlib/Data/Set/Prod.lean::disjoint_prod",
+      "family": "Mathlib/Data/Set/Prod.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [Disjoint, Disjoint_eq, Disjoint, Disjoint, Disjoint, Disjoint, Disjoint, Disjoint, Disjoint, Disjoint"
+    },
+    {
+      "id": "Mathlib/Data/Set/Prod.lean::subset_eval_image_pi",
+      "family": "Mathlib/Data/Set/Prod.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [ht, s.pi, this]"
+    },
+    {
+      "id": "Mathlib/Data/Set/Prod.lean::prod_singleton",
+      "family": "Mathlib/Data/Set/Prod.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [times_mem, mem_image]"
+    },
+    {
+      "id": "Mathlib/Data/Set/Prod.lean::univ_pi_eq_singleton_iff",
+      "family": "Mathlib/Data/Set/Prod.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [univ.pi, mem_univ, mem_image, fun_eq_id]"
+    },
+    {
+      "id": "Mathlib/Data/Set/Prod.lean::prod_subset_prod_iff'",
+      "family": "Mathlib/Data/Set/Prod.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ s ×ˢ t ⊆ s₁ ×ˢ t₁ ↔ s ⊆ s₁ ∧ t ⊆ t₁\n⊢ s ×ˢ t �"
+    },
+    {
+      "id": "Mathlib/Data/Set/Prod.lean::singleton_prod",
+      "family": "Mathlib/Data/Set/Prod.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ {a} ×ˢ t = Prod.mk a '' t\n⊢ {a} ×ˢ t = Prod.mk a '' t\n⊢ {a}"
+    },
+    {
+      "id": "Mathlib/Data/Set/Prod.lean::prod_eq_iff_eq",
+      "family": "Mathlib/Data/Set/Prod.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ s ×ˢ t = s₁ ×ˢ t ↔ s = s₁\n\nProof:\nby rewrite (eq.symm (eq.symm (eq.sym"
+    },
+    {
+      "id": "Mathlib/Data/Set/Prod.lean::prod_inter_prod",
+      "family": "Mathlib/Data/Set/Prod.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "α : Type u_1\nβ : Type u_2\ns₁ s₂ : Set α\nt₁ t₂ : Set β\n⊢ s"
+    },
+    {
+      "id": "Mathlib/Data/Set/Prod.lean::prod_subset_prod_iff'",
+      "family": "Mathlib/Data/Set/Prod.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h]"
+    },
+    {
+      "id": "Mathlib/Data/Set/Prod.lean::singleton_prod",
+      "family": "Mathlib/Data/Set/Prod.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [times_eq, times_eq, times_eq, times_eq, times_eq, times_eq, times_eq, times_eq, times_eq, times_eq,"
+    },
+    {
+      "id": "Mathlib/Data/Set/Prod.lean::prod_eq_iff_eq",
+      "family": "Mathlib/Data/Set/Prod.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, times_eq_self_iff, times_eq_self_iff, times_eq_self_iff, times_eq_self_iff, times_eq_self_iff, times_eq_self"
+    },
+    {
+      "id": "Mathlib/Data/Set/Prod.lean::prod_inter_prod",
+      "family": "Mathlib/Data/Set/Prod.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [times_eq, times_eq]"
+    },
+    {
+      "id": "Mathlib/Data/Finset/Powerset.lean::mem_powerset",
+      "family": "Mathlib/Data/Finset/Powerset.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "α : Type u_1\ns t : Finset α\n⊢ s ∈ t.powerset ↔ s ⊆ t\n⊢ s ∈ t.p"
+    },
+    {
+      "id": "Mathlib/Data/Finset/Powerset.lean::powersetCard_self",
+      "family": "Mathlib/Data/Finset/Powerset.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "α : Type u_1\ns : Finset α\n⊢ powersetCard (#s) s = {s}\n\n⊢ powersetCard (#s)"
+    },
+    {
+      "id": "Mathlib/Data/Finset/Powerset.lean::empty_mem_ssubsets",
+      "family": "Mathlib/Data/Finset/Powerset.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ ∅ ∈ s.ssubsets\n⊢ ∅ ∈ s.ssubsets\n⊢ ∅ ∈ s.ssubsets\n⊢ ∅ ∈ s"
+    },
+    {
+      "id": "Mathlib/Data/Finset/Powerset.lean::powersetCard_eq_empty",
+      "family": "Mathlib/Data/Finset/Powerset.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ powersetCard n s = ∅ ↔ #s < n\n⊢ powersetCard n s = ∅ ↔ #s < n\n⊢ powers"
+    },
+    {
+      "id": "Mathlib/Data/Finset/Powerset.lean::mem_powerset",
+      "family": "Mathlib/Data/Finset/Powerset.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [powerset, subset]"
+    },
+    {
+      "id": "Mathlib/Data/Finset/Powerset.lean::powersetCard_self",
+      "family": "Mathlib/Data/Finset/Powerset.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [powersetCard, s]"
+    },
+    {
+      "id": "Mathlib/Data/Finset/Powerset.lean::empty_mem_ssubsets",
+      "family": "Mathlib/Data/Finset/Powerset.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [ssubsets, h, inst✝]"
+    },
+    {
+      "id": "Mathlib/Data/Finset/Powerset.lean::powersetCard_eq_empty",
+      "family": "Mathlib/Data/Finset/Powerset.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [powersetCard, powersetCard_le, le_of_lt_self, lt_irrefl]"
+    },
+    {
+      "id": "Mathlib/Algebra/Ring/Int/Parity.lean::even_xor_odd'",
+      "family": "Mathlib/Algebra/Ring/Int/Parity.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "n : ℤ\n⊢ ∃ k, Xor (n = 2 * k) (n = 2 * k + 1)\n\nTo"
+    },
+    {
+      "id": "Mathlib/Algebra/Ring/Int/Parity.lean::eight_dvd_sq_sub_one_of_odd",
+      "family": "Mathlib/Algebra/Ring/Int/Parity.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ 8 ∣ k ^ 2 - 1\n⊢ 8 ∣ (k ^ 2 - 1)\n⊢ 8 ∣"
+    },
+    {
+      "id": "Mathlib/Algebra/Ring/Int/Parity.lean::isSquare_natCast_iff",
+      "family": "Mathlib/Algebra/Ring/Int/Parity.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "n : ℕ\n⊢ IsSquare ↑n ↔ IsSquare n\n⊢ IsSquare ↑n ↔ IsSquare n\n⊢ IsSquare ↑n ↔ IsSquare"
+    },
+    {
+      "id": "Mathlib/Algebra/Ring/Int/Parity.lean::Odd.neg_zpow",
+      "family": "Mathlib/Algebra/Ring/Int/Parity.lean",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "⊢ (-a) ^ n = -a ^ n\n\nProof:\nby rewrite ←- (neg_mul n a) (neg_mul n a) (neg"
+    },
+    {
+      "id": "Mathlib/Algebra/Ring/Int/Parity.lean::even_xor_odd'",
+      "family": "Mathlib/Algebra/Ring/Int/Parity.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [Xor]"
+    },
+    {
+      "id": "Mathlib/Algebra/Ring/Int/Parity.lean::eight_dvd_sq_sub_one_of_odd",
+      "family": "Mathlib/Algebra/Ring/Int/Parity.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [hk]"
+    },
+    {
+      "id": "Mathlib/Algebra/Ring/Int/Parity.lean::isSquare_natCast_iff",
+      "family": "Mathlib/Algebra/Ring/Int/Parity.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [IsSquare]"
+    },
+    {
+      "id": "Mathlib/Algebra/Ring/Int/Parity.lean::Odd.neg_zpow",
+      "family": "Mathlib/Algebra/Ring/Int/Parity.lean",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [distrib_neg, h]"
+    }
+  ]
+}

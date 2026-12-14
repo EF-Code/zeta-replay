@@ -1,0 +1,146 @@
+[
+  {
+    "id": "Mathlib/Data/List/Rotate.lean::rotate_eq_nil_iff",
+    "family": "Mathlib/Data/List/Rotate.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u\nl : List α\nn : ℕ\n⊢ l.rotate n = [] ↔ l = []\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/List/Rotate.lean::IsRotated.reverse",
+    "family": "Mathlib/Data/List/Rotate.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u\nl l' : List α\nh : l ~r l'\n⊢ l.reverse ~r l'.reverse\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/List/Rotate.lean::isRotated_reverse_comm_iff",
+    "family": "Mathlib/Data/List/Rotate.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u\nl l' : List α\n⊢ l.reverse ~r l' ↔ l ~r l'.reverse\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/List/Rotate.lean::rotate_append_length_eq",
+    "family": "Mathlib/Data/List/Rotate.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u\nl l' : List α\n⊢ (l ++ l').rotate l.length = l' ++ l\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/List/Rotate.lean::rotate_injective",
+    "family": "Mathlib/Data/List/Rotate.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u\nn : ℕ\n⊢ Injective fun l => l.rotate n\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/List/Rotate.lean::isRotated_iff_mem_map_range",
+    "family": "Mathlib/Data/List/Rotate.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u\nl l' : List α\n⊢ l ~r l' ↔ l' ∈ map l.rotate (range (l.length + 1))\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/List/Rotate.lean::IsRotated.symm",
+    "family": "Mathlib/Data/List/Rotate.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u\nl l' : List α\nh : l ~r l'\n⊢ l' ~r l\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/List/Rotate.lean::isRotated_iff_mod",
+    "family": "Mathlib/Data/List/Rotate.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u\nl l' : List α\n⊢ l ~r l' ↔ ∃ n, n ≤ l.length ∧ l.rotate n = l'\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/Set/Prod.lean::disjoint_prod",
+    "family": "Mathlib/Data/Set/Prod.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u_1\nβ : Type u_2\ns₁ s₂ : Set α\nt₁ t₂ : Set β\n⊢ Disjoint (s₁ ×ˢ t₁) (s₂ ×ˢ t₂) ↔ Disjoint s₁ s₂ ∨ Disjoint t₁ t₂\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/Set/Prod.lean::subset_eval_image_pi",
+    "family": "Mathlib/Data/Set/Prod.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nι : Type u_1\nα : ι → Type u_2\ns : Set ι\nt : (i : ι) → Set (α i)\nht : (s.pi t).Nonempty\ni : ι\n⊢ t i ⊆ eval i '' s.pi t\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/Set/Prod.lean::prod_singleton",
+    "family": "Mathlib/Data/Set/Prod.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u_1\nβ : Type u_2\ns : Set α\nb : β\n⊢ s ×ˢ {b} = (fun a => (a, b)) '' s\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/Set/Prod.lean::univ_pi_eq_singleton_iff",
+    "family": "Mathlib/Data/Set/Prod.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nι : Type u_1\nα : ι → Type u_2\nt : (i : ι) → Set (α i)\na : (i : ι) → α i\n⊢ univ.pi t = {a} ↔ ∀ (i : ι), t i = {a i}\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/Set/Prod.lean::prod_subset_prod_iff'",
+    "family": "Mathlib/Data/Set/Prod.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u_1\nβ : Type u_2\ns s₁ : Set α\nt t₁ : Set β\nh : (s ×ˢ t).Nonempty\n⊢ s ×ˢ t ⊆ s₁ ×ˢ t₁ ↔ s ⊆ s₁ ∧ t ⊆ t₁\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/Set/Prod.lean::singleton_prod",
+    "family": "Mathlib/Data/Set/Prod.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u_1\nβ : Type u_2\nt : Set β\na : α\n⊢ {a} ×ˢ t = Prod.mk a '' t\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/Set/Prod.lean::prod_eq_iff_eq",
+    "family": "Mathlib/Data/Set/Prod.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u_1\nβ : Type u_2\ns s₁ : Set α\nt : Set β\nht : t.Nonempty\n⊢ s ×ˢ t = s₁ ×ˢ t ↔ s = s₁\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/Set/Prod.lean::prod_inter_prod",
+    "family": "Mathlib/Data/Set/Prod.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u_1\nβ : Type u_2\ns₁ s₂ : Set α\nt₁ t₂ : Set β\n⊢ s₁ ×ˢ t₁ ∩ s₂ ×ˢ t₂ = (s₁ ∩ s₂) ×ˢ (t₁ ∩ t₂)\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/Finset/Powerset.lean::mem_powerset",
+    "family": "Mathlib/Data/Finset/Powerset.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u_1\ns t : Finset α\n⊢ s ∈ t.powerset ↔ s ⊆ t\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/Finset/Powerset.lean::powersetCard_self",
+    "family": "Mathlib/Data/Finset/Powerset.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u_1\ns : Finset α\n⊢ powersetCard (#s) s = {s}\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/Finset/Powerset.lean::empty_mem_ssubsets",
+    "family": "Mathlib/Data/Finset/Powerset.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u_1\ninst✝ : DecidableEq α\ns : Finset α\nh : s.Nonempty\n⊢ ∅ ∈ s.ssubsets\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Data/Finset/Powerset.lean::powersetCard_eq_empty",
+    "family": "Mathlib/Data/Finset/Powerset.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u_1\nn : ℕ\ns : Finset α\n⊢ powersetCard n s = ∅ ↔ #s < n\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Algebra/Ring/Int/Parity.lean::even_xor_odd'",
+    "family": "Mathlib/Algebra/Ring/Int/Parity.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nn : ℤ\n⊢ ∃ k, Xor (n = 2 * k) (n = 2 * k + 1)\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Algebra/Ring/Int/Parity.lean::eight_dvd_sq_sub_one_of_odd",
+    "family": "Mathlib/Algebra/Ring/Int/Parity.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nk : ℤ\nhk : Odd k\n⊢ 8 ∣ k ^ 2 - 1\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Algebra/Ring/Int/Parity.lean::isSquare_natCast_iff",
+    "family": "Mathlib/Algebra/Ring/Int/Parity.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nn : ℕ\n⊢ IsSquare ↑n ↔ IsSquare n\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "Mathlib/Algebra/Ring/Int/Parity.lean::Odd.neg_zpow",
+    "family": "Mathlib/Algebra/Ring/Int/Parity.lean",
+    "arm": "none",
+    "prompt": "Lean 4 goal state:\nα : Type u_1\ninst✝¹ : DivisionMonoid α\ninst✝ : HasDistribNeg α\nn : ℤ\nh : Odd n\na : α\n⊢ (-a) ^ n = -a ^ n\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  }
+]

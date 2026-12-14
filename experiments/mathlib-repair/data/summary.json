@@ -1,0 +1,64 @@
+{
+  "state": {
+    "candidate_diagnostics": {
+      "adapter_seed0": {
+        "open_goals": 4,
+        "other_rejection": 5,
+        "unknown_name": 11
+      },
+      "source_prefix": {
+        "open_goals": 5
+      },
+      "source_iff_direction_flip": {
+        "type_mismatch": 1
+      },
+      "source_prefix_minus_last": {
+        "open_goals": 1
+      }
+    },
+    "rejected_by_format_guard": {
+      "base_seed0": 24,
+      "adapter_seed0": 4
+    },
+    "pairs": 11
+  },
+  "source": {
+    "candidate_diagnostics": {
+      "adapter_seed0": {
+        "unknown_name": 7,
+        "other_rejection": 5,
+        "open_goals": 1
+      },
+      "source_prefix": {
+        "open_goals": 5
+      },
+      "source_iff_direction_flip": {
+        "type_mismatch": 1
+      },
+      "source_prefix_minus_last": {
+        "open_goals": 1
+      }
+    },
+    "rejected_by_format_guard": {
+      "base_seed0": 24,
+      "adapter_seed0": 11
+    },
+    "pairs": 8
+  },
+  "combined": {
+    "pairs": 12,
+    "unique_states": 10,
+    "by_split": {
+      "train": 10,
+      "validation": 2
+    },
+    "model_generated_by_split": {
+      "train": 3,
+      "validation": 2
+    },
+    "by_failure_type": {
+      "open_goals": 11,
+      "type_mismatch": 1
+    }
+  }
+}

@@ -53,3 +53,36 @@ From a clean Mathlib v4.36.0 checkout, obtain the cache for
 The frozen revisions and weight-file digests are recorded in the inference
 receipt. Use the source-module labels for splitting and exclude checker
 diagnostics from any training prompt. See NOTICE.md for source attribution.
+
+## Results
+
+Lean replayed and audited 24 source proofs. The same goals were used for
+both prompt formats (96 model completions overall). The outputs admitted to
+Lean were:
+
+| Prompt | Base admitted / solved | Adapter admitted / solved | Adapter failures: unknown names / open goals / other |
+| --- | ---: | ---: | ---: |
+| Goal state | 0/24 / 0 | 20/24 / 0 | 11 / 4 / 5 |
+| Lean source completion | 0/24 / 0 | 13/24 / 0 | 7 / 1 / 5 |
+
+These results are conditional on a single 32-token greedy attempt per
+format and the narrow format guard. A gate rejection is not a proof checked
+by Lean. Zero closed proofs in this pilot is not a general capability
+estimate; a model might produce useful multiline proofs that this guard
+does not admit. The second format was tried after observing the first and
+is a diagnostic, not an independent replication.
+
+The deduplicated set has **12 checked preference pairs across 10 source
+states**. Five negative candidates came from the frozen adapter. Of those
+five, three are from training modules and two from the validation module.
+The remaining seven pairs are controlled source truncations or an
+implication-direction mutation. This is too few diverse model-generated
+near-misses for a new weight run. The next intervention should compare
+free generation against a small list of in-scope, Lean-typed lemma
+applications at the same goal and attempt budget, then check whether valid
+applications advance the proof.
+
+Both raw inference receipts and the per-format audit files are under
+`data/`; `data/pairs.jsonl` is the deduplicated view. Rebuild it with:
+
+    python summarize.py --state data/state --source data/source --out /tmp/zr-dedup

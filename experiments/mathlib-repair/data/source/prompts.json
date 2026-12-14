@@ -1,0 +1,146 @@
+[
+  {
+    "id": "Mathlib/Data/List/Rotate.lean::rotate_eq_nil_iff",
+    "family": "Mathlib/Data/List/Rotate.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u\n-- l : List α\n-- n : ℕ\n-- ⊢ l.rotate n = [] ↔ l = []\nexample {l : List α} {n : ℕ} : l.rotate n = [] ↔ l = [] := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/List/Rotate.lean::IsRotated.reverse",
+    "family": "Mathlib/Data/List/Rotate.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u\n-- l l' : List α\n-- h : l ~r l'\n-- ⊢ l.reverse ~r l'.reverse\nexample (h : l ~r l') : l.reverse ~r l'.reverse := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/List/Rotate.lean::isRotated_reverse_comm_iff",
+    "family": "Mathlib/Data/List/Rotate.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u\n-- l l' : List α\n-- ⊢ l.reverse ~r l' ↔ l ~r l'.reverse\nexample : l.reverse ~r l' ↔ l ~r l'.reverse := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/List/Rotate.lean::rotate_append_length_eq",
+    "family": "Mathlib/Data/List/Rotate.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u\n-- l l' : List α\n-- ⊢ (l ++ l').rotate l.length = l' ++ l\nexample (l l' : List α) : (l ++ l').rotate l.length = l' ++ l := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/List/Rotate.lean::rotate_injective",
+    "family": "Mathlib/Data/List/Rotate.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u\n-- n : ℕ\n-- ⊢ Injective fun l => l.rotate n\nexample (n : ℕ) : Function.Injective fun l : List α => l.rotate n := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/List/Rotate.lean::isRotated_iff_mem_map_range",
+    "family": "Mathlib/Data/List/Rotate.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u\n-- l l' : List α\n-- ⊢ l ~r l' ↔ l' ∈ map l.rotate (range (l.length + 1))\nexample : l ~r l' ↔ l' ∈ (List.range (l.length + 1)).map l.rotate := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/List/Rotate.lean::IsRotated.symm",
+    "family": "Mathlib/Data/List/Rotate.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u\n-- l l' : List α\n-- h : l ~r l'\n-- ⊢ l' ~r l\nexample (h : l ~r l') : l' ~r l := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/List/Rotate.lean::isRotated_iff_mod",
+    "family": "Mathlib/Data/List/Rotate.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u\n-- l l' : List α\n-- ⊢ l ~r l' ↔ ∃ n, n ≤ l.length ∧ l.rotate n = l'\nexample : l ~r l' ↔ ∃ n ≤ l.length, l.rotate n = l' := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/Set/Prod.lean::disjoint_prod",
+    "family": "Mathlib/Data/Set/Prod.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u_1\n-- β : Type u_2\n-- s₁ s₂ : Set α\n-- t₁ t₂ : Set β\n-- ⊢ Disjoint (s₁ ×ˢ t₁) (s₂ ×ˢ t₂) ↔ Disjoint s₁ s₂ ∨ Disjoint t₁ t₂\nexample : Disjoint (s₁ ×ˢ t₁) (s₂ ×ˢ t₂) ↔ Disjoint s₁ s₂ ∨ Disjoint t₁ t₂ := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/Set/Prod.lean::subset_eval_image_pi",
+    "family": "Mathlib/Data/Set/Prod.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- ι : Type u_1\n-- α : ι → Type u_2\n-- s : Set ι\n-- t : (i : ι) → Set (α i)\n-- ht : (s.pi t).Nonempty\n-- i : ι\n-- ⊢ t i ⊆ eval i '' s.pi t\nexample (ht : (s.pi t).Nonempty) (i : ι) : t i ⊆ eval i '' s.pi t := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/Set/Prod.lean::prod_singleton",
+    "family": "Mathlib/Data/Set/Prod.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u_1\n-- β : Type u_2\n-- s : Set α\n-- b : β\n-- ⊢ s ×ˢ {b} = (fun a => (a, b)) '' s\nexample : s ×ˢ ({b} : Set β) = (fun a => (a, b)) '' s := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/Set/Prod.lean::univ_pi_eq_singleton_iff",
+    "family": "Mathlib/Data/Set/Prod.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- ι : Type u_1\n-- α : ι → Type u_2\n-- t : (i : ι) → Set (α i)\n-- a : (i : ι) → α i\n-- ⊢ univ.pi t = {a} ↔ ∀ (i : ι), t i = {a i}\nexample {a} : pi univ t = {a} ↔ ∀ i, t i = {a i} := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/Set/Prod.lean::prod_subset_prod_iff'",
+    "family": "Mathlib/Data/Set/Prod.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u_1\n-- β : Type u_2\n-- s s₁ : Set α\n-- t t₁ : Set β\n-- h : (s ×ˢ t).Nonempty\n-- ⊢ s ×ˢ t ⊆ s₁ ×ˢ t₁ ↔ s ⊆ s₁ ∧ t ⊆ t₁\nexample (h : (s ×ˢ t).Nonempty) : s ×ˢ t ⊆ s₁ ×ˢ t₁ ↔ s ⊆ s₁ ∧ t ⊆ t₁ := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/Set/Prod.lean::singleton_prod",
+    "family": "Mathlib/Data/Set/Prod.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u_1\n-- β : Type u_2\n-- t : Set β\n-- a : α\n-- ⊢ {a} ×ˢ t = Prod.mk a '' t\nexample : ({a} : Set α) ×ˢ t = Prod.mk a '' t := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/Set/Prod.lean::prod_eq_iff_eq",
+    "family": "Mathlib/Data/Set/Prod.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u_1\n-- β : Type u_2\n-- s s₁ : Set α\n-- t : Set β\n-- ht : t.Nonempty\n-- ⊢ s ×ˢ t = s₁ ×ˢ t ↔ s = s₁\nexample (ht : t.Nonempty) : s ×ˢ t = s₁ ×ˢ t ↔ s = s₁ := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/Set/Prod.lean::prod_inter_prod",
+    "family": "Mathlib/Data/Set/Prod.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u_1\n-- β : Type u_2\n-- s₁ s₂ : Set α\n-- t₁ t₂ : Set β\n-- ⊢ s₁ ×ˢ t₁ ∩ s₂ ×ˢ t₂ = (s₁ ∩ s₂) ×ˢ (t₁ ∩ t₂)\nexample : s₁ ×ˢ t₁ ∩ s₂ ×ˢ t₂ = (s₁ ∩ s₂) ×ˢ (t₁ ∩ t₂) := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/Finset/Powerset.lean::mem_powerset",
+    "family": "Mathlib/Data/Finset/Powerset.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u_1\n-- s t : Finset α\n-- ⊢ s ∈ t.powerset ↔ s ⊆ t\nexample {s t : Finset α} : s ∈ powerset t ↔ s ⊆ t := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/Finset/Powerset.lean::powersetCard_self",
+    "family": "Mathlib/Data/Finset/Powerset.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u_1\n-- s : Finset α\n-- ⊢ powersetCard (#s) s = {s}\nexample (s : Finset α) : powersetCard s.card s = {s} := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/Finset/Powerset.lean::empty_mem_ssubsets",
+    "family": "Mathlib/Data/Finset/Powerset.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u_1\n-- inst✝ : DecidableEq α\n-- s : Finset α\n-- h : s.Nonempty\n-- ⊢ ∅ ∈ s.ssubsets\nexample {s : Finset α} (h : s.Nonempty) : ∅ ∈ s.ssubsets := by\n  "
+  },
+  {
+    "id": "Mathlib/Data/Finset/Powerset.lean::powersetCard_eq_empty",
+    "family": "Mathlib/Data/Finset/Powerset.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u_1\n-- n : ℕ\n-- s : Finset α\n-- ⊢ powersetCard n s = ∅ ↔ #s < n\nexample : powersetCard n s = ∅ ↔ s.card < n := by\n  "
+  },
+  {
+    "id": "Mathlib/Algebra/Ring/Int/Parity.lean::even_xor_odd'",
+    "family": "Mathlib/Algebra/Ring/Int/Parity.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- n : ℤ\n-- ⊢ ∃ k, Xor (n = 2 * k) (n = 2 * k + 1)\nexample (n : ℤ) : ∃ k, Xor (n = 2 * k) (n = 2 * k + 1) := by\n  "
+  },
+  {
+    "id": "Mathlib/Algebra/Ring/Int/Parity.lean::eight_dvd_sq_sub_one_of_odd",
+    "family": "Mathlib/Algebra/Ring/Int/Parity.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- k : ℤ\n-- hk : Odd k\n-- ⊢ 8 ∣ k ^ 2 - 1\nexample {k : ℤ} (hk : Odd k) : 8 ∣ k ^ 2 - 1 := by\n  "
+  },
+  {
+    "id": "Mathlib/Algebra/Ring/Int/Parity.lean::isSquare_natCast_iff",
+    "family": "Mathlib/Algebra/Ring/Int/Parity.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- n : ℕ\n-- ⊢ IsSquare ↑n ↔ IsSquare n\nexample {n : ℕ} : IsSquare (n : ℤ) ↔ IsSquare n := by\n  "
+  },
+  {
+    "id": "Mathlib/Algebra/Ring/Int/Parity.lean::Odd.neg_zpow",
+    "family": "Mathlib/Algebra/Ring/Int/Parity.lean",
+    "arm": "none",
+    "prompt": "-- Complete this Lean 4 proof using tactics only.\n-- α : Type u_1\n-- inst✝¹ : DivisionMonoid α\n-- inst✝ : HasDistribNeg α\n-- n : ℤ\n-- h : Odd n\n-- a : α\n-- ⊢ (-a) ^ n = -a ^ n\nexample (h : Odd n) (a : α) : (-a) ^ n = -a ^ n := by\n  "
+  }
+]
