@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
 from pathlib import Path
@@ -39,6 +39,8 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--build-only", action="store_true")
+    p.add_argument("--probe-seconds", type=int, default=180)
+    p.add_argument("--checkpoints", type=Path, help="fresh directory for completed pairs")
     a = p.parse_args()
 
     root = a.proofnet.resolve()
@@ -78,6 +80,8 @@ def main():
     if a.build_only:
         return
     os.environ["ZETA_PREMISE_INDEX"] = str(index)
+    if a.checkpoints:
+        a.checkpoints.mkdir(parents=True, exist_ok=False)
 
     def attempt(x):
         row = study.with_tactics(rows[x["case"]])
@@ -89,7 +93,8 @@ def main():
         for arm in order:
             # Only ranking is measured uncapped. done deliberately leaves an error.
             script = base.render(row, PROBES[arm] + "\ndone", heartbeats=0)
-            checked = base.check(a.lean, root, script, True, include_messages=True)
+            checked = base.check(a.lean, root, script, True, seconds=a.probe_seconds,
+                                 include_messages=True)
             ranks[arm] = parse_rank(checked.get("messages", []))
             if ranks[arm]["rank_raw_heartbeats"] is None:
                 raise RuntimeError(f"{x['case']} {arm}: missing probe: {checked}")
@@ -107,10 +112,27 @@ def main():
         print(x["case"], ranks["scan"]["rank_raw_heartbeats"] // 1000,
               ranks["index"]["rank_raw_heartbeats"] // 1000,
               {arm: v["state"] for arm, v in attempts.items()}, flush=True)
-        return {**x, "ranks": ranks, "attempts": attempts}
+        result = {**x, "ranks": ranks, "attempts": attempts}
+        if a.checkpoints:
+            path = a.checkpoints / f"{x['case']}.json"
+            pending = path.with_suffix(".tmp")
+            base.dump(pending, result)
+            pending.replace(path)
+        return result
 
     with ThreadPoolExecutor(a.workers) as pool:
-        result = list(pool.map(attempt, entries))
+        futures = {pool.submit(attempt, x): x["case"] for x in entries}
+        by_case, errors = {}, {}
+        for future in as_completed(futures):
+            case = futures[future]
+            try:
+                by_case[case] = future.result()
+            except Exception as err:
+                errors[case] = str(err)
+                print(case, errors[case], flush=True)
+        if errors:
+            raise RuntimeError(f"incomplete cohort: {errors}")
+        result = [by_case[x["case"]] for x in entries]
     base.dump(a.out, {"manifest_sha256": base.digest(a.frozen.read_bytes()),
                       "mathlib_revision": rev, "index_build": build_meta, "trials": result})
 
