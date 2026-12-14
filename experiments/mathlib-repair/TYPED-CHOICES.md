@@ -84,3 +84,40 @@ trying it on the goal. Of 22 candidates, **8** named an unavailable lemma;
 the other **14** were in scope but did not apply. The scope probe does
 not require the lemma's conclusion to match the target. Raw diagnostics
 are in the router-audit receipt.
+
+## Frozen one-choice comparison
+
+The exploratory transfer results were used to define a four-choice menu:
+direct search, extensionality, simplification, and the first admissible
+reverse rewrite (or congruence if none was admissible). The menu is a
+post-hoc diagnostic on the same 21 goals, not a fresh transfer benchmark.
+For each goal we rotated all four options, once at every label and
+position. The base and frozen adapter scored the same single-token
+choices under matched conditions (CPU bfloat16, batch size 2, no
+generation and no updating). The response was always a single choice.
+Report counts across rotations descriptively; the independent unit for
+uncertainty is the goal, not the rotation.
+
+| Policy | Closed across 84 positions | Expected closes over 21 goals |
+| --- | ---: | ---: |
+| Direct solver | 8 | 2 |
+| Uniform choice | 10 expected | 2.5 expected |
+| Frozen Qwen base | 4 | 1 |
+| Frozen ZetaReplay adapter | 2 | 0.5 |
+| Always extensionality | 28 | 7 |
+| Four-choice oracle | 28 | 7 |
+
+The adapter minus base effect is **−2.4 percentage points**. The paired
+goal-bootstrap interval was **−7.1 to +2.4 points**. No ranking benefit
+is established; both models were worse than the uniform expectation on
+this menu. Extensionality matched the oracle on this diagnostic, but
+the earlier success of the tactic did not justify assuming transfer to
+a different source family. The Finset cardinality menu had no winning
+choices, so no ranker could fix those eight goals.
+
+```sh
+gzip -dc data/typed-choices/transfer-choices.json.gz >/tmp/zr-transfer-choices.json
+gzip -dc data/typed-choices/transfer-structural.json.gz >/tmp/zr-transfer-structural.json
+python structural_menu.py --choices /tmp/zr-transfer-choices.json --trials /tmp/zr-transfer-structural.json --out /tmp/zr-menu/choices.json
+python rank_choices.py --choices /tmp/zr-menu/choices.json --base /path/to/base --adapter /path/to/adapter --out /tmp/zr-menu --arm shortlist --batch 2
+```

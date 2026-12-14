@@ -1,0 +1,506 @@
+[
+  {
+    "id": "Mathlib/Data/List/TakeDrop.lean::dropLast_drop_eq_drop_dropLast",
+    "family": "Mathlib/Data/List/TakeDrop.lean",
+    "line": 106,
+    "state": "α : Type u\nl : List α\nn : ℕ\n⊢ (drop n l).dropLast = drop n l.dropLast",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "closed"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "rejected"
+      },
+      {
+        "tactic": "rw [← cons_getElem_drop_succ]",
+        "label": "progressed"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/List/TakeDrop.lean::tail_drop_eq_drop_tail",
+    "family": "Mathlib/Data/List/TakeDrop.lean",
+    "line": 102,
+    "state": "α : Type u\nl : List α\nn : ℕ\n⊢ (drop n l).tail = drop n l.tail",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "closed"
+      },
+      {
+        "tactic": "ext",
+        "label": "closed"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "closed"
+      },
+      {
+        "tactic": "rw [← tail_iterate]",
+        "label": "progressed"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/List/TakeDrop.lean::tail_take_eq_take_tail",
+    "family": "Mathlib/Data/List/TakeDrop.lean",
+    "line": 94,
+    "state": "α : Type u\nl : List α\nn : ℕ\n⊢ (take n l).tail = take (n - 1) l.tail",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "closed"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "rejected"
+      },
+      {
+        "tactic": "congr 1",
+        "label": "unchanged"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/List/TakeDrop.lean::dropLast_take_eq_take_dropLast",
+    "family": "Mathlib/Data/List/TakeDrop.lean",
+    "line": 98,
+    "state": "α : Type u\nl : List α\nn : ℕ\n⊢ (take n l).dropLast = take (n - 1) l.dropLast",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "closed"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "rejected"
+      },
+      {
+        "tactic": "congr 1",
+        "label": "unchanged"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/List/TakeDrop.lean::drop_length_sub_one",
+    "family": "Mathlib/Data/List/TakeDrop.lean",
+    "line": 75,
+    "state": "α : Type u\nl : List α\nh : l ≠ []\n⊢ drop (l.length - 1) l = [l.getLast h]",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "closed"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "rejected"
+      },
+      {
+        "tactic": "rw [← cons_getElem_drop_succ]",
+        "label": "progressed"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Card.lean::one_lt_card_iff",
+    "family": "Mathlib/Data/Finset/Card.lean",
+    "line": 751,
+    "state": "α : Type u_1\ns : Finset α\n⊢ 1 < #s ↔ ∃ a b, a ∈ s ∧ b ∈ s ∧ a ≠ b",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "rejected"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "progressed"
+      },
+      {
+        "tactic": "congr 1",
+        "label": "unchanged"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Card.lean::card_sdiff_of_subset",
+    "family": "Mathlib/Data/Finset/Card.lean",
+    "line": 598,
+    "state": "α : Type u_1\ns t : Finset α\ninst✝ : DecidableEq α\nh : s ⊆ t\n⊢ #(t \\ s) = #t - #s",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "rejected"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "rejected"
+      },
+      {
+        "tactic": "congr 1",
+        "label": "unchanged"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Card.lean::exists_mem_ne",
+    "family": "Mathlib/Data/Finset/Card.lean",
+    "line": 739,
+    "state": "α : Type u_1\ns : Finset α\nhs : 1 < #s\na : α\n⊢ ∃ b ∈ s, b ≠ a",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "rejected"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "progressed"
+      },
+      {
+        "tactic": "congr 1",
+        "label": "unchanged"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Card.lean::card_le_one_iff_subset_singleton",
+    "family": "Mathlib/Data/Finset/Card.lean",
+    "line": 730,
+    "state": "α : Type u_1\ns : Finset α\ninst✝ : Nonempty α\n⊢ #s ≤ 1 ↔ ∃ x, s ⊆ {x}",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "rejected"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "progressed"
+      },
+      {
+        "tactic": "congr 1",
+        "label": "unchanged"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Card.lean::card_le_card_of_injective",
+    "family": "Mathlib/Data/Finset/Card.lean",
+    "line": 437,
+    "state": "α : Type u_1\nβ : Type u_2\ns : Finset α\nt : Finset β\nf : ↥s → ↥t\nhf : Injective f\n⊢ #s ≤ #t",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "rejected"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "rejected"
+      },
+      {
+        "tactic": "congr 1",
+        "label": "unchanged"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Card.lean::card_le_card_of_surjective",
+    "family": "Mathlib/Data/Finset/Card.lean",
+    "line": 455,
+    "state": "α : Type u_1\nβ : Type u_2\ns : Finset α\nt : Finset β\nf : ↥s → ↥t\nhf : Surjective f\n⊢ #t ≤ #s",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "rejected"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "rejected"
+      },
+      {
+        "tactic": "congr 1",
+        "label": "unchanged"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Card.lean::card_le_one",
+    "family": "Mathlib/Data/Finset/Card.lean",
+    "line": 713,
+    "state": "α : Type u_1\ns : Finset α\n⊢ #s ≤ 1 ↔ ∀ a ∈ s, ∀ b ∈ s, a = b",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "rejected"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "rejected"
+      },
+      {
+        "tactic": "congr 1",
+        "label": "unchanged"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Card.lean::le_card_iff_exists_subset_card",
+    "family": "Mathlib/Data/Finset/Card.lean",
+    "line": 681,
+    "state": "α : Type u_1\ns : Finset α\nn : ℕ\n⊢ n ≤ #s ↔ ∃ t ⊆ s, #t = n",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "rejected"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "rejected"
+      },
+      {
+        "tactic": "congr 1",
+        "label": "unchanged"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Order/Interval/Set/Basic.lean::Ioo_union_left",
+    "family": "Mathlib/Order/Interval/Set/Basic.lean",
+    "line": 549,
+    "state": "α : Type u_1\ninst✝ : PartialOrder α\na b : α\nhab : a < b\n⊢ Ioo a b ∪ {a} = Ico a b",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "progressed"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "progressed"
+      },
+      {
+        "tactic": "rw [← Ico_sdiff_Ioo_same]",
+        "label": "progressed"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Order/Interval/Set/Basic.lean::Ioo_union_both",
+    "family": "Mathlib/Order/Interval/Set/Basic.lean",
+    "line": 554,
+    "state": "α : Type u_1\ninst✝ : PartialOrder α\na b : α\nh : a ≤ b\n⊢ Ioo a b ∪ {a, b} = Icc a b",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "progressed"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "progressed"
+      },
+      {
+        "tactic": "rw [← Icc_sdiff_Ioo_same]",
+        "label": "progressed"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Order/Interval/Set/Basic.lean::Icc_prod_Icc",
+    "family": "Mathlib/Order/Interval/Set/Basic.lean",
+    "line": 724,
+    "state": "α : Type u_1\nβ : Type u_2\ninst✝¹ : Preorder α\ninst✝ : Preorder β\na₁ a₂ : α\nb₁ b₂ : β\n⊢ Icc a₁ a₂ ×ˢ Icc b₁ b₂ = Icc (a₁, b₁) (a₂, b₂)",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "progressed"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "rejected"
+      },
+      {
+        "tactic": "congr 1",
+        "label": "unchanged"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Order/Interval/Set/Basic.lean::Ioc_union_left",
+    "family": "Mathlib/Order/Interval/Set/Basic.lean",
+    "line": 561,
+    "state": "α : Type u_1\ninst✝ : PartialOrder α\na b : α\nhab : a ≤ b\n⊢ Ioc a b ∪ {a} = Icc a b",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "progressed"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "progressed"
+      },
+      {
+        "tactic": "rw [← Icc_sdiff_Ico_same]",
+        "label": "progressed"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Order/Interval/Set/Basic.lean::Icc_inter_Icc_eq_singleton",
+    "family": "Mathlib/Order/Interval/Set/Basic.lean",
+    "line": 635,
+    "state": "α : Type u_1\ninst✝ : PartialOrder α\na b c : α\nhab : a ≤ b\nhbc : b ≤ c\n⊢ Icc a b ∩ Icc b c = {b}",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "closed"
+      },
+      {
+        "tactic": "ext",
+        "label": "closed"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "rejected"
+      },
+      {
+        "tactic": "rw [← Icc_sdiff_Ico_same]",
+        "label": "progressed"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Order/Interval/Set/Basic.lean::Icc_eq_singleton_iff",
+    "family": "Mathlib/Order/Interval/Set/Basic.lean",
+    "line": 474,
+    "state": "α : Type u_1\ninst✝ : PartialOrder α\na b c : α\n⊢ Icc a b = {c} ↔ a = c ∧ b = c",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "rejected"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "rejected"
+      },
+      {
+        "tactic": "rw [← Icc_self]",
+        "label": "progressed"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Order/Interval/Set/Basic.lean::Icc_sdiff_Ioo_same",
+    "family": "Mathlib/Order/Interval/Set/Basic.lean",
+    "line": 532,
+    "state": "α : Type u_1\ninst✝ : PartialOrder α\na b : α\nh : a ≤ b\n⊢ Icc a b \\ Ioo a b = {a, b}",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "progressed"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "rejected"
+      },
+      {
+        "tactic": "rw [← Icc_sdiff_Ico_same]",
+        "label": "progressed"
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Order/Interval/Set/Basic.lean::Iic_inter_Iic",
+    "family": "Mathlib/Order/Interval/Set/Basic.lean",
+    "line": 691,
+    "state": "α : Type u_1\ninst✝ : SemilatticeInf α\na b : α\n⊢ Iic a ∩ Iic b = Iic (a ⊓ b)",
+    "shortlist": [
+      {
+        "tactic": "skip",
+        "label": "unchanged"
+      },
+      {
+        "tactic": "ext",
+        "label": "closed"
+      },
+      {
+        "tactic": "simp_all",
+        "label": "rejected"
+      },
+      {
+        "tactic": "rw [← Iic_inj]",
+        "label": "progressed"
+      }
+    ]
+  }
+]

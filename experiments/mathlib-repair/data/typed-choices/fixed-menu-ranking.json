@@ -1,0 +1,100 @@
+{
+  "shortlist": {
+    "goals": 21,
+    "results": {
+      "first": {
+        "closes": 2,
+        "advances_or_closes": 2
+      },
+      "uniform": {
+        "closes": 2.5,
+        "advances_or_closes": 7.75
+      },
+      "oracle": {
+        "closes": 7,
+        "advances_or_closes": 16
+      },
+      "base": {
+        "closes": 1.0,
+        "advances_or_closes": 10.5
+      },
+      "adapter": {
+        "closes": 0.5,
+        "advances_or_closes": 9.25
+      }
+    },
+    "delta_close_pp": -2.381,
+    "paired_goal_bootstrap_close_pp": [
+      -7.143,
+      2.381
+    ],
+    "by_family": {
+      "Mathlib/Data/Finset/Card.lean": {
+        "first": {
+          "closes": 0,
+          "advances_or_closes": 0
+        },
+        "uniform": {
+          "closes": 0.0,
+          "advances_or_closes": 0.75
+        },
+        "oracle": {
+          "closes": 0,
+          "advances_or_closes": 3
+        },
+        "base": {
+          "closes": 0.0,
+          "advances_or_closes": 0.25
+        },
+        "adapter": {
+          "closes": 0.0,
+          "advances_or_closes": 0.5
+        }
+      },
+      "Mathlib/Data/List/TakeDrop.lean": {
+        "first": {
+          "closes": 1,
+          "advances_or_closes": 1
+        },
+        "uniform": {
+          "closes": 1.75,
+          "advances_or_closes": 2.5
+        },
+        "oracle": {
+          "closes": 5,
+          "advances_or_closes": 5
+        },
+        "base": {
+          "closes": 0.75,
+          "advances_or_closes": 2.75
+        },
+        "adapter": {
+          "closes": 0.25,
+          "advances_or_closes": 2.5
+        }
+      },
+      "Mathlib/Order/Interval/Set/Basic.lean": {
+        "first": {
+          "closes": 1,
+          "advances_or_closes": 1
+        },
+        "uniform": {
+          "closes": 0.75,
+          "advances_or_closes": 4.5
+        },
+        "oracle": {
+          "closes": 2,
+          "advances_or_closes": 8
+        },
+        "base": {
+          "closes": 0.25,
+          "advances_or_closes": 7.5
+        },
+        "adapter": {
+          "closes": 0.25,
+          "advances_or_closes": 6.25
+        }
+      }
+    }
+  }
+}
