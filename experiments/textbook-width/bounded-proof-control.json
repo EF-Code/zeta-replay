@@ -1,0 +1,230 @@
+{
+  "proofnet-191": {
+    "bounded": {
+      "rank_elapsed_ns": 2062092136,
+      "rank_raw_heartbeats": 24319560,
+      "ranked_names": [
+        "Ideal.mul_eq_inf_of_coprime",
+        "Ideal.inf_eq_mul_of_isCoprime",
+        "Ideal.mul_eq_inf_of_isCoprime",
+        "Ideal.radical_mul",
+        "Ideal.IsPrime.mul_le",
+        "Submodule.mul_annihilator"
+      ],
+      "verdict": {
+        "messages": [
+          [
+            "warning",
+            "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+          ],
+          [
+            "information",
+            "zr-retrieval top=[Ideal.mul_eq_inf_of_coprime,\n Ideal.inf_eq_mul_of_isCoprime,\n Ideal.mul_eq_inf_of_isCoprime,\n Ideal.radical_mul,\n Ideal.IsPrime.mul_le,\n Submodule.mul_annihilator]"
+          ],
+          [
+            "information",
+            "zr-rank raw_heartbeats=24319560 elapsed_ns=2062092136"
+          ],
+          [
+            "error",
+            "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+          ],
+          [
+            "information",
+            "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+          ]
+        ],
+        "state": "budget"
+      }
+    },
+    "reference": {
+      "rank_elapsed_ns": 5981378605,
+      "rank_raw_heartbeats": 62802290,
+      "ranked_names": [
+        "Ideal.mul_eq_inf_of_coprime",
+        "Ideal.inf_eq_mul_of_isCoprime",
+        "Ideal.mul_eq_inf_of_isCoprime",
+        "Ideal.radical_mul",
+        "Ideal.IsPrime.mul_le",
+        "Submodule.mul_annihilator"
+      ],
+      "verdict": {
+        "messages": [
+          [
+            "warning",
+            "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+          ],
+          [
+            "information",
+            "zr-retrieval top=[Ideal.mul_eq_inf_of_coprime,\n Ideal.inf_eq_mul_of_isCoprime,\n Ideal.mul_eq_inf_of_isCoprime,\n Ideal.radical_mul,\n Ideal.IsPrime.mul_le,\n Submodule.mul_annihilator]"
+          ],
+          [
+            "information",
+            "zr-rank raw_heartbeats=62802290 elapsed_ns=5981378605"
+          ],
+          [
+            "error",
+            "(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+          ],
+          [
+            "information",
+            "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+          ]
+        ],
+        "state": "budget"
+      }
+    }
+  },
+  "proofnet-227": {
+    "bounded": {
+      "rank_elapsed_ns": 3652229471,
+      "rank_raw_heartbeats": 41176631,
+      "ranked_names": [
+        "Subgroup.normalizer_le_normalizer_sup_normal",
+        "Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_left",
+        "Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_right",
+        "Subgroup.inf_normalizer_le_normalizer_sup",
+        "Subgroup.normalizer_inf_normalizer_le_normalizer_sup",
+        "Subgroup.closure_mul_le"
+      ],
+      "verdict": {
+        "messages": [
+          [
+            "warning",
+            "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+          ],
+          [
+            "information",
+            "zr-retrieval top=[Subgroup.normalizer_le_normalizer_sup_normal,\n Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_left,\n Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_right,\n Subgroup.inf_normalizer_le_normalizer_sup,\n Subgroup.normalizer_inf_normalizer_le_normalizer_sup,\n Subgroup.closure_mul_le]"
+          ],
+          [
+            "information",
+            "zr-rank raw_heartbeats=41176631 elapsed_ns=3652229471"
+          ],
+          [
+            "error",
+            "(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+          ],
+          [
+            "information",
+            "'zr_textbook_test' does not depend on any axioms"
+          ]
+        ],
+        "state": "budget"
+      }
+    },
+    "reference": {
+      "rank_elapsed_ns": 7858487500,
+      "rank_raw_heartbeats": 100307446,
+      "ranked_names": [
+        "Subgroup.normalizer_le_normalizer_sup_normal",
+        "Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_left",
+        "Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_right",
+        "Subgroup.inf_normalizer_le_normalizer_sup",
+        "Subgroup.normalizer_inf_normalizer_le_normalizer_sup",
+        "Subgroup.closure_mul_le"
+      ],
+      "verdict": {
+        "messages": [
+          [
+            "warning",
+            "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+          ],
+          [
+            "information",
+            "zr-retrieval top=[Subgroup.normalizer_le_normalizer_sup_normal,\n Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_left,\n Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_right,\n Subgroup.inf_normalizer_le_normalizer_sup,\n Subgroup.normalizer_inf_normalizer_le_normalizer_sup,\n Subgroup.closure_mul_le]"
+          ],
+          [
+            "information",
+            "zr-rank raw_heartbeats=100307446 elapsed_ns=7858487500"
+          ],
+          [
+            "error",
+            "(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+          ],
+          [
+            "information",
+            "'zr_textbook_test' does not depend on any axioms"
+          ]
+        ],
+        "state": "budget"
+      }
+    }
+  },
+  "proofnet-61": {
+    "bounded": {
+      "rank_elapsed_ns": 8336078129,
+      "rank_raw_heartbeats": 77520735,
+      "ranked_names": [
+        "MonoidAlgebra.of_mem_span_of_iff",
+        "MonoidAlgebra.single_algebraMap_eq_algebraMap_mul_of",
+        "MonoidAlgebra.of_commute",
+        "MonoidAlgebra.single_eq_algebraMap_mul_of",
+        "MonoidAlgebra.freeAlgebra_lift_of_surjective_of_closure",
+        "MonoidAlgebra.mvPolynomial_aeval_of_surjective_of_closure"
+      ],
+      "verdict": {
+        "messages": [
+          [
+            "warning",
+            "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+          ],
+          [
+            "information",
+            "zr-retrieval top=[MonoidAlgebra.of_mem_span_of_iff,\n MonoidAlgebra.single_algebraMap_eq_algebraMap_mul_of,\n MonoidAlgebra.of_commute,\n MonoidAlgebra.single_eq_algebraMap_mul_of,\n MonoidAlgebra.freeAlgebra_lift_of_surjective_of_closure,\n MonoidAlgebra.mvPolynomial_aeval_of_surjective_of_closure]"
+          ],
+          [
+            "information",
+            "zr-rank raw_heartbeats=77520735 elapsed_ns=8336078129"
+          ],
+          [
+            "error",
+            "(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+          ],
+          [
+            "information",
+            "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+          ]
+        ],
+        "state": "budget"
+      }
+    },
+    "reference": {
+      "rank_elapsed_ns": 16670090665,
+      "rank_raw_heartbeats": 180568502,
+      "ranked_names": [
+        "MonoidAlgebra.of_mem_span_of_iff",
+        "MonoidAlgebra.single_algebraMap_eq_algebraMap_mul_of",
+        "MonoidAlgebra.of_commute",
+        "MonoidAlgebra.single_eq_algebraMap_mul_of",
+        "MonoidAlgebra.freeAlgebra_lift_of_surjective_of_closure",
+        "MonoidAlgebra.mvPolynomial_aeval_of_surjective_of_closure"
+      ],
+      "verdict": {
+        "messages": [
+          [
+            "warning",
+            "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+          ],
+          [
+            "information",
+            "zr-retrieval top=[MonoidAlgebra.of_mem_span_of_iff,\n MonoidAlgebra.single_algebraMap_eq_algebraMap_mul_of,\n MonoidAlgebra.of_commute,\n MonoidAlgebra.single_eq_algebraMap_mul_of,\n MonoidAlgebra.freeAlgebra_lift_of_surjective_of_closure,\n MonoidAlgebra.mvPolynomial_aeval_of_surjective_of_closure]"
+          ],
+          [
+            "information",
+            "zr-rank raw_heartbeats=180568502 elapsed_ns=16670090665"
+          ],
+          [
+            "error",
+            "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+          ],
+          [
+            "information",
+            "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+          ]
+        ],
+        "state": "budget"
+      }
+    }
+  }
+}

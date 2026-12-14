@@ -44,3 +44,25 @@ from what search does not know how to apply.
 
 See `frozen.json`, `results.json`, `summary.json`, `ranking-summary.json`
 and the raw paired and bounded-ranking files in this directory.
+
+## Follow-up proof diagnostics
+
+- The optimized width-six ranker preserved the rankings but did not
+  recover a proof on any of the three selected budget misses (191, 227,
+  and 61). Both versions exhausted the same proof heartbeat limit.
+- Native Lean `intros; exact?` solved **2/14** at the same publicized
+  per-goal limits: the earlier Artin exercise and one additional Munkres
+  exercise (296). This arm was chosen after the baseline, so the result
+  is exploratory rather than a prospective gain. Its accepted proofs
+  apply existing Mathlib lemmas; neither is a new theorem.
+- On 296, `exact?` found `isClosed_le`, which was absent from the six
+  retrieved premises. Supplying only that name to the unchanged
+  ZetaReplay search (`intros; zr_search isClosed_le`) gave an audited
+  proof that used the supplied lemma. This isolates retrieval as the
+  blocker on **this case**, not across the other failures.
+
+The next prospective comparison should freeze a new cohort before
+scoring and compare the strongest incumbent (`exact?`) with a bounded
+portfolio that falls back to shape-aware retrieval and directed proof
+search. Keep the total budget fixed and report paired proof gains and
+losses. Weight updates are not indicated by these diagnostics.

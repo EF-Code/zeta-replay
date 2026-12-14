@@ -1,0 +1,258 @@
+{
+  "proofnet-124": {
+    "messages": [
+      [
+        "warning",
+        "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+      ],
+      [
+        "error",
+        "`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+      ],
+      [
+        "information",
+        "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      ]
+    ],
+    "state": "rejected"
+  },
+  "proofnet-191": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "messages": [
+      [
+        "warning",
+        "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+      ],
+      [
+        "information",
+        "Try this:\n  [apply] exact mul_eq_inf_of_coprime hIJ"
+      ],
+      [
+        "warning",
+        "Unused tactic linter: `intros` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+      ],
+      [
+        "information",
+        "'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    ],
+    "state": "proved"
+  },
+  "proofnet-227": {
+    "messages": [
+      [
+        "warning",
+        "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+      ],
+      [
+        "error",
+        "`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+      ],
+      [
+        "information",
+        "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      ]
+    ],
+    "state": "rejected"
+  },
+  "proofnet-260": {
+    "messages": [
+      [
+        "warning",
+        "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+      ],
+      [
+        "error",
+        "`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+      ],
+      [
+        "information",
+        "'zr_textbook_test' depends on axioms: [propext, sorryAx]"
+      ]
+    ],
+    "state": "rejected"
+  },
+  "proofnet-261": {
+    "messages": [
+      [
+        "warning",
+        "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+      ],
+      [
+        "error",
+        "`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+      ],
+      [
+        "information",
+        "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      ]
+    ],
+    "state": "rejected"
+  },
+  "proofnet-296": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "messages": [
+      [
+        "warning",
+        "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+      ],
+      [
+        "information",
+        "Try this:\n  [apply] exact isClosed_le hf hg"
+      ],
+      [
+        "warning",
+        "Unused tactic linter: `intros` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+      ],
+      [
+        "information",
+        "'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    ],
+    "state": "proved"
+  },
+  "proofnet-314": {
+    "messages": [
+      [
+        "warning",
+        "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+      ],
+      [
+        "error",
+        "`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+      ],
+      [
+        "information",
+        "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      ]
+    ],
+    "state": "rejected"
+  },
+  "proofnet-344": {
+    "messages": [
+      [
+        "warning",
+        "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+      ],
+      [
+        "error",
+        "`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+      ],
+      [
+        "information",
+        "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      ]
+    ],
+    "state": "rejected"
+  },
+  "proofnet-350": {
+    "messages": [
+      [
+        "warning",
+        "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+      ],
+      [
+        "error",
+        "`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+      ],
+      [
+        "information",
+        "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      ]
+    ],
+    "state": "rejected"
+  },
+  "proofnet-358": {
+    "messages": [
+      [
+        "warning",
+        "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+      ],
+      [
+        "error",
+        "`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+      ],
+      [
+        "information",
+        "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      ]
+    ],
+    "state": "rejected"
+  },
+  "proofnet-53": {
+    "messages": [
+      [
+        "warning",
+        "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+      ],
+      [
+        "error",
+        "`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+      ],
+      [
+        "information",
+        "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      ]
+    ],
+    "state": "rejected"
+  },
+  "proofnet-6": {
+    "messages": [
+      [
+        "warning",
+        "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+      ],
+      [
+        "error",
+        "`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+      ],
+      [
+        "information",
+        "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      ]
+    ],
+    "state": "rejected"
+  },
+  "proofnet-61": {
+    "messages": [
+      [
+        "warning",
+        "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+      ],
+      [
+        "error",
+        "`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+      ],
+      [
+        "information",
+        "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      ]
+    ],
+    "state": "rejected"
+  },
+  "proofnet-75": {
+    "messages": [
+      [
+        "warning",
+        "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+      ],
+      [
+        "error",
+        "`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+      ],
+      [
+        "information",
+        "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      ]
+    ],
+    "state": "rejected"
+  }
+}
