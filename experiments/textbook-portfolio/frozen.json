@@ -1,0 +1,133 @@
+{
+  "goals": [
+    {
+      "case": "proofnet-11",
+      "family": "Artin",
+      "name": "Artin_exercise_11_4_1b",
+      "sha256": "96903fe673c050238dcce7e89a5dd4a6dd3782cc9aa68cef7781b3b87274dd34"
+    },
+    {
+      "case": "proofnet-248",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_8_3_5a",
+      "sha256": "a1f2ed27a34511bd993372d1dc0674e9f07312ae5fa975dfdebb77de50b3641a"
+    },
+    {
+      "case": "proofnet-230",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_4_2_8",
+      "sha256": "be825697d99e1367bc53233fb953ae424ffab10256e36228dababc31109ec02e"
+    },
+    {
+      "case": "proofnet-87",
+      "family": "Herstein",
+      "name": "Herstein_exercise_4_3_25",
+      "sha256": "66f5e491ffa92ba58ed9cf827ca88905dc0866b015d0265bb8cc3571229542c8"
+    },
+    {
+      "case": "proofnet-275",
+      "family": "Herstein",
+      "name": "Herstein_exercise_5_1_8",
+      "sha256": "056f932a53d011aa107fe53de6bdbb540f540a7a515456bada8c1648e3435c11"
+    },
+    {
+      "case": "proofnet-115",
+      "family": "Munkres",
+      "name": "Munkres_exercise_21_6a",
+      "sha256": "0c5bab6154ef3c62d0d51cdfd9012ef138d20bdbd212c0b19eca9bd3bbc65e99"
+    },
+    {
+      "case": "proofnet-295",
+      "family": "Munkres",
+      "name": "Munkres_exercise_16_6",
+      "sha256": "12d98616077397a9b95533802b93a951ed3d1e5787b2bdbb67c5d2aa936cdb2b"
+    },
+    {
+      "case": "proofnet-167",
+      "family": "Rudin",
+      "name": "Rudin_exercise_4_6",
+      "sha256": "cd91cbcb4f92361ab0b4cb981ce91606af3cdd2ee5035bae7dd0823c422399c7"
+    },
+    {
+      "case": "proofnet-151",
+      "family": "Rudin",
+      "name": "Rudin_exercise_1_11a",
+      "sha256": "f48891febe72ecacb3c29e9818bd96665fbe7ecc2d9a6efa1f8cb27d421d6d2e"
+    }
+  ],
+  "mathlib_revision": "5ed2965256430c3649e86755f9576b54eca72435",
+  "prior_case_count": 181,
+  "quotas": {
+    "Artin": 1,
+    "Axler": 0,
+    "Dummit": 2,
+    "Herstein": 2,
+    "Munkres": 2,
+    "Rudin": 2
+  },
+  "salt": "zr-native-retrieval-portfolio-holdout-v1",
+  "screening": [
+    {
+      "case": "proofnet-11",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-248",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-230",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-87",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-275",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-300",
+      "duplicate_of": "proofnet-117"
+    },
+    {
+      "case": "proofnet-293",
+      "duplicate_of": "proofnet-110"
+    },
+    {
+      "case": "proofnet-121",
+      "elaboration": "rejected"
+    },
+    {
+      "case": "proofnet-115",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-131",
+      "duplicate_of": "proofnet-314"
+    },
+    {
+      "case": "proofnet-295",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-167",
+      "elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-157",
+      "elaboration": "rejected"
+    },
+    {
+      "case": "proofnet-332",
+      "duplicate_of": "proofnet-148"
+    },
+    {
+      "case": "proofnet-151",
+      "elaboration": "elaborated"
+    }
+  ],
+  "shortfalls": {},
+  "source_revision": "57c4e00534b242138713909050dcaf2162e34c4b"
+}
