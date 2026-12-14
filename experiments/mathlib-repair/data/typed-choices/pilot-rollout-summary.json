@@ -1,0 +1,47 @@
+{
+  "goals": 24,
+  "direct_closes": 0,
+  "first_then_solve": 0,
+  "oracle_closes": 0,
+  "rescued_over_direct": 0,
+  "first_loses_direct": 0,
+  "checked_branches": 66,
+  "by_family": {
+    "Mathlib/Data/List/Rotate.lean": {
+      "goals": 8,
+      "direct_closes": 0,
+      "first_then_solve": 0,
+      "oracle_closes": 0,
+      "rescued_over_direct": 0,
+      "first_loses_direct": 0,
+      "checked_branches": 20
+    },
+    "Mathlib/Data/Set/Prod.lean": {
+      "goals": 8,
+      "direct_closes": 0,
+      "first_then_solve": 0,
+      "oracle_closes": 0,
+      "rescued_over_direct": 0,
+      "first_loses_direct": 0,
+      "checked_branches": 26
+    },
+    "Mathlib/Data/Finset/Powerset.lean": {
+      "goals": 4,
+      "direct_closes": 0,
+      "first_then_solve": 0,
+      "oracle_closes": 0,
+      "rescued_over_direct": 0,
+      "first_loses_direct": 0,
+      "checked_branches": 11
+    },
+    "Mathlib/Algebra/Ring/Int/Parity.lean": {
+      "goals": 4,
+      "direct_closes": 0,
+      "first_then_solve": 0,
+      "oracle_closes": 0,
+      "rescued_over_direct": 0,
+      "first_loses_direct": 0,
+      "checked_branches": 9
+    }
+  }
+}

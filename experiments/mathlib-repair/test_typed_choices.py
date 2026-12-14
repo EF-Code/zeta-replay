@@ -1,5 +1,6 @@
 import unittest
 
+from mine import HEADER
 from rank_choices import prompts, summarize
 from typed_choices import pool, summarize as coverage
 from rollout_choices import metrics
@@ -31,6 +32,11 @@ class TypedChoiceTests(unittest.TestCase):
         self.assertEqual(metrics([row])["rescued_over_direct"], 1)
         self.assertEqual(coverage([row | dict(candidates=[], augmented=row["shortlist"])])
                          ["arms"]["shortlist"]["any_close"], 1)
+
+    def test_header_keeps_punctuation_in_theorem_name(self):
+        match = HEADER.match("theorem getElem?_surjective_iff {l : List α} : True := by")
+        self.assertEqual(match["name"], "getElem?_surjective_iff")
+        self.assertEqual(match["suffix"], " {l : List α} : True")
 
     def test_pool_never_reads_target_proof_or_later_symbols(self):
         source = "lemma earlier_goal (n : Nat) : n = n := by rfl\nlemma goal_future : True := by trivial"

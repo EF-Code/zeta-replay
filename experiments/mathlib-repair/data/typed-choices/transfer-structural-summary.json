@@ -1,0 +1,83 @@
+{
+  "goals": 21,
+  "trials": 870,
+  "direct": 2,
+  "oracle": 11,
+  "rescue_ids": [
+    "Mathlib/Data/List/TakeDrop.lean::dropLast_drop_eq_drop_dropLast",
+    "Mathlib/Data/List/TakeDrop.lean::dropLast_take_eq_take_dropLast",
+    "Mathlib/Data/List/TakeDrop.lean::drop_length_sub_one",
+    "Mathlib/Data/List/TakeDrop.lean::tail_take_eq_take_tail",
+    "Mathlib/Order/Interval/Set/Basic.lean::Icc_sdiff_Ioo_same",
+    "Mathlib/Order/Interval/Set/Basic.lean::Iic_inter_Iic",
+    "Mathlib/Order/Interval/Set/Basic.lean::Ioc_union_left",
+    "Mathlib/Order/Interval/Set/Basic.lean::Ioo_union_both",
+    "Mathlib/Order/Interval/Set/Basic.lean::Ioo_union_left"
+  ],
+  "winning_prefixes": {
+    "ext": 7,
+    "ext x": 7,
+    "ext x <;> simp": 6,
+    "skip": 2,
+    "simp_all": 1,
+    "congr 1": 2,
+    "rw [← Ico_sdiff_left]": 1,
+    "rw [← Icc_sdiff_both]": 2,
+    "rw [← Icc_sdiff_left]": 1,
+    "grind": 1
+  },
+  "by_family": {
+    "Mathlib/Data/List/TakeDrop.lean": {
+      "goals": 5,
+      "trials": 220,
+      "direct": 1,
+      "oracle": 5,
+      "rescue_ids": [
+        "Mathlib/Data/List/TakeDrop.lean::dropLast_drop_eq_drop_dropLast",
+        "Mathlib/Data/List/TakeDrop.lean::dropLast_take_eq_take_dropLast",
+        "Mathlib/Data/List/TakeDrop.lean::drop_length_sub_one",
+        "Mathlib/Data/List/TakeDrop.lean::tail_take_eq_take_tail"
+      ],
+      "winning_prefixes": {
+        "ext": 5,
+        "ext x": 5,
+        "ext x <;> simp": 4,
+        "skip": 1,
+        "simp_all": 1,
+        "congr 1": 1
+      }
+    },
+    "Mathlib/Data/Finset/Card.lean": {
+      "goals": 8,
+      "trials": 298,
+      "direct": 0,
+      "oracle": 0,
+      "rescue_ids": [],
+      "winning_prefixes": {}
+    },
+    "Mathlib/Order/Interval/Set/Basic.lean": {
+      "goals": 8,
+      "trials": 352,
+      "direct": 1,
+      "oracle": 6,
+      "rescue_ids": [
+        "Mathlib/Order/Interval/Set/Basic.lean::Icc_sdiff_Ioo_same",
+        "Mathlib/Order/Interval/Set/Basic.lean::Iic_inter_Iic",
+        "Mathlib/Order/Interval/Set/Basic.lean::Ioc_union_left",
+        "Mathlib/Order/Interval/Set/Basic.lean::Ioo_union_both",
+        "Mathlib/Order/Interval/Set/Basic.lean::Ioo_union_left"
+      ],
+      "winning_prefixes": {
+        "rw [← Ico_sdiff_left]": 1,
+        "rw [← Icc_sdiff_both]": 2,
+        "rw [← Icc_sdiff_left]": 1,
+        "skip": 1,
+        "ext": 2,
+        "ext x": 2,
+        "ext x <;> simp": 2,
+        "congr 1": 1,
+        "grind": 1
+      }
+    }
+  }
+}

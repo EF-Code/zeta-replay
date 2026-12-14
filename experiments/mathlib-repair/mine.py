@@ -18,7 +18,7 @@ FILES={
     "Mathlib/Algebra/Ring/Int/Parity.lean":"validation",
 }
 AXIOMS={"propext","Classical.choice","Quot.sound"}
-HEADER=re.compile(r"^(?:theorem|lemma) +(?P<name>[\w.']+)(?P<suffix>.*?) := by\s*$")
+HEADER=re.compile(r"^(?:theorem|lemma) +(?P<name>[\w.'?!]+)(?P<suffix>(?=[ \t:{(\[]).*?) := by\s*$")
 TEMPLATE='Lean 4 goal state:\n{state}\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n'
 BAD=re.compile(r"\b(?:sorry|admit|unsafe|run_tac|native_decide|add_decl|elab|macro|set_option|Lean|IO|extern|import|theorem|def|axiom|example|initialize|by)\b|[\";#@]|--|/-")
 ALLOWED=re.compile(r"^(?:exact|apply|refine|rw|simp|simpa|intro|rfl|omega|assumption|constructor|cases|rcases)\b")

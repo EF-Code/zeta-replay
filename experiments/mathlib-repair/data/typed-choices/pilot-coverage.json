@@ -1,0 +1,48 @@
+{
+  "goals": 24,
+  "by_family": {
+    "Mathlib/Data/List/Rotate.lean": 8,
+    "Mathlib/Data/Set/Prod.lean": 8,
+    "Mathlib/Data/Finset/Powerset.lean": 4,
+    "Mathlib/Algebra/Ring/Int/Parity.lean": 4
+  },
+  "pool_outcomes": {
+    "rejected": 394,
+    "progressed": 43
+  },
+  "arms": {
+    "shortlist": {
+      "any_application": 23,
+      "any_close": 0,
+      "first_application_closes": 0,
+      "uniform_expected_closes": 0.0,
+      "shortlist_widths": {
+        "3": 11,
+        "2": 8,
+        "4": 4,
+        "1": 1
+      }
+    },
+    "augmented": {
+      "any_application": 23,
+      "any_close": 0,
+      "first_application_closes": 0,
+      "uniform_expected_closes": 0.0,
+      "shortlist_widths": {
+        "3": 11,
+        "2": 8,
+        "4": 4,
+        "1": 1
+      }
+    }
+  },
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "cohort": "pilot",
+  "sources": {
+    "Mathlib/Data/List/Rotate.lean": "c42fda57f173e5e6396b373d0c3cf9b39c077f23d18c84fb1473ac49e08e08c2",
+    "Mathlib/Data/Set/Prod.lean": "5b5928c8a16bf024be8e28ef6942865b479ece4b84a2b378f5438936fbeac14c",
+    "Mathlib/Data/Finset/Powerset.lean": "cff2d246934cd2c1eb4d264985c863d6d5f1e364a65b62eceb695dadd0098be3",
+    "Mathlib/Algebra/Ring/Int/Parity.lean": "7b77f433ceaaf27765de3411d6d63e302a86be6fe4ba36e161237b3a7a79bb97"
+  },
+  "with_exact": false
+}

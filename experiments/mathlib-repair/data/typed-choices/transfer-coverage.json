@@ -1,0 +1,46 @@
+{
+  "goals": 21,
+  "by_family": {
+    "Mathlib/Data/List/TakeDrop.lean": 5,
+    "Mathlib/Data/Finset/Card.lean": 8,
+    "Mathlib/Order/Interval/Set/Basic.lean": 8
+  },
+  "pool_outcomes": {
+    "rejected": 329,
+    "progressed": 41
+  },
+  "arms": {
+    "shortlist": {
+      "any_application": 19,
+      "any_close": 0,
+      "first_application_closes": 0,
+      "uniform_expected_closes": 0.0,
+      "shortlist_widths": {
+        "2": 6,
+        "3": 6,
+        "1": 2,
+        "4": 7
+      }
+    },
+    "augmented": {
+      "any_application": 19,
+      "any_close": 0,
+      "first_application_closes": 0,
+      "uniform_expected_closes": 0.0,
+      "shortlist_widths": {
+        "2": 6,
+        "3": 6,
+        "1": 2,
+        "4": 7
+      }
+    }
+  },
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "cohort": "transfer",
+  "sources": {
+    "Mathlib/Data/List/TakeDrop.lean": "d9324b7de195247057e29fe5e5342c805303d8d809be5d320bb048340d043141",
+    "Mathlib/Data/Finset/Card.lean": "300b99474dc58cca9b8724362a1a4673a217b2c66a0a7153ccc8eeb684ab51fa",
+    "Mathlib/Order/Interval/Set/Basic.lean": "4ba9083c0d02c579c14bbbf3451bca15f926f15fe3f595f3c028bfed9e216098"
+  },
+  "with_exact": true
+}
