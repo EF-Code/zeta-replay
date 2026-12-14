@@ -1,0 +1,2818 @@
+{
+  "cases": {
+    "proofnet-124": {
+      "arms": {
+        "0": {
+          "expanded": 5,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "error",
+              "zr-search expanded=5 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[] probe_raw_heartbeats=0 search_raw_heartbeats=3335735 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": null,
+          "rank_raw_heartbeats": null,
+          "ranked_names": [],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 3335735,
+          "shortlist_order": [],
+          "state": "rejected",
+          "wall_s": 5.014
+        },
+        "1": {
+          "expanded": 16,
+          "first_useful_rank": 1,
+          "hint_moves": 28,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Set.Countable.to_subtype,\n SetCoe.countable,\n Fintype.card_setUniv,\n Nat.card_univ,\n Set.countable_coe_iff,\n Set.countable_univ_iff]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=4678747 elapsed_ns=688500558"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=28 residual_moves=28 first_useful_rank=1 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=11436979 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "residual_search",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 688500558,
+          "rank_raw_heartbeats": 4678747,
+          "ranked_names": [
+            "Set.Countable.to_subtype",
+            "SetCoe.countable",
+            "Fintype.card_setUniv",
+            "Nat.card_univ",
+            "Set.countable_coe_iff",
+            "Set.countable_univ_iff"
+          ],
+          "residual_moves": 28,
+          "reused": 0,
+          "search_raw_heartbeats": 11436979,
+          "shortlist_order": [
+            1
+          ],
+          "state": "rejected",
+          "wall_s": 6.595
+        },
+        "3": {
+          "expanded": 16,
+          "first_useful_rank": 1,
+          "hint_moves": 28,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Set.Countable.to_subtype,\n SetCoe.countable,\n Fintype.card_setUniv,\n Nat.card_univ,\n Set.countable_coe_iff,\n Set.countable_univ_iff]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=4678747 elapsed_ns=535985379"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=28 residual_moves=28 first_useful_rank=1 probes_useful=0 reused=0 order=[1,\n 2,\n 3] probe_raw_heartbeats=0 search_raw_heartbeats=12578843 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "residual_search",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 535985379,
+          "rank_raw_heartbeats": 4678747,
+          "ranked_names": [
+            "Set.Countable.to_subtype",
+            "SetCoe.countable",
+            "Fintype.card_setUniv",
+            "Nat.card_univ",
+            "Set.countable_coe_iff",
+            "Set.countable_univ_iff"
+          ],
+          "residual_moves": 28,
+          "reused": 0,
+          "search_raw_heartbeats": 12578843,
+          "shortlist_order": [
+            1,
+            2,
+            3
+          ],
+          "state": "rejected",
+          "wall_s": 6.513
+        },
+        "6": {
+          "expanded": 16,
+          "first_useful_rank": 4,
+          "hint_moves": 79,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Set.Countable.to_subtype,\n SetCoe.countable,\n Fintype.card_setUniv,\n Nat.card_univ,\n Set.countable_coe_iff,\n Set.countable_univ_iff]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=4678747 elapsed_ns=613797872"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=79 residual_moves=79 first_useful_rank=4 probes_useful=0 reused=0 order=[1,\n 2,\n 3,\n 4,\n 5,\n 6] probe_raw_heartbeats=0 search_raw_heartbeats=18697007 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "residual_search",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 613797872,
+          "rank_raw_heartbeats": 4678747,
+          "ranked_names": [
+            "Set.Countable.to_subtype",
+            "SetCoe.countable",
+            "Fintype.card_setUniv",
+            "Nat.card_univ",
+            "Set.countable_coe_iff",
+            "Set.countable_univ_iff"
+          ],
+          "residual_moves": 79,
+          "reused": 0,
+          "search_raw_heartbeats": 18697007,
+          "shortlist_order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "state": "rejected",
+          "wall_s": 7.269
+        }
+      },
+      "order": [
+        6,
+        0,
+        1,
+        3
+      ]
+    },
+    "proofnet-191": {
+      "arms": {
+        "0": {
+          "expanded": 2,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "error",
+              "zr-search expanded=2 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[] probe_raw_heartbeats=0 search_raw_heartbeats=6263565 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": null,
+          "rank_raw_heartbeats": null,
+          "ranked_names": [],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 6263565,
+          "shortlist_order": [],
+          "state": "rejected",
+          "wall_s": 5.568
+        },
+        "1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "expanded": 3,
+          "first_useful_rank": 1,
+          "hint_moves": 8,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Ideal.mul_eq_inf_of_coprime,\n Ideal.inf_eq_mul_of_isCoprime,\n Ideal.mul_eq_inf_of_isCoprime,\n Ideal.radical_mul,\n Ideal.IsPrime.mul_le,\n Submodule.mul_annihilator]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=62802302 elapsed_ns=6192618811"
+            ],
+            [
+              "information",
+              "zr-search expanded=3 hint_moves=8 residual_moves=8 proof_depth=2 proof_used_hint=true first_useful_rank=1 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=6902013 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0 proof_used_late=false"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "solved",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_depth": 2,
+          "proof_used_hint": true,
+          "proof_used_late": false,
+          "rank_elapsed_ns": 6192618811,
+          "rank_raw_heartbeats": 62802302,
+          "ranked_names": [
+            "Ideal.mul_eq_inf_of_coprime",
+            "Ideal.inf_eq_mul_of_isCoprime",
+            "Ideal.mul_eq_inf_of_isCoprime",
+            "Ideal.radical_mul",
+            "Ideal.IsPrime.mul_le",
+            "Submodule.mul_annihilator"
+          ],
+          "residual_moves": 8,
+          "reused": 0,
+          "search_raw_heartbeats": 6902013,
+          "shortlist_order": [
+            1
+          ],
+          "state": "proved",
+          "wall_s": 12.035
+        },
+        "3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "expanded": 3,
+          "first_useful_rank": 1,
+          "hint_moves": 18,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Ideal.mul_eq_inf_of_coprime,\n Ideal.inf_eq_mul_of_isCoprime,\n Ideal.mul_eq_inf_of_isCoprime,\n Ideal.radical_mul,\n Ideal.IsPrime.mul_le,\n Submodule.mul_annihilator]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=62802302 elapsed_ns=5590127892"
+            ],
+            [
+              "information",
+              "zr-search expanded=3 hint_moves=18 residual_moves=18 proof_depth=2 proof_used_hint=true first_useful_rank=1 probes_useful=0 reused=0 order=[1,\n 2,\n 3] probe_raw_heartbeats=0 search_raw_heartbeats=8308858 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0 proof_used_late=false"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "solved",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_depth": 2,
+          "proof_used_hint": true,
+          "proof_used_late": false,
+          "rank_elapsed_ns": 5590127892,
+          "rank_raw_heartbeats": 62802302,
+          "ranked_names": [
+            "Ideal.mul_eq_inf_of_coprime",
+            "Ideal.inf_eq_mul_of_isCoprime",
+            "Ideal.mul_eq_inf_of_isCoprime",
+            "Ideal.radical_mul",
+            "Ideal.IsPrime.mul_le",
+            "Submodule.mul_annihilator"
+          ],
+          "residual_moves": 18,
+          "reused": 0,
+          "search_raw_heartbeats": 8308858,
+          "shortlist_order": [
+            1,
+            2,
+            3
+          ],
+          "state": "proved",
+          "wall_s": 11.934
+        },
+        "6": {
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Ideal.mul_eq_inf_of_coprime,\n Ideal.inf_eq_mul_of_isCoprime,\n Ideal.mul_eq_inf_of_isCoprime,\n Ideal.radical_mul,\n Ideal.IsPrime.mul_le,\n Submodule.mul_annihilator]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=62802302 elapsed_ns=5293179239"
+            ],
+            [
+              "error",
+              "(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "unobserved",
+          "rank_elapsed_ns": 5293179239,
+          "rank_raw_heartbeats": 62802302,
+          "ranked_names": [
+            "Ideal.mul_eq_inf_of_coprime",
+            "Ideal.inf_eq_mul_of_isCoprime",
+            "Ideal.mul_eq_inf_of_isCoprime",
+            "Ideal.radical_mul",
+            "Ideal.IsPrime.mul_le",
+            "Submodule.mul_annihilator"
+          ],
+          "state": "budget",
+          "wall_s": 22.551
+        }
+      },
+      "order": [
+        3,
+        6,
+        0,
+        1
+      ]
+    },
+    "proofnet-227": {
+      "arms": {
+        "0": {
+          "expanded": 4,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "error",
+              "zr-search expanded=4 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[] probe_raw_heartbeats=0 search_raw_heartbeats=2312507 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": null,
+          "rank_raw_heartbeats": null,
+          "ranked_names": [],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 2312507,
+          "shortlist_order": [],
+          "state": "rejected",
+          "wall_s": 5.504
+        },
+        "1": {
+          "expanded": 4,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Subgroup.normalizer_le_normalizer_sup_normal,\n Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_left,\n Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_right,\n Subgroup.inf_normalizer_le_normalizer_sup,\n Subgroup.normalizer_inf_normalizer_le_normalizer_sup,\n Subgroup.closure_mul_le]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=100307457 elapsed_ns=8291173136"
+            ],
+            [
+              "error",
+              "zr-search expanded=4 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=13951758 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 8291173136,
+          "rank_raw_heartbeats": 100307457,
+          "ranked_names": [
+            "Subgroup.normalizer_le_normalizer_sup_normal",
+            "Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_left",
+            "Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_right",
+            "Subgroup.inf_normalizer_le_normalizer_sup",
+            "Subgroup.normalizer_inf_normalizer_le_normalizer_sup",
+            "Subgroup.closure_mul_le"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 13951758,
+          "shortlist_order": [
+            1
+          ],
+          "state": "rejected",
+          "wall_s": 14.915
+        },
+        "3": {
+          "expanded": 4,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Subgroup.normalizer_le_normalizer_sup_normal,\n Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_left,\n Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_right,\n Subgroup.inf_normalizer_le_normalizer_sup,\n Subgroup.normalizer_inf_normalizer_le_normalizer_sup,\n Subgroup.closure_mul_le]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=100307457 elapsed_ns=7781718607"
+            ],
+            [
+              "error",
+              "zr-search expanded=4 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1,\n 2,\n 3] probe_raw_heartbeats=0 search_raw_heartbeats=18436454 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 7781718607,
+          "rank_raw_heartbeats": 100307457,
+          "ranked_names": [
+            "Subgroup.normalizer_le_normalizer_sup_normal",
+            "Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_left",
+            "Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_right",
+            "Subgroup.inf_normalizer_le_normalizer_sup",
+            "Subgroup.normalizer_inf_normalizer_le_normalizer_sup",
+            "Subgroup.closure_mul_le"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 18436454,
+          "shortlist_order": [
+            1,
+            2,
+            3
+          ],
+          "state": "rejected",
+          "wall_s": 13.716
+        },
+        "6": {
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Subgroup.normalizer_le_normalizer_sup_normal,\n Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_left,\n Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_right,\n Subgroup.inf_normalizer_le_normalizer_sup,\n Subgroup.normalizer_inf_normalizer_le_normalizer_sup,\n Subgroup.closure_mul_le]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=100307457 elapsed_ns=8366171774"
+            ],
+            [
+              "error",
+              "(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+            ],
+            [
+              "information",
+              "'zr_textbook_test' does not depend on any axioms"
+            ]
+          ],
+          "phase": "unobserved",
+          "rank_elapsed_ns": 8366171774,
+          "rank_raw_heartbeats": 100307457,
+          "ranked_names": [
+            "Subgroup.normalizer_le_normalizer_sup_normal",
+            "Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_left",
+            "Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_right",
+            "Subgroup.inf_normalizer_le_normalizer_sup",
+            "Subgroup.normalizer_inf_normalizer_le_normalizer_sup",
+            "Subgroup.closure_mul_le"
+          ],
+          "state": "budget",
+          "wall_s": 23.336
+        }
+      },
+      "order": [
+        1,
+        3,
+        6,
+        0
+      ]
+    },
+    "proofnet-260": {
+      "arms": {
+        "0": {
+          "expanded": 2,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "error",
+              "zr-search expanded=2 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[] probe_raw_heartbeats=0 search_raw_heartbeats=1540183 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": null,
+          "rank_raw_heartbeats": null,
+          "ranked_names": [],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 1540183,
+          "shortlist_order": [],
+          "state": "rejected",
+          "wall_s": 5.502
+        },
+        "1": {
+          "expanded": 2,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[mul_zpow_mul, zpow_mul_comm, zpow_add, mul_self_zpow, mul_zpow_self, zpow_add_one]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=43480329 elapsed_ns=4287619561"
+            ],
+            [
+              "error",
+              "zr-search expanded=2 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=1911562 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 4287619561,
+          "rank_raw_heartbeats": 43480329,
+          "ranked_names": [
+            "mul_zpow_mul",
+            "zpow_mul_comm",
+            "zpow_add",
+            "mul_self_zpow",
+            "mul_zpow_self",
+            "zpow_add_one"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 1911562,
+          "shortlist_order": [
+            1
+          ],
+          "state": "rejected",
+          "wall_s": 9.963
+        },
+        "3": {
+          "expanded": 16,
+          "first_useful_rank": 3,
+          "hint_moves": 48,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[mul_zpow_mul, zpow_mul_comm, zpow_add, mul_self_zpow, mul_zpow_self, zpow_add_one]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=43480329 elapsed_ns=4770044275"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=48 residual_moves=48 first_useful_rank=3 probes_useful=0 reused=0 order=[1,\n 2,\n 3] probe_raw_heartbeats=0 search_raw_heartbeats=22723403 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx]"
+            ]
+          ],
+          "phase": "residual_search",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 4770044275,
+          "rank_raw_heartbeats": 43480329,
+          "ranked_names": [
+            "mul_zpow_mul",
+            "zpow_mul_comm",
+            "zpow_add",
+            "mul_self_zpow",
+            "mul_zpow_self",
+            "zpow_add_one"
+          ],
+          "residual_moves": 48,
+          "reused": 0,
+          "search_raw_heartbeats": 22723403,
+          "shortlist_order": [
+            1,
+            2,
+            3
+          ],
+          "state": "rejected",
+          "wall_s": 12.454
+        },
+        "6": {
+          "expanded": 16,
+          "first_useful_rank": 3,
+          "hint_moves": 76,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[mul_zpow_mul, zpow_mul_comm, zpow_add, mul_self_zpow, mul_zpow_self, zpow_add_one]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=43480329 elapsed_ns=3934237332"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=76 residual_moves=76 first_useful_rank=3 probes_useful=0 reused=0 order=[1,\n 2,\n 3,\n 4,\n 5,\n 6] probe_raw_heartbeats=0 search_raw_heartbeats=28914471 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx]"
+            ]
+          ],
+          "phase": "residual_search",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 3934237332,
+          "rank_raw_heartbeats": 43480329,
+          "ranked_names": [
+            "mul_zpow_mul",
+            "zpow_mul_comm",
+            "zpow_add",
+            "mul_self_zpow",
+            "mul_zpow_self",
+            "zpow_add_one"
+          ],
+          "residual_moves": 76,
+          "reused": 0,
+          "search_raw_heartbeats": 28914471,
+          "shortlist_order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "state": "rejected",
+          "wall_s": 10.83
+        }
+      },
+      "order": [
+        1,
+        3,
+        6,
+        0
+      ]
+    },
+    "proofnet-261": {
+      "arms": {
+        "0": {
+          "expanded": 6,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "error",
+              "zr-search expanded=6 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[] probe_raw_heartbeats=0 search_raw_heartbeats=8206691 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": null,
+          "rank_raw_heartbeats": null,
+          "ranked_names": [],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 8206691,
+          "shortlist_order": [],
+          "state": "rejected",
+          "wall_s": 6.152
+        },
+        "1": {
+          "expanded": 6,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Group.isCyclic_of_coprime_card_ker,\n Group.isCyclic_of_coprime_card_range_card_ker,\n IsTopologicalGroup.of_comm_of_nhds_one,\n Subgroup.dense_of_no_min,\n Subgroup.dense_of_not_isolated_one,\n LinearOrderedCommGroup.toIsTopologicalGroup]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=1788385 elapsed_ns=155769967"
+            ],
+            [
+              "error",
+              "zr-search expanded=6 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=9398553 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 155769967,
+          "rank_raw_heartbeats": 1788385,
+          "ranked_names": [
+            "Group.isCyclic_of_coprime_card_ker",
+            "Group.isCyclic_of_coprime_card_range_card_ker",
+            "IsTopologicalGroup.of_comm_of_nhds_one",
+            "Subgroup.dense_of_no_min",
+            "Subgroup.dense_of_not_isolated_one",
+            "LinearOrderedCommGroup.toIsTopologicalGroup"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 9398553,
+          "shortlist_order": [
+            1
+          ],
+          "state": "rejected",
+          "wall_s": 6.526
+        },
+        "3": {
+          "expanded": 6,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Group.isCyclic_of_coprime_card_ker,\n Group.isCyclic_of_coprime_card_range_card_ker,\n IsTopologicalGroup.of_comm_of_nhds_one,\n Subgroup.dense_of_no_min,\n Subgroup.dense_of_not_isolated_one,\n LinearOrderedCommGroup.toIsTopologicalGroup]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=1788385 elapsed_ns=170943437"
+            ],
+            [
+              "error",
+              "zr-search expanded=6 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1,\n 2,\n 3] probe_raw_heartbeats=0 search_raw_heartbeats=11237607 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 170943437,
+          "rank_raw_heartbeats": 1788385,
+          "ranked_names": [
+            "Group.isCyclic_of_coprime_card_ker",
+            "Group.isCyclic_of_coprime_card_range_card_ker",
+            "IsTopologicalGroup.of_comm_of_nhds_one",
+            "Subgroup.dense_of_no_min",
+            "Subgroup.dense_of_not_isolated_one",
+            "LinearOrderedCommGroup.toIsTopologicalGroup"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 11237607,
+          "shortlist_order": [
+            1,
+            2,
+            3
+          ],
+          "state": "rejected",
+          "wall_s": 6.995
+        },
+        "6": {
+          "expanded": 6,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Group.isCyclic_of_coprime_card_ker,\n Group.isCyclic_of_coprime_card_range_card_ker,\n IsTopologicalGroup.of_comm_of_nhds_one,\n Subgroup.dense_of_no_min,\n Subgroup.dense_of_not_isolated_one,\n LinearOrderedCommGroup.toIsTopologicalGroup]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=1788385 elapsed_ns=198705757"
+            ],
+            [
+              "error",
+              "zr-search expanded=6 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1,\n 2,\n 3,\n 4,\n 5,\n 6] probe_raw_heartbeats=0 search_raw_heartbeats=13233163 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 198705757,
+          "rank_raw_heartbeats": 1788385,
+          "ranked_names": [
+            "Group.isCyclic_of_coprime_card_ker",
+            "Group.isCyclic_of_coprime_card_range_card_ker",
+            "IsTopologicalGroup.of_comm_of_nhds_one",
+            "Subgroup.dense_of_no_min",
+            "Subgroup.dense_of_not_isolated_one",
+            "LinearOrderedCommGroup.toIsTopologicalGroup"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 13233163,
+          "shortlist_order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "state": "rejected",
+          "wall_s": 6.505
+        }
+      },
+      "order": [
+        6,
+        0,
+        1,
+        3
+      ]
+    },
+    "proofnet-296": {
+      "arms": {
+        "0": {
+          "expanded": 5,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "error",
+              "zr-search expanded=5 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[] probe_raw_heartbeats=0 search_raw_heartbeats=4378185 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": null,
+          "rank_raw_heartbeats": null,
+          "ranked_names": [],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 4378185,
+          "shortlist_order": [],
+          "state": "rejected",
+          "wall_s": 5.631
+        },
+        "1": {
+          "expanded": 5,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[LowerSemicontinuous.isClosed_epigraph,\n UpperSemicontinuous.IsClosed_hypograph,\n lowerSemicontinuous_iff_isClosed_epigraph,\n upperSemicontinuous_iff_IsClosed_hypograph,\n lowerSemicontinuousOn_iff_isClosed_epigraph,\n upperSemicontinuousOn_iff_isClosed_hypograph]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=40815765 elapsed_ns=4002257361"
+            ],
+            [
+              "error",
+              "zr-search expanded=5 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=6487290 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 4002257361,
+          "rank_raw_heartbeats": 40815765,
+          "ranked_names": [
+            "LowerSemicontinuous.isClosed_epigraph",
+            "UpperSemicontinuous.IsClosed_hypograph",
+            "lowerSemicontinuous_iff_isClosed_epigraph",
+            "upperSemicontinuous_iff_IsClosed_hypograph",
+            "lowerSemicontinuousOn_iff_isClosed_epigraph",
+            "upperSemicontinuousOn_iff_isClosed_hypograph"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 6487290,
+          "shortlist_order": [
+            1
+          ],
+          "state": "rejected",
+          "wall_s": 9.466
+        },
+        "3": {
+          "expanded": 16,
+          "first_useful_rank": 3,
+          "hint_moves": 32,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[LowerSemicontinuous.isClosed_epigraph,\n UpperSemicontinuous.IsClosed_hypograph,\n lowerSemicontinuous_iff_isClosed_epigraph,\n upperSemicontinuous_iff_IsClosed_hypograph,\n lowerSemicontinuousOn_iff_isClosed_epigraph,\n upperSemicontinuousOn_iff_isClosed_hypograph]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=40815765 elapsed_ns=3934770793"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=32 residual_moves=32 first_useful_rank=3 probes_useful=0 reused=0 order=[1,\n 2,\n 3] probe_raw_heartbeats=0 search_raw_heartbeats=73596901 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx]"
+            ]
+          ],
+          "phase": "residual_search",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 3934770793,
+          "rank_raw_heartbeats": 40815765,
+          "ranked_names": [
+            "LowerSemicontinuous.isClosed_epigraph",
+            "UpperSemicontinuous.IsClosed_hypograph",
+            "lowerSemicontinuous_iff_isClosed_epigraph",
+            "upperSemicontinuous_iff_IsClosed_hypograph",
+            "lowerSemicontinuousOn_iff_isClosed_epigraph",
+            "upperSemicontinuousOn_iff_isClosed_hypograph"
+          ],
+          "residual_moves": 32,
+          "reused": 0,
+          "search_raw_heartbeats": 73596901,
+          "shortlist_order": [
+            1,
+            2,
+            3
+          ],
+          "state": "rejected",
+          "wall_s": 16.276
+        },
+        "6": {
+          "expanded": 16,
+          "first_useful_rank": 3,
+          "hint_moves": 64,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[LowerSemicontinuous.isClosed_epigraph,\n UpperSemicontinuous.IsClosed_hypograph,\n lowerSemicontinuous_iff_isClosed_epigraph,\n upperSemicontinuous_iff_IsClosed_hypograph,\n lowerSemicontinuousOn_iff_isClosed_epigraph,\n upperSemicontinuousOn_iff_isClosed_hypograph]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=40815765 elapsed_ns=4465502977"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=64 residual_moves=64 first_useful_rank=3 probes_useful=0 reused=0 order=[1,\n 2,\n 3,\n 4,\n 5,\n 6] probe_raw_heartbeats=0 search_raw_heartbeats=83759443 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx]"
+            ]
+          ],
+          "phase": "residual_search",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 4465502977,
+          "rank_raw_heartbeats": 40815765,
+          "ranked_names": [
+            "LowerSemicontinuous.isClosed_epigraph",
+            "UpperSemicontinuous.IsClosed_hypograph",
+            "lowerSemicontinuous_iff_isClosed_epigraph",
+            "upperSemicontinuous_iff_IsClosed_hypograph",
+            "lowerSemicontinuousOn_iff_isClosed_epigraph",
+            "upperSemicontinuousOn_iff_isClosed_hypograph"
+          ],
+          "residual_moves": 64,
+          "reused": 0,
+          "search_raw_heartbeats": 83759443,
+          "shortlist_order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "state": "rejected",
+          "wall_s": 16.872
+        }
+      },
+      "order": [
+        1,
+        3,
+        6,
+        0
+      ]
+    },
+    "proofnet-314": {
+      "arms": {
+        "0": {
+          "expanded": 12,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "error",
+              "zr-search expanded=12 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[] probe_raw_heartbeats=0 search_raw_heartbeats=18164705 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": null,
+          "rank_raw_heartbeats": null,
+          "ranked_names": [],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 18164705,
+          "shortlist_order": [],
+          "state": "rejected",
+          "wall_s": 6.445
+        },
+        "1": {
+          "expanded": 12,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[DiscreteTopology.toT2Space,\n Homeomorph.t2Space,\n IsTopologicalAddGroup.t2Space_of_zero_sep,\n IsTopologicalGroup.t2Space_of_one_sep,\n OrderClosedTopology.to_t2Space,\n Pi.t2Space]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=31213 elapsed_ns=5371698"
+            ],
+            [
+              "error",
+              "zr-search expanded=12 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=18832078 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 5371698,
+          "rank_raw_heartbeats": 31213,
+          "ranked_names": [
+            "DiscreteTopology.toT2Space",
+            "Homeomorph.t2Space",
+            "IsTopologicalAddGroup.t2Space_of_zero_sep",
+            "IsTopologicalGroup.t2Space_of_one_sep",
+            "OrderClosedTopology.to_t2Space",
+            "Pi.t2Space"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 18832078,
+          "shortlist_order": [
+            1
+          ],
+          "state": "rejected",
+          "wall_s": 6.572
+        },
+        "3": {
+          "expanded": 12,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[DiscreteTopology.toT2Space,\n Homeomorph.t2Space,\n IsTopologicalAddGroup.t2Space_of_zero_sep,\n IsTopologicalGroup.t2Space_of_one_sep,\n OrderClosedTopology.to_t2Space,\n Pi.t2Space]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=31213 elapsed_ns=7882729"
+            ],
+            [
+              "error",
+              "zr-search expanded=12 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1,\n 2,\n 3] probe_raw_heartbeats=0 search_raw_heartbeats=20166632 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 7882729,
+          "rank_raw_heartbeats": 31213,
+          "ranked_names": [
+            "DiscreteTopology.toT2Space",
+            "Homeomorph.t2Space",
+            "IsTopologicalAddGroup.t2Space_of_zero_sep",
+            "IsTopologicalGroup.t2Space_of_one_sep",
+            "OrderClosedTopology.to_t2Space",
+            "Pi.t2Space"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 20166632,
+          "shortlist_order": [
+            1,
+            2,
+            3
+          ],
+          "state": "rejected",
+          "wall_s": 6.672
+        },
+        "6": {
+          "expanded": 12,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[DiscreteTopology.toT2Space,\n Homeomorph.t2Space,\n IsTopologicalAddGroup.t2Space_of_zero_sep,\n IsTopologicalGroup.t2Space_of_one_sep,\n OrderClosedTopology.to_t2Space,\n Pi.t2Space]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=31213 elapsed_ns=7142368"
+            ],
+            [
+              "error",
+              "zr-search expanded=12 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1,\n 2,\n 3,\n 4,\n 5,\n 6] probe_raw_heartbeats=0 search_raw_heartbeats=25048875 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 7142368,
+          "rank_raw_heartbeats": 31213,
+          "ranked_names": [
+            "DiscreteTopology.toT2Space",
+            "Homeomorph.t2Space",
+            "IsTopologicalAddGroup.t2Space_of_zero_sep",
+            "IsTopologicalGroup.t2Space_of_one_sep",
+            "OrderClosedTopology.to_t2Space",
+            "Pi.t2Space"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 25048875,
+          "shortlist_order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "state": "rejected",
+          "wall_s": 7.676
+        }
+      },
+      "order": [
+        3,
+        6,
+        0,
+        1
+      ]
+    },
+    "proofnet-344": {
+      "arms": {
+        "0": {
+          "expanded": 16,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[] probe_raw_heartbeats=0 search_raw_heartbeats=24668592 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": null,
+          "rank_raw_heartbeats": null,
+          "ranked_names": [],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 24668592,
+          "shortlist_order": [],
+          "state": "rejected",
+          "wall_s": 7.967
+        },
+        "1": {
+          "expanded": 16,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Metric.nhds_basis_ball_inv_nat_succ,\n Metric.nhds_basis_closedBall_inv_nat_succ,\n tendsto_mod_div_atTop_nhds_zero_nat,\n Real.tendsto_log_nat_add_one_sub_log,\n Real.exp_sub_sum_range_succ_isLittleO_pow,\n tendsto_const_div_pow]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=148399040 elapsed_ns=13854342495"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=25602864 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 13854342495,
+          "rank_raw_heartbeats": 148399040,
+          "ranked_names": [
+            "Metric.nhds_basis_ball_inv_nat_succ",
+            "Metric.nhds_basis_closedBall_inv_nat_succ",
+            "tendsto_mod_div_atTop_nhds_zero_nat",
+            "Real.tendsto_log_nat_add_one_sub_log",
+            "Real.exp_sub_sum_range_succ_isLittleO_pow",
+            "tendsto_const_div_pow"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 25602864,
+          "shortlist_order": [
+            1
+          ],
+          "state": "rejected",
+          "wall_s": 21.958
+        },
+        "3": {
+          "expanded": 16,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Metric.nhds_basis_ball_inv_nat_succ,\n Metric.nhds_basis_closedBall_inv_nat_succ,\n tendsto_mod_div_atTop_nhds_zero_nat,\n Real.tendsto_log_nat_add_one_sub_log,\n Real.exp_sub_sum_range_succ_isLittleO_pow,\n tendsto_const_div_pow]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=148399040 elapsed_ns=12113785503"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1,\n 2,\n 3] probe_raw_heartbeats=0 search_raw_heartbeats=91433091 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 12113785503,
+          "rank_raw_heartbeats": 148399040,
+          "ranked_names": [
+            "Metric.nhds_basis_ball_inv_nat_succ",
+            "Metric.nhds_basis_closedBall_inv_nat_succ",
+            "tendsto_mod_div_atTop_nhds_zero_nat",
+            "Real.tendsto_log_nat_add_one_sub_log",
+            "Real.exp_sub_sum_range_succ_isLittleO_pow",
+            "tendsto_const_div_pow"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 91433091,
+          "shortlist_order": [
+            1,
+            2,
+            3
+          ],
+          "state": "rejected",
+          "wall_s": 24.604
+        },
+        "6": {
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Metric.nhds_basis_ball_inv_nat_succ,\n Metric.nhds_basis_closedBall_inv_nat_succ,\n tendsto_mod_div_atTop_nhds_zero_nat,\n Real.tendsto_log_nat_add_one_sub_log,\n Real.exp_sub_sum_range_succ_isLittleO_pow,\n tendsto_const_div_pow]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=148399040 elapsed_ns=11640842576"
+            ],
+            [
+              "error",
+              "(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+            ],
+            [
+              "information",
+              "'zr_textbook_test' does not depend on any axioms"
+            ]
+          ],
+          "phase": "unobserved",
+          "rank_elapsed_ns": 11640842576,
+          "rank_raw_heartbeats": 148399040,
+          "ranked_names": [
+            "Metric.nhds_basis_ball_inv_nat_succ",
+            "Metric.nhds_basis_closedBall_inv_nat_succ",
+            "tendsto_mod_div_atTop_nhds_zero_nat",
+            "Real.tendsto_log_nat_add_one_sub_log",
+            "Real.exp_sub_sum_range_succ_isLittleO_pow",
+            "tendsto_const_div_pow"
+          ],
+          "state": "budget",
+          "wall_s": 24.996
+        }
+      },
+      "order": [
+        6,
+        0,
+        1,
+        3
+      ]
+    },
+    "proofnet-350": {
+      "arms": {
+        "0": {
+          "expanded": 14,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "error",
+              "zr-search expanded=14 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[] probe_raw_heartbeats=0 search_raw_heartbeats=8949554 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": null,
+          "rank_raw_heartbeats": null,
+          "ranked_names": [],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 8949554,
+          "shortlist_order": [],
+          "state": "rejected",
+          "wall_s": 6.912
+        },
+        "1": {
+          "expanded": 16,
+          "first_useful_rank": 1,
+          "hint_moves": 16,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[unitInterval.continuous_symm,\n Path.continuous,\n Set.Icc.continuous_convexComb,\n unitInterval.toNNReal_continuous,\n Path.continuous_uncurry_iff,\n Path.symm_continuous_family]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=41488669 elapsed_ns=4998098749"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=16 residual_moves=16 first_useful_rank=1 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=34366262 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "residual_search",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 4998098749,
+          "rank_raw_heartbeats": 41488669,
+          "ranked_names": [
+            "unitInterval.continuous_symm",
+            "Path.continuous",
+            "Set.Icc.continuous_convexComb",
+            "unitInterval.toNNReal_continuous",
+            "Path.continuous_uncurry_iff",
+            "Path.symm_continuous_family"
+          ],
+          "residual_moves": 16,
+          "reused": 0,
+          "search_raw_heartbeats": 34366262,
+          "shortlist_order": [
+            1
+          ],
+          "state": "rejected",
+          "wall_s": 12.712
+        },
+        "3": {
+          "expanded": 16,
+          "first_useful_rank": 1,
+          "hint_moves": 16,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[unitInterval.continuous_symm,\n Path.continuous,\n Set.Icc.continuous_convexComb,\n unitInterval.toNNReal_continuous,\n Path.continuous_uncurry_iff,\n Path.symm_continuous_family]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=41488669 elapsed_ns=4864123658"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=16 residual_moves=16 first_useful_rank=1 probes_useful=0 reused=0 order=[1,\n 2,\n 3] probe_raw_heartbeats=0 search_raw_heartbeats=34808812 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "residual_search",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 4864123658,
+          "rank_raw_heartbeats": 41488669,
+          "ranked_names": [
+            "unitInterval.continuous_symm",
+            "Path.continuous",
+            "Set.Icc.continuous_convexComb",
+            "unitInterval.toNNReal_continuous",
+            "Path.continuous_uncurry_iff",
+            "Path.symm_continuous_family"
+          ],
+          "residual_moves": 16,
+          "reused": 0,
+          "search_raw_heartbeats": 34808812,
+          "shortlist_order": [
+            1,
+            2,
+            3
+          ],
+          "state": "rejected",
+          "wall_s": 13.615
+        },
+        "6": {
+          "expanded": 16,
+          "first_useful_rank": 1,
+          "hint_moves": 32,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[unitInterval.continuous_symm,\n Path.continuous,\n Set.Icc.continuous_convexComb,\n unitInterval.toNNReal_continuous,\n Path.continuous_uncurry_iff,\n Path.symm_continuous_family]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=41488669 elapsed_ns=5442745432"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=32 residual_moves=32 first_useful_rank=1 probes_useful=0 reused=0 order=[1,\n 2,\n 3,\n 4,\n 5,\n 6] probe_raw_heartbeats=0 search_raw_heartbeats=34886186 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "residual_search",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 5442745432,
+          "rank_raw_heartbeats": 41488669,
+          "ranked_names": [
+            "unitInterval.continuous_symm",
+            "Path.continuous",
+            "Set.Icc.continuous_convexComb",
+            "unitInterval.toNNReal_continuous",
+            "Path.continuous_uncurry_iff",
+            "Path.symm_continuous_family"
+          ],
+          "residual_moves": 32,
+          "reused": 0,
+          "search_raw_heartbeats": 34886186,
+          "shortlist_order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "state": "rejected",
+          "wall_s": 14.093
+        }
+      },
+      "order": [
+        1,
+        3,
+        6,
+        0
+      ]
+    },
+    "proofnet-358": {
+      "arms": {
+        "0": {
+          "expanded": 16,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[] probe_raw_heartbeats=0 search_raw_heartbeats=21583254 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": null,
+          "rank_raw_heartbeats": null,
+          "ranked_names": [],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 21583254,
+          "shortlist_order": [],
+          "state": "rejected",
+          "wall_s": 8.127
+        },
+        "1": {
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[tendsto_norm_div_self_nhdsNE,\n ContinuousLinearMap.ratio_le_opNorm,\n Real.tendsto_log_nhdsNE_zero,\n Real.tendsto_sin_pi_div_two,\n Real.tendsto_sin_neg_pi_div_two,\n tendsto_norm_nhdsNE_zero]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=178846805 elapsed_ns=13926135685"
+            ],
+            [
+              "error",
+              "(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+            ],
+            [
+              "information",
+              "'zr_textbook_test' does not depend on any axioms"
+            ]
+          ],
+          "phase": "unobserved",
+          "rank_elapsed_ns": 13926135685,
+          "rank_raw_heartbeats": 178846805,
+          "ranked_names": [
+            "tendsto_norm_div_self_nhdsNE",
+            "ContinuousLinearMap.ratio_le_opNorm",
+            "Real.tendsto_log_nhdsNE_zero",
+            "Real.tendsto_sin_pi_div_two",
+            "Real.tendsto_sin_neg_pi_div_two",
+            "tendsto_norm_nhdsNE_zero"
+          ],
+          "state": "budget",
+          "wall_s": 24.329
+        },
+        "3": {
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[tendsto_norm_div_self_nhdsNE,\n ContinuousLinearMap.ratio_le_opNorm,\n Real.tendsto_log_nhdsNE_zero,\n Real.tendsto_sin_pi_div_two,\n Real.tendsto_sin_neg_pi_div_two,\n tendsto_norm_nhdsNE_zero]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=178846805 elapsed_ns=12003972722"
+            ],
+            [
+              "error",
+              "(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+            ],
+            [
+              "information",
+              "'zr_textbook_test' does not depend on any axioms"
+            ]
+          ],
+          "phase": "unobserved",
+          "rank_elapsed_ns": 12003972722,
+          "rank_raw_heartbeats": 178846805,
+          "ranked_names": [
+            "tendsto_norm_div_self_nhdsNE",
+            "ContinuousLinearMap.ratio_le_opNorm",
+            "Real.tendsto_log_nhdsNE_zero",
+            "Real.tendsto_sin_pi_div_two",
+            "Real.tendsto_sin_neg_pi_div_two",
+            "tendsto_norm_nhdsNE_zero"
+          ],
+          "state": "budget",
+          "wall_s": 22.029
+        },
+        "6": {
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[tendsto_norm_div_self_nhdsNE,\n ContinuousLinearMap.ratio_le_opNorm,\n Real.tendsto_log_nhdsNE_zero,\n Real.tendsto_sin_pi_div_two,\n Real.tendsto_sin_neg_pi_div_two,\n tendsto_norm_nhdsNE_zero]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=178846805 elapsed_ns=14106850169"
+            ],
+            [
+              "error",
+              "(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+            ],
+            [
+              "information",
+              "'zr_textbook_test' does not depend on any axioms"
+            ]
+          ],
+          "phase": "unobserved",
+          "rank_elapsed_ns": 14106850169,
+          "rank_raw_heartbeats": 178846805,
+          "ranked_names": [
+            "tendsto_norm_div_self_nhdsNE",
+            "ContinuousLinearMap.ratio_le_opNorm",
+            "Real.tendsto_log_nhdsNE_zero",
+            "Real.tendsto_sin_pi_div_two",
+            "Real.tendsto_sin_neg_pi_div_two",
+            "tendsto_norm_nhdsNE_zero"
+          ],
+          "state": "budget",
+          "wall_s": 24.794
+        }
+      },
+      "order": [
+        6,
+        0,
+        1,
+        3
+      ]
+    },
+    "proofnet-53": {
+      "arms": {
+        "0": {
+          "expanded": 5,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "error",
+              "zr-search expanded=5 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[] probe_raw_heartbeats=0 search_raw_heartbeats=4488347 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": null,
+          "rank_raw_heartbeats": null,
+          "ranked_names": [],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 4488347,
+          "shortlist_order": [],
+          "state": "rejected",
+          "wall_s": 5.123
+        },
+        "1": {
+          "expanded": 5,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Sylow.normal_of_all_max_subgroups_normal,\n Sylow.normal_of_normalizerCondition,\n Sylow.normal_of_normalizer_normal,\n Sylow.normal_of_subsingleton,\n Sylow.ext_iff,\n Sylow.exists_comap_eq_of_injective]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=190922 elapsed_ns=18938416"
+            ],
+            [
+              "error",
+              "zr-search expanded=5 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=4723260 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 18938416,
+          "rank_raw_heartbeats": 190922,
+          "ranked_names": [
+            "Sylow.normal_of_all_max_subgroups_normal",
+            "Sylow.normal_of_normalizerCondition",
+            "Sylow.normal_of_normalizer_normal",
+            "Sylow.normal_of_subsingleton",
+            "Sylow.ext_iff",
+            "Sylow.exists_comap_eq_of_injective"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 4723260,
+          "shortlist_order": [
+            1
+          ],
+          "state": "rejected",
+          "wall_s": 5.327
+        },
+        "3": {
+          "expanded": 5,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Sylow.normal_of_all_max_subgroups_normal,\n Sylow.normal_of_normalizerCondition,\n Sylow.normal_of_normalizer_normal,\n Sylow.normal_of_subsingleton,\n Sylow.ext_iff,\n Sylow.exists_comap_eq_of_injective]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=190922 elapsed_ns=19213872"
+            ],
+            [
+              "error",
+              "zr-search expanded=5 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1,\n 2,\n 3] probe_raw_heartbeats=0 search_raw_heartbeats=5802427 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 19213872,
+          "rank_raw_heartbeats": 190922,
+          "ranked_names": [
+            "Sylow.normal_of_all_max_subgroups_normal",
+            "Sylow.normal_of_normalizerCondition",
+            "Sylow.normal_of_normalizer_normal",
+            "Sylow.normal_of_subsingleton",
+            "Sylow.ext_iff",
+            "Sylow.exists_comap_eq_of_injective"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 5802427,
+          "shortlist_order": [
+            1,
+            2,
+            3
+          ],
+          "state": "rejected",
+          "wall_s": 5.279
+        },
+        "6": {
+          "expanded": 5,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Sylow.normal_of_all_max_subgroups_normal,\n Sylow.normal_of_normalizerCondition,\n Sylow.normal_of_normalizer_normal,\n Sylow.normal_of_subsingleton,\n Sylow.ext_iff,\n Sylow.exists_comap_eq_of_injective]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=190922 elapsed_ns=26211614"
+            ],
+            [
+              "error",
+              "zr-search expanded=5 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1,\n 2,\n 3,\n 4,\n 5,\n 6] probe_raw_heartbeats=0 search_raw_heartbeats=10237322 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 26211614,
+          "rank_raw_heartbeats": 190922,
+          "ranked_names": [
+            "Sylow.normal_of_all_max_subgroups_normal",
+            "Sylow.normal_of_normalizerCondition",
+            "Sylow.normal_of_normalizer_normal",
+            "Sylow.normal_of_subsingleton",
+            "Sylow.ext_iff",
+            "Sylow.exists_comap_eq_of_injective"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 10237322,
+          "shortlist_order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "state": "rejected",
+          "wall_s": 6.448
+        }
+      },
+      "order": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    "proofnet-6": {
+      "arms": {
+        "0": {
+          "expanded": 1,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "error",
+              "zr-search expanded=1 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[] probe_raw_heartbeats=0 search_raw_heartbeats=317251 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": null,
+          "rank_raw_heartbeats": null,
+          "ranked_names": [],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 317251,
+          "shortlist_order": [],
+          "state": "rejected",
+          "wall_s": 5.954
+        },
+        "1": {
+          "expanded": 1,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=3724 elapsed_ns=2515888"
+            ],
+            [
+              "error",
+              "zr-search expanded=1 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[] probe_raw_heartbeats=0 search_raw_heartbeats=317241 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 2515888,
+          "rank_raw_heartbeats": 3724,
+          "ranked_names": [],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 317241,
+          "shortlist_order": [],
+          "state": "rejected",
+          "wall_s": 4.75
+        },
+        "3": {
+          "expanded": 1,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=3724 elapsed_ns=3531819"
+            ],
+            [
+              "error",
+              "zr-search expanded=1 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[] probe_raw_heartbeats=0 search_raw_heartbeats=317162 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 3531819,
+          "rank_raw_heartbeats": 3724,
+          "ranked_names": [],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 317162,
+          "shortlist_order": [],
+          "state": "rejected",
+          "wall_s": 4.975
+        },
+        "6": {
+          "expanded": 1,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=3724 elapsed_ns=2159703"
+            ],
+            [
+              "error",
+              "zr-search expanded=1 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[] probe_raw_heartbeats=0 search_raw_heartbeats=317237 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 2159703,
+          "rank_raw_heartbeats": 3724,
+          "ranked_names": [],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 317237,
+          "shortlist_order": [],
+          "state": "rejected",
+          "wall_s": 4.86
+        }
+      },
+      "order": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    "proofnet-61": {
+      "arms": {
+        "0": {
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "error",
+              "(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "unobserved",
+          "rank_elapsed_ns": null,
+          "rank_raw_heartbeats": null,
+          "ranked_names": [],
+          "state": "budget",
+          "wall_s": 20.057
+        },
+        "1": {
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[MonoidAlgebra.of_mem_span_of_iff,\n MonoidAlgebra.single_algebraMap_eq_algebraMap_mul_of,\n MonoidAlgebra.of_commute,\n MonoidAlgebra.single_eq_algebraMap_mul_of,\n MonoidAlgebra.freeAlgebra_lift_of_surjective_of_closure,\n MonoidAlgebra.mvPolynomial_aeval_of_surjective_of_closure]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=180568514 elapsed_ns=14699736919"
+            ],
+            [
+              "error",
+              "(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "unobserved",
+          "rank_elapsed_ns": 14699736919,
+          "rank_raw_heartbeats": 180568514,
+          "ranked_names": [
+            "MonoidAlgebra.of_mem_span_of_iff",
+            "MonoidAlgebra.single_algebraMap_eq_algebraMap_mul_of",
+            "MonoidAlgebra.of_commute",
+            "MonoidAlgebra.single_eq_algebraMap_mul_of",
+            "MonoidAlgebra.freeAlgebra_lift_of_surjective_of_closure",
+            "MonoidAlgebra.mvPolynomial_aeval_of_surjective_of_closure"
+          ],
+          "state": "budget",
+          "wall_s": 23.654
+        },
+        "3": {
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[MonoidAlgebra.of_mem_span_of_iff,\n MonoidAlgebra.single_algebraMap_eq_algebraMap_mul_of,\n MonoidAlgebra.of_commute,\n MonoidAlgebra.single_eq_algebraMap_mul_of,\n MonoidAlgebra.freeAlgebra_lift_of_surjective_of_closure,\n MonoidAlgebra.mvPolynomial_aeval_of_surjective_of_closure]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=180568514 elapsed_ns=15138556919"
+            ],
+            [
+              "error",
+              "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "unobserved",
+          "rank_elapsed_ns": 15138556919,
+          "rank_raw_heartbeats": 180568514,
+          "ranked_names": [
+            "MonoidAlgebra.of_mem_span_of_iff",
+            "MonoidAlgebra.single_algebraMap_eq_algebraMap_mul_of",
+            "MonoidAlgebra.of_commute",
+            "MonoidAlgebra.single_eq_algebraMap_mul_of",
+            "MonoidAlgebra.freeAlgebra_lift_of_surjective_of_closure",
+            "MonoidAlgebra.mvPolynomial_aeval_of_surjective_of_closure"
+          ],
+          "state": "budget",
+          "wall_s": 24.387
+        },
+        "6": {
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[MonoidAlgebra.of_mem_span_of_iff,\n MonoidAlgebra.single_algebraMap_eq_algebraMap_mul_of,\n MonoidAlgebra.of_commute,\n MonoidAlgebra.single_eq_algebraMap_mul_of,\n MonoidAlgebra.freeAlgebra_lift_of_surjective_of_closure,\n MonoidAlgebra.mvPolynomial_aeval_of_surjective_of_closure]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=180568514 elapsed_ns=14657118019"
+            ],
+            [
+              "error",
+              "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (250000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "unobserved",
+          "rank_elapsed_ns": 14657118019,
+          "rank_raw_heartbeats": 180568514,
+          "ranked_names": [
+            "MonoidAlgebra.of_mem_span_of_iff",
+            "MonoidAlgebra.single_algebraMap_eq_algebraMap_mul_of",
+            "MonoidAlgebra.of_commute",
+            "MonoidAlgebra.single_eq_algebraMap_mul_of",
+            "MonoidAlgebra.freeAlgebra_lift_of_surjective_of_closure",
+            "MonoidAlgebra.mvPolynomial_aeval_of_surjective_of_closure"
+          ],
+          "state": "budget",
+          "wall_s": 24.351
+        }
+      },
+      "order": [
+        3,
+        6,
+        0,
+        1
+      ]
+    },
+    "proofnet-75": {
+      "arms": {
+        "0": {
+          "expanded": 5,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "error",
+              "zr-search expanded=5 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[] probe_raw_heartbeats=0 search_raw_heartbeats=4151844 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": null,
+          "rank_raw_heartbeats": null,
+          "ranked_names": [],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 4151844,
+          "shortlist_order": [],
+          "state": "rejected",
+          "wall_s": 5.241
+        },
+        "1": {
+          "expanded": 5,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Nat.prod_primeFactors_pow_totient_ediv_dvd,\n Nat.eight_dvd_sq_sub_one_of_odd,\n Nat.pow_sub_one_dvd_pow_sub_one,\n Nat.pow_sub_pow_dvd_pow_sub_pow,\n Nat.sub_dvd_pow_sub_pow,\n Nat.sub_one_dvd_pow_sub_one]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=27548517 elapsed_ns=2588309321"
+            ],
+            [
+              "error",
+              "zr-search expanded=5 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1] probe_raw_heartbeats=0 search_raw_heartbeats=4577446 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 2588309321,
+          "rank_raw_heartbeats": 27548517,
+          "ranked_names": [
+            "Nat.prod_primeFactors_pow_totient_ediv_dvd",
+            "Nat.eight_dvd_sq_sub_one_of_odd",
+            "Nat.pow_sub_one_dvd_pow_sub_one",
+            "Nat.pow_sub_pow_dvd_pow_sub_pow",
+            "Nat.sub_dvd_pow_sub_pow",
+            "Nat.sub_one_dvd_pow_sub_one"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 4577446,
+          "shortlist_order": [
+            1
+          ],
+          "state": "rejected",
+          "wall_s": 7.803
+        },
+        "3": {
+          "expanded": 5,
+          "first_useful_rank": null,
+          "hint_moves": 0,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Nat.prod_primeFactors_pow_totient_ediv_dvd,\n Nat.eight_dvd_sq_sub_one_of_odd,\n Nat.pow_sub_one_dvd_pow_sub_one,\n Nat.pow_sub_pow_dvd_pow_sub_pow,\n Nat.sub_dvd_pow_sub_pow,\n Nat.sub_one_dvd_pow_sub_one]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=27548517 elapsed_ns=2636798784"
+            ],
+            [
+              "error",
+              "zr-search expanded=5 hint_moves=0 residual_moves=0 first_useful_rank=0 probes_useful=0 reused=0 order=[1,\n 2,\n 3] probe_raw_heartbeats=0 search_raw_heartbeats=5982804 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "no_hint_transition",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 2636798784,
+          "rank_raw_heartbeats": 27548517,
+          "ranked_names": [
+            "Nat.prod_primeFactors_pow_totient_ediv_dvd",
+            "Nat.eight_dvd_sq_sub_one_of_odd",
+            "Nat.pow_sub_one_dvd_pow_sub_one",
+            "Nat.pow_sub_pow_dvd_pow_sub_pow",
+            "Nat.sub_dvd_pow_sub_pow",
+            "Nat.sub_one_dvd_pow_sub_one"
+          ],
+          "residual_moves": 0,
+          "reused": 0,
+          "search_raw_heartbeats": 5982804,
+          "shortlist_order": [
+            1,
+            2,
+            3
+          ],
+          "state": "rejected",
+          "wall_s": 8.782
+        },
+        "6": {
+          "expanded": 16,
+          "first_useful_rank": 5,
+          "hint_moves": 88,
+          "late_depth": 0,
+          "late_moves": 0,
+          "late_name": null,
+          "late_raw_heartbeats": 0,
+          "late_status": "not_attempted",
+          "messages": [
+            [
+              "warning",
+              "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+            ],
+            [
+              "information",
+              "zr-retrieval top=[Nat.prod_primeFactors_pow_totient_ediv_dvd,\n Nat.eight_dvd_sq_sub_one_of_odd,\n Nat.pow_sub_one_dvd_pow_sub_one,\n Nat.pow_sub_pow_dvd_pow_sub_pow,\n Nat.sub_dvd_pow_sub_pow,\n Nat.sub_one_dvd_pow_sub_one]"
+            ],
+            [
+              "information",
+              "zr-rank raw_heartbeats=27548517 elapsed_ns=2470343219"
+            ],
+            [
+              "error",
+              "zr-search expanded=16 hint_moves=88 residual_moves=88 first_useful_rank=5 probes_useful=0 reused=0 order=[1,\n 2,\n 3,\n 4,\n 5,\n 6] probe_raw_heartbeats=0 search_raw_heartbeats=48611712 late_status=not_attempted late_name=- late_depth=0 late_raw_heartbeats=0 late_moves=0"
+            ],
+            [
+              "information",
+              "'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+            ]
+          ],
+          "phase": "residual_search",
+          "probe_raw_heartbeats": 0,
+          "probes_useful": 0,
+          "proof_used_late": null,
+          "rank_elapsed_ns": 2470343219,
+          "rank_raw_heartbeats": 27548517,
+          "ranked_names": [
+            "Nat.prod_primeFactors_pow_totient_ediv_dvd",
+            "Nat.eight_dvd_sq_sub_one_of_odd",
+            "Nat.pow_sub_one_dvd_pow_sub_one",
+            "Nat.pow_sub_pow_dvd_pow_sub_pow",
+            "Nat.sub_dvd_pow_sub_pow",
+            "Nat.sub_one_dvd_pow_sub_one"
+          ],
+          "residual_moves": 88,
+          "reused": 0,
+          "search_raw_heartbeats": 48611712,
+          "shortlist_order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "state": "rejected",
+          "wall_s": 11.34
+        }
+      },
+      "order": [
+        0,
+        1,
+        3,
+        6
+      ]
+    }
+  },
+  "engine_sha256": "308f9c0d1334abdd5e773c5688b1f753f2f2045fef3d0a7e43d41163ec1b7505",
+  "harness_sha256": "0f84d81f5018d30fd15b76e9c956ab31db83375872a725c479bba7118a1f94af",
+  "heartbeats": 250000,
+  "lean_version": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+  "manifest_sha256": "1ba4543417f554595a9d91908737bbca3c64e8e257419f1f6695d13bec50dc7c",
+  "seconds": 50,
+  "workers": 3
+}

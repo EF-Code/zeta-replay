@@ -1,0 +1,67 @@
+{
+  "n": 14,
+  "counts": {
+    "0": {
+      "rejected": 13,
+      "budget": 1
+    },
+    "1": {
+      "rejected": 11,
+      "proved": 1,
+      "budget": 2
+    },
+    "3": {
+      "rejected": 11,
+      "proved": 1,
+      "budget": 2
+    },
+    "6": {
+      "rejected": 9,
+      "budget": 5
+    }
+  },
+  "pairs": {
+    "0->1": {
+      "gained": [
+        "proofnet-191"
+      ],
+      "lost": [],
+      "proof_used_hint_on_gain": [
+        "proofnet-191"
+      ]
+    },
+    "0->3": {
+      "gained": [
+        "proofnet-191"
+      ],
+      "lost": [],
+      "proof_used_hint_on_gain": [
+        "proofnet-191"
+      ]
+    },
+    "0->6": {
+      "gained": [],
+      "lost": [],
+      "proof_used_hint_on_gain": []
+    },
+    "1->3": {
+      "gained": [],
+      "lost": [],
+      "proof_used_hint_on_gain": []
+    },
+    "1->6": {
+      "gained": [],
+      "lost": [
+        "proofnet-191"
+      ],
+      "proof_used_hint_on_gain": []
+    },
+    "3->6": {
+      "gained": [],
+      "lost": [
+        "proofnet-191"
+      ],
+      "proof_used_hint_on_gain": []
+    }
+  }
+}
