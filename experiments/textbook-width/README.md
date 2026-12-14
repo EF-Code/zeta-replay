@@ -46,3 +46,8 @@ python -m discovery.textbook_width \
 
 The index directory must be fresh. An existing manifest is validated and
 reused rather than sampled again.
+
+The results file checkpoints each arm atomically and can be re-used with a
+fresh index directory after interruption. Resume validates the frozen cohort,
+the engine and harness source, Lean version, and execution budgets. Run on
+comparable hardware if resuming a suite that hit wall-time limits.

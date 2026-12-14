@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+from threading import Lock
 import time
 
 from discovery import textbook_premise_index as index
@@ -74,6 +75,37 @@ def validate(manifest, rows, old):
         refs.append(row)
 
 
+def write_checkpoint(path, data):
+    """Replace only after a complete, flushed write; readers see a valid snapshot."""
+    temp = path.with_name(path.name + ".partial")
+    with temp.open("w") as stream:
+        json.dump(data, stream, sort_keys=True, ensure_ascii=False, indent=2)
+        stream.write("\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    temp.replace(path)
+
+
+def restore(path, metadata, goals):
+    if not path.exists():
+        return {}
+    saved = json.loads(path.read_text())
+    if {k: v for k, v in saved.items() if k != "cases"} != metadata:
+        raise ValueError("checkpoint benchmark or environment mismatch")
+    by_case = {g["case"]: balanced_order(g["sha256"]) for g in goals}
+    for key, row in saved["cases"].items():
+        order = by_case.get(key)
+        if order is None or tuple(row["order"]) != order:
+            raise ValueError(f"unexpected checkpoint case or order: {key}")
+        arms = row["arms"]
+        if not arms or set(arms) != {str(w) for w in order[:len(arms)]}:
+            raise ValueError(f"invalid checkpoint arm prefix: {key}")
+        if any(v["state"] not in {"proved", "budget", "timeout", "rejected", "audit_rejected"}
+               for v in arms.values()):
+            raise ValueError(f"invalid checkpoint verdict: {key}")
+    return saved["cases"]
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--lean", required=True)
@@ -102,6 +134,20 @@ def main():
         validate(manifest, rows, old)
     print("cohort", len(manifest["goals"]), "shortfalls", manifest["shortfalls"], flush=True)
     body = (search.ROOT / "lean" / "PremiseRank.lean").read_text().split("\n", 1)[1]
+    metadata = dict(manifest_sha256=base.digest(a.manifest.read_bytes()),
+                    lean_version=subprocess.check_output([a.lean, "--version"], text=True).strip(),
+                    heartbeats=base.HEARTBEATS, seconds=base.SECONDS, workers=a.workers,
+                    engine_sha256=base.digest(
+                        (search.with_tactics({"prelude": base.IMPORTS})["prelude"] + body).encode()),
+                    harness_sha256=base.digest(b"".join(
+                        Path(f).read_bytes() for f in (__file__, base.__file__, index.__file__,
+                                                       screen.__file__, search.__file__))))
+    results = restore(a.out, metadata, manifest["goals"])
+    remaining = [g for g in manifest["goals"]
+                 if len(results.get(g["case"], {}).get("arms", {})) < len(WIDTHS)]
+    if not remaining:
+        print("cohort already complete", flush=True)
+        return
     out_index = a.index.resolve()
     start = time.monotonic()
     build_source = search.with_tactics({"prelude": base.IMPORTS})["prelude"]
@@ -111,34 +157,40 @@ def main():
         raise RuntimeError(f"index build: {build}")
     print("index built", round(time.monotonic() - start, 2), "s", flush=True)
     os.environ["ZETA_PREMISE_INDEX"] = str(out_index)
-    results = {}
+    lock = Lock()
 
     def trial(item):
         row = search.with_tactics(rows[item["case"]])
         row["prelude"] += "\n" + body
         order = balanced_order(item["sha256"])
-        arms = {}
+        key = item["case"]
+        with lock:
+            arms = dict(results.get(key, {}).get("arms", {}))
         for width in order:
+            if str(width) in arms:
+                continue
             t = time.monotonic()
             v = base.check(a.lean, root, base.render(row, f"zr_width_search {width}"),
                            True, include_messages=True)
+            if v["state"] in {"rejected", "audit_rejected"} and not any(
+                "zr-search expanded=" in msg for _, msg in v.get("messages", [])
+            ):
+                raise RuntimeError(f"{key}/{width}: proof harness did not complete: {v}")
             rank = index.parse_rank(v.get("messages", []))
             arms[str(width)] = {**v, **screen.diagnostic(v), **rank,
                                 "wall_s": round(time.monotonic() - t, 3)}
-        observed = [v["ranked_names"] for v in arms.values() if v["ranked_names"]]
-        if observed and any(x != observed[0] for x in observed):
-            raise RuntimeError(f"{item['case']}: inconsistent shortlist across arms")
-        return dict(order=order, arms=arms)
+            observed = [v["ranked_names"] for v in arms.values() if v["ranked_names"]]
+            if observed and any(x != observed[0] for x in observed):
+                raise RuntimeError(f"{key}: inconsistent shortlist across arms")
+            with lock:
+                results[key] = dict(order=order, arms=dict(arms))
+                write_checkpoint(a.out, {**metadata, "cases": results})
+                print(key, width, v["state"], flush=True)
 
     with ThreadPoolExecutor(a.workers) as pool:
-        jobs = {pool.submit(trial, item): item for item in manifest["goals"]}
+        jobs = [pool.submit(trial, item) for item in remaining]
         for future in as_completed(jobs):
-            key = jobs[future]["case"]
-            results[key] = future.result()
-            base.dump(a.out, dict(manifest_sha256=base.digest(a.manifest.read_bytes()),
-                                  lean_version=subprocess.check_output([a.lean, "--version"], text=True).strip(),
-                                  heartbeats=base.HEARTBEATS, seconds=base.SECONDS, cases=results))
-            print(key, {k: v["state"] for k, v in results[key]["arms"].items()}, flush=True)
+            future.result()
 
 
 if __name__ == "__main__":

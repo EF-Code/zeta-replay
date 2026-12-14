@@ -61,3 +61,21 @@ class WidthTest(unittest.TestCase):
                          dict(gained=["a"], lost=["b"], proof_used_hint_on_gain=["a"]))
         with self.assertRaisesRegex(ValueError, "complete frozen cohort"):
             summarize(manifest, {"cases": {"a": cases["a"]}})
+
+    def test_checkpoint_resume_rejects_changed_budget_or_arm_order(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "resume.json"
+            metadata = {"seconds": 50}
+            goals = [{"case": "a", "sha256": "02abcd"}]
+            cases = {"a": {"order": [3, 6, 0, 1], "arms": {"3": {"state": "timeout"}}}}
+            width.write_checkpoint(path, {**metadata, "cases": cases})
+            self.assertEqual(width.restore(path, metadata, goals), cases)
+            with self.assertRaisesRegex(ValueError, "environment mismatch"):
+                width.restore(path, {"seconds": 30}, goals)
+            cases["a"]["arms"]["0"] = {"state": "proved"}
+            width.write_checkpoint(path, {**metadata, "cases": cases})
+            with self.assertRaisesRegex(ValueError, "arm prefix"):
+                width.restore(path, metadata, goals)
