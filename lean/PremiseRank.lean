@@ -36,7 +36,33 @@ private def score (targetSymbols contextSymbols : Array Name)
     let weight := (8 * hits + min 12 contexts : Nat)
     return (Int.ofNat weight - Int.ofNat (result.size - hits), name)
 
-private def schema : String := "zr-postings-v1"
+-- Generic Name JSON uses pretty printing, which cannot round-trip arbitrary
+-- components (numeric and hygienic names do occur among type symbols).
+private def encodeName (n : Name) : Json :=
+  .arr (go n #[]).reverse
+where
+  go : Name → Array Json → Array Json
+    | .anonymous, acc => acc
+    | .str p s, acc => go p (acc.push (.str s))
+    | .num p k, acc => go p (acc.push (toJson k))
+
+private def decodeName (j : Json) : Except String Name := do
+  (← j.getArr?).foldlM (init := .anonymous) fun n p =>
+    match p with
+    | .str s => .ok (.str n s)
+    | other => return .num n (← fromJson? other)
+
+private def encodeBuckets (buckets : Array (Name × Array Name)) : Json :=
+  .arr (buckets.map fun (sym, names) => .arr #[encodeName sym, .arr (names.map encodeName)])
+
+private def decodeBuckets (payload : Json) : Except String (Array (Name × Array Name)) := do
+  (← payload.getArr?).mapM fun bucket => do
+    let fields ← bucket.getArr?
+    match fields with
+    | #[sym, names] => return (← decodeName sym, ← (← names.getArr?).mapM decodeName)
+    | _ => throw "expected a symbol and posting list"
+
+private def schema : String := "zr-postings-v2"
 
 private def indexStamp (env : Environment) : String :=
   s!"{schema}:{Lean.versionString}:{hash env.header.moduleNames}"
@@ -66,8 +92,8 @@ elab "#zr_build_index " path:str : command => do
   for (sym, names) in postings.toArray do
     shards := shards.alter (hash sym) (fun old => some ((old.getD #[]).push (sym, names)))
   for (h, buckets) in shards.toArray do
-    let encoded := toJson buckets
-    match fromJson? (α := Array (Name × Array Name)) encoded with
+    let encoded := encodeBuckets buckets
+    match decodeBuckets encoded with
     | .ok decoded =>
       if decoded != buckets then
         throwError "zr-index could not round-trip a Lean declaration name"
@@ -81,7 +107,7 @@ private def readPostings (dir : System.FilePath) (sym : Name) : TacticM (Array N
   let file := shard dir (hash sym)
   if !(← file.pathExists) then return #[]
   let payload ← IO.FS.readFile file
-  match (Json.parse payload >>= fromJson? (α := Array (Name × Array Name))) with
+  match (Json.parse payload >>= decodeBuckets) with
   | .error err => throwError "zr-index could not decode shard: {err}"
   | .ok buckets => return (buckets.find? (fun p => p.1 == sym)).map Prod.snd |>.getD #[]
 
@@ -128,17 +154,17 @@ private def rank (indexed : Bool) : TacticM (Array Name) := do
   logInfo m!"zr-rank raw_heartbeats={consumed} elapsed_ns={ns}"
   return ranked
 
-private def search (indexed : Bool) : TacticM Unit := do
+private def searchRetrievedPremise (indexed : Bool) : TacticM Unit := do
   let candidates ← rank indexed
   let some top := candidates[0]? | throwError "zr-retrieval: no matching accessible theorem"
   let name := mkIdent top
   evalTactic (← `(tactic| zr_search $name))
 
 /-- Rank accessible theorem declarations by symbols in their types. -/
-elab "zr_retrieved_search" : tactic => search false
+elab "zr_retrieved_search" : tactic => searchRetrievedPremise false
 
 /-- Identical scoring over candidates from precomputed symbol postings. -/
-elab "zr_indexed_search" : tactic => search true
+elab "zr_indexed_search" : tactic => searchRetrievedPremise true
 
 -- These probes report rankings without running proof search or accepting a proof.
 elab "zr_rank_report" : tactic => discard (rank false)
