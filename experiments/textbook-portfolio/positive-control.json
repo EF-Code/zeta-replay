@@ -1,0 +1,62 @@
+{
+  "proofnet-191": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "messages": [
+      [
+        "warning",
+        "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+      ],
+      [
+        "information",
+        "Try this:\n  [apply] exact mul_eq_inf_of_coprime hIJ"
+      ],
+      [
+        "information",
+        "zr-native solved=true spent=4360761 local_limit=50000000"
+      ],
+      [
+        "information",
+        "zr-portfolio solved_by=native"
+      ],
+      [
+        "information",
+        "'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    ],
+    "state": "proved"
+  },
+  "proofnet-296": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "messages": [
+      [
+        "warning",
+        "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n"
+      ],
+      [
+        "information",
+        "Try this:\n  [apply] exact isClosed_le hf hg"
+      ],
+      [
+        "information",
+        "zr-native solved=true spent=4195851 local_limit=50000000"
+      ],
+      [
+        "information",
+        "zr-portfolio solved_by=native"
+      ],
+      [
+        "information",
+        "'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    ],
+    "state": "proved"
+  }
+}

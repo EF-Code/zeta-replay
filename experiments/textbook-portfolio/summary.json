@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "exact": {
+      "rejected": 9
+    },
+    "portfolio": {
+      "budget": 1,
+      "rejected": 8
+    },
+    "rank_one": {
+      "budget": 1,
+      "rejected": 8
+    }
+  },
+  "n": 9,
+  "portfolio_vs": {
+    "exact": {
+      "gained": [],
+      "lost": []
+    },
+    "rank_one": {
+      "gained": [],
+      "lost": []
+    }
+  }
+}
