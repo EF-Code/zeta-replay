@@ -1,0 +1,216 @@
+[
+  {
+    "id": "Mathlib/Data/Finset/Prod.lean::product_image_fst",
+    "family": "Mathlib/Data/Finset/Prod.lean",
+    "source_line": 86,
+    "state": "α : Type u_1\nβ : Type u_2\ns : Finset α\nt : Finset β\ninst✝ : DecidableEq α\nht : t.Nonempty\n⊢ image Prod.fst (s ×ˢ t) = s",
+    "trials": [
+      {
+        "prefix": "skip",
+        "application": "unchanged",
+        "close": false
+      },
+      {
+        "prefix": "rw [Finset.card_product]",
+        "application": "rejected",
+        "close": false
+      },
+      {
+        "prefix": "apply Finset.card_le_card",
+        "application": "rejected",
+        "close": false
+      },
+      {
+        "prefix": "apply Finset.card_image_le",
+        "application": "rejected",
+        "close": false
+      },
+      {
+        "prefix": "rw [Finset.card_image_iff]",
+        "application": "rejected",
+        "close": false
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Prod.lean::product_image_snd",
+    "family": "Mathlib/Data/Finset/Prod.lean",
+    "source_line": 90,
+    "state": "α : Type u_1\nβ : Type u_2\ns : Finset α\nt : Finset β\ninst✝ : DecidableEq β\nht : s.Nonempty\n⊢ image Prod.snd (s ×ˢ t) = t",
+    "trials": [
+      {
+        "prefix": "skip",
+        "application": "unchanged",
+        "close": false
+      },
+      {
+        "prefix": "rw [Finset.card_product]",
+        "application": "rejected",
+        "close": false
+      },
+      {
+        "prefix": "apply Finset.card_le_card",
+        "application": "rejected",
+        "close": false
+      },
+      {
+        "prefix": "apply Finset.card_image_le",
+        "application": "rejected",
+        "close": false
+      },
+      {
+        "prefix": "rw [Finset.card_image_iff]",
+        "application": "rejected",
+        "close": false
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Prod.lean::offDiag_card",
+    "family": "Mathlib/Data/Finset/Prod.lean",
+    "source_line": 298,
+    "state": "α : Type u_1\ns : Finset α\n⊢ #s.offDiag = #s * #s - #s",
+    "trials": [
+      {
+        "prefix": "skip",
+        "application": "unchanged",
+        "close": false
+      },
+      {
+        "prefix": "apply Finset.card_le_card",
+        "application": "rejected",
+        "close": false
+      },
+      {
+        "prefix": "rw [Finset.card_eq_zero]",
+        "application": "rejected",
+        "close": false
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Filter.lean::filter_nonempty_iff",
+    "family": "Mathlib/Data/Finset/Filter.lean",
+    "source_line": 160,
+    "state": "α : Type u_1\np : α → Prop\ninst✝ : DecidablePred p\ns : Finset α\n⊢ (filter p s).Nonempty ↔ ∃ a, a ∈ s ∧ p a",
+    "trials": [
+      {
+        "prefix": "skip",
+        "application": "unchanged",
+        "close": false
+      },
+      {
+        "prefix": "apply Finset.card_filter_le",
+        "application": "rejected",
+        "close": false
+      },
+      {
+        "prefix": "rw [Finset.card_filter_eq_iff]",
+        "application": "rejected",
+        "close": false
+      },
+      {
+        "prefix": "rw [Finset.card_pos]",
+        "application": "rejected",
+        "close": false
+      },
+      {
+        "prefix": "rw [Finset.card_eq_zero]",
+        "application": "rejected",
+        "close": false
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Sups.lean::Nonempty.of_disjSups_left",
+    "family": "Mathlib/Data/Finset/Sups.lean",
+    "source_line": 460,
+    "state": "α : Type u_2\ninst✝³ : DecidableEq α\ninst✝² : SemilatticeSup α\ninst✝¹ : OrderBot α\ninst✝ : DecidableRel Disjoint\ns t : Finset α\n⊢ (s ○ t).Nonempty → s.Nonempty",
+    "trials": [
+      {
+        "prefix": "skip",
+        "application": "unchanged",
+        "close": false
+      },
+      {
+        "prefix": "rw [Finset.card_pos]",
+        "application": "rejected",
+        "close": false
+      },
+      {
+        "prefix": "rw [Finset.card_eq_zero]",
+        "application": "rejected",
+        "close": false
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Sups.lean::Nonempty.of_disjSups_right",
+    "family": "Mathlib/Data/Finset/Sups.lean",
+    "source_line": 464,
+    "state": "α : Type u_2\ninst✝³ : DecidableEq α\ninst✝² : SemilatticeSup α\ninst✝¹ : OrderBot α\ninst✝ : DecidableRel Disjoint\ns t : Finset α\n⊢ (s ○ t).Nonempty → t.Nonempty",
+    "trials": [
+      {
+        "prefix": "skip",
+        "application": "unchanged",
+        "close": false
+      },
+      {
+        "prefix": "rw [Finset.card_pos]",
+        "application": "rejected",
+        "close": false
+      },
+      {
+        "prefix": "rw [Finset.card_eq_zero]",
+        "application": "rejected",
+        "close": false
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Union.lean::biUnion_nonempty",
+    "family": "Mathlib/Data/Finset/Union.lean",
+    "source_line": 265,
+    "state": "α : Type u_1\nβ : Type u_2\ns : Finset α\nt : α → Finset β\ninst✝ : DecidableEq β\n⊢ (s.biUnion t).Nonempty ↔ ∃ x ∈ s, (t x).Nonempty",
+    "trials": [
+      {
+        "prefix": "skip",
+        "application": "unchanged",
+        "close": false
+      },
+      {
+        "prefix": "rw [Finset.card_pos]",
+        "application": "rejected",
+        "close": false
+      },
+      {
+        "prefix": "rw [Finset.card_eq_zero]",
+        "application": "rejected",
+        "close": false
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Option.lean::card_eraseNone_le",
+    "family": "Mathlib/Data/Finset/Option.lean",
+    "source_line": 161,
+    "state": "α : Type u_1\ns : Finset (Option α)\n⊢ #(eraseNone s) ≤ #s",
+    "trials": [
+      {
+        "prefix": "skip",
+        "application": "unchanged",
+        "close": false
+      },
+      {
+        "prefix": "apply Finset.card_le_card",
+        "application": "rejected",
+        "close": false
+      },
+      {
+        "prefix": "rw [Finset.card_eq_zero]",
+        "application": "rejected",
+        "close": false
+      }
+    ]
+  }
+]

@@ -51,3 +51,30 @@ python -m unittest -v
 
 Receipts are in `data/typed-choices`; larger JSON files use gzip.
 These runs do not modify model weights.
+
+## Finset cardinality: reference-prefix oracle and transfer
+
+On the original eight cardinality goals, the same seven bounded native
+tactics were tried directly and after the earliest valid proper prefix of
+each Mathlib reference proof. The full proof is never included in the
+prefix. The direct portfolio solved **0/8**; the reference-prefix
+portfolio solved **2/8**, with individual successes from `exact?`,
+`aesop`, `simp_all` or `grind`. Even with the supplied correct starting
+move, six goals remained open. These are diagnostic ceilings under the
+specified tactics, not model scores.
+
+A goal-text-routed Finset lemma list was then tested on eight early
+declarations from five different Finset modules. Neither direct search
+nor the first routed action plus its residual solver closed a goal.
+No routed application advanced a goal, and the bounded oracle over all
+candidate actions also closed **0/8**. The cohort includes nonemptiness
+and set-equality goals with cardinality hypotheses, as well as goals
+whose target explicitly mentions cardinality. This result limits a
+naive name/operation router, not all Finset retrieval methods. The next
+revision should query scoped elaboration and route by goal relation and
+hypothesis type rather than names or text alone.
+
+```sh
+python cardinality_oracle.py --mathlib "$MATHLIB" --lean "$LEAN" --out /tmp/zr-oracle
+python scoped_cardinality.py --mathlib "$MATHLIB" --lean "$LEAN" --out /tmp/zr-oracle
+```

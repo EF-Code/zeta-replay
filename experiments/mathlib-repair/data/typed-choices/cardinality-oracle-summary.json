@@ -1,0 +1,37 @@
+{
+  "source": "Mathlib/Data/Finset/Card.lean",
+  "source_sha256": "300b99474dc58cca9b8724362a1a4673a217b2c66a0a7153ccc8eeb684ab51fa",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "goals": 8,
+  "comparisons": {
+    "direct": {
+      "closed_ids": [],
+      "closed_by_engine": {
+        "assumption": 0,
+        "solve_by_elim (maxDepth := 3)": 0,
+        "exact?": 0,
+        "aesop": 0,
+        "simp_all": 0,
+        "grind": 0,
+        "omega": 0
+      }
+    },
+    "reference_prefix": {
+      "closed_ids": [
+        "Mathlib/Data/Finset/Card.lean::le_card_iff_exists_subset_card",
+        "Mathlib/Data/Finset/Card.lean::one_lt_card_iff"
+      ],
+      "closed_by_engine": {
+        "assumption": 0,
+        "solve_by_elim (maxDepth := 3)": 0,
+        "exact?": 1,
+        "aesop": 1,
+        "simp_all": 1,
+        "grind": 1,
+        "omega": 0
+      }
+    }
+  },
+  "probes": 112,
+  "proper_prefixes": 15
+}

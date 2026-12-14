@@ -1,0 +1,16 @@
+{
+  "goals": 8,
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source_sha256": {
+    "Mathlib/Data/Finset/Prod.lean": "13c8756add2710072abee567b38e3447ddb798a2cdac3c9e67a72ac896feec92",
+    "Mathlib/Data/Finset/Filter.lean": "5389c4960909fc70a69792801906aa7ed6de59ba4911d1e4499fc05e9629e772",
+    "Mathlib/Data/Finset/Sups.lean": "e33147cb3c5068a1d5797c0f7744341f3add85ef4ca4204d588c0ca88f9e24aa",
+    "Mathlib/Data/Finset/Union.lean": "c04fb62156e4dc19aad54581567315d94c75cb5aad8517c938390812aad32a4e",
+    "Mathlib/Data/Finset/Option.lean": "bc488cce2c0ed82a6bc955f2fdfdc5fe69ce3cb96e57d4d9475eb874ee7c765c"
+  },
+  "extra_oracle_ids": [],
+  "direct_closes": 0,
+  "first_routed_closes": 0,
+  "oracle_closes": 0,
+  "any_verified_routed_progress": 0
+}
