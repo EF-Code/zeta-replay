@@ -1,0 +1,8 @@
+{
+  "proofnet-152": "abs_norm_sub_norm_le",
+  "proofnet-162": "tendsto_nhds_of_cauchySeq_of_subseq",
+  "proofnet-202": "Submodule.map_iSup",
+  "proofnet-264": "Subgroup.Normal.map",
+  "proofnet-312": "exists_open_nhds_disjoint_closure",
+  "proofnet-51": "Sylow.isPGroup'"
+}

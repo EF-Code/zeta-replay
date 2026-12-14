@@ -16,6 +16,7 @@ ARMS = {
 }
 HEARTBEATS_PER_ARM = base.HEARTBEATS // 2
 SECONDS_PER_ARM = base.SECONDS // 2
+FRESH_SALT = "zeta-textbook-fallback-fresh-v1"
 
 
 def score(row, name, check, *, order=("directed", "forward")):
@@ -45,6 +46,7 @@ def main():
     p.add_argument("--lean", required=True)
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--fresh", action="store_true", help="score the second disjoint cohort")
     a = p.parse_args()
     root = a.proofnet.resolve()
     suite = Path(__file__).resolve().parents[1] / "experiments" / "textbook-forward"
@@ -61,15 +63,51 @@ def main():
         if x.get("hint_availability") == "elaborated"
     ]
 
+    if a.fresh:
+        hints = json.loads((suite / "fallback-fresh-hints.json").read_text())
+        already_seen = cases.keys() | {x["case"] for x in prior_holdout["trials"]}
+        if already_seen & hints.keys():
+            raise ValueError("fresh cohort overlaps previous evaluations")
+        fresh_rows = {r["case"]: r for r in base.source(root, salt=FRESH_SALT, count=20)}
+        work = [("fresh", fresh_rows[k], hints[k], None) for k in sorted(hints)]
+
     def run(entry):
         cohort, row, name, prior = entry
+        case = row["case"]
+
+        def check(scr, sec=base.SECONDS):
+            return base.check(a.lean, root, scr, True, seconds=sec)
+
+        if prior is None:
+            report = {"cohort": cohort, "case": case, "sha256": row["sha256"], "hint": name}
+            report["elaboration"] = base.check(a.lean, root, base.render(row, None), False)
+            if report["elaboration"]["state"] != "elaborated":
+                print(cohort, case, "ineligible statement", flush=True)
+                return report
+            report["hint_availability"] = base.check(
+                a.lean, root, row["prelude"] + f"\n#check {name}\n", False
+            )["state"]
+            scripts = {"ordinary": base.render(row, base.applications())}
+            if report["hint_availability"] == "elaborated":
+                scripts["directed"] = ARMS["directed"](row, name, base.HEARTBEATS)
+            report["full_budget"] = {}
+            for arm, script in scripts.items():
+                verdict = check(script)
+                if verdict["state"] == "proved":
+                    verdict["certificate"] = script
+                report["full_budget"][arm] = verdict
+            if report["hint_availability"] == "elaborated":
+                report["fallback"] = score(row, name, check)
+            print(cohort, case, {k: v["state"] for k, v in report["full_budget"].items()},
+                  (report.get("fallback") or {}).get("state"), flush=True)
+            return report
+
         if "sha256" in prior and prior["sha256"] != row["sha256"]:
-            raise ValueError(f"source drift: {row['case']}")
-        result = score(row, name, lambda scr, sec: base.check(
-            a.lean, root, scr, True, seconds=sec))
-        print(cohort, row["case"], result["state"], result["winner"], flush=True)
+            raise ValueError(f"source drift: {case}")
+        result = score(row, name, check)
+        print(cohort, case, result["state"], result["winner"], flush=True)
         return {
-            "cohort": cohort, "case": row["case"], "sha256": row["sha256"],
+            "cohort": cohort, "case": case, "sha256": row["sha256"],
             "hint": name, "fallback": result,
             "full_budget_directed": prior["arms"]["directed"]["state"],
             "full_budget_forward": prior["arms"]["forward"]["state"],
