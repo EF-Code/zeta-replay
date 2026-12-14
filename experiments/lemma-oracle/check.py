@@ -62,7 +62,9 @@ def candidate(raw):
     if fence:
         s = fence[1].strip()
     # The continuation must be a tactic body, not a declaration or executable command.
-    if not 0 < len(s) <= 4096 or REJECT.search(s) or any(ord(c) < 32 and c != "\n" for c in s):
+    if (not 0 < len(s) <= 4096 or REJECT.search(s)
+        or re.search(r"(?m)^\s*(?:axiom|theorem|lemma|def|import|namespace|section|end)\b", s)
+        or any(ord(c) < 32 and c != "\n" for c in s)):
         return None
     return s if TACTIC.match(s) or re.match(r"(obtain|rcases|congr|specialize|by_cases|split)\b", s) else None
 
