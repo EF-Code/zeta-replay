@@ -115,7 +115,7 @@ def render(row, proof, *, heartbeats=HEARTBEATS):
         "  " + line for line in proof.splitlines()) + f"\n#print axioms {ID}\n"
 
 
-def check(lean, root, contents, audited, *, seconds=SECONDS):
+def check(lean, root, contents, audited, *, seconds=SECONDS, include_messages=False):
     with tempfile.TemporaryDirectory() as work:
         f = Path(work) / "Check.lean"
         f.write_text(contents)
@@ -145,7 +145,10 @@ def check(lean, root, contents, audited, *, seconds=SECONDS):
     if (not deps and f"'{ID}' does not depend on any axioms" not in joined
             or not axioms <= ALLOWED or re.search(r"\bsorry(?:Ax)?\b", joined)):
         return {"state": "audit_rejected", "messages": messages}
-    return {"state": "proved", "axioms": sorted(axioms)}
+    result = {"state": "proved", "axioms": sorted(axioms)}
+    if include_messages:
+        result["messages"] = messages
+    return result
 
 
 def applications(name=""):
