@@ -11,6 +11,13 @@ import time
 from discovery import textbook_state_search as study, textbook_transfer as base
 
 
+def ranked_names(messages):
+    for _, msg in messages:
+        if m := re.search(r"zr-retrieval top=\[([^\]]+)\]", msg):
+            return [name.strip() for name in m[1].split(",") if name.strip()]
+    return []
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--lean", required=True)
@@ -38,15 +45,12 @@ def main():
         start = time.monotonic()
         verdict = base.check(a.lean, root, script, True, include_messages=True)
         verdict["elapsed_s"] = round(time.monotonic() - start, 3)
-        matches = [
-            m[1].split(", ") for _, msg in verdict.get("messages", [])
-            if (m := re.search(r"zr-retrieval top=\[([^\]]+)\]", msg))
-        ]
+        matches = ranked_names(verdict.get("messages", []))
         if verdict["state"] == "proved":
             verdict["certificate"] = script
         diag = study.application_phase(verdict)
-        print(row["case"], verdict["state"], matches[0][0] if matches else "", flush=True)
-        return {**x, "ranked_names": matches[0] if matches else [],
+        print(row["case"], verdict["state"], matches[0] if matches else "", flush=True)
+        return {**x, "ranked_names": matches,
                 "application_diagnostic": diag, "verdict": verdict}
 
     with ThreadPoolExecutor(a.workers) as pool:
