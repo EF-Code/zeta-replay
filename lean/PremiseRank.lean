@@ -23,9 +23,9 @@ private def overlap (xs ys : Array Name) : Nat :=
 private def eligible (env : Environment) (name : Name) : Bool :=
   !name.isInternalOrNum && (env.getModuleIdxFor? name).isSome
 
-private def finishRank (ranked : Array (Int × Name)) : Array Name :=
+private def finishRank (ranked : Array (Int × Name)) (limit : Nat := 5) : Array Name :=
   ((ranked.qsort fun (s, a) (t, b) =>
-    s > t || (s == t && a.toString < b.toString)).take 5).map Prod.snd
+    s > t || (s == t && a.toString < b.toString)).take limit).map Prod.snd
 
 private def score (targetSymbols contextSymbols : Array Name)
     (name : Name) (type : Expr) : Option (Int × Name) := do
@@ -117,7 +117,7 @@ private def deadlineReached (deadline : Option Nat) : TacticM Bool := do
   return false
 
 private def rankAccessiblePremisesRaw (indexed : Bool) (atRoot : Bool)
-    (deadline : Option Nat := none) : TacticM (Option (Array Name)) := do
+    (deadline : Option Nat := none) (limit : Nat := 5) : TacticM (Option (Array Name)) := do
   let start ← IO.getNumHeartbeats
   let time ← IO.monoNanosNow
   if atRoot then evalTactic (← `(tactic| intros))
@@ -162,7 +162,7 @@ private def rankAccessiblePremisesRaw (indexed : Bool) (atRoot : Bool)
             if let some pair := score targetSymbols contextSymbols name thm.type then
               ranked := ranked.push pair
     if ← deadlineReached deadline then return none
-    let finished := finishRank ranked
+    let finished := finishRank ranked limit
     if ← deadlineReached deadline then return none
     return some finished
   let some names := ranked | return none
@@ -221,6 +221,19 @@ elab "zr_indexed_top_two" : tactic => do
 
 elab "zr_indexed_top_three" : tactic => searchShortlist false
 elab "zr_indexed_probe_three" : tactic => searchShortlist true
+
+/-- Controlled shortlist experiment. Positive widths all pay for the same
+    ranking pass; zero uses the same search without retrieval. -/
+elab "zr_width_search " width:num : tactic => do
+  let n := width.getNat
+  unless (#[0, 1, 3, 6] : Array Nat).contains n do
+    throwError "zr-width: expected 0, 1, 3, or 6"
+  if n == 0 then
+    evalTactic (← `(tactic| intros))
+    runPremiseSearch #[]
+  else
+    let names := (← rankAccessiblePremisesRaw true true none 6).getD #[]
+    runPremiseSearch ((names.take n).map mkIdent)
 
 -- These probes report rankings without running proof search or accepting a proof.
 elab "zr_rank_report" : tactic => discard (rankAccessiblePremises false)
