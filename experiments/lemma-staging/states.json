@@ -1,0 +1,114 @@
+[
+  {
+    "id": "list-image-filter",
+    "family": "list",
+    "prefix": "obtain ⟨x, hx, heq⟩ := List.mem_map.mp h",
+    "reference_suffix": "exact ⟨x, (List.mem_filter.mp hx).1, heq⟩",
+    "residual": "p : Nat → Bool\nf : Nat → Nat\nxs : List Nat\ny : Nat\nh : y ∈ List.map f (List.filter p xs)\nx : Nat\nhx : x ∈ List.filter p xs\nheq : f x = y\n⊢ ∃ x, x ∈ xs ∧ f x = y"
+  },
+  {
+    "id": "list-filter-union",
+    "family": "list",
+    "prefix": "have ha := (List.mem_filter.mp h).1",
+    "reference_suffix": "exact (List.mem_append.mp ha).resolve_left hx",
+    "residual": "p : Nat → Bool\nxs ys : List Nat\nx : Nat\nh : x ∈ List.filter p (xs ++ ys)\nhx : ¬x ∈ xs\nha : x ∈ xs ++ ys\n⊢ x ∈ ys"
+  },
+  {
+    "id": "list-shifted-index",
+    "family": "list",
+    "prefix": "rw [List.getElem?_append_right (by omega)]",
+    "reference_suffix": "congr 1\nomega",
+    "residual": "xs ys : List Nat\nj : Nat\n⊢ ys[xs.length + j - xs.length]? = ys[j]?"
+  },
+  {
+    "id": "list-mapped-tail",
+    "family": "list",
+    "prefix": "rw [List.getElem?_map, List.getElem?_append_right (by omega)]",
+    "reference_suffix": "congr 2\nomega",
+    "residual": "xs ys : List Nat\nf : Nat → Nat\nj : Nat\n⊢ Option.map f ys[xs.length + j - xs.length]? = Option.map f ys[j]?"
+  },
+  {
+    "id": "nat-gcd-projection",
+    "family": "nat",
+    "prefix": "have ha := Nat.dvd_trans h (Nat.gcd_dvd_left a b)",
+    "reference_suffix": "exact Nat.dvd_add ha (Nat.dvd_trans ha (Nat.dvd_mul_right a t))",
+    "residual": "k a b t : Nat\nh : k ∣ a.gcd b\nha : k ∣ a\n⊢ k ∣ a + a * t"
+  },
+  {
+    "id": "nat-gcd-converse",
+    "family": "nat",
+    "prefix": "have hk := Nat.dvd_gcd h₁ h₂",
+    "reference_suffix": "exact Nat.dvd_antisymm h₃ hk",
+    "residual": "k a b : Nat\nh₁ : k ∣ a\nh₂ : k ∣ b\nh₃ : a.gcd b ∣ k\nhk : k ∣ a.gcd b\n⊢ a.gcd b = k"
+  },
+  {
+    "id": "nat-shifted-power",
+    "family": "nat",
+    "prefix": "apply Nat.pow_dvd_pow",
+    "reference_suffix": "omega",
+    "residual": "a i j : Nat\nh : i < j\n⊢ i + 1 ≤ j"
+  },
+  {
+    "id": "nat-small-mod-sum",
+    "family": "nat",
+    "prefix": "rw [Nat.mod_eq_of_lt h]",
+    "reference_suffix": "rw [Nat.mod_eq_of_lt (a := a) (by omega : a < m), Nat.mod_eq_of_lt (a := b) (by omega : b < m)]",
+    "residual": "a b m : Nat\nh : a + b < m\n⊢ a + b = a % m + b % m"
+  },
+  {
+    "id": "option-map-witness",
+    "family": "option",
+    "prefix": "obtain ⟨n, hn, he⟩ := Option.map_eq_some_iff.mp h",
+    "reference_suffix": "omega",
+    "residual": "x : Option Nat\ny : Nat\nh : Option.map (fun n => n + 3) x = some y\nn : Nat\nhn : x = some n\nhe : n + 3 = y\n⊢ 3 ≤ y"
+  },
+  {
+    "id": "option-bind-total",
+    "family": "option",
+    "prefix": "obtain ⟨n, hn, hy⟩ := Option.bind_eq_some_iff.mp h",
+    "reference_suffix": "exact ⟨n, hn, hf n y hy⟩",
+    "residual": "x : Option Nat\nf : Nat → Option Nat\ny : Nat\nh : x.bind f = some y\nhf : ∀ (k z : Nat), f k = some z → k ≤ z\nn : Nat\nhn : x = some n\nhy : f n = some y\n⊢ ∃ n, x = some n ∧ n ≤ y"
+  },
+  {
+    "id": "option-bind-missing",
+    "family": "option",
+    "prefix": "apply Option.bind_eq_none_iff.mp h",
+    "reference_suffix": "exact hx",
+    "residual": "x : Option Nat\nf : Nat → Option Nat\nk : Nat\nhx : x = some k\nh : x.bind f = none\n⊢ x = some k"
+  },
+  {
+    "id": "option-default",
+    "family": "option",
+    "prefix": "have hh := Option.getD_map f d x",
+    "reference_suffix": "simpa only [hd] using hh",
+    "residual": "x : Option Nat\nd : Nat\nf : Nat → Nat\nhd : f d = d\nhh : (Option.map f x).getD (f d) = f (x.getD d)\n⊢ (Option.map f x).getD d = f (x.getD d)"
+  },
+  {
+    "id": "fin-reversed-injective",
+    "family": "fin",
+    "prefix": "have hxy := Fin.rev_inj.mp h",
+    "reference_suffix": "exact congrArg Fin.val hxy",
+    "residual": "n : Nat\nx y : Fin n\nh : x.rev = y.rev\nhxy : x = y\n⊢ ↑x = ↑y"
+  },
+  {
+    "id": "fin-unequal-projections",
+    "family": "fin",
+    "prefix": "intro he\nhave heq := Fin.ext he",
+    "reference_suffix": "exact h heq",
+    "residual": "n : Nat\nx y : Fin n\nh : x ≠ y\nhe : ↑x = ↑y\nheq : x = y\n⊢ False"
+  },
+  {
+    "id": "fin-bounded-add",
+    "family": "fin",
+    "prefix": "rw [Fin.val_add]",
+    "reference_suffix": "exact Nat.mod_eq_of_lt h",
+    "residual": "n : Nat\nx y : Fin n\nh : ↑x + ↑y < n\n⊢ (↑x + ↑y) % n = ↑x + ↑y"
+  },
+  {
+    "id": "fin-reflection-sum",
+    "family": "fin",
+    "prefix": "rw [Fin.val_rev]",
+    "reference_suffix": "have h := x.isLt\nomega",
+    "residual": "n : Nat\nx : Fin n\n⊢ ↑x + (n - (↑x + 1)) + 1 = n"
+  }
+]

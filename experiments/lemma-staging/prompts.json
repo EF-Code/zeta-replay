@@ -1,0 +1,194 @@
+[
+  {
+    "id": "list-image-filter",
+    "family": "list",
+    "arm": "apply",
+    "prompt": "Lean 4 goal state:\np : Nat → Bool\nf : Nat → Nat\nxs : List Nat\ny : Nat\nh : y ∈ List.map f (List.filter p xs)\n⊢ ∃ x, x ∈ xs ∧ f x = y\n\nCandidate lemma:\nList.mem_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} {b : β} {f : α → β} {l : List α} :\n  b ∈ List.map f l ↔ ∃ a, a ∈ l ∧ f a = b\n\nWrite only the Lean 4 tactic that applies this lemma or adds its consequence to the context.\nNext tactic:\n"
+  },
+  {
+    "id": "list-image-filter",
+    "family": "list",
+    "arm": "residual",
+    "prompt": "Lean 4 goal state:\np : Nat → Bool\nf : Nat → Nat\nxs : List Nat\ny : Nat\nh : y ∈ List.map f (List.filter p xs)\nx : Nat\nhx : x ∈ List.filter p xs\nheq : f x = y\n⊢ ∃ x, x ∈ xs ∧ f x = y\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "list-filter-union",
+    "family": "list",
+    "arm": "apply",
+    "prompt": "Lean 4 goal state:\np : Nat → Bool\nxs ys : List Nat\nx : Nat\nh : x ∈ List.filter p (xs ++ ys)\nhx : ¬x ∈ xs\n⊢ x ∈ ys\n\nCandidate lemma:\nList.mem_filter.{u_1} {α✝ : Type u_1} {p : α✝ → Bool} {as : List α✝} {x : α✝} :\n  x ∈ List.filter p as ↔ x ∈ as ∧ p x = true\n\nWrite only the Lean 4 tactic that applies this lemma or adds its consequence to the context.\nNext tactic:\n"
+  },
+  {
+    "id": "list-filter-union",
+    "family": "list",
+    "arm": "residual",
+    "prompt": "Lean 4 goal state:\np : Nat → Bool\nxs ys : List Nat\nx : Nat\nh : x ∈ List.filter p (xs ++ ys)\nhx : ¬x ∈ xs\nha : x ∈ xs ++ ys\n⊢ x ∈ ys\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "list-shifted-index",
+    "family": "list",
+    "arm": "apply",
+    "prompt": "Lean 4 goal state:\nxs ys : List Nat\nj : Nat\n⊢ (xs ++ ys)[xs.length + j]? = ys[j]?\n\nCandidate lemma:\nList.getElem?_append_right.{u_1} {α : Type u_1} {l₁ l₂ : List α} {i : Nat} :\n  l₁.length ≤ i → (l₁ ++ l₂)[i]? = l₂[i - l₁.length]?\n\nWrite only the Lean 4 tactic that applies this lemma or adds its consequence to the context.\nNext tactic:\n"
+  },
+  {
+    "id": "list-shifted-index",
+    "family": "list",
+    "arm": "residual",
+    "prompt": "Lean 4 goal state:\nxs ys : List Nat\nj : Nat\n⊢ ys[xs.length + j - xs.length]? = ys[j]?\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "list-mapped-tail",
+    "family": "list",
+    "arm": "apply",
+    "prompt": "Lean 4 goal state:\nxs ys : List Nat\nf : Nat → Nat\nj : Nat\n⊢ (List.map f (xs ++ ys))[xs.length + j]? = Option.map f ys[j]?\n\nCandidate lemma:\nList.getElem?_append_right.{u_1} {α : Type u_1} {l₁ l₂ : List α} {i : Nat} :\n  l₁.length ≤ i → (l₁ ++ l₂)[i]? = l₂[i - l₁.length]?\n\nWrite only the Lean 4 tactic that applies this lemma or adds its consequence to the context.\nNext tactic:\n"
+  },
+  {
+    "id": "list-mapped-tail",
+    "family": "list",
+    "arm": "residual",
+    "prompt": "Lean 4 goal state:\nxs ys : List Nat\nf : Nat → Nat\nj : Nat\n⊢ Option.map f ys[xs.length + j - xs.length]? = Option.map f ys[j]?\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "nat-gcd-projection",
+    "family": "nat",
+    "arm": "apply",
+    "prompt": "Lean 4 goal state:\nk a b t : Nat\nh : k ∣ a.gcd b\n⊢ k ∣ a + a * t\n\nCandidate lemma:\nNat.gcd_dvd_left (m n : Nat) : m.gcd n ∣ m\n\nWrite only the Lean 4 tactic that applies this lemma or adds its consequence to the context.\nNext tactic:\n"
+  },
+  {
+    "id": "nat-gcd-projection",
+    "family": "nat",
+    "arm": "residual",
+    "prompt": "Lean 4 goal state:\nk a b t : Nat\nh : k ∣ a.gcd b\nha : k ∣ a\n⊢ k ∣ a + a * t\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "nat-gcd-converse",
+    "family": "nat",
+    "arm": "apply",
+    "prompt": "Lean 4 goal state:\nk a b : Nat\nh₁ : k ∣ a\nh₂ : k ∣ b\nh₃ : a.gcd b ∣ k\n⊢ a.gcd b = k\n\nCandidate lemma:\nNat.dvd_gcd {k m n : Nat} : k ∣ m → k ∣ n → k ∣ m.gcd n\n\nWrite only the Lean 4 tactic that applies this lemma or adds its consequence to the context.\nNext tactic:\n"
+  },
+  {
+    "id": "nat-gcd-converse",
+    "family": "nat",
+    "arm": "residual",
+    "prompt": "Lean 4 goal state:\nk a b : Nat\nh₁ : k ∣ a\nh₂ : k ∣ b\nh₃ : a.gcd b ∣ k\nhk : k ∣ a.gcd b\n⊢ a.gcd b = k\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "nat-shifted-power",
+    "family": "nat",
+    "arm": "apply",
+    "prompt": "Lean 4 goal state:\na i j : Nat\nh : i < j\n⊢ a ^ (i + 1) ∣ a ^ j\n\nCandidate lemma:\nNat.pow_dvd_pow {m n : Nat} (a : Nat) (h : m ≤ n) : a ^ m ∣ a ^ n\n\nWrite only the Lean 4 tactic that applies this lemma or adds its consequence to the context.\nNext tactic:\n"
+  },
+  {
+    "id": "nat-shifted-power",
+    "family": "nat",
+    "arm": "residual",
+    "prompt": "Lean 4 goal state:\na i j : Nat\nh : i < j\n⊢ i + 1 ≤ j\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "nat-small-mod-sum",
+    "family": "nat",
+    "arm": "apply",
+    "prompt": "Lean 4 goal state:\na b m : Nat\nh : a + b < m\n⊢ (a + b) % m = a % m + b % m\n\nCandidate lemma:\nNat.mod_eq_of_lt {a b : Nat} (h : a < b) : a % b = a\n\nWrite only the Lean 4 tactic that applies this lemma or adds its consequence to the context.\nNext tactic:\n"
+  },
+  {
+    "id": "nat-small-mod-sum",
+    "family": "nat",
+    "arm": "residual",
+    "prompt": "Lean 4 goal state:\na b m : Nat\nh : a + b < m\n⊢ a + b = a % m + b % m\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "option-map-witness",
+    "family": "option",
+    "arm": "apply",
+    "prompt": "Lean 4 goal state:\nx : Option Nat\ny : Nat\nh : Option.map (fun n => n + 3) x = some y\n⊢ 3 ≤ y\n\nCandidate lemma:\nOption.map_eq_some_iff.{u_1, u_2} {α✝ : Type u_1} {b : α✝} {α✝¹ : Type u_2} {x : Option α✝¹} {f : α✝¹ → α✝} :\n  Option.map f x = some b ↔ ∃ a, x = some a ∧ f a = b\n\nWrite only the Lean 4 tactic that applies this lemma or adds its consequence to the context.\nNext tactic:\n"
+  },
+  {
+    "id": "option-map-witness",
+    "family": "option",
+    "arm": "residual",
+    "prompt": "Lean 4 goal state:\nx : Option Nat\ny : Nat\nh : Option.map (fun n => n + 3) x = some y\nn : Nat\nhn : x = some n\nhe : n + 3 = y\n⊢ 3 ≤ y\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "option-bind-total",
+    "family": "option",
+    "arm": "apply",
+    "prompt": "Lean 4 goal state:\nx : Option Nat\nf : Nat → Option Nat\ny : Nat\nh : x.bind f = some y\nhf : ∀ (k z : Nat), f k = some z → k ≤ z\n⊢ ∃ n, x = some n ∧ n ≤ y\n\nCandidate lemma:\nOption.bind_eq_some_iff.{u_1, u_2} {α✝ : Type u_1} {b : α✝} {α✝¹ : Type u_2} {x : Option α✝¹} {f : α✝¹ → Option α✝} :\n  x.bind f = some b ↔ ∃ a, x = some a ∧ f a = some b\n\nWrite only the Lean 4 tactic that applies this lemma or adds its consequence to the context.\nNext tactic:\n"
+  },
+  {
+    "id": "option-bind-total",
+    "family": "option",
+    "arm": "residual",
+    "prompt": "Lean 4 goal state:\nx : Option Nat\nf : Nat → Option Nat\ny : Nat\nh : x.bind f = some y\nhf : ∀ (k z : Nat), f k = some z → k ≤ z\nn : Nat\nhn : x = some n\nhy : f n = some y\n⊢ ∃ n, x = some n ∧ n ≤ y\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "option-bind-missing",
+    "family": "option",
+    "arm": "apply",
+    "prompt": "Lean 4 goal state:\nx : Option Nat\nf : Nat → Option Nat\nk : Nat\nhx : x = some k\nh : x.bind f = none\n⊢ f k = none\n\nCandidate lemma:\nOption.bind_eq_none_iff.{u_1, u_2} {α : Type u_1} {β : Type u_2} {o : Option α} {f : α → Option β} :\n  o.bind f = none ↔ ∀ (a : α), o = some a → f a = none\n\nWrite only the Lean 4 tactic that applies this lemma or adds its consequence to the context.\nNext tactic:\n"
+  },
+  {
+    "id": "option-bind-missing",
+    "family": "option",
+    "arm": "residual",
+    "prompt": "Lean 4 goal state:\nx : Option Nat\nf : Nat → Option Nat\nk : Nat\nhx : x = some k\nh : x.bind f = none\n⊢ x = some k\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "option-default",
+    "family": "option",
+    "arm": "apply",
+    "prompt": "Lean 4 goal state:\nx : Option Nat\nd : Nat\nf : Nat → Nat\nhd : f d = d\n⊢ (Option.map f x).getD d = f (x.getD d)\n\nCandidate lemma:\nOption.getD_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} (f : α → β) (x : α) (o : Option α) :\n  (Option.map f o).getD (f x) = f (o.getD x)\n\nWrite only the Lean 4 tactic that applies this lemma or adds its consequence to the context.\nNext tactic:\n"
+  },
+  {
+    "id": "option-default",
+    "family": "option",
+    "arm": "residual",
+    "prompt": "Lean 4 goal state:\nx : Option Nat\nd : Nat\nf : Nat → Nat\nhd : f d = d\nhh : (Option.map f x).getD (f d) = f (x.getD d)\n⊢ (Option.map f x).getD d = f (x.getD d)\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "fin-reversed-injective",
+    "family": "fin",
+    "arm": "apply",
+    "prompt": "Lean 4 goal state:\nn : Nat\nx y : Fin n\nh : x.rev = y.rev\n⊢ ↑x = ↑y\n\nCandidate lemma:\nFin.rev_inj {n : Nat} {i j : Fin n} : i.rev = j.rev ↔ i = j\n\nWrite only the Lean 4 tactic that applies this lemma or adds its consequence to the context.\nNext tactic:\n"
+  },
+  {
+    "id": "fin-reversed-injective",
+    "family": "fin",
+    "arm": "residual",
+    "prompt": "Lean 4 goal state:\nn : Nat\nx y : Fin n\nh : x.rev = y.rev\nhxy : x = y\n⊢ ↑x = ↑y\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "fin-unequal-projections",
+    "family": "fin",
+    "arm": "apply",
+    "prompt": "Lean 4 goal state:\nn : Nat\nx y : Fin n\nh : x ≠ y\n⊢ ↑x ≠ ↑y\n\nCandidate lemma:\nFin.ext {n : Nat} {a b : Fin n} (h : ↑a = ↑b) : a = b\n\nWrite only the Lean 4 tactic that applies this lemma or adds its consequence to the context.\nNext tactic:\n"
+  },
+  {
+    "id": "fin-unequal-projections",
+    "family": "fin",
+    "arm": "residual",
+    "prompt": "Lean 4 goal state:\nn : Nat\nx y : Fin n\nh : x ≠ y\nhe : ↑x = ↑y\nheq : x = y\n⊢ False\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "fin-bounded-add",
+    "family": "fin",
+    "arm": "apply",
+    "prompt": "Lean 4 goal state:\nn : Nat\nx y : Fin n\nh : ↑x + ↑y < n\n⊢ ↑(x + y) = ↑x + ↑y\n\nCandidate lemma:\nFin.val_add {n : Nat} (a b : Fin n) : ↑(a + b) = (↑a + ↑b) % n\n\nWrite only the Lean 4 tactic that applies this lemma or adds its consequence to the context.\nNext tactic:\n"
+  },
+  {
+    "id": "fin-bounded-add",
+    "family": "fin",
+    "arm": "residual",
+    "prompt": "Lean 4 goal state:\nn : Nat\nx y : Fin n\nh : ↑x + ↑y < n\n⊢ (↑x + ↑y) % n = ↑x + ↑y\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  },
+  {
+    "id": "fin-reflection-sum",
+    "family": "fin",
+    "arm": "apply",
+    "prompt": "Lean 4 goal state:\nn : Nat\nx : Fin n\n⊢ ↑x + ↑x.rev + 1 = n\n\nCandidate lemma:\nFin.val_rev {n : Nat} (i : Fin n) : ↑i.rev = n - (↑i + 1)\n\nWrite only the Lean 4 tactic that applies this lemma or adds its consequence to the context.\nNext tactic:\n"
+  },
+  {
+    "id": "fin-reflection-sum",
+    "family": "fin",
+    "arm": "residual",
+    "prompt": "Lean 4 goal state:\nn : Nat\nx : Fin n\n⊢ ↑x + (n - (↑x + 1)) + 1 = n\n\nCandidate lemma:\nNone\n\nWrite only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"
+  }
+]
