@@ -208,6 +208,26 @@ def render_forward(row, name):
     return render({**row, "prelude": prelude}, forward(name))
 
 
+def reuse_cohort(expected, recorded):
+    """Attach published screening states only to exact pinned source rows."""
+    if [r["case"] for r in recorded] != list(expected):
+        raise ValueError("recorded cohort does not match the pinned source order")
+    out = []
+    for row in recorded:
+        src = expected[row["case"]]
+        if row["source_sha256"] != src["sha256"]:
+            raise ValueError(f"recorded cohort source drift: {row['case']}")
+        b, e = row["baseline"], row["elaboration"]
+        if e == "elaborated" and b in {"proved", "rejected", "budget", "timeout", "audit_rejected"}:
+            baseline = {"state": b}
+        elif e in {"rejected", "budget", "timeout"} and b is None:
+            baseline = None
+        else:
+            raise ValueError(f"inconsistent screening states: {row['case']}")
+        out.append({**src, "baseline": baseline, "elaboration": {"state": e}})
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lean", required=True)
@@ -215,8 +235,11 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--hints", type=Path)
+    parser.add_argument("--reuse-cohort", type=Path, help="reuse recorded screening states from a pinned cohort")
     parser.add_argument("--forward", action="store_true", help="compare bounded forward application on the frozen hints")
     a = parser.parse_args()
+    if a.reuse_cohort is not None and a.hints is None:
+        parser.error("--reuse-cohort requires --hints")
     root, out = a.proofnet.resolve(), a.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     if a.hints is None:
@@ -241,7 +264,11 @@ def main():
     else:
         expected = {r["case"]:r for r in source(root)}
         screen_path = out / "screen.json"
-        rows = json.loads(screen_path.read_text())
+        if a.reuse_cohort is not None:
+            rows = reuse_cohort(expected, json.loads(a.reuse_cohort.read_text()))
+            dump(screen_path, rows)
+        else:
+            rows = json.loads(screen_path.read_text())
         if [r["case"] for r in rows] != list(expected):
             raise ValueError("screen does not contain the exact frozen cohort in order")
         hints = json.loads(a.hints.read_text())

@@ -44,3 +44,13 @@ theorem irrelevant : True := trivial"""
         impossible = {**row, "statement": ": False"}
         result = bench.check(lean, Path.cwd(), bench.render_forward(impossible, "irrelevant"), True)
         self.assertEqual(result["state"], "rejected", result)
+
+    def test_reuse_cohort_checks_hash_and_screening_state(self):
+        ref = {"example": {"case": "example", "sha256": "abc"}}
+        old = {"case": "example", "source_sha256": "abc",
+               "baseline": "rejected", "elaboration": "elaborated"}
+        self.assertEqual(bench.reuse_cohort(ref, [old])[0]["baseline"], {"state": "rejected"})
+        with self.assertRaisesRegex(ValueError, "source drift"):
+            bench.reuse_cohort(ref, [{**old, "source_sha256": "wrong"}])
+        with self.assertRaisesRegex(ValueError, "inconsistent"):
+            bench.reuse_cohort(ref, [{**old, "elaboration": "rejected"}])
