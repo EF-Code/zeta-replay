@@ -1,0 +1,290 @@
+[
+  {
+    "id": "list-image-filter",
+    "family": "list",
+    "arm": "none",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- None\n\ntheorem zetaProbe (p : Nat → Bool) (f : Nat → Nat) (xs : List Nat) (y : Nat) (h : y ∈ (xs.filter p).map f) : ∃ x, x ∈ xs ∧ f x = y := by\n  "
+  },
+  {
+    "id": "list-image-filter",
+    "family": "list",
+    "arm": "related",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- List.length_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} {as : List α} (f : α → β) : (List.map f as).length = as.length\n\ntheorem zetaProbe (p : Nat → Bool) (f : Nat → Nat) (xs : List Nat) (y : Nat) (h : y ∈ (xs.filter p).map f) : ∃ x, x ∈ xs ∧ f x = y := by\n  "
+  },
+  {
+    "id": "list-image-filter",
+    "family": "list",
+    "arm": "oracle",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- List.mem_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} {b : β} {f : α → β} {l : List α} :\n--   b ∈ List.map f l ↔ ∃ a, a ∈ l ∧ f a = b\n\ntheorem zetaProbe (p : Nat → Bool) (f : Nat → Nat) (xs : List Nat) (y : Nat) (h : y ∈ (xs.filter p).map f) : ∃ x, x ∈ xs ∧ f x = y := by\n  "
+  },
+  {
+    "id": "list-filter-union",
+    "family": "list",
+    "arm": "none",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- None\n\ntheorem zetaProbe (p : Nat → Bool) (xs ys : List Nat) (x : Nat) (h : x ∈ (xs ++ ys).filter p) (hx : x ∉ xs) : x ∈ ys := by\n  "
+  },
+  {
+    "id": "list-filter-union",
+    "family": "list",
+    "arm": "related",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- List.filter_sublist.{u_1} {α : Type u_1} {p : α → Bool} {l : List α} : (List.filter p l).Sublist l\n\ntheorem zetaProbe (p : Nat → Bool) (xs ys : List Nat) (x : Nat) (h : x ∈ (xs ++ ys).filter p) (hx : x ∉ xs) : x ∈ ys := by\n  "
+  },
+  {
+    "id": "list-filter-union",
+    "family": "list",
+    "arm": "oracle",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- List.mem_filter.{u_1} {α✝ : Type u_1} {p : α✝ → Bool} {as : List α✝} {x : α✝} :\n--   x ∈ List.filter p as ↔ x ∈ as ∧ p x = true\n\ntheorem zetaProbe (p : Nat → Bool) (xs ys : List Nat) (x : Nat) (h : x ∈ (xs ++ ys).filter p) (hx : x ∉ xs) : x ∈ ys := by\n  "
+  },
+  {
+    "id": "list-shifted-index",
+    "family": "list",
+    "arm": "none",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- None\n\ntheorem zetaProbe (xs ys : List Nat) (j : Nat) : (xs ++ ys)[xs.length + j]? = ys[j]? := by\n  "
+  },
+  {
+    "id": "list-shifted-index",
+    "family": "list",
+    "arm": "related",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- List.getElem?_reverse.{u_1} {α : Type u_1} {l : List α} {i : Nat} (h : i < l.length) :\n--   l.reverse[i]? = l[l.length - 1 - i]?\n\ntheorem zetaProbe (xs ys : List Nat) (j : Nat) : (xs ++ ys)[xs.length + j]? = ys[j]? := by\n  "
+  },
+  {
+    "id": "list-shifted-index",
+    "family": "list",
+    "arm": "oracle",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- List.getElem?_append_right.{u_1} {α : Type u_1} {l₁ l₂ : List α} {i : Nat} :\n--   l₁.length ≤ i → (l₁ ++ l₂)[i]? = l₂[i - l₁.length]?\n\ntheorem zetaProbe (xs ys : List Nat) (j : Nat) : (xs ++ ys)[xs.length + j]? = ys[j]? := by\n  "
+  },
+  {
+    "id": "list-mapped-tail",
+    "family": "list",
+    "arm": "none",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- None\n\ntheorem zetaProbe (xs ys : List Nat) (f : Nat → Nat) (j : Nat) : ((xs ++ ys).map f)[xs.length + j]? = ys[j]?.map f := by\n  "
+  },
+  {
+    "id": "list-mapped-tail",
+    "family": "list",
+    "arm": "related",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- List.getElem?_reverse.{u_1} {α : Type u_1} {l : List α} {i : Nat} (h : i < l.length) :\n--   l.reverse[i]? = l[l.length - 1 - i]?\n\ntheorem zetaProbe (xs ys : List Nat) (f : Nat → Nat) (j : Nat) : ((xs ++ ys).map f)[xs.length + j]? = ys[j]?.map f := by\n  "
+  },
+  {
+    "id": "list-mapped-tail",
+    "family": "list",
+    "arm": "oracle",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- List.getElem?_append_right.{u_1} {α : Type u_1} {l₁ l₂ : List α} {i : Nat} :\n--   l₁.length ≤ i → (l₁ ++ l₂)[i]? = l₂[i - l₁.length]?\n\ntheorem zetaProbe (xs ys : List Nat) (f : Nat → Nat) (j : Nat) : ((xs ++ ys).map f)[xs.length + j]? = ys[j]?.map f := by\n  "
+  },
+  {
+    "id": "nat-gcd-projection",
+    "family": "nat",
+    "arm": "none",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- None\n\ntheorem zetaProbe (k a b t : Nat) (h : k ∣ a.gcd b) : k ∣ a + a * t := by\n  "
+  },
+  {
+    "id": "nat-gcd-projection",
+    "family": "nat",
+    "arm": "related",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Nat.gcd_dvd_right (m n : Nat) : m.gcd n ∣ n\n\ntheorem zetaProbe (k a b t : Nat) (h : k ∣ a.gcd b) : k ∣ a + a * t := by\n  "
+  },
+  {
+    "id": "nat-gcd-projection",
+    "family": "nat",
+    "arm": "oracle",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Nat.gcd_dvd_left (m n : Nat) : m.gcd n ∣ m\n\ntheorem zetaProbe (k a b t : Nat) (h : k ∣ a.gcd b) : k ∣ a + a * t := by\n  "
+  },
+  {
+    "id": "nat-gcd-converse",
+    "family": "nat",
+    "arm": "none",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- None\n\ntheorem zetaProbe (k a b : Nat) (h₁ : k ∣ a) (h₂ : k ∣ b) (h₃ : a.gcd b ∣ k) : a.gcd b = k := by\n  "
+  },
+  {
+    "id": "nat-gcd-converse",
+    "family": "nat",
+    "arm": "related",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Nat.gcd_dvd_right (m n : Nat) : m.gcd n ∣ n\n\ntheorem zetaProbe (k a b : Nat) (h₁ : k ∣ a) (h₂ : k ∣ b) (h₃ : a.gcd b ∣ k) : a.gcd b = k := by\n  "
+  },
+  {
+    "id": "nat-gcd-converse",
+    "family": "nat",
+    "arm": "oracle",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Nat.dvd_gcd {k m n : Nat} : k ∣ m → k ∣ n → k ∣ m.gcd n\n\ntheorem zetaProbe (k a b : Nat) (h₁ : k ∣ a) (h₂ : k ∣ b) (h₃ : a.gcd b ∣ k) : a.gcd b = k := by\n  "
+  },
+  {
+    "id": "nat-shifted-power",
+    "family": "nat",
+    "arm": "none",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- None\n\ntheorem zetaProbe (a i j : Nat) (h : i < j) : a ^ (i + 1) ∣ a ^ j := by\n  "
+  },
+  {
+    "id": "nat-shifted-power",
+    "family": "nat",
+    "arm": "related",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Nat.dvd_mul_right (a b : Nat) : a ∣ a * b\n\ntheorem zetaProbe (a i j : Nat) (h : i < j) : a ^ (i + 1) ∣ a ^ j := by\n  "
+  },
+  {
+    "id": "nat-shifted-power",
+    "family": "nat",
+    "arm": "oracle",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Nat.pow_dvd_pow {m n : Nat} (a : Nat) (h : m ≤ n) : a ^ m ∣ a ^ n\n\ntheorem zetaProbe (a i j : Nat) (h : i < j) : a ^ (i + 1) ∣ a ^ j := by\n  "
+  },
+  {
+    "id": "nat-small-mod-sum",
+    "family": "nat",
+    "arm": "none",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- None\n\ntheorem zetaProbe (a b m : Nat) (h : a + b < m) : (a + b) % m = a % m + b % m := by\n  "
+  },
+  {
+    "id": "nat-small-mod-sum",
+    "family": "nat",
+    "arm": "related",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Nat.mod_lt (x : Nat) {y : Nat} (hy : 0 < y) : x % y < y\n\ntheorem zetaProbe (a b m : Nat) (h : a + b < m) : (a + b) % m = a % m + b % m := by\n  "
+  },
+  {
+    "id": "nat-small-mod-sum",
+    "family": "nat",
+    "arm": "oracle",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Nat.mod_eq_of_lt {a b : Nat} (h : a < b) : a % b = a\n\ntheorem zetaProbe (a b m : Nat) (h : a + b < m) : (a + b) % m = a % m + b % m := by\n  "
+  },
+  {
+    "id": "option-map-witness",
+    "family": "option",
+    "arm": "none",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- None\n\ntheorem zetaProbe (x : Option Nat) (y : Nat) (h : x.map (fun n => n + 3) = some y) : 3 ≤ y := by\n  "
+  },
+  {
+    "id": "option-map-witness",
+    "family": "option",
+    "arm": "related",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Option.map_eq_none_iff.{u_1, u_2} {α✝ : Type u_1} {x : Option α✝} {α✝¹ : Type u_2} {f : α✝ → α✝¹} :\n--   Option.map f x = none ↔ x = none\n\ntheorem zetaProbe (x : Option Nat) (y : Nat) (h : x.map (fun n => n + 3) = some y) : 3 ≤ y := by\n  "
+  },
+  {
+    "id": "option-map-witness",
+    "family": "option",
+    "arm": "oracle",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Option.map_eq_some_iff.{u_1, u_2} {α✝ : Type u_1} {b : α✝} {α✝¹ : Type u_2} {x : Option α✝¹} {f : α✝¹ → α✝} :\n--   Option.map f x = some b ↔ ∃ a, x = some a ∧ f a = b\n\ntheorem zetaProbe (x : Option Nat) (y : Nat) (h : x.map (fun n => n + 3) = some y) : 3 ≤ y := by\n  "
+  },
+  {
+    "id": "option-bind-total",
+    "family": "option",
+    "arm": "none",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- None\n\ntheorem zetaProbe (x : Option Nat) (f : Nat → Option Nat) (y : Nat) (h : x.bind f = some y) (hf : ∀ k z, f k = some z → k ≤ z) : ∃ n, x = some n ∧ n ≤ y := by\n  "
+  },
+  {
+    "id": "option-bind-total",
+    "family": "option",
+    "arm": "related",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Option.bind_eq_none_iff.{u_1, u_2} {α : Type u_1} {β : Type u_2} {o : Option α} {f : α → Option β} :\n--   o.bind f = none ↔ ∀ (a : α), o = some a → f a = none\n\ntheorem zetaProbe (x : Option Nat) (f : Nat → Option Nat) (y : Nat) (h : x.bind f = some y) (hf : ∀ k z, f k = some z → k ≤ z) : ∃ n, x = some n ∧ n ≤ y := by\n  "
+  },
+  {
+    "id": "option-bind-total",
+    "family": "option",
+    "arm": "oracle",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Option.bind_eq_some_iff.{u_1, u_2} {α✝ : Type u_1} {b : α✝} {α✝¹ : Type u_2} {x : Option α✝¹} {f : α✝¹ → Option α✝} :\n--   x.bind f = some b ↔ ∃ a, x = some a ∧ f a = some b\n\ntheorem zetaProbe (x : Option Nat) (f : Nat → Option Nat) (y : Nat) (h : x.bind f = some y) (hf : ∀ k z, f k = some z → k ≤ z) : ∃ n, x = some n ∧ n ≤ y := by\n  "
+  },
+  {
+    "id": "option-bind-missing",
+    "family": "option",
+    "arm": "none",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- None\n\ntheorem zetaProbe (x : Option Nat) (f : Nat → Option Nat) (k : Nat) (hx : x = some k) (h : x.bind f = none) : f k = none := by\n  "
+  },
+  {
+    "id": "option-bind-missing",
+    "family": "option",
+    "arm": "related",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Option.bind_eq_some_iff.{u_1, u_2} {α✝ : Type u_1} {b : α✝} {α✝¹ : Type u_2} {x : Option α✝¹} {f : α✝¹ → Option α✝} :\n--   x.bind f = some b ↔ ∃ a, x = some a ∧ f a = some b\n\ntheorem zetaProbe (x : Option Nat) (f : Nat → Option Nat) (k : Nat) (hx : x = some k) (h : x.bind f = none) : f k = none := by\n  "
+  },
+  {
+    "id": "option-bind-missing",
+    "family": "option",
+    "arm": "oracle",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Option.bind_eq_none_iff.{u_1, u_2} {α : Type u_1} {β : Type u_2} {o : Option α} {f : α → Option β} :\n--   o.bind f = none ↔ ∀ (a : α), o = some a → f a = none\n\ntheorem zetaProbe (x : Option Nat) (f : Nat → Option Nat) (k : Nat) (hx : x = some k) (h : x.bind f = none) : f k = none := by\n  "
+  },
+  {
+    "id": "option-default",
+    "family": "option",
+    "arm": "none",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- None\n\ntheorem zetaProbe (x : Option Nat) (d : Nat) (f : Nat → Nat) (hd : f d = d) : (x.map f).getD d = f (x.getD d) := by\n  "
+  },
+  {
+    "id": "option-default",
+    "family": "option",
+    "arm": "related",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Option.map_some.{u_1, u_2} {α : Type u_1} {β : Type u_2} (a : α) (f : α → β) : Option.map f (some a) = some (f a)\n\ntheorem zetaProbe (x : Option Nat) (d : Nat) (f : Nat → Nat) (hd : f d = d) : (x.map f).getD d = f (x.getD d) := by\n  "
+  },
+  {
+    "id": "option-default",
+    "family": "option",
+    "arm": "oracle",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Option.getD_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} (f : α → β) (x : α) (o : Option α) :\n--   (Option.map f o).getD (f x) = f (o.getD x)\n\ntheorem zetaProbe (x : Option Nat) (d : Nat) (f : Nat → Nat) (hd : f d = d) : (x.map f).getD d = f (x.getD d) := by\n  "
+  },
+  {
+    "id": "fin-reversed-injective",
+    "family": "fin",
+    "arm": "none",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- None\n\ntheorem zetaProbe (n : Nat) (x y : Fin n) (h : x.rev = y.rev) : x.val = y.val := by\n  "
+  },
+  {
+    "id": "fin-reversed-injective",
+    "family": "fin",
+    "arm": "related",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Fin.rev_rev {n : Nat} (i : Fin n) : i.rev.rev = i\n\ntheorem zetaProbe (n : Nat) (x y : Fin n) (h : x.rev = y.rev) : x.val = y.val := by\n  "
+  },
+  {
+    "id": "fin-reversed-injective",
+    "family": "fin",
+    "arm": "oracle",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Fin.rev_inj {n : Nat} {i j : Fin n} : i.rev = j.rev ↔ i = j\n\ntheorem zetaProbe (n : Nat) (x y : Fin n) (h : x.rev = y.rev) : x.val = y.val := by\n  "
+  },
+  {
+    "id": "fin-unequal-projections",
+    "family": "fin",
+    "arm": "none",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- None\n\ntheorem zetaProbe (n : Nat) (x y : Fin n) (h : x ≠ y) : x.val ≠ y.val := by\n  "
+  },
+  {
+    "id": "fin-unequal-projections",
+    "family": "fin",
+    "arm": "related",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Fin.val_add {n : Nat} (a b : Fin n) : ↑(a + b) = (↑a + ↑b) % n\n\ntheorem zetaProbe (n : Nat) (x y : Fin n) (h : x ≠ y) : x.val ≠ y.val := by\n  "
+  },
+  {
+    "id": "fin-unequal-projections",
+    "family": "fin",
+    "arm": "oracle",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Fin.ext {n : Nat} {a b : Fin n} (h : ↑a = ↑b) : a = b\n\ntheorem zetaProbe (n : Nat) (x y : Fin n) (h : x ≠ y) : x.val ≠ y.val := by\n  "
+  },
+  {
+    "id": "fin-bounded-add",
+    "family": "fin",
+    "arm": "none",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- None\n\ntheorem zetaProbe (n : Nat) (x y : Fin n) (h : x.val + y.val < n) : (x + y).val = x.val + y.val := by\n  "
+  },
+  {
+    "id": "fin-bounded-add",
+    "family": "fin",
+    "arm": "related",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Fin.val_rev {n : Nat} (i : Fin n) : ↑i.rev = n - (↑i + 1)\n\ntheorem zetaProbe (n : Nat) (x y : Fin n) (h : x.val + y.val < n) : (x + y).val = x.val + y.val := by\n  "
+  },
+  {
+    "id": "fin-bounded-add",
+    "family": "fin",
+    "arm": "oracle",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Fin.val_add {n : Nat} (a b : Fin n) : ↑(a + b) = (↑a + ↑b) % n\n\ntheorem zetaProbe (n : Nat) (x y : Fin n) (h : x.val + y.val < n) : (x + y).val = x.val + y.val := by\n  "
+  },
+  {
+    "id": "fin-reflection-sum",
+    "family": "fin",
+    "arm": "none",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- None\n\ntheorem zetaProbe (n : Nat) (x : Fin n) : x.val + x.rev.val + 1 = n := by\n  "
+  },
+  {
+    "id": "fin-reflection-sum",
+    "family": "fin",
+    "arm": "related",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Fin.val_last (n : Nat) : ↑(Fin.last n) = n\n\ntheorem zetaProbe (n : Nat) (x : Fin n) : x.val + x.rev.val + 1 = n := by\n  "
+  },
+  {
+    "id": "fin-reflection-sum",
+    "family": "fin",
+    "arm": "oracle",
+    "prompt": "import Lean\n\n-- Candidate lemma:\n-- Fin.val_rev {n : Nat} (i : Fin n) : ↑i.rev = n - (↑i + 1)\n\ntheorem zetaProbe (n : Nat) (x : Fin n) : x.val + x.rev.val + 1 = n := by\n  "
+  }
+]

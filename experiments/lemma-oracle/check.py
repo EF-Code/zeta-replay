@@ -69,7 +69,7 @@ def candidate(raw):
     return s if TACTIC.match(s) or re.match(r"(obtain|rcases|congr|specialize|by_cases|split)\b", s) else None
 
 
-def freeze(lean):
+def freeze(lean, source_style=False):
     names = list(dict.fromkeys(x for c in CASES for x in c[4:6]))
     decl = {}
     for name in names:
@@ -89,10 +89,16 @@ def freeze(lean):
         if "⊢" not in state:
             raise RuntimeError((id_, "missing goal state"))
         for arm, hint in zip(ARMS, ("None", decl[related], decl[good])):
-            prompts.append({"id": id_, "family": family, "arm": arm, "prompt":
-                            f"Lean 4 goal state:\n{state}\n\nCandidate lemma:\n{hint}\n\n"
-                            "Write only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n"})
-    dump(ROOT / "prompts.json", prompts)
+            if source_style:
+                binders, goal = case[2:4]
+                comment = "\n".join("-- " + line for line in hint.splitlines())
+                prompt = ("import Lean\n\n-- Candidate lemma:\n" + comment +
+                          f"\n\ntheorem zetaProbe {binders} : {goal} := by\n  ")
+            else:
+                prompt = (f"Lean 4 goal state:\n{state}\n\nCandidate lemma:\n{hint}\n\n"
+                          "Write only the Lean 4 tactic proof body to close the goal.\nNext tactic:\n")
+            prompts.append({"id": id_, "family": family, "arm": arm, "prompt": prompt})
+    dump(ROOT / ("source-prompts.json" if source_style else "prompts.json"), prompts)
     print(f"Verified {len(CASES)} references and rendered {len(prompts)} prompts")
 
 
@@ -136,12 +142,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--lean", default="lean")
     sub = p.add_subparsers(dest="command", required=True)
-    sub.add_parser("freeze")
+    f = sub.add_parser("freeze")
+    f.add_argument("--source-style", action="store_true")
     s = sub.add_parser("score")
     s.add_argument("generation")
     s.add_argument("output")
     args = p.parse_args()
     if args.command == "freeze":
-        freeze(args.lean)
+        freeze(args.lean, args.source_style)
     else:
         score(args.lean, args.generation, args.output)

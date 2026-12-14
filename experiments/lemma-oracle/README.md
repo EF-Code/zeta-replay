@@ -42,3 +42,22 @@ python "$d/check.py" --lean /path/to/lean score "$d/generations.json" "$d/scores
 CPU uses BF16, unlike the previous Colab NF4 pilot. The comparison is
 internal to this run; do not compare absolute scores across the two pilots
 as if precision, goal set, and decoding were identical.
+
+## Source-completion follow-up
+
+The inspected initial completions exposed a prompt-format confound: the
+non-instruction-tuned base sometimes continued the prompt or emitted a
+declaration type instead of writing a tactic. Retest all the same cases with
+a native Lean theorem header ending in `:= by` and hints as comments. This
+is a follow-up on the same cohort, not a new generalization result. Greedy
+decoding still allows at most 64 tokens; it stops at the first blank line
+(one predetermined completion boundary), and the continuation is dedented
+before it goes to the same checker. The alternate protocol changes framing
+and completion boundary together, so we do not attribute differences to one
+of those changes in isolation.
+
+```sh
+python "$d/check.py" --lean /path/to/lean freeze --source-style
+python "$d/infer.py" "$d/source-generations.json" --prompts "$d/source-prompts.json" --stop-at-blank-line
+python "$d/check.py" --lean /path/to/lean score "$d/source-generations.json" "$d/source-scores.json"
+```
