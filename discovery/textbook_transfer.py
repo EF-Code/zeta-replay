@@ -203,8 +203,9 @@ def forward(name):
 def render_forward(row, name):
     """Inline the tactic in each isolated Lean subprocess without a cache."""
     imported, body = FORWARD_SOURCE.read_text().split("\n", 1)
-    prelude = imported + "\n" + row["prelude"] + "\n" + body + (
-        "\nset_option linter.unusedTactic false\nset_option linter.unreachableTactic false\n")
+    prelude = imported + "\n" + row["prelude"] + "\n" + body
+    if re.search(r"(?m)^import Mathlib(?:\.|\s|$)", row["prelude"]):
+        prelude += "\nset_option linter.unusedTactic false\nset_option linter.unreachableTactic false\n"
     return render({**row, "prelude": prelude}, forward(name))
 
 
