@@ -1,0 +1,8 @@
+{
+  "proofnet-129": "normal_separation",
+  "proofnet-165": "image_closure_subset_closure_image",
+  "proofnet-169": "UniformContinuous.comp",
+  "proofnet-185": "Subgroup.center_prod",
+  "proofnet-255": "exists_prime_orderOf_dvd_card",
+  "proofnet-72": "pow_card_eq_one"
+}

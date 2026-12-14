@@ -74,7 +74,7 @@ def dump(path, value):
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
 
 
-def source(root):
+def source(root, *, salt=SALT, count=COUNT):
     rev = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
     if rev != REV:
         raise ValueError(f"expected ProofNet-Verified {REV}, got {rev}")
@@ -103,7 +103,7 @@ def source(root):
                          sha256=digest(raw), prelude=before, statement=stmt))
     return [r for family in FAMILIES for r in sorted(
         (r for r in rows if r["family"] == family),
-        key=lambda x: digest(f"{SALT}:{x['case']}".encode()))[:COUNT]]
+        key=lambda x: digest(f"{salt}:{x['case']}".encode()))[:count]]
 
 
 def render(row, proof):
