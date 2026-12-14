@@ -1,0 +1,55 @@
+{
+  "diagnostic": "qualify only a checker-reported missing oracle basename",
+  "repairs": [
+    {
+      "id": "list-filter-union",
+      "model": "adapter",
+      "seed": 0,
+      "from": "mem_filter",
+      "to": "List.mem_filter",
+      "repaired": "simp [List.mem_filter, h, and_distrib, mem_list, mem_list, mem_list, lt_irrefl]",
+      "accepted": false,
+      "checker_log": "/tmp/zeta-oracle-uuia0_63/Probe.lean:6:28: error(lean.unknownIdentifier): Unknown identifier `and_distrib`\n/tmp/zeta-oracle-uuia0_63/Probe.lean:6:41: error(lean.unknownIdentifier): Unknown identifier `mem_list`\n/tmp/zeta-oracle-uuia0_63/Probe.lean:6:51: error(lean.unknownIdentifier): Unknown identifier `mem_list`\n/tmp/zeta-oracle-uuia0_63/Probe.lean:6:61: error(lean.unknownIdentifier): Unknown identifier `mem_list`\n/tmp/zeta-oracle-uuia0_63/Probe.lean:6:71: error(lean.unknownIdentifier): Unknown identifier `lt_irrefl`\n/tmp/zeta-oracle-uuia0_63/Probe.lean:6:2: error: `simp` made no progress\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "list-shifted-index",
+      "model": "adapter",
+      "seed": 0,
+      "from": "getElem?_append_right",
+      "to": "List.getElem?_append_right",
+      "repaired": "simp [List.getElem?_append_right, add, lt_le]",
+      "accepted": false,
+      "checker_log": "/tmp/zeta-oracle-uprqg4l2/Probe.lean:6:36: error(lean.unknownIdentifier): Unknown identifier `add`\n/tmp/zeta-oracle-uprqg4l2/Probe.lean:6:41: error(lean.unknownIdentifier): Unknown identifier `lt_le`\n'zetaOracle' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "nat-gcd-projection",
+      "model": "adapter",
+      "seed": 0,
+      "from": "gcd_dvd_left",
+      "to": "Nat.gcd_dvd_left",
+      "repaired": "simp [h, Nat.gcd_dvd_left]",
+      "accepted": false,
+      "checker_log": "/tmp/zeta-oracle-3b57zbwr/Probe.lean:6:2: error: `simp` made no progress\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "option-bind-total",
+      "model": "adapter",
+      "seed": 0,
+      "from": "bind_eq_some_iff",
+      "to": "Option.bind_eq_some_iff",
+      "repaired": "simp [Option.bind_eq_some_iff, funext, le_trans, le_of_le_self, hf]",
+      "accepted": false,
+      "checker_log": "/tmp/zeta-oracle-jklr0ybr/Probe.lean:6:41: error(lean.unknownIdentifier): Unknown identifier `le_trans`\n/tmp/zeta-oracle-jklr0ybr/Probe.lean:6:51: error(lean.unknownIdentifier): Unknown identifier `le_of_le_self`\n/tmp/zeta-oracle-jklr0ybr/Probe.lean:6:2: error: `simp` made no progress\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "option-bind-missing",
+      "model": "adapter",
+      "seed": 0,
+      "from": "bind_eq_none_iff",
+      "to": "Option.bind_eq_none_iff",
+      "repaired": "simp [Option.bind_eq_none_iff, h, hx]",
+      "accepted": false,
+      "checker_log": "/tmp/zeta-oracle-2r8d29og/Probe.lean:6:2: error: `simp` made no progress\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    }
+  ]
+}

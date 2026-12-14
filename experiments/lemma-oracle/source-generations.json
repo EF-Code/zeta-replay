@@ -1,0 +1,789 @@
+{
+  "metadata": {
+    "base_revision": "df3ce67c0e24480f20468b6ef2894622d69eb73b",
+    "adapter_revision": "48679d2f79cead6bb205d1ad1353060295865d38",
+    "prompts_sha256": "678fe19299c833d22390f1e3f202b5a9b113f580085f055d6fbc80811efed83b",
+    "dtype": "bfloat16",
+    "device": "cpu",
+    "threads": 6,
+    "batch_size": 12,
+    "stop_at_blank_line": true,
+    "max_new_tokens": 64,
+    "seeds": [
+      0
+    ],
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "peft": "0.18.1"
+  },
+  "rows": [
+    {
+      "id": "list-image-filter",
+      "family": "list",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: Use the fact that xs.filter p is a list of the same length as xs\n--       to prove that xs.filter p.map f is a list of the same length as xs.map f\n--       and that xs.filter p.map f is a list of the same length as xs.filter p"
+    },
+    {
+      "id": "list-image-filter",
+      "family": "list",
+      "arm": "related",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- 1. Define a function that maps the elements of xs that satisfy p to f, and the rest to 0\n-- 2. Use the fact that xs.filter p.map f = xs.filter p.map f\n-- 3. Use the fact that xs.filter p.map f = xs.filter"
+    },
+    {
+      "id": "list-image-filter",
+      "family": "list",
+      "arm": "oracle",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- We need to prove that there exists an x such that x ∈ xs and f x = y\n-- We can do this by proving that there exists an x such that x ∈ xs and f x = y\n-- We can do this by proving that there exists an x such that x ∈ xs and"
+    },
+    {
+      "id": "list-filter-union",
+      "family": "list",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: Use `zetaProbe'` instead of `zetaProbe`\n-- TODO: Use `zetaProbe'` instead of `zetaProbe`\n-- TODO: Use `zetaProbe'` instead of `zetaProbe`\n-- TODO: Use `zetaProbe'"
+    },
+    {
+      "id": "list-filter-union",
+      "family": "list",
+      "arm": "related",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n"
+    },
+    {
+      "id": "list-filter-union",
+      "family": "list",
+      "arm": "oracle",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n"
+    },
+    {
+      "id": "list-shifted-index",
+      "family": "list",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: this is a candidate lemma\n-- TODO: this is a candidate lemma\n-- TODO: this is a candidate lemma\n-- TODO: this is a candidate lemma\n-- TODO: this is a candidate lemma\n-- TODO: this is a candidate lemma\n-- TODO: this"
+    },
+    {
+      "id": "list-shifted-index",
+      "family": "list",
+      "arm": "related",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- We want to prove that xs ++ ys[j] = ys[j]\n-- We know that xs.length + j = ys.length\n-- We know that xs.length = xs.length\n-- We know that ys.length = ys.length\n-- We know that xs.length + j = ys.length\n"
+    },
+    {
+      "id": "list-shifted-index",
+      "family": "list",
+      "arm": "oracle",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- We need to prove that xs.length + j is a valid index for ys\n-- We can do this by proving that xs.length + j is less than ys.length\n-- We can do this by proving that xs.length is less than ys.length\n-- We can do this by proving that xs.length"
+    },
+    {
+      "id": "list-mapped-tail",
+      "family": "list",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: This is a candidate lemma.\n-- TODO: This is a candidate lemma.\n-- TODO: This is a candidate lemma.\n-- TODO: This is a candidate lemma.\n-- TODO: This is a candidate lemma.\n-- TODO: This is a candidate lemma.\n-- TODO:"
+    },
+    {
+      "id": "list-mapped-tail",
+      "family": "list",
+      "arm": "related",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- We want to show that the result of the function is equal to the result of the function applied to the\n-- first list, followed by the second list.\n-- We can do this by showing that the result of the function is equal to the result of the function applied\n-- to the first list"
+    },
+    {
+      "id": "list-mapped-tail",
+      "family": "list",
+      "arm": "oracle",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- We want to show that the result of the map is the same as the result of the map on ys, but with the first xs.length elements removed.\n-- We can do this by showing that the result of the map on ys is the same as the result of the map on ys, but with the first"
+    },
+    {
+      "id": "list-image-filter",
+      "family": "list",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain rfl : y = f (zeta xs p) := rfl\nobtain ⟨x, h⟩ := h\nexact ⟨x, funext (fun y => by simp [h, y, rfl])⟩"
+    },
+    {
+      "id": "list-image-filter",
+      "family": "list",
+      "arm": "related",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain rfl : xs.filter p.map f = xs.filter fun x => p x ∧ f x := funext fun x => funext fun y => funext fun h => funext fun h => funext fun h => funext fun h => funext fun h => funext fun h => funext fun h"
+    },
+    {
+      "id": "list-image-filter",
+      "family": "list",
+      "arm": "oracle",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain rfl : f y ∈ (xs.filter p).map f := funext fun x => funext fun y => funext fun h ↦ h\nobtain ⟨x, h⟩ := mem_map_of_mem (f y) rfl\nexact ⟨x, funext fun h ↦ h, fun"
+    },
+    {
+      "id": "list-filter-union",
+      "family": "list",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, hx, mem_filter, mem_append, mem_filter, mem_list, lt_irrefl]"
+    },
+    {
+      "id": "list-filter-union",
+      "family": "list",
+      "arm": "related",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, filter_sublist, mem_filter, mem_list, lt_irrefl, hx]"
+    },
+    {
+      "id": "list-filter-union",
+      "family": "list",
+      "arm": "oracle",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, mem_filter, mem_append, and_and, hx]"
+    },
+    {
+      "id": "list-shifted-index",
+      "family": "list",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [zeta, add, at]"
+    },
+    {
+      "id": "list-shifted-index",
+      "family": "list",
+      "arm": "related",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [List.getElem, List.getElem_reverse, List.reverse, List.length, Nat.add_le_add, Nat.le_add_left, Nat.le_add_right, Nat.le_of_lt, lt_irrefl]"
+    },
+    {
+      "id": "list-shifted-index",
+      "family": "list",
+      "arm": "oracle",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [List.getElem, List.getElem_append_right, Nat.le_add_left]"
+    },
+    {
+      "id": "list-mapped-tail",
+      "family": "list",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [zetaProbe, List.map, List.map_at_most, List.map_at_most_le, List.map_at_most_le, List.map_at_most_le, List.map_at_most_le, List.map_at_most_le, List.map_at_most_le, List.map_at_most_le, List.map_at_most_le, List.map"
+    },
+    {
+      "id": "list-mapped-tail",
+      "family": "list",
+      "arm": "related",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [zetaProbe, List.map, List.reverse, List.getElem, List.getElem, List.length, Nat.le_add_left_self, Nat.succ_le_add, Nat.le_add_self, Nat.le_add_right, Nat.le_add, Nat.le_add_self, Nat.le_add, Nat.le_add, Nat.le"
+    },
+    {
+      "id": "list-mapped-tail",
+      "family": "list",
+      "arm": "oracle",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [List.getElem, List.getElem_append_right, funext, fun h, h]"
+    },
+    {
+      "id": "nat-gcd-projection",
+      "family": "nat",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: Use the fact that k ∣ a.gcd b to prove that k ∣ a\n-- TODO: Use the fact that k ∣ a to prove that k ∣ a + a * t\nsorry"
+    },
+    {
+      "id": "nat-gcd-projection",
+      "family": "nat",
+      "arm": "related",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n"
+    },
+    {
+      "id": "nat-gcd-projection",
+      "family": "nat",
+      "arm": "oracle",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n"
+    },
+    {
+      "id": "nat-gcd-converse",
+      "family": "nat",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: Use the fact that gcd is multiplicative\n-- TODO: Use the fact that gcd is multiplicative\n-- TODO: Use the fact that gcd is multiplicative\n-- TODO: Use the fact that gcd is multiplicative\n-- TODO: Use the fact that gcd is multiplicative\n"
+    },
+    {
+      "id": "nat-gcd-converse",
+      "family": "nat",
+      "arm": "related",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- 1. Use the definition of gcd\n-- 2. Use the definition of gcd\n-- 3. Use the definition of gcd\n-- 4. Use the definition of gcd\n-- 5. Use the definition of gcd\n-- 6. Use the definition of gcd"
+    },
+    {
+      "id": "nat-gcd-converse",
+      "family": "nat",
+      "arm": "oracle",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- 1. Use the definition of gcd\n-- 2. Use the definition of gcd\n-- 3. Use the definition of gcd\n-- 4. Use the definition of gcd\n-- 5. Use the definition of gcd\n-- 6. Use the definition of gcd"
+    },
+    {
+      "id": "nat-shifted-power",
+      "family": "nat",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: Use induction on i\n-- TODO: Use induction on j\n-- TODO: Use induction on i and j\n-- TODO: Use induction on i and j and h\n-- TODO: Use induction on i and j and h and a\n-- TODO: Use induction on i"
+    },
+    {
+      "id": "nat-shifted-power",
+      "family": "nat",
+      "arm": "related",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: this is a candidate lemma, but it's not working\n-- TODO: this is a candidate lemma, but it's not working\n-- TODO: this is a candidate lemma, but it's not working\n-- TODO: this is a candidate lemma, but it's not working\n"
+    },
+    {
+      "id": "nat-shifted-power",
+      "family": "nat",
+      "arm": "oracle",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: this is a candidate lemma, but it's not working\n-- TODO: this is a candidate lemma, but it's not working\n-- TODO: this is a candidate lemma, but it's not working\n-- TODO: this is a candidate lemma, but it's not working\n"
+    },
+    {
+      "id": "nat-small-mod-sum",
+      "family": "nat",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: Use `by exact` instead of `exact`\nexact zetaProbe' a b m h"
+    },
+    {
+      "id": "nat-small-mod-sum",
+      "family": "nat",
+      "arm": "related",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- 1. Use the definition of mod\n-- 2. Use the definition of add\n-- 3. Use the definition of add\n-- 4. Use the definition of add\n-- 5. Use the definition of add\n-- 6. Use the definition of add"
+    },
+    {
+      "id": "nat-small-mod-sum",
+      "family": "nat",
+      "arm": "oracle",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- 1. Use the candidate lemma\n-- 2. Use the candidate lemma\n-- 3. Use the candidate lemma\n-- 4. Use the candidate lemma\n-- 5. Use the candidate lemma\n-- 6. Use the candidate lemma\n-- 7."
+    },
+    {
+      "id": "nat-gcd-projection",
+      "family": "nat",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, gcd_mul_le, le_of_le_mul]"
+    },
+    {
+      "id": "nat-gcd-projection",
+      "family": "nat",
+      "arm": "related",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "induction t with\n| zero => simp [h, a.gcd_b]\n| succ t => simp [h, a.gcd_b, add_dvd, this]"
+    },
+    {
+      "id": "nat-gcd-projection",
+      "family": "nat",
+      "arm": "oracle",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, gcd_mul_le, add_left_mult, mul_le_mul]"
+    },
+    {
+      "id": "nat-gcd-converse",
+      "family": "nat",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h₃, gcd_eq_zero_iff, zero_le, le_of_le_gcd, h₁, h₂]"
+    },
+    {
+      "id": "nat-gcd-converse",
+      "family": "nat",
+      "arm": "related",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h₃, gcd_eq, gcd_dvd, h₁, h₂]"
+    },
+    {
+      "id": "nat-gcd-converse",
+      "family": "nat",
+      "arm": "oracle",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h₃, gcd_eq, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd, gcd"
+    },
+    {
+      "id": "nat-shifted-power",
+      "family": "nat",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, zeta]"
+    },
+    {
+      "id": "nat-shifted-power",
+      "family": "nat",
+      "arm": "related",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "induction i with\n| zero => simp [h, Nat.dvd_mul_right]\n| succ h => simp [h, Nat.dvd_mul_right, this]"
+    },
+    {
+      "id": "nat-shifted-power",
+      "family": "nat",
+      "arm": "oracle",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [le_of_lt, pow, h]"
+    },
+    {
+      "id": "nat-small-mod-sum",
+      "family": "nat",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, add_mod, mod_add, mod_self, mod_self]"
+    },
+    {
+      "id": "nat-small-mod-sum",
+      "family": "nat",
+      "arm": "related",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "induction m with\n| zero => simp [h, mod_zero, mod_zero]\n| succ m ih => simp [h, mod_succ, ih]"
+    },
+    {
+      "id": "nat-small-mod-sum",
+      "family": "nat",
+      "arm": "oracle",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [mod_add, mod_eq_of_lt h]"
+    },
+    {
+      "id": "option-map-witness",
+      "family": "option",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: Use the fact that x.map (fun n => n + 3) = some y to prove 3 ≤ y\nsorry"
+    },
+    {
+      "id": "option-map-witness",
+      "family": "option",
+      "arm": "related",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- 1. Use the candidate lemma\n-- 2. Use the candidate lemma\n-- 3. Use the candidate lemma\n-- 4. Use the candidate lemma\n-- 5. Use the candidate lemma\n-- 6. Use the candidate lemma\n-- 7."
+    },
+    {
+      "id": "option-map-witness",
+      "family": "option",
+      "arm": "oracle",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- 1. Use the candidate lemma\n-- 2. Use the candidate lemma\n-- 3. Use the candidate lemma\n-- 4. Use the candidate lemma\n-- 5. Use the candidate lemma\n-- 6. Use the candidate lemma\n-- 7."
+    },
+    {
+      "id": "option-bind-total",
+      "family": "option",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: Use `zetaProbe` instead of `zetaProbe'`\nzetaProbe' x f y h hf"
+    },
+    {
+      "id": "option-bind-total",
+      "family": "option",
+      "arm": "related",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- We want to show that there exists a natural number n such that x = some n and n ≤ y.\n-- We can do this by showing that x = some n for some n and then showing that n ≤ y.\n-- We can do this by showing that x = some n for some n and"
+    },
+    {
+      "id": "option-bind-total",
+      "family": "option",
+      "arm": "oracle",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- We need to show that there exists a natural number n such that x = some n and n ≤ y.\n-- We can do this by showing that there exists a natural number n such that x = some n and n ≤ y.\n-- We can do this by showing that there exists a natural number n"
+    },
+    {
+      "id": "option-bind-missing",
+      "family": "option",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: Use `by cases` instead of `by cases x`\ncases x with\n| some k' => by\n   -- TODO: Use `by cases` instead of `by cases k'`\n   cases k' with\n   | some k'' => by\n      -- TODO:"
+    },
+    {
+      "id": "option-bind-missing",
+      "family": "option",
+      "arm": "related",
+      "model": "base",
+      "seed": 0,
+      "completion": "rw [h, hx, Option.bind_eq_some_iff, Option.some_eq_none, Option.some_eq_none, Option.some_eq_none, Option.some_eq_none, Option.some_eq_none, Option.some_eq_none, Option.some_eq_none, Option.some_eq_none, Option.some_eq_none, Option.some_eq_none, Option.some"
+    },
+    {
+      "id": "option-bind-missing",
+      "family": "option",
+      "arm": "oracle",
+      "model": "base",
+      "seed": 0,
+      "completion": "rw [h, hx, Option.bind_eq_none_iff, Option.bind_some, Option.bind_none, Option.bind_some, Option.bind_none, Option.bind_some, Option.bind_none, Option.bind_some, Option.bind_none, Option.bind_some, Option.bind_none, Option.bind_some, Option.bind_none, Option.bind_some,"
+    },
+    {
+      "id": "option-default",
+      "family": "option",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: This is a candidate lemma.\n-- TODO: This is a candidate lemma.\n-- TODO: This is a candidate lemma.\n-- TODO: This is a candidate lemma.\n-- TODO: This is a candidate lemma.\n-- TODO: This is a candidate lemma.\n-- TODO:"
+    },
+    {
+      "id": "option-default",
+      "family": "option",
+      "arm": "related",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: This is a bit of a hack, but it works for now.\n-- We need to use the `getD` method to access the value of the option, since the `get` method is not available for options.\n-- We also need to use the `hd` hypothesis to prove that"
+    },
+    {
+      "id": "option-default",
+      "family": "option",
+      "arm": "oracle",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- We need to prove that the following holds:\n--   (x.map f).getD d = f (x.getD d)\n-- We know that (x.map f).getD d = f (x.getD d) by the definition of getD_map\n-- We know that f (x"
+    },
+    {
+      "id": "option-map-witness",
+      "family": "option",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, Option.map, funext, fun n => lt_of_le_of_le (funext n h)]"
+    },
+    {
+      "id": "option-map-witness",
+      "family": "option",
+      "arm": "related",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain rfl | h := funext h\ncases h with\nsimp [h, funext, fun _ => lt_or_eq (fun n => n + 3) y]"
+    },
+    {
+      "id": "option-map-witness",
+      "family": "option",
+      "arm": "oracle",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain ⟨a, h_eq⟩ := funext h\nsimp [h_eq, h, funext]"
+    },
+    {
+      "id": "option-bind-total",
+      "family": "option",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain rfl : f y = some y := rfl\nobtain ⟨n, hn⟩ := zetaProbe' x f y rfl hf\nexact ⟨n, fun h => lt_or_eq h hn⟩"
+    },
+    {
+      "id": "option-bind-total",
+      "family": "option",
+      "arm": "related",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain rfl | h := funext h\ncases h with k hkl\nsimp [hkl, le_of_le_self]"
+    },
+    {
+      "id": "option-bind-total",
+      "family": "option",
+      "arm": "oracle",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain ⟨n, hn⟩ := zetaProbeNat y h hf\nexact ⟨n, fun h => lt_irrefl y h (fun z hz => lt_of_le_of_lt hz (hf n z)))⟩"
+    },
+    {
+      "id": "option-bind-missing",
+      "family": "option",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, hx]"
+    },
+    {
+      "id": "option-bind-missing",
+      "family": "option",
+      "arm": "related",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, funext, fun _ => rfl]"
+    },
+    {
+      "id": "option-bind-missing",
+      "family": "option",
+      "arm": "oracle",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, bind_eq_none, funext, rfl]"
+    },
+    {
+      "id": "option-default",
+      "family": "option",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [x, map, getD, funext, fun h => rfl]"
+    },
+    {
+      "id": "option-default",
+      "family": "option",
+      "arm": "related",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [map_some, getD, funext, fun d => rfl]"
+    },
+    {
+      "id": "option-default",
+      "family": "option",
+      "arm": "oracle",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [getD_map, getD, funext, fun h => funext (fun x => h (f x) = f (x.getD d))]"
+    },
+    {
+      "id": "fin-reversed-injective",
+      "family": "fin",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: Use `zeta` instead of `rev`\n-- TODO: Use `zeta` instead of `rev`\n-- TODO: Use `zeta` instead of `rev`\n-- TODO: Use `zeta` instead of `rev`\n-- TODO: Use `zeta"
+    },
+    {
+      "id": "fin-reversed-injective",
+      "family": "fin",
+      "arm": "related",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n"
+    },
+    {
+      "id": "fin-reversed-injective",
+      "family": "fin",
+      "arm": "oracle",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n"
+    },
+    {
+      "id": "fin-unequal-projections",
+      "family": "fin",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: Use `zetaProbe` to prove this\nsorry"
+    },
+    {
+      "id": "fin-unequal-projections",
+      "family": "fin",
+      "arm": "related",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n"
+    },
+    {
+      "id": "fin-unequal-projections",
+      "family": "fin",
+      "arm": "oracle",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n"
+    },
+    {
+      "id": "fin-bounded-add",
+      "family": "fin",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: Use the fact that x.val + y.val < n to prove that x.val + y.val < n + 1\n-- TODO: Use the fact that x.val + y.val < n + 1 to prove that x.val + y.val < n + 2\n-- TODO:"
+    },
+    {
+      "id": "fin-bounded-add",
+      "family": "fin",
+      "arm": "related",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n"
+    },
+    {
+      "id": "fin-bounded-add",
+      "family": "fin",
+      "arm": "oracle",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n-- TODO: this is a bit of a hack, but it works\n"
+    },
+    {
+      "id": "fin-reflection-sum",
+      "family": "fin",
+      "arm": "none",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- TODO: Use the fact that x is a Fin n to prove this\nsorry"
+    },
+    {
+      "id": "fin-reflection-sum",
+      "family": "fin",
+      "arm": "related",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- 1. Use the definition of Fin.val_last\n-- 2. Use the definition of Fin.last\n-- 3. Use the definition of Fin.rev\n-- 4. Use the definition of Fin.val\n-- 5. Use the definition of Fin.val\n-- 6"
+    },
+    {
+      "id": "fin-reflection-sum",
+      "family": "fin",
+      "arm": "oracle",
+      "model": "base",
+      "seed": 0,
+      "completion": "-- 1. Use the definition of Fin.val_rev\n-- 2. Use the definition of Fin.val\n-- 3. Use the definition of Fin.rev\n-- 4. Use the definition of Nat.add\n-- 5. Use the definition of Nat.add\n-- 6"
+    },
+    {
+      "id": "fin-reversed-injective",
+      "family": "fin",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, rev, val]"
+    },
+    {
+      "id": "fin-reversed-injective",
+      "family": "fin",
+      "arm": "related",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, rev_rev, rev, val]"
+    },
+    {
+      "id": "fin-reversed-injective",
+      "family": "fin",
+      "arm": "oracle",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, rev_inj]"
+    },
+    {
+      "id": "fin-unequal-projections",
+      "family": "fin",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, zeta]"
+    },
+    {
+      "id": "fin-unequal-projections",
+      "family": "fin",
+      "arm": "related",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [h, ne_iff_lt_or_gt, lt_irrefl, gt_irrefl, zeta]"
+    },
+    {
+      "id": "fin-unequal-projections",
+      "family": "fin",
+      "arm": "oracle",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "obtain ⟨i, hi⟩ := h\nsimp [i, h, x, y, h, h, h, h, h, h, h, h, h, h, h, h, h, h, h, h, h, h, h, h, h, h,"
+    },
+    {
+      "id": "fin-bounded-add",
+      "family": "fin",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add,"
+    },
+    {
+      "id": "fin-bounded-add",
+      "family": "fin",
+      "arm": "related",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add,"
+    },
+    {
+      "id": "fin-bounded-add",
+      "family": "fin",
+      "arm": "oracle",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add, add,"
+    },
+    {
+      "id": "fin-reflection-sum",
+      "family": "fin",
+      "arm": "none",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [x, rev, val, add, Nat.add_comm, Nat.add_assoc, Nat.add_left_id, Nat.add_right_id]"
+    },
+    {
+      "id": "fin-reflection-sum",
+      "family": "fin",
+      "arm": "related",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [x.val, x.rev, last, val_last, Nat.add_assoc, Nat.add_comm]"
+    },
+    {
+      "id": "fin-reflection-sum",
+      "family": "fin",
+      "arm": "oracle",
+      "model": "adapter",
+      "seed": 0,
+      "completion": "simp [x.val, x.rev, add, Nat.succ_eq_add_one, Nat.succ_add_eq_add_succ, Nat.succ_add_one, Nat.succ_add_one, Nat.succ_add_one, Nat.succ_add_one, Nat.succ_add_one, Nat.succ_add_one, Nat.succ"
+    }
+  ]
+}
