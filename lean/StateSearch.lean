@@ -64,7 +64,8 @@ def runPremiseSearch (hints : Array (TSyntax `ident)) (rerank : Bool := false) :
       candidates := candidates.push ⟨rank, hint, some saved, n⟩
     else
       candidates := candidates.push ⟨rank, hint, none, 0⟩
-  let probeCost := if rerank then (← IO.getNumHeartbeats) - searchStart else 0
+  let afterProbes ← IO.getNumHeartbeats
+  let probeCost := if rerank then afterProbes - searchStart else 0
   root.restore true
   if rerank then
     candidates := candidates.qsort fun a b =>
