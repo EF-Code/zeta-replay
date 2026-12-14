@@ -1,0 +1,41 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "proof_states": {
+    "train": 60,
+    "validation": 18,
+    "control": 18
+  },
+  "preference_pairs": {
+    "train": 120,
+    "validation": 36,
+    "control": 36
+  },
+  "families": {
+    "eq-chain": "train",
+    "nat-le-chain": "train",
+    "congruence": "train",
+    "option-map": "train",
+    "product-projection": "train",
+    "disjunction-injection": "train",
+    "iff-direction": "train",
+    "conjunction": "train",
+    "or-elimination": "train",
+    "forall-specialization": "train",
+    "existential-witness": "validation",
+    "list-right-context": "validation",
+    "successor-monotone": "validation",
+    "contradiction-order": "control",
+    "option-injective": "control",
+    "and-project": "control"
+  },
+  "generated_source_sha256": {
+    "chosen": "5fb212e13de5bb07765900530141f694e3ce43c0df10217d8e786ef0285a9747",
+    "type_mismatch": "95820749837d646cd8b7085c7834ef437d3e73a6ffbd778876189456896cba2b",
+    "open_goals": "9dda2e19ca6d4fb6faa016974290509221ff983e20bdccf0582fe61e7d878aa5"
+  },
+  "file_sha256": {
+    "control.jsonl": "12b9ad0656828afc78dd873965ae246b629039026a84404efffe31d9c63adbe1",
+    "train.jsonl": "5024bbfff1a52a0e0e8303f61fc09a5d772de868845dad98b7e186c99e09d103",
+    "validation.jsonl": "26c200da0c358e808e819a70cd7c7728fc9ba8aa8e89230238c39b670fc11437"
+  }
+}

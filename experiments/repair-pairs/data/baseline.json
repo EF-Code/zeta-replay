@@ -1,0 +1,459 @@
+{
+  "tactic": "first | assumption | rfl | solve_by_elim (maxDepth := 6)",
+  "counts": {
+    "eq-chain": {
+      "accepted": 0,
+      "goals": 6
+    },
+    "total": {
+      "accepted": 48,
+      "goals": 96
+    },
+    "nat-le-chain": {
+      "accepted": 0,
+      "goals": 6
+    },
+    "congruence": {
+      "accepted": 6,
+      "goals": 6
+    },
+    "option-map": {
+      "accepted": 6,
+      "goals": 6
+    },
+    "product-projection": {
+      "accepted": 6,
+      "goals": 6
+    },
+    "disjunction-injection": {
+      "accepted": 6,
+      "goals": 6
+    },
+    "iff-direction": {
+      "accepted": 0,
+      "goals": 6
+    },
+    "conjunction": {
+      "accepted": 6,
+      "goals": 6
+    },
+    "or-elimination": {
+      "accepted": 0,
+      "goals": 6
+    },
+    "forall-specialization": {
+      "accepted": 6,
+      "goals": 6
+    },
+    "existential-witness": {
+      "accepted": 6,
+      "goals": 6
+    },
+    "list-right-context": {
+      "accepted": 6,
+      "goals": 6
+    },
+    "successor-monotone": {
+      "accepted": 0,
+      "goals": 6
+    },
+    "contradiction-order": {
+      "accepted": 0,
+      "goals": 6
+    },
+    "option-injective": {
+      "accepted": 0,
+      "goals": 6
+    },
+    "and-project": {
+      "accepted": 0,
+      "goals": 6
+    }
+  },
+  "rows": [
+    {
+      "id": "eq-chain-01",
+      "accepted": false
+    },
+    {
+      "id": "eq-chain-02",
+      "accepted": false
+    },
+    {
+      "id": "eq-chain-03",
+      "accepted": false
+    },
+    {
+      "id": "eq-chain-04",
+      "accepted": false
+    },
+    {
+      "id": "eq-chain-05",
+      "accepted": false
+    },
+    {
+      "id": "eq-chain-06",
+      "accepted": false
+    },
+    {
+      "id": "nat-le-chain-01",
+      "accepted": false
+    },
+    {
+      "id": "nat-le-chain-02",
+      "accepted": false
+    },
+    {
+      "id": "nat-le-chain-03",
+      "accepted": false
+    },
+    {
+      "id": "nat-le-chain-04",
+      "accepted": false
+    },
+    {
+      "id": "nat-le-chain-05",
+      "accepted": false
+    },
+    {
+      "id": "nat-le-chain-06",
+      "accepted": false
+    },
+    {
+      "id": "congruence-01",
+      "accepted": true
+    },
+    {
+      "id": "congruence-02",
+      "accepted": true
+    },
+    {
+      "id": "congruence-03",
+      "accepted": true
+    },
+    {
+      "id": "congruence-04",
+      "accepted": true
+    },
+    {
+      "id": "congruence-05",
+      "accepted": true
+    },
+    {
+      "id": "congruence-06",
+      "accepted": true
+    },
+    {
+      "id": "option-map-01",
+      "accepted": true
+    },
+    {
+      "id": "option-map-02",
+      "accepted": true
+    },
+    {
+      "id": "option-map-03",
+      "accepted": true
+    },
+    {
+      "id": "option-map-04",
+      "accepted": true
+    },
+    {
+      "id": "option-map-05",
+      "accepted": true
+    },
+    {
+      "id": "option-map-06",
+      "accepted": true
+    },
+    {
+      "id": "product-projection-01",
+      "accepted": true
+    },
+    {
+      "id": "product-projection-02",
+      "accepted": true
+    },
+    {
+      "id": "product-projection-03",
+      "accepted": true
+    },
+    {
+      "id": "product-projection-04",
+      "accepted": true
+    },
+    {
+      "id": "product-projection-05",
+      "accepted": true
+    },
+    {
+      "id": "product-projection-06",
+      "accepted": true
+    },
+    {
+      "id": "disjunction-injection-01",
+      "accepted": true
+    },
+    {
+      "id": "disjunction-injection-02",
+      "accepted": true
+    },
+    {
+      "id": "disjunction-injection-03",
+      "accepted": true
+    },
+    {
+      "id": "disjunction-injection-04",
+      "accepted": true
+    },
+    {
+      "id": "disjunction-injection-05",
+      "accepted": true
+    },
+    {
+      "id": "disjunction-injection-06",
+      "accepted": true
+    },
+    {
+      "id": "iff-direction-01",
+      "accepted": false
+    },
+    {
+      "id": "iff-direction-02",
+      "accepted": false
+    },
+    {
+      "id": "iff-direction-03",
+      "accepted": false
+    },
+    {
+      "id": "iff-direction-04",
+      "accepted": false
+    },
+    {
+      "id": "iff-direction-05",
+      "accepted": false
+    },
+    {
+      "id": "iff-direction-06",
+      "accepted": false
+    },
+    {
+      "id": "conjunction-01",
+      "accepted": true
+    },
+    {
+      "id": "conjunction-02",
+      "accepted": true
+    },
+    {
+      "id": "conjunction-03",
+      "accepted": true
+    },
+    {
+      "id": "conjunction-04",
+      "accepted": true
+    },
+    {
+      "id": "conjunction-05",
+      "accepted": true
+    },
+    {
+      "id": "conjunction-06",
+      "accepted": true
+    },
+    {
+      "id": "or-elimination-01",
+      "accepted": false
+    },
+    {
+      "id": "or-elimination-02",
+      "accepted": false
+    },
+    {
+      "id": "or-elimination-03",
+      "accepted": false
+    },
+    {
+      "id": "or-elimination-04",
+      "accepted": false
+    },
+    {
+      "id": "or-elimination-05",
+      "accepted": false
+    },
+    {
+      "id": "or-elimination-06",
+      "accepted": false
+    },
+    {
+      "id": "forall-specialization-01",
+      "accepted": true
+    },
+    {
+      "id": "forall-specialization-02",
+      "accepted": true
+    },
+    {
+      "id": "forall-specialization-03",
+      "accepted": true
+    },
+    {
+      "id": "forall-specialization-04",
+      "accepted": true
+    },
+    {
+      "id": "forall-specialization-05",
+      "accepted": true
+    },
+    {
+      "id": "forall-specialization-06",
+      "accepted": true
+    },
+    {
+      "id": "existential-witness-01",
+      "accepted": true
+    },
+    {
+      "id": "existential-witness-02",
+      "accepted": true
+    },
+    {
+      "id": "existential-witness-03",
+      "accepted": true
+    },
+    {
+      "id": "existential-witness-04",
+      "accepted": true
+    },
+    {
+      "id": "existential-witness-05",
+      "accepted": true
+    },
+    {
+      "id": "existential-witness-06",
+      "accepted": true
+    },
+    {
+      "id": "list-right-context-01",
+      "accepted": true
+    },
+    {
+      "id": "list-right-context-02",
+      "accepted": true
+    },
+    {
+      "id": "list-right-context-03",
+      "accepted": true
+    },
+    {
+      "id": "list-right-context-04",
+      "accepted": true
+    },
+    {
+      "id": "list-right-context-05",
+      "accepted": true
+    },
+    {
+      "id": "list-right-context-06",
+      "accepted": true
+    },
+    {
+      "id": "successor-monotone-01",
+      "accepted": false
+    },
+    {
+      "id": "successor-monotone-02",
+      "accepted": false
+    },
+    {
+      "id": "successor-monotone-03",
+      "accepted": false
+    },
+    {
+      "id": "successor-monotone-04",
+      "accepted": false
+    },
+    {
+      "id": "successor-monotone-05",
+      "accepted": false
+    },
+    {
+      "id": "successor-monotone-06",
+      "accepted": false
+    },
+    {
+      "id": "contradiction-order-01",
+      "accepted": false
+    },
+    {
+      "id": "contradiction-order-02",
+      "accepted": false
+    },
+    {
+      "id": "contradiction-order-03",
+      "accepted": false
+    },
+    {
+      "id": "contradiction-order-04",
+      "accepted": false
+    },
+    {
+      "id": "contradiction-order-05",
+      "accepted": false
+    },
+    {
+      "id": "contradiction-order-06",
+      "accepted": false
+    },
+    {
+      "id": "option-injective-01",
+      "accepted": false
+    },
+    {
+      "id": "option-injective-02",
+      "accepted": false
+    },
+    {
+      "id": "option-injective-03",
+      "accepted": false
+    },
+    {
+      "id": "option-injective-04",
+      "accepted": false
+    },
+    {
+      "id": "option-injective-05",
+      "accepted": false
+    },
+    {
+      "id": "option-injective-06",
+      "accepted": false
+    },
+    {
+      "id": "and-project-01",
+      "accepted": false
+    },
+    {
+      "id": "and-project-02",
+      "accepted": false
+    },
+    {
+      "id": "and-project-03",
+      "accepted": false
+    },
+    {
+      "id": "and-project-04",
+      "accepted": false
+    },
+    {
+      "id": "and-project-05",
+      "accepted": false
+    },
+    {
+      "id": "and-project-06",
+      "accepted": false
+    }
+  ]
+}
