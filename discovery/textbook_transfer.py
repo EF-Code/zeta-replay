@@ -163,6 +163,47 @@ def directed(name):
   | (intros; grind [{name}]; done)"""
 
 
+FORWARD_SOURCE = Path(__file__).resolve().parents[1] / "lean" / "ForwardApply.lean"
+FORWARD_CLOSE = """first
+  | (assumption; done)
+  | (solve_by_elim; done)
+  | (grind; done)"""
+
+
+def forward(name):
+    """Specialize one supplied lemma, then test a bounded set of eliminations."""
+    if not NAME.fullmatch(name):
+        raise ValueError(f"not a declaration name: {name}")
+    finish = FORWARD_CLOSE.replace("\n", "\n        ")
+    choices = (
+        "exact zr_fact",
+        "apply zr_fact",
+        "apply zr_fact.mp",
+        "apply zr_fact.mpr",
+        "rw [zr_fact]",
+        "rw [← zr_fact]",
+        "rcases zr_fact with ⟨zr_left, zr_right⟩",
+        "rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩",
+    )
+    lines = ["first"]
+    for index in range(4):
+        lines.extend(("  | intros", f"    zr_forward {name} as zr_fact candidate {index}",
+                      "    first"))
+        for action in choices:
+            lines.append(f"      | {action}")
+            if action != "exact zr_fact":
+                lines.append(f"        all_goals ({finish})")
+            lines.append("        done")
+    return "\n".join(lines)
+
+
+def render_forward(row, name):
+    """Inline the tactic in each isolated Lean subprocess without a cache."""
+    imported, body = FORWARD_SOURCE.read_text().split("\n", 1)
+    prelude = imported + "\n" + row["prelude"] + "\n" + body
+    return render({**row, "prelude": prelude}, forward(name))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lean", required=True)
@@ -170,6 +211,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--hints", type=Path)
+    parser.add_argument("--forward", action="store_true", help="compare bounded forward application on the frozen hints")
     a = parser.parse_args()
     root, out = a.proofnet.resolve(), a.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -215,9 +257,11 @@ def main():
                 scripts["directed"] = directed(hint)
             records = {}
             available = check(a.lean, root, row["prelude"] + f"\n#check {hint}\n", False) if hint else None
+            if hint and a.forward:
+                scripts["forward"] = None
             for arm, tactic in scripts.items():
-                src = render(row, tactic)
-                if arm in ("given", "directed"):
+                src = render_forward(row, hint) if arm == "forward" else render(row, tactic)
+                if arm in ("given", "directed", "forward"):
                     if available["state"] != "elaborated":
                         records[arm] = {"state": "hint_unavailable", "details": available}
                         continue
