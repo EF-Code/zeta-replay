@@ -15,7 +15,7 @@ rotates by the source hash. The offline index build is separate.
 2. **Top three:** Search with the first three in index order.
 3. **Probed three:** Attempt one focused `apply` per candidate on the root
    state, with at most 4,000 heartbeats per probe and never more than the
-   remaining shared budget. A changed, kernel-elaborated tactic state sorts
+   remaining shared budget. A changed tactic state produced by Lean sorts
    ahead of an unsuccessful probe; within successful probes, fewer remaining
    goals comes first, then original rank. No candidate is dropped after a
    failed probe, and successful root applications restore their complete
@@ -55,3 +55,34 @@ python -m discovery.textbook_shortlist --lean "$LEAN_WRAPPER" \
 
 Use new empty index and checkpoint locations. Indexed Lean certificates can
 be replayed with `ZETA_PREMISE_INDEX` set to the rebuilt index.
+
+## Result
+
+| Outcome | Top one | Top three | Probed three |
+|---|---:|---:|---:|
+| Kernel-accepted and axiom-audited proofs | 3 | 3 | 3 |
+| Search rejected | 20 | 18 | 18 |
+| Heartbeat limit | 1 | 3 | 3 |
+| Unsolved: hint moved the state, but search did not close it | 5 | 8 | 8 |
+| Median end-to-end wall time in this run | 13.46 s | 15.22 s | 14.55 s |
+
+All arms proved the same three goals: ProofNet-59, -81 and -122. In every
+arm, two of those winning paths used a retrieved lemma; ProofNet-59 used
+only generic rules. Top-three reached changed states via the third-ranked
+lemma on ProofNet-1, -4 and -67 where top-one recorded no hint transition.
+None of those additional reached states led to an accepted proof. The
+wider arms also hit the cap on two goals that top-one could fully search
+without success. The probe changed the execution order on one case,
+ProofNet-107, and restored a cached state twice on that case; it did not
+close it. With only one observed change in ordering, the result is
+evidence about this particular root `apply` probe, not reranking in general.
+We make no cross-cohort claim about the earlier textbook benchmark.
+
+The next test should keep the cheap top-one default, get one new premise
+from a stuck residual goal, and compare against keeping the original
+premise under the same budget. See [the ERH research note](../../docs/erh-proof-strategies.md)
+for a separate proof-planning test inspired by the manuscript.
+
+Validation: 95 Python tests (19 optional skips); the Lean state-search
+fixture exercised reordered and restored probe states and rejected
+incompatible shared witnesses.
