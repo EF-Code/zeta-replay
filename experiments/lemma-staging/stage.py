@@ -123,7 +123,7 @@ def score(lean, generation, output):
                     errors = [line for line in audit.splitlines()
                               if re.search(r":\d+:\d+: error(?:\(|:)", line)]
                     if len(errors) == 1 and "unsolved goals" in errors[0] and MARKER+"\n" in audit:
-                        tail = audit.split(MARKER+"\n", 1)[1]
+                        tail = audit.split(MARKER+"\n", 1)[1].split("\n'zetaOracle'", 1)[0]
                         tail = re.split(r"(?m)^/[^\n]+:\d+:\d+:", tail, maxsplit=1)[0].strip()
                         changed = "⊢" in tail and tail != original[r["id"]]
                 status, log = check(lean, c, body + "\n" + suffix)
