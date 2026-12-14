@@ -23,18 +23,39 @@ private def overlap (xs ys : Array Name) : Nat :=
 private def eligible (env : Environment) (name : Name) : Bool :=
   !name.isInternalOrNum && (env.getModuleIdxFor? name).isSome
 
+private def better (x y : Int × Name) : Bool :=
+  x.1 > y.1 || (x.1 == y.1 && x.2.toString < y.2.toString)
+
 private def finishRank (ranked : Array (Int × Name)) (limit : Nat := 5) : Array Name :=
-  ((ranked.qsort fun (s, a) (t, b) =>
-    s > t || (s == t && a.toString < b.toString)).take limit).map Prod.snd
+  ((ranked.qsort better).take limit).map Prod.snd
+
+/-- Maintain the exact sorted prefix after adding one observation. -/
+private def pushBest (ranked : Array (Int × Name)) (limit : Nat)
+    (pair : Int × Name) : Array (Int × Name) := Id.run do
+  if limit == 0 then return #[]
+  if ranked.size >= limit then
+    if let some weakest := ranked.back? then
+      if !better pair weakest then return ranked
+  let mut pos := ranked.size
+  while pos > 0 do
+    let some previous := ranked[pos - 1]? | break
+    if !better pair previous then break
+    pos := pos - 1
+  return ((ranked.extract 0 pos).push pair ++ ranked.extract pos ranked.size).take limit
 
 private def score (targetSymbols contextSymbols : Array Name)
-    (name : Name) (type : Expr) : Option (Int × Name) := do
+    (name : Name) (type : Expr) (cutoff : Option (Int × Name) := none) :
+    Option (Int × Name) := do
   let result := features (resultType type)
   let hits := overlap targetSymbols result
   if hits == 0 then none else
+    let penalty := Int.ofNat (result.size - hits)
+    let best := Int.ofNat (8 * hits + min 12 contextSymbols.size) - penalty
+    if let some weakest := cutoff then
+      if !better (best, name) weakest then failure
     let contexts := overlap contextSymbols (features type)
     let weight := (8 * hits + min 12 contexts : Nat)
-    return (Int.ofNat weight - Int.ofNat (result.size - hits), name)
+    return (Int.ofNat weight - penalty, name)
 
 -- Generic Name JSON uses pretty printing, which cannot round-trip arbitrary
 -- components (numeric and hygienic names do occur among type symbols).
@@ -117,7 +138,7 @@ private def deadlineReached (deadline : Option Nat) : TacticM Bool := do
   return false
 
 private def rankAccessiblePremisesRaw (indexed : Bool) (atRoot : Bool)
-    (deadline : Option Nat := none) (limit : Nat := 5) : TacticM (Option (Array Name)) := do
+    (deadline : Option Nat := none) (limit : Nat := 5) (bounded : Bool := false) : TacticM (Option (Array Name)) := do
   let start ← IO.getNumHeartbeats
   let time ← IO.monoNanosNow
   if atRoot then evalTactic (← `(tactic| intros))
@@ -153,8 +174,9 @@ private def rankAccessiblePremisesRaw (indexed : Bool) (atRoot : Bool)
           seen := seen.insert name
           if eligible env name then
             if let some (.thmInfo thm) := env.find? name then
-              if let some pair := score targetSymbols contextSymbols name thm.type then
-                ranked := ranked.push pair
+              let cutoff := if bounded && ranked.size >= limit then ranked.back? else none
+              if let some pair := score targetSymbols contextSymbols name thm.type cutoff then
+                ranked := if bounded then pushBest ranked limit pair else ranked.push pair
     else
       for (name, info) in env.constants do
         if let .thmInfo thm := info then
@@ -162,7 +184,7 @@ private def rankAccessiblePremisesRaw (indexed : Bool) (atRoot : Bool)
             if let some pair := score targetSymbols contextSymbols name thm.type then
               ranked := ranked.push pair
     if ← deadlineReached deadline then return none
-    let finished := finishRank ranked limit
+    let finished := if bounded && indexed then ranked.map Prod.snd else finishRank ranked limit
     if ← deadlineReached deadline then return none
     return some finished
   let some names := ranked | return none
@@ -234,6 +256,12 @@ elab "zr_width_search " width:num : tactic => do
   else
     let names := (← rankAccessiblePremisesRaw true true none 6).getD #[]
     runPremiseSearch ((names.take n).map mkIdent)
+
+elab "zr_index_rank_six" : tactic =>
+  discard (rankAccessiblePremisesRaw true true none 6)
+
+elab "zr_bounded_rank_six" : tactic =>
+  discard (rankAccessiblePremisesRaw true true none 6 true)
 
 -- These probes report rankings without running proof search or accepting a proof.
 elab "zr_rank_report" : tactic => discard (rankAccessiblePremises false)
