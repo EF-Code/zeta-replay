@@ -20,4 +20,18 @@ theorem negative : True := by
     zr_search pack
   trivial
 
+def OnlyZero (n : Nat) : Prop := n = 0
+def OnlyOne (n : Nat) : Prop := n = 1
+
+theorem packExclusive (n : Nat) (h0 : OnlyZero n) (h1 : OnlyOne n) :
+    ∃ k, OnlyZero k ∧ OnlyOne k := ⟨n, h0, h1⟩
+
+-- A restored frontier must not mix assignments for a shared unknown.
+theorem incompatibleWitnesses (_h0 : OnlyZero 0) (_h1 : OnlyOne 1) : True := by
+  fail_if_success
+    have _bad : ∃ k, OnlyZero k ∧ OnlyOne k := by
+      zr_search packExclusive
+    trivial
+  trivial
+
 end StateSearchTest
