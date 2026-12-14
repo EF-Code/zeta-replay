@@ -257,6 +257,10 @@ elab "zr_width_search " width:num : tactic => do
     let names := (← rankAccessiblePremisesRaw true true none 6).getD #[]
     runPremiseSearch ((names.take n).map mkIdent)
 
+elab "zr_bounded_width_six" : tactic => do
+  let names := (← rankAccessiblePremisesRaw true true none 6 true).getD #[]
+  runPremiseSearch (names.map mkIdent)
+
 elab "zr_index_rank_six" : tactic =>
   discard (rankAccessiblePremisesRaw true true none 6)
 

@@ -17,6 +17,7 @@ def main():
     p.add_argument("--index", type=Path, required=True)
     p.add_argument("--manifest", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--prove", action="store_true", help="compare matched width-six proof verdicts")
     p.add_argument("cases", nargs="+")
     a = p.parse_args()
     root = a.proofnet.resolve()
@@ -32,16 +33,22 @@ def main():
         row["prelude"] += "\n" + tactic_source
         # Alternate order; resource comparison is Lean heartbeats, not CPU time.
         order = [("reference", "zr_index_rank_six"), ("bounded", "zr_bounded_rank_six")]
+        if a.prove:
+            order = [("reference", "zr_width_search 6"), ("bounded", "zr_bounded_width_six")]
         if len(data) % 2:
             order.reverse()
         measurements = {}
         for label, tactic in order:
-            verdict = base.check(a.lean, root, base.render(row, f"{tactic}\ndone", heartbeats=0),
-                                 True, seconds=90, include_messages=True)
-            measurements[label] = index.parse_rank(verdict.get("messages", []))
-            if measurements[label]["rank_raw_heartbeats"] is None:
+            script = base.render(row, tactic) if a.prove else base.render(
+                row, f"{tactic}\ndone", heartbeats=0)
+            verdict = base.check(a.lean, root, script, True,
+                                 seconds=base.SECONDS if a.prove else 90, include_messages=True)
+            measurements[label] = {**index.parse_rank(verdict.get("messages", [])),
+                                   **({"verdict": verdict} if a.prove else {})}
+            if not a.prove and measurements[label]["rank_raw_heartbeats"] is None:
                 raise RuntimeError(f"{key}/{label}: missing ranking: {verdict}")
-        if measurements["bounded"]["ranked_names"] != measurements["reference"]["ranked_names"]:
+        lists = [v["ranked_names"] for v in measurements.values()]
+        if all(lists) and lists[0] != lists[1]:
             raise RuntimeError(f"{key}: ranking mismatch: {measurements}")
         data[key] = measurements
         width.write_checkpoint(a.out, data)
