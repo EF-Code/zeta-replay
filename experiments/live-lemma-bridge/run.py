@@ -70,7 +70,7 @@ def indexes(lean):
     return entries, by_query
 
 
-def freeze(lean):
+def freeze(lean, wider=False):
     with ThreadPoolExecutor(max_workers=4) as e:
         refs = list(e.map(lambda c: check(lean, c, c[-1]), CASES))
     for c, outcome in zip(CASES, refs):
@@ -87,10 +87,11 @@ def freeze(lean):
         if c[4] not in names:
             raise RuntimeError((c[0], "reference control not in corpus", c[4]))
         rankings.append({"id": c[0], "family": c[1], "top_six": [r["name"] for r in ordered[:6]],
+                         **({"next_six": [r["name"] for r in ordered[6:12]]} if wider else {}),
                          "reference_rank": next(j for j, r in enumerate(ordered, 1) if r["name"] == c[4]),
                          "features": {"all": sorted(semantic(query["all"])),
                                       "goal": sorted(semantic(query["goal"]))}})
-    dump(ROOT / "rankings.json", {"declarations": len(entries), "rows": rankings,
+    dump(ROOT / ("width-rankings.json" if wider else "rankings.json"), {"declarations": len(entries), "rows": rankings,
                                   "cohort_sha256": digest(ROOT/"cohort.py")})
     print(f"Verified {len(CASES)} reference proofs; indexed {len(entries)} core theorems.")
 
@@ -113,8 +114,14 @@ def body_for(c, lemmas):
     return "first\n  | (" + SYMBOLIC + ")" + "".join("\n  | " + p for p in pieces)
 
 
-def evaluate(lean):
-    saved = json.loads((ROOT / "rankings.json").read_text())
+def evaluate(lean, wider=False):
+    saved = json.loads((ROOT / ("width-rankings.json" if wider else "rankings.json")).read_text())
+    arms_order = ("top_six", "lower_six") if wider else ARMS
+    if wider:
+        initial = json.loads((ROOT / "rankings.json").read_text())
+        if [(r["id"], r["top_six"]) for r in saved["rows"]] != [
+                (r["id"], r["top_six"]) for r in initial["rows"]]:
+            raise RuntimeError("primary ranking changed")
     if saved["cohort_sha256"] != digest(ROOT / "cohort.py"):
         raise RuntimeError("cohort changed since rankings were frozen")
     by_id = {c[0]: c for c in CASES}
@@ -122,7 +129,8 @@ def evaluate(lean):
     for row in saved["rows"]:
         c = by_id[row["id"]]
         r = row["top_six"]
-        arms = dict(zip(ARMS, ([], r[:1], r[3:4], r[:3], r[3:6], [c[4]])))
+        arms = ({"top_six": r, "lower_six": row["next_six"]} if wider else
+                dict(zip(ARMS, ([], r[:1], r[3:4], r[:3], r[3:6], [c[4]]))))
         for arm, lemmas in arms.items():
             tasks.append((c, arm, lemmas))
 
@@ -136,15 +144,16 @@ def evaluate(lean):
     with ThreadPoolExecutor(max_workers=6) as pool:
         trials = list(pool.map(one, tasks))
     solves = {arm: sorted(t["id"] for t in trials if t["arm"] == arm and t["accepted"])
-              for arm in ARMS}
+              for arm in arms_order}
     counts = {a: len(g) for a, g in solves.items()}
-    dump(ROOT / "scores.json", {"solves": solves, "counts": counts, "trials": trials})
+    dump(ROOT / ("width-scores.json" if wider else "scores.json"), {"solves": solves, "counts": counts, "trials": trials})
     print(counts)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--lean", default="lean")
+    p.add_argument("--wider", action="store_true")
     p.add_argument("command", choices=["freeze", "evaluate"])
     a = p.parse_args()
-    (freeze if a.command == "freeze" else evaluate)(a.lean)
+    (freeze if a.command == "freeze" else evaluate)(a.lean, a.wider)

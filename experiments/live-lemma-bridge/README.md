@@ -30,3 +30,13 @@ python "$d/run.py" --lean /path/to/lean evaluate
 
 This is a small core-library pilot, not a ProofNet or Mathlib improvement.
 Some common results may already be easy for built-in Lean automation.
+
+A post hoc width check retains the original rankings and extends them to
+12. It compares ranks 1–6 to ranks 7–12, with the same heartbeat ceiling
+and the same branch count at each width. This checks the effect of widening
+on the already measured cohort, not generalization on a second holdout.
+
+```sh
+python "$d/run.py" --lean /path/to/lean --wider freeze
+python "$d/run.py" --lean /path/to/lean --wider evaluate
+```

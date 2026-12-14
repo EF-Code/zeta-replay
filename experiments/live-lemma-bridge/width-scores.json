@@ -1,0 +1,764 @@
+{
+  "solves": {
+    "top_six": [
+      "append-index-on-left",
+      "bind-on-some-then-map",
+      "bind-present",
+      "count-reverse-split",
+      "divisor-of-remainder",
+      "fin-last-unique",
+      "fin-rev-swap",
+      "fin-reverse-order",
+      "fin-zero-from-sum",
+      "length-zip-bound",
+      "map-composition-reversed",
+      "map-missing-if-absent",
+      "map-none-backwards",
+      "mapped-equality-injective",
+      "mem-reversed-image",
+      "pairwise-transformed",
+      "reflect-zero"
+    ],
+    "lower_six": [
+      "append-index-on-left",
+      "bind-on-some-then-map",
+      "count-reverse-split",
+      "fin-last-unique",
+      "fin-rev-swap",
+      "fin-reverse-order",
+      "length-zip-bound",
+      "map-missing-if-absent",
+      "map-none-backwards",
+      "mem-reversed-image",
+      "pairwise-transformed",
+      "reflect-zero",
+      "takes-short"
+    ]
+  },
+  "counts": {
+    "top_six": 17,
+    "lower_six": 13
+  },
+  "trials": [
+    {
+      "id": "mem-reversed-image",
+      "arm": "top_six",
+      "lemmas": [
+        "List.attach_reverse",
+        "List.reverse_attach",
+        "List.mem_reverse",
+        "List.mem_reverse._simp_1",
+        "List.pmap_reverse._proof_1",
+        "List.forall_mem_map"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "id": "mem-reversed-image",
+      "arm": "lower_six",
+      "lemmas": [
+        "List.map_eq_map_iff",
+        "List.map_inj_left",
+        "List.map_inj_left._simp_1",
+        "List.mem_map",
+        "List.mem_map._simp_1",
+        "List.mem_map_of_mem"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "id": "count-reverse-split",
+      "arm": "top_six",
+      "lemmas": [
+        "List.count_append",
+        "List.reverse_append",
+        "List.reverse_eq_append_iff",
+        "List.reverse_eq_append_iff._simp_1",
+        "List.reverseAux_eq",
+        "List.filterTR_loop_eq"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "count-reverse-split",
+      "arm": "lower_six",
+      "lemmas": [
+        "List.foldl_flip_cons_eq_append'",
+        "List.mapTR_loop_eq",
+        "List.reverse_concat",
+        "List.reverse_cons",
+        "List.reverse_eq_concat",
+        "List.reverse_eq_cons_iff"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "pairwise-transformed",
+      "arm": "top_six",
+      "lemmas": [
+        "List.pairwise_lt_finRange",
+        "List.pairwise_lt_range",
+        "List.pairwise_iff_getElem",
+        "List.MergeSort.Internal.splitInTwo_fst_pairwise",
+        "List.MergeSort.Internal.splitInTwo_snd_pairwise",
+        "List.pairwise_lt_range'"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "id": "pairwise-transformed",
+      "arm": "lower_six",
+      "lemmas": [
+        "List.sublist_eq_map_getElem",
+        "List.Pairwise.and",
+        "List.Pairwise.iff",
+        "List.Pairwise.imp",
+        "List.Pairwise.imp₂",
+        "List.pairwise_and_iff"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "id": "takes-short",
+      "arm": "top_six",
+      "lemmas": [
+        "List.length_take_le",
+        "List.length_take_le'",
+        "List.prefix_take_iff",
+        "List.length_take_of_le",
+        "List.prefix_take_le_iff",
+        "List.le_iff_exists"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-is95y46h/Probe.lean:97:53: error: Application type mismatch: The argument\n  h\nhas type\n  xs.length ≤ n\nbut is expected to have type\n  ?m.12 = List.take (List.length ?m.12) ?m.13 ∨\n    ∃ i h₁ h₂, (∀ (j : Nat) (hj : j < i), ?m.12[j] = ?m.13[j]) ∧ ?m.12[i] < ?m.13[i]\nin the application\n  List.le_iff_exists.mpr h\n/tmp/zeta-oracle-is95y46h/Probe.lean:5:85: error: unsolved goals\nxs : List Nat\nn : Nat\nh : xs.length ≤ n\n⊢ List.take n xs = xs\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "takes-short",
+      "arm": "lower_six",
+      "lemmas": [
+        "List.rotateLeft.eq_1",
+        "List.getElem?_take_eq_none",
+        "List.take_of_length_le",
+        "List.getElem?_scanl",
+        "List.rotateRight.eq_1",
+        "List.dropLast_take"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "length-zip-bound",
+      "arm": "top_six",
+      "lemmas": [
+        "List.length_zip",
+        "List.zipIdx_eq_zip_range'",
+        "List.zip_eq_append_iff",
+        "List.zip_eq_zip_take_min",
+        "List.getElem?_zip_eq_some",
+        "List.getElem_zip"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "length-zip-bound",
+      "arm": "lower_six",
+      "lemmas": [
+        "List.map_fst_zip",
+        "List.map_snd_zip",
+        "List.unzip_zip_left",
+        "List.unzip_zip_right",
+        "List.unzip_zip",
+        "List.zip_append"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "append-index-on-left",
+      "arm": "top_six",
+      "lemmas": [
+        "List.getElem?_append_left",
+        "List.getElem?_append_right",
+        "List.drop_eq_getElem?_toList_append",
+        "List.drop_sub_one",
+        "List.getElem?_append",
+        "List.getElem?_concat_length"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "append-index-on-left",
+      "arm": "lower_six",
+      "lemmas": [
+        "List.take_add_one",
+        "List.take_succ",
+        "List.ext_getElem?_iff",
+        "List.Nodup.getElem?_inj",
+        "List.get?Internal_eq_getElem?",
+        "List.getElem?_eraseIdx_of_lt"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "common-divisor-scaled",
+      "arm": "top_six",
+      "lemmas": [
+        "Nat.dvd_gcd_mul_gcd_iff_dvd_mul",
+        "Nat.dvd_gcd_mul_iff_dvd_mul",
+        "Nat.dvd_mul_gcd_iff_dvd_mul",
+        "Nat.gcd_dvd_gcd_mul_left_left",
+        "Nat.gcd_dvd_gcd_mul_left_right",
+        "Nat.gcd_dvd_gcd_mul_right_left"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-4kgtwez5/Probe.lean:133:30: error(lean.unknownIdentifier): Unknown constant `Nat.gcd_dvd_gcd_mul_right_left.mpr`\n/tmp/zeta-oracle-4kgtwez5/Probe.lean:5:76: error: unsolved goals\nk a b : Nat\nh : k ∣ a.gcd b\nn : Nat\n⊢ k ∣ n * b\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "common-divisor-scaled",
+      "arm": "lower_six",
+      "lemmas": [
+        "Nat.gcd_dvd_gcd_mul_right_right",
+        "Nat.gcd_dvd_mul",
+        "Nat.gcd_dvd_mul._simp_1",
+        "Nat.gcd_mul_left_dvd_mul_gcd",
+        "Nat.gcd_mul_right_dvd_mul_gcd",
+        "Nat.dvd_mul"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-f1eou6oo/Probe.lean:133:46: error: Application type mismatch: The argument\n  n\nhas type\n  Nat\nof sort `Type` but is expected to have type\n  ∃ k₁ k₂, k₁ ∣ ?m.12 ∧ k₂ ∣ ?m.13 ∧ k₁ * k₂ = ?m.11\nof sort `Prop` in the application\n  Nat.dvd_mul.mpr n\n/tmp/zeta-oracle-f1eou6oo/Probe.lean:5:76: error: unsolved goals\nk a b : Nat\nh : k ∣ a.gcd b\nn : Nat\n⊢ k ∣ n * b\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "divide-positive-smaller",
+      "arm": "top_six",
+      "lemmas": [
+        "Nat.div_pos_iff",
+        "Nat.div_pos_iff._simp_1",
+        "Nat.div_pos",
+        "Nat.div_eq",
+        "Nat.div_eq_ite",
+        "Nat.lt_div_mul_self"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-91fl48mg/Probe.lean:65:22: error: `Nat.div_eq` has been deprecated: Use `Nat.div_eq_ite` instead\n\nHint: Replace the deprecated name:\n  Nat.div_eq_̲i̲t̲e̲\n/tmp/zeta-oracle-91fl48mg/Probe.lean:65:22: error: Possibly looping simp theorem: `Nat.div_eq`\n\nHint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.\n/tmp/zeta-oracle-91fl48mg/Probe.lean:65:11: error: Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "divide-positive-smaller",
+      "arm": "lower_six",
+      "lemmas": [
+        "Fin.div._proof_1",
+        "Nat.div_eq_zero_iff",
+        "Nat.div_eq_zero_iff._simp_1",
+        "Nat.div_eq_zero_iff_lt",
+        "Nat.div_lt_of_lt",
+        "Nat.div_lt_one_iff"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-7r2n7cre/Probe.lean:115:30: error(lean.unknownIdentifier): Unknown constant `Nat.div_lt_one_iff.mpr`\n/tmp/zeta-oracle-7r2n7cre/Probe.lean:5:71: error: unsolved goals\na b : Nat\nh : 0 < a\nhb : 2 ≤ b\n⊢ a / b < a\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "divisor-of-remainder",
+      "arm": "top_six",
+      "lemmas": [
+        "Nat.decidable_dvd._proof_1",
+        "Nat.dvd_iff_mod_eq_zero",
+        "Nat.dvd_mod_iff",
+        "Nat.dvd_sub_mod",
+        "Nat.mod_eq_sub_iff",
+        "Nat.dvd_of_mod_eq_zero"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "divisor-of-remainder",
+      "arm": "lower_six",
+      "lemmas": [
+        "Nat.mod_eq_zero_of_dvd",
+        "Nat.mod_mod_eq_mod_mod_mod_of_dvd",
+        "Nat.mod_mod_eq_mod_mod_of_dvd",
+        "Nat.mod_mod_of_dvd",
+        "Nat.mod_mod_of_dvd'",
+        "Nat.dvd_eq_false_of_mod_ne_zero"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-bjxzq3d0/Probe.lean:133:30: error(lean.unknownIdentifier): Unknown constant `Nat.dvd_eq_false_of_mod_ne_zero.mpr`\n/tmp/zeta-oracle-bjxzq3d0/Probe.lean:5:74: error: unsolved goals\nk a b : Nat\nha : k ∣ a\nhb : k ∣ b\n⊢ k ∣ a % b\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "le-from-divides",
+      "arm": "top_six",
+      "lemmas": [
+        "Nat.pow_dvd_pow_iff_le_right",
+        "Nat.pow_dvd_pow_iff_pow_le_pow",
+        "Nat.pow_dvd_pow_iff_le_right'",
+        "Nat.dvd_iff_le_div_mul",
+        "Nat.le_of_dvd",
+        "Nat.le_of_lt_add_of_dvd"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-_x87cz7b/Probe.lean:151:30: error(lean.unknownIdentifier): Unknown constant `Nat.le_of_lt_add_of_dvd.mpr`\n/tmp/zeta-oracle-_x87cz7b/Probe.lean:5:82: error: unsolved goals\na b c : Nat\nh : a ∣ b\nhb : 0 < b\nhc : b ≤ c\n⊢ a ≤ c\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "le-from-divides",
+      "arm": "lower_six",
+      "lemmas": [
+        "Nat.le_iff_ne_zero_of_dvd",
+        "Nat.mod_eq_sub_iff",
+        "Nat.not_dvd_iff_lt_mul_succ",
+        "Nat.dvd_of_pow_dvd",
+        "Nat.dvd_sub_iff_left",
+        "Nat.dvd_sub_iff_right"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-qg1vemz1/Probe.lean:151:30: error(lean.unknownIdentifier): Unknown constant `Nat.dvd_sub_iff_right.mpr`\n/tmp/zeta-oracle-qg1vemz1/Probe.lean:5:82: error: unsolved goals\na b c : Nat\nh : a ∣ b\nhb : 0 < b\nhc : b ≤ c\n⊢ a ≤ c\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "bounded-remainder-difference",
+      "arm": "top_six",
+      "lemmas": [
+        "Nat.add_div",
+        "Nat.add_mod_eq_ite",
+        "Nat.mod_eq_sub_iff",
+        "Fin.add._proof_3",
+        "Fin.sub._proof_1",
+        "Nat.mod_add_mod_lt_of_add_mod_eq_sub_one"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-mdhv4dv7/Probe.lean:97:30: error(lean.unknownIdentifier): Unknown constant `Nat.mod_add_mod_lt_of_add_mod_eq_sub_one.mpr`\n/tmp/zeta-oracle-mdhv4dv7/Probe.lean:5:62: error: unsolved goals\na m : Nat\nh : 0 < m\n⊢ a % m + 1 ≤ m\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "bounded-remainder-difference",
+      "arm": "lower_six",
+      "lemmas": [
+        "Nat.mod_eq_iff",
+        "Nat.mod_eq",
+        "Nat.mod_eq_ite",
+        "Nat.mod_add_mod_eq",
+        "Nat.mod_add_mod_lt",
+        "Nat.add_mod_eq_sub"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-wj1yxr1j/Probe.lean:26:22: error: `Nat.mod_eq` has been deprecated: Use `Nat.mod_eq_ite` instead\n\nHint: Replace the deprecated name:\n  Nat.mod_eq_̲i̲t̲e̲\n/tmp/zeta-oracle-wj1yxr1j/Probe.lean:26:22: error: Possibly looping simp theorem: `Nat.mod_eq`\n\nHint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.\n/tmp/zeta-oracle-wj1yxr1j/Probe.lean:26:11: error: Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "gcd-common-sum",
+      "arm": "top_six",
+      "lemmas": [
+        "Nat.dvd_gcd",
+        "Nat.dvd_gcd_iff",
+        "Nat.gcd_dvd",
+        "Nat.gcd_dvd_gcd_of_dvd_left",
+        "Nat.gcd_dvd_gcd_of_dvd_right",
+        "Nat.gcd_dvd_left"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-noi_ja_k/Probe.lean:79:30: error(lean.unknownIdentifier): Unknown constant `Nat.gcd_dvd_left.mpr`\n/tmp/zeta-oracle-noi_ja_k/Probe.lean:5:52: error: unsolved goals\na b : Nat\n⊢ a.gcd b ∣ a + b\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "gcd-common-sum",
+      "arm": "lower_six",
+      "lemmas": [
+        "Nat.gcd_dvd_right",
+        "Nat.gcd_eq_iff",
+        "Nat.gcd_eq_left_iff_dvd",
+        "Nat.gcd_eq_one_iff",
+        "Nat.gcd_eq_right_iff_dvd",
+        "Nat.gcd_left_eq_iff"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-4jyzp700/Probe.lean:79:54: error: Application type mismatch: The argument\n  b\nhas type\n  Nat\nof sort `Type` but is expected to have type\n  ∀ (k : Nat), k ∣ ?m.11 → (k ∣ ?m.9 ↔ k ∣ ?m.10)\nof sort `Prop` in the application\n  Nat.gcd_left_eq_iff.mpr b\n/tmp/zeta-oracle-4jyzp700/Probe.lean:5:52: error: unsolved goals\na b : Nat\n⊢ a.gcd b ∣ a + b\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "map-none-backwards",
+      "arm": "top_six",
+      "lemmas": [
+        "Option.bind_eq_none_iff",
+        "Option.bind_eq_none_iff._simp_1",
+        "Option.bind_eq_none'",
+        "Option.attach_filter",
+        "Option.map_eq_bind",
+        "Option.attach_bind"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "map-none-backwards",
+      "arm": "lower_six",
+      "lemmas": [
+        "List.getElem?_succ_scanl",
+        "Option.bind.eq_1",
+        "Option.bind_fun_none",
+        "Option.bind_none",
+        "Option.bind.eq_2",
+        "Option.bind_eq_some_iff"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "map-composition-reversed",
+      "arm": "top_six",
+      "lemmas": [
+        "Option.map_id'",
+        "Option.map_id_apply'",
+        "Option.map_inj_right",
+        "Option.all_map",
+        "Option.any_map",
+        "Option.comp_map"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "map-composition-reversed",
+      "arm": "lower_six",
+      "lemmas": [
+        "Option.getD_map",
+        "Option.isNone_map",
+        "Option.isSome_map",
+        "Option.join_join",
+        "Option.join_map_eq_map_join",
+        "Option.map.eq_1"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-b_bpxmpp/Probe.lean:97:30: error(lean.unknownIdentifier): Unknown constant `Option.map.eq_1.mpr`\n/tmp/zeta-oracle-b_bpxmpp/Probe.lean:5:102: error: unsolved goals\nx : Option Nat\nf g : Nat → Nat\n⊢ Option.map (fun n => g (f n)) x = Option.map g (Option.map f x)\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "bind-present",
+      "arm": "top_six",
+      "lemmas": [
+        "Option.isSome_of_isSome_bind",
+        "Option.isSome_apply_of_isSome_bind",
+        "Option.isSome.eq_1",
+        "Option.isSome_iff_exists",
+        "Option.isSome_some",
+        "Option.eq_some_iff_get_eq"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "bind-present",
+      "arm": "lower_six",
+      "lemmas": [
+        "Option.isSome_pbind_iff",
+        "Option.isSome_pfilter_iff",
+        "Option.isSome_dite",
+        "Option.isSome_dite'",
+        "Option.isSome_dite'._simp_1",
+        "Option.isSome_dite._simp_1"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-65cuuzpa/Probe.lean:115:30: error: don't know how to synthesize implicit argument `α`\n  @Eq.mpr ((if h : x.bind f = some v then some (?m.12 h) else none).isSome = true) (x.bind f = some v)\n    Option.isSome_dite._simp_1 h\ncontext:\nx : Option Nat\nf : Nat → Option Nat\nv : Nat\nh : x.bind f = some v\n⊢ Prop\n/tmp/zeta-oracle-65cuuzpa/Probe.lean:115:57: error: don't know how to synthesize placeholder\ncontext:\nx : Option Nat\nf : Nat → Option Nat\nv : Nat\nh : x.bind f = some v\n⊢ x.bind f = some v → ?m.9\n/tmp/zeta-oracle-65cuuzpa/Probe.lean:115:57: error: don't know how to synthesize placeholder\ncontext:\nx : Option Nat\nf : Nat → Option Nat\nv : Nat\nh : x.bind f = some v\n⊢ Decidable (x.bind f = some v)\n/tmp/zeta-oracle-65cuuzpa/Probe.lean:115:57: error: don't know how to synthesize placeholder\ncontext:\nx : Option Nat\nf : Nat → Option Nat\nv : Nat\nh : x.bind f = some v\n⊢ Type ?u.17\n/tmp/zeta-oracle-65cuuzpa/Probe.lean:115:16: error: failed to infer `have` declaration type\n/tmp/zeta-oracle-65cuuzpa/Probe.lean:5:114: error: unsolved goals\nx : Option Nat\nf : Nat → Option Nat\nv : Nat\nh : x.bind f = some v\n⊢ x.isSome = true\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "mapped-equality-injective",
+      "arm": "top_six",
+      "lemmas": [
+        "Option.map_injective",
+        "Option.map_id'",
+        "Option.map_id_apply'",
+        "Option.map_inj_right",
+        "List.prefix_map_iff_of_injective",
+        "List.suffix_map_iff_of_injective"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "mapped-equality-injective",
+      "arm": "lower_six",
+      "lemmas": [
+        "Option.all_map",
+        "Option.any_map",
+        "Option.comp_map",
+        "Option.getD_map",
+        "Option.isNone_map",
+        "Option.isSome_map"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-6figox6a/Probe.lean:133:30: error: Application type mismatch: The argument\n  Option.isSome_map\nhas type\n  (Option.map ?m.13 ?m.14).isSome = Option.isSome ?m.14\nbut is expected to have type\n  ?m.15 = (Option.map f x = Option.map f y)\nin the application\n  Eq.mpr Option.isSome_map\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "map-missing-if-absent",
+      "arm": "top_six",
+      "lemmas": [
+        "Option.map.eq_2",
+        "Option.map_eq_none_iff",
+        "Option.map_eq_none_iff._simp_1",
+        "Option.map_none",
+        "Option.map.eq_def",
+        "Option.map_dif"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "map-missing-if-absent",
+      "arm": "lower_six",
+      "lemmas": [
+        "Option.map_dite",
+        "Option.map_if",
+        "Option.map_ite",
+        "Option.map_guard",
+        "Option.isSome.eq_2",
+        "Option.isSome_none"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "bind-on-some-then-map",
+      "arm": "top_six",
+      "lemmas": [
+        "Option.map_eq_bind",
+        "Option.attach_bind",
+        "Option.bind_map",
+        "Option.bind_map_comm",
+        "Option.map_bind",
+        "Array.getElem?_zipWith'"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' does not depend on any axioms\n"
+    },
+    {
+      "id": "bind-on-some-then-map",
+      "arm": "lower_six",
+      "lemmas": [
+        "List.getElem?_zipWith'",
+        "List.getElem?_succ_scanl",
+        "Option.bind.eq_2",
+        "Option.bind_eq_some_iff",
+        "Option.bind_fun_some",
+        "Option.bind_some"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' does not depend on any axioms\n"
+    },
+    {
+      "id": "reflect-zero",
+      "arm": "top_six",
+      "lemmas": [
+        "Fin.val_rev",
+        "Fin.rev.eq_1",
+        "Fin.rev_eq",
+        "Fin.rev_inj",
+        "Fin.rev_inj._simp_1",
+        "Fin.rev_rev"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "reflect-zero",
+      "arm": "lower_six",
+      "lemmas": [
+        "Fin.rev_le_rev",
+        "Fin.rev_le_rev._simp_1",
+        "Fin.rev_lt_rev",
+        "Fin.rev_lt_rev._simp_1",
+        "Fin.foldl_rev",
+        "Fin.foldr_rev"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "fin-zero-from-sum",
+      "arm": "top_six",
+      "lemmas": [
+        "Fin.val_add",
+        "Fin.add_ofNat",
+        "Fin.ofNat_add",
+        "Fin.val_add_one",
+        "Fin.add_def",
+        "Fin.val_add_one_of_lt"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "fin-zero-from-sum",
+      "arm": "lower_six",
+      "lemmas": [
+        "Fin.pred_add_one",
+        "Fin.add_zero",
+        "Fin.last_add_one",
+        "Fin.zero_add",
+        "Fin.add_one_le_iff",
+        "Fin.add_one_le_iff._simp_1"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-v0o7zdvb/Probe.lean:115:61: error: Application type mismatch: The argument\n  h\nhas type\n  ↑a + ↑b = n\nbut is expected to have type\n  ?m.19 = Fin.last ?m.18\nin the application\n  Eq.mpr Fin.add_one_le_iff._simp_1 h\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "fin-reverse-order",
+      "arm": "top_six",
+      "lemmas": [
+        "Fin.val_rev",
+        "Fin.rev.eq_1",
+        "Fin.rev_eq",
+        "Fin.rev_lt_rev",
+        "Fin.rev_lt_rev._simp_1",
+        "Fin.rev_inj"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "fin-reverse-order",
+      "arm": "lower_six",
+      "lemmas": [
+        "Fin.rev_inj._simp_1",
+        "Fin.rev_rev",
+        "Fin.rev_le_rev",
+        "Fin.rev_le_rev._simp_1",
+        "Fin.foldl_rev",
+        "Fin.foldr_rev"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "fin-last-unique",
+      "arm": "top_six",
+      "lemmas": [
+        "Fin.val_last",
+        "Fin.val_add_one",
+        "Fin.eq_last_of_not_lt",
+        "Fin.pred_add_one",
+        "Fin.cast_last",
+        "Fin.last_le_iff"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "fin-last-unique",
+      "arm": "lower_six",
+      "lemmas": [
+        "Fin.last_le_iff._simp_1",
+        "Fin.le_last",
+        "Fin.natAdd_last",
+        "Fin.castSucc_lt_last",
+        "Fin.exists_castSucc_eq",
+        "Fin.foldl_succ_last"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "fin-rev-swap",
+      "arm": "top_six",
+      "lemmas": [
+        "Fin.rev_inj",
+        "Fin.rev_inj._simp_1",
+        "Fin.rev_rev",
+        "Fin.rev_le_rev",
+        "Fin.rev_le_rev._simp_1",
+        "Fin.rev_lt_rev"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "fin-rev-swap",
+      "arm": "lower_six",
+      "lemmas": [
+        "Fin.rev_lt_rev._simp_1",
+        "Fin.foldl_rev",
+        "Fin.foldr_rev",
+        "Array.finRange_reverse",
+        "Fin.rev_addNat",
+        "Fin.rev_castAdd"
+      ],
+      "accepted": true,
+      "budget_or_timeout": false,
+      "checker_log": "'zetaOracle' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "fin-mod-under-bound",
+      "arm": "top_six",
+      "lemmas": [
+        "Fin.mod_val",
+        "Fin.modn_val",
+        "Fin.val_mod",
+        "Fin.coe_mul",
+        "Fin.neg._proof_1",
+        "Fin.val_add"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-zdjv45sv/Probe.lean:79:30: error(lean.unknownIdentifier): Unknown constant `Fin.val_add.mpr`\n/tmp/zeta-oracle-zdjv45sv/Probe.lean:5:64: error: unsolved goals\nn : Nat\nx : Fin n\n⊢ ↑x % n = ↑x\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "id": "fin-mod-under-bound",
+      "arm": "lower_six",
+      "lemmas": [
+        "Fin.val_mul",
+        "Fin.val_pow",
+        "Fin.coe_neg",
+        "Fin.coe_sub",
+        "Fin.or_val",
+        "Fin.shiftLeft_val"
+      ],
+      "accepted": false,
+      "budget_or_timeout": false,
+      "checker_log": "/tmp/zeta-oracle-ww0gs8m0/Probe.lean:79:30: error(lean.unknownIdentifier): Unknown constant `Fin.shiftLeft_val.mpr`\n/tmp/zeta-oracle-ww0gs8m0/Probe.lean:5:64: error: unsolved goals\nn : Nat\nx : Fin n\n⊢ ↑x % n = ↑x\n'zetaOracle' depends on axioms: [sorryAx]\n"
+    }
+  ]
+}
