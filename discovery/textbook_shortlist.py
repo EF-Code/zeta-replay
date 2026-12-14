@@ -32,6 +32,14 @@ OLD = (
     "textbook-state-search/frozen.json",
     "textbook-state-search/nominees.json",
 )
+LATE_SUITE = prior.EXP / "textbook-residual-retrieval"
+LATE_SALT = "zr-residual-retrieval-v1"
+LATE_OLD = OLD + ("textbook-shortlist/frozen.json",)
+LATE_ARMS = {"one": "zr_indexed_search", "late": "zr_indexed_residual"}
+LATE_DETAILS = re.compile(
+    r"late_status=(\w+) late_name=(\S+) late_depth=(\d+) late_raw_heartbeats=(\d+)"
+    r" late_moves=(\d+)(?: proof_used_late=(true|false))?"
+)
 DETAILS = re.compile(
     r"first_useful_rank=(\d+) probes_useful=(\d+) reused=(\d+) order=(\[[\d,\s]*\])"
     r" probe_raw_heartbeats=(\d+) search_raw_heartbeats=(\d+)"
@@ -65,15 +73,15 @@ def overlapping(row, ref):
     return SequenceMatcher(None, a, b, autojunk=False).ratio() >= SIMILARITY
 
 
-def source(root):
+def source(root, *, salt=SALT, old_paths=OLD):
     rows = {
         row["case"]: {**row, "fingerprint": fingerprint(row["statement"])}
-        for row in base.source(root, salt=SALT, count=10000)
+        for row in base.source(root, salt=salt, count=10000)
         if tuple(l for l in row["prelude"].splitlines() if l.startswith("import ")) ==
         tuple(base.IMPORTS.splitlines())
     }
     old = set()
-    for name in OLD:
+    for name in old_paths:
         data = json.loads((prior.EXP / name).read_text())
         if isinstance(data, dict) and "cases" in data:
             data = data["cases"]
@@ -81,8 +89,8 @@ def source(root):
     return rows, old
 
 
-def freeze(root, lean, workers):
-    rows, old = source(root)
+def freeze(root, lean, workers, *, salt=SALT, old_paths=OLD):
+    rows, old = source(root, salt=salt, old_paths=old_paths)
     checked, accepted = [], []
     references = [rows[k] for k in sorted(old & rows.keys())]
     for family in base.FAMILIES:
@@ -109,15 +117,15 @@ def freeze(root, lean, workers):
                         need -= 1
             print(f"{family}: {PER_FAMILY - need}/{PER_FAMILY} frozen", flush=True)
     return {
-        "source_revision": base.REV, "mathlib_revision": index.MATHLIB_REV, "salt": SALT,
+        "source_revision": base.REV, "mathlib_revision": index.MATHLIB_REV, "salt": salt,
         "prior_case_count": len(old), "screening": checked,
         "goals": [{k: r[k] for k in ("case", "name", "family", "sha256")} for r in accepted],
     }
 
 
-def validate_frozen(manifest, rows, old):
+def validate_frozen(manifest, rows, old, *, salt=SALT):
     if (manifest["source_revision"], manifest["mathlib_revision"], manifest["salt"]) != (
-        base.REV, index.MATHLIB_REV, SALT
+        base.REV, index.MATHLIB_REV, salt
     ):
         raise ValueError("manifest revision drift")
     goals = manifest["goals"]
@@ -139,6 +147,11 @@ def diagnostic(verdict):
             out.update(first_useful_rank=int(m[1]) or None, probes_useful=int(m[2]),
                        reused=int(m[3]), shortlist_order=json.loads(m[4]),
                        probe_raw_heartbeats=int(m[5]), search_raw_heartbeats=int(m[6]))
+        if m := LATE_DETAILS.search(msg):
+            out.update(late_status=m[1], late_name=m[2] if m[2] != "-" else None,
+                       late_depth=int(m[3]), late_raw_heartbeats=int(m[4]),
+                       late_moves=int(m[5]), proof_used_late=(
+                         m[6] == "true" if m[6] is not None else None))
     return out
 
 
@@ -146,13 +159,20 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--lean", required=True)
     p.add_argument("--proofnet", type=Path, required=True)
-    p.add_argument("--frozen", type=Path, default=SUITE / "frozen.json")
-    p.add_argument("--out", type=Path, default=SUITE / "results.json")
+    p.add_argument("--frozen", type=Path)
+    p.add_argument("--out", type=Path)
     p.add_argument("--index", type=Path, required=True)
     p.add_argument("--checkpoints", type=Path)
     p.add_argument("--workers", type=int, default=6)
     p.add_argument("--freeze", action="store_true")
+    p.add_argument("--residual", action="store_true", help="test one later premise lookup")
     a = p.parse_args()
+    suite, salt, old_paths, methods = (
+        (LATE_SUITE, LATE_SALT, LATE_OLD, LATE_ARMS)
+        if a.residual else (SUITE, SALT, OLD, ARMS)
+    )
+    a.frozen = a.frozen or suite / "frozen.json"
+    a.out = a.out or suite / "results.json"
     root = a.proofnet.resolve()
     rev = subprocess.check_output(
         ["git", "-C", str(root / ".lake/packages/mathlib"), "rev-parse", "HEAD"], text=True
@@ -163,12 +183,12 @@ def main():
     if a.freeze:
         if a.frozen.exists():
             raise ValueError("freeze requires an unused manifest path")
-        base.dump(a.frozen, freeze(root, a.lean, a.workers))
+        base.dump(a.frozen, freeze(root, a.lean, a.workers, salt=salt, old_paths=old_paths))
         return
 
-    rows, old = source(root)
+    rows, old = source(root, salt=salt, old_paths=old_paths)
     manifest = json.loads(a.frozen.read_text())
-    validate_frozen(manifest, rows, old)
+    validate_frozen(manifest, rows, old, salt=salt)
     index_path = a.index.resolve()
     _, ranker = (prior.ROOT / "lean/PremiseRank.lean").read_text().split("\n", 1)
     skeleton = prior.with_tactics({"prelude": base.IMPORTS})["prelude"] + "\n" + ranker
@@ -187,11 +207,11 @@ def main():
     def score(x):
         row = prior.with_tactics(rows[x["case"]])
         row["prelude"] += "\n" + ranker
-        arms = list(ARMS)
+        arms = list(methods)
         shift = int(x["sha256"][:2], 16) % len(arms)
         out = {}
         for arm in arms[shift:] + arms[:shift]:
-            script = base.render(row, ARMS[arm])
+            script = base.render(row, methods[arm])
             start = time.monotonic()
             v = base.check(a.lean, root, script, True, include_messages=True)
             v["elapsed_s"] = round(time.monotonic() - start, 3)
@@ -217,7 +237,8 @@ def main():
             by_case[r["case"]] = r
     base.dump(a.out, {
         "frozen_sha256": base.digest(a.frozen.read_bytes()), "index_stamp": stamp,
-        "budget": {"heartbeats": base.HEARTBEATS, "seconds": base.SECONDS, "max_root_probe_heartbeats": 4000},
+        "budget": {"heartbeats": base.HEARTBEATS, "seconds": base.SECONDS, **({"soft_lookup_heartbeats": 55000, "tactic_reserve_heartbeats": 20000}
+                     if a.residual else {"max_root_probe_heartbeats": 4000})},
         "trials": [by_case[x["case"]] for x in manifest["goals"]],
     })
 
