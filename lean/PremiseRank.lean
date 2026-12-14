@@ -111,7 +111,7 @@ private def readPostings (dir : System.FilePath) (sym : Name) : TacticM (Array N
   | .error err => throwError "zr-index could not decode shard: {err}"
   | .ok buckets => return (buckets.find? (fun p => p.1 == sym)).map Prod.snd |>.getD #[]
 
-private def rank (indexed : Bool) : TacticM (Array Name) := do
+private def rankAccessiblePremises (indexed : Bool) : TacticM (Array Name) := do
   let start ← IO.getNumHeartbeats
   let time ← IO.monoNanosNow
   evalTactic (← `(tactic| intros))
@@ -155,7 +155,7 @@ private def rank (indexed : Bool) : TacticM (Array Name) := do
   return ranked
 
 private def searchRetrievedPremise (indexed : Bool) : TacticM Unit := do
-  let candidates ← rank indexed
+  let candidates ← rankAccessiblePremises indexed
   let some top := candidates[0]? | throwError "zr-retrieval: no matching accessible theorem"
   let name := mkIdent top
   evalTactic (← `(tactic| zr_search $name))
@@ -166,8 +166,16 @@ elab "zr_retrieved_search" : tactic => searchRetrievedPremise false
 /-- Identical scoring over candidates from precomputed symbol postings. -/
 elab "zr_indexed_search" : tactic => searchRetrievedPremise true
 
+private def searchShortlist (rerank : Bool) : TacticM Unit := do
+  let names := (← rankAccessiblePremises true).take 3
+  if names.isEmpty then throwError "zr-retrieval: no matching accessible theorem"
+  runPremiseSearch (names.map mkIdent) rerank
+
+elab "zr_indexed_top_three" : tactic => searchShortlist false
+elab "zr_indexed_probe_three" : tactic => searchShortlist true
+
 -- These probes report rankings without running proof search or accepting a proof.
-elab "zr_rank_report" : tactic => discard (rank false)
-elab "zr_index_rank_report" : tactic => discard (rank true)
+elab "zr_rank_report" : tactic => discard (rankAccessiblePremises false)
+elab "zr_index_rank_report" : tactic => discard (rankAccessiblePremises true)
 
 end ZetaReplay

@@ -35,3 +35,36 @@ theorem incompatibleWitnesses (_h0 : OnlyZero 0) (_h1 : OnlyOne 1) : True := by
   trivial
 
 end StateSearchTest
+
+namespace ShortlistTest
+
+inductive Seed : Nat → Prop where
+  | zero : Seed 0
+
+inductive Target (n : Nat) : Prop where
+  | fromSeed : Seed n → Target n
+
+theorem irrelevant : Seed 0 := Seed.zero
+
+theorem transfer (n : Nat) (s : Seed n) : Target n := Target.fromSeed s
+
+-- Rank two is applicable, rank one is not; this also exercises restoring its
+-- residual goal with the proof term's metavariables still connected.
+example (n : Nat) (s : Seed n) : Target n := by
+  zr_probe_search irrelevant, transfer
+
+-- Reusing the successful application cannot combine different witnesses.
+inductive Left : Nat → Prop where
+  | zero : Left 0
+inductive Right : Nat → Prop where
+  | one : Right 1
+theorem witness (n : Nat) (l : Left n) (r : Right n) : ∃ k, Left k ∧ Right k :=
+  ⟨n, l, r⟩
+example (l : Left 0) (r : Right 1) : True := by
+  fail_if_success
+    have invalid : ∃ k, Left k ∧ Right k := by
+      zr_probe_search irrelevant, witness
+    trivial
+  trivial
+
+end ShortlistTest
