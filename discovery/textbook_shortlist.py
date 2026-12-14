@@ -33,8 +33,9 @@ OLD = (
     "textbook-state-search/nominees.json",
 )
 LATE_SUITE = prior.EXP / "textbook-residual-retrieval"
-LATE_SALT = "zr-residual-retrieval-v1"
-LATE_OLD = OLD + ("textbook-shortlist/frozen.json",)
+LATE_SALT = "zr-residual-retrieval-v2"
+LATE_OLD = OLD + ("textbook-shortlist/frozen.json",
+                  "textbook-residual-retrieval/retired-screen.json")
 LATE_ARMS = {"one": "zr_indexed_search", "late": "zr_indexed_residual"}
 LATE_DETAILS = re.compile(
     r"late_status=(\w+) late_name=(\S+) late_depth=(\d+) late_raw_heartbeats=(\d+)"
@@ -73,6 +74,17 @@ def overlapping(row, ref):
     return SequenceMatcher(None, a, b, autojunk=False).ratio() >= SIMILARITY
 
 
+def manifest_ids(data):
+    """Collect case IDs from legacy maps and both manifest schemas."""
+    if isinstance(data, list):
+        return {x["case"] for x in data}
+    records = set()
+    for key in ("cases", "goals", "screening"):
+        if key in data:
+            records.update(manifest_ids(data[key]))
+    return records | {k for k in data if re.fullmatch(r"proofnet-\d+", k)}
+
+
 def source(root, *, salt=SALT, old_paths=OLD):
     rows = {
         row["case"]: {**row, "fingerprint": fingerprint(row["statement"])}
@@ -83,9 +95,7 @@ def source(root, *, salt=SALT, old_paths=OLD):
     old = set()
     for name in old_paths:
         data = json.loads((prior.EXP / name).read_text())
-        if isinstance(data, dict) and "cases" in data:
-            data = data["cases"]
-        old.update(data if isinstance(data, dict) else (x["case"] for x in data))
+        old.update(manifest_ids(data))
     return rows, old
 
 
@@ -162,6 +172,7 @@ def main():
     p.add_argument("--frozen", type=Path)
     p.add_argument("--out", type=Path)
     p.add_argument("--index", type=Path, required=True)
+    p.add_argument("--reuse-index", action="store_true")
     p.add_argument("--checkpoints", type=Path)
     p.add_argument("--workers", type=int, default=6)
     p.add_argument("--freeze", action="store_true")
@@ -193,14 +204,17 @@ def main():
     _, ranker = (prior.ROOT / "lean/PremiseRank.lean").read_text().split("\n", 1)
     skeleton = prior.with_tactics({"prelude": base.IMPORTS})["prelude"] + "\n" + ranker
     start = time.monotonic()
-    build = base.check(a.lean, root, skeleton + "\nset_option maxHeartbeats 0\n" +
-                       f"#zr_build_index {json.dumps(str(index_path), ensure_ascii=False)}\n",
-                       False, seconds=180)
-    if build["state"] != "elaborated" or not (index_path / "stamp").is_file():
-        raise RuntimeError(f"index build failed: {build}")
+    if not a.reuse_index:
+        build = base.check(a.lean, root, skeleton + "\nset_option maxHeartbeats 0\n" +
+                           f"#zr_build_index {json.dumps(str(index_path), ensure_ascii=False)}\n",
+                           False, seconds=180)
+        if build["state"] != "elaborated":
+            raise RuntimeError(f"index build failed: {build}")
+    if not (index_path / "stamp").is_file():
+        raise RuntimeError("no completed index at the supplied path")
     os.environ["ZETA_PREMISE_INDEX"] = str(index_path)
     stamp = (index_path / "stamp").read_text()
-    print("Index built", stamp, round(time.monotonic() - start, 2), "s", flush=True)
+    print("Index reused" if a.reuse_index else "Index built", stamp, round(time.monotonic() - start, 2), "s", flush=True)
     if a.checkpoints:
         a.checkpoints.mkdir(parents=True, exist_ok=False)
 

@@ -33,3 +33,16 @@ class ShortlistTest(unittest.TestCase):
         check = diagnostic({"state": "proved", "messages": [["information", success]]})
         self.assertEqual(check["late_name"], "Extra.close")
         self.assertTrue(check["proof_used_late"])
+
+    def test_excludes_both_manifest_schemas_and_prior_screening(self):
+        from discovery.textbook_shortlist import manifest_ids
+        self.assertEqual(
+            manifest_ids({
+                "goals": [{"case": "proofnet-2"}],
+                "screening": [{"case": "proofnet-3", "elaboration": "rejected"}],
+                "salt": "ignored",
+            }),
+            {"proofnet-2", "proofnet-3"},
+        )
+        self.assertEqual(manifest_ids({"cases": [{"case": "proofnet-1"}]}), {"proofnet-1"})
+        self.assertEqual(manifest_ids({"proofnet-4": "hint"}), {"proofnet-4"})
