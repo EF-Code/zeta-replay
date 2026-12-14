@@ -35,3 +35,19 @@ python "$d/stage.py" --lean /path/to/lean symbolic
 python experiments/lemma-oracle/infer.py "$d/generations.json" --prompts "$d/prompts.json" --batch 16
 python "$d/stage.py" --lean /path/to/lean score "$d/generations.json" "$d/scores.json"
 ```
+
+## Post hoc executable bridge
+
+`bridge.py` separately tries one bounded symbolic action at a time using
+only the supplied declaration name and up to eight local names from the
+original goal context. Actions are `apply`, `rw`, `simp only`, or a new
+fact from a one-argument application, including `.mp`/`.mpr` as
+applicable. All branches use the same fixed closer or fall back to that
+closer on the unmodified goal. The bridge never sees the hand-staged
+prefixes or reference suffixes. Compare no hint, related hint, and useful
+hint. This is a same-cohort prototype with an oracle declaration, not a
+measurement of a live retriever or a new holdout result.
+
+```sh
+python "$d/bridge.py" --lean /path/to/lean
+```
