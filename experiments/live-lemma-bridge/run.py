@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+import importlib.util
 import json
 import math
 from pathlib import Path
@@ -13,6 +14,8 @@ import tempfile
 from cohort import CASES
 
 ROOT = Path(__file__).resolve().parent
+ENGINE = ROOT
+COHORT_PATH = ROOT / "cohort.py"
 sys.path.insert(0, str(ROOT.parent / "lemma-staging"))
 from bridge import bridge_script
 from stage import SYMBOLIC, accepted, check, dump
@@ -53,7 +56,7 @@ def rank(entries, query):
 
 
 def indexes(lean):
-    code = (ROOT / "Index.lean").read_text().removeprefix("import Lean\n")
+    code = (ENGINE / "Index.lean").read_text().removeprefix("import Lean\n")
     qs = []
     for i, (_, _, binders, goal, _, _) in enumerate(CASES):
         qs.append(f"def zq{i} : Prop := ∀ {binders}, {goal}")
@@ -92,7 +95,7 @@ def freeze(lean, wider=False):
                          "features": {"all": sorted(semantic(query["all"])),
                                       "goal": sorted(semantic(query["goal"]))}})
     dump(ROOT / ("width-rankings.json" if wider else "rankings.json"), {"declarations": len(entries), "rows": rankings,
-                                  "cohort_sha256": digest(ROOT/"cohort.py")})
+                                  "cohort_sha256": digest(COHORT_PATH)})
     print(f"Verified {len(CASES)} reference proofs; indexed {len(entries)} core theorems.")
 
 
@@ -122,7 +125,7 @@ def evaluate(lean, wider=False):
         if [(r["id"], r["top_six"]) for r in saved["rows"]] != [
                 (r["id"], r["top_six"]) for r in initial["rows"]]:
             raise RuntimeError("primary ranking changed")
-    if saved["cohort_sha256"] != digest(ROOT / "cohort.py"):
+    if saved["cohort_sha256"] != digest(COHORT_PATH):
         raise RuntimeError("cohort changed since rankings were frozen")
     by_id = {c[0]: c for c in CASES}
     tasks = []
@@ -154,6 +157,16 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--lean", default="lean")
     p.add_argument("--wider", action="store_true")
+    p.add_argument("--cohort", type=Path, help="independent cohort.py; outputs saved beside it")
     p.add_argument("command", choices=["freeze", "evaluate"])
     a = p.parse_args()
+    if a.cohort:
+        COHORT_PATH = a.cohort.resolve()
+        ROOT = COHORT_PATH.parent
+        spec = importlib.util.spec_from_file_location("independent_bridge_cohort", COHORT_PATH)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        CASES = module.CASES
+        if len({x[0] for x in CASES}) != len(CASES):
+            raise ValueError("duplicate case IDs")
     (freeze if a.command == "freeze" else evaluate)(a.lean, a.wider)
