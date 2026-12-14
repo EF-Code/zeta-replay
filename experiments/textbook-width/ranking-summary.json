@@ -1,0 +1,81 @@
+{
+  "cases": {
+    "proofnet-124": {
+      "reference": 4678747,
+      "bounded": 1621628,
+      "identical": true
+    },
+    "proofnet-191": {
+      "reference": 62802302,
+      "bounded": 24319560,
+      "identical": true
+    },
+    "proofnet-227": {
+      "reference": 100307457,
+      "bounded": 41176631,
+      "identical": true
+    },
+    "proofnet-260": {
+      "reference": 43480329,
+      "bounded": 18924612,
+      "identical": true
+    },
+    "proofnet-261": {
+      "reference": 1788385,
+      "bounded": 899390,
+      "identical": true
+    },
+    "proofnet-296": {
+      "reference": 40815765,
+      "bounded": 16484544,
+      "identical": true
+    },
+    "proofnet-314": {
+      "reference": 31213,
+      "bounded": 22515,
+      "identical": true
+    },
+    "proofnet-344": {
+      "reference": 148399040,
+      "bounded": 63649331,
+      "identical": true
+    },
+    "proofnet-350": {
+      "reference": 41488669,
+      "bounded": 19670285,
+      "identical": true
+    },
+    "proofnet-358": {
+      "reference": 178846805,
+      "bounded": 75850466,
+      "identical": true
+    },
+    "proofnet-53": {
+      "reference": 190922,
+      "bounded": 114317,
+      "identical": true
+    },
+    "proofnet-6": {
+      "reference": 3724,
+      "bounded": 3740,
+      "identical": true
+    },
+    "proofnet-61": {
+      "reference": 180568514,
+      "bounded": 77520735,
+      "identical": true
+    },
+    "proofnet-75": {
+      "reference": 27548517,
+      "bounded": 12610497,
+      "identical": true
+    }
+  },
+  "totals": {
+    "reference": 830950389,
+    "bounded": 352868251
+  },
+  "faster": 13,
+  "median_reduction_pct": 56.77199149714161,
+  "pooled_reduction_pct": 57.534378024101265
+}

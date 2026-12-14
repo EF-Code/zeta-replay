@@ -1,0 +1,163 @@
+{
+  "proofnet-124": {
+    "rank_elapsed_ns": 268139350,
+    "rank_raw_heartbeats": 1621628,
+    "ranked_names": [
+      "Set.Countable.to_subtype",
+      "SetCoe.countable",
+      "Fintype.card_setUniv",
+      "Nat.card_univ",
+      "Set.countable_coe_iff",
+      "Set.countable_univ_iff"
+    ]
+  },
+  "proofnet-191": {
+    "rank_elapsed_ns": 2367290580,
+    "rank_raw_heartbeats": 24319560,
+    "ranked_names": [
+      "Ideal.mul_eq_inf_of_coprime",
+      "Ideal.inf_eq_mul_of_isCoprime",
+      "Ideal.mul_eq_inf_of_isCoprime",
+      "Ideal.radical_mul",
+      "Ideal.IsPrime.mul_le",
+      "Submodule.mul_annihilator"
+    ]
+  },
+  "proofnet-227": {
+    "rank_elapsed_ns": 4289939020,
+    "rank_raw_heartbeats": 41176631,
+    "ranked_names": [
+      "Subgroup.normalizer_le_normalizer_sup_normal",
+      "Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_left",
+      "Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_right",
+      "Subgroup.inf_normalizer_le_normalizer_sup",
+      "Subgroup.normalizer_inf_normalizer_le_normalizer_sup",
+      "Subgroup.closure_mul_le"
+    ]
+  },
+  "proofnet-260": {
+    "rank_elapsed_ns": 1791279761,
+    "rank_raw_heartbeats": 18924612,
+    "ranked_names": [
+      "mul_zpow_mul",
+      "zpow_mul_comm",
+      "zpow_add",
+      "mul_self_zpow",
+      "mul_zpow_self",
+      "zpow_add_one"
+    ]
+  },
+  "proofnet-261": {
+    "rank_elapsed_ns": 91404444,
+    "rank_raw_heartbeats": 899390,
+    "ranked_names": [
+      "Group.isCyclic_of_coprime_card_ker",
+      "Group.isCyclic_of_coprime_card_range_card_ker",
+      "IsTopologicalGroup.of_comm_of_nhds_one",
+      "Subgroup.dense_of_no_min",
+      "Subgroup.dense_of_not_isolated_one",
+      "LinearOrderedCommGroup.toIsTopologicalGroup"
+    ]
+  },
+  "proofnet-296": {
+    "rank_elapsed_ns": 1632855520,
+    "rank_raw_heartbeats": 16484544,
+    "ranked_names": [
+      "LowerSemicontinuous.isClosed_epigraph",
+      "UpperSemicontinuous.IsClosed_hypograph",
+      "lowerSemicontinuous_iff_isClosed_epigraph",
+      "upperSemicontinuous_iff_IsClosed_hypograph",
+      "lowerSemicontinuousOn_iff_isClosed_epigraph",
+      "upperSemicontinuousOn_iff_isClosed_hypograph"
+    ]
+  },
+  "proofnet-314": {
+    "rank_elapsed_ns": 5587435,
+    "rank_raw_heartbeats": 22515,
+    "ranked_names": [
+      "DiscreteTopology.toT2Space",
+      "Homeomorph.t2Space",
+      "IsTopologicalAddGroup.t2Space_of_zero_sep",
+      "IsTopologicalGroup.t2Space_of_one_sep",
+      "OrderClosedTopology.to_t2Space",
+      "Pi.t2Space"
+    ]
+  },
+  "proofnet-344": {
+    "rank_elapsed_ns": 4497076440,
+    "rank_raw_heartbeats": 63649331,
+    "ranked_names": [
+      "Metric.nhds_basis_ball_inv_nat_succ",
+      "Metric.nhds_basis_closedBall_inv_nat_succ",
+      "tendsto_mod_div_atTop_nhds_zero_nat",
+      "Real.tendsto_log_nat_add_one_sub_log",
+      "Real.exp_sub_sum_range_succ_isLittleO_pow",
+      "tendsto_const_div_pow"
+    ]
+  },
+  "proofnet-350": {
+    "rank_elapsed_ns": 1842915246,
+    "rank_raw_heartbeats": 19670285,
+    "ranked_names": [
+      "unitInterval.continuous_symm",
+      "Path.continuous",
+      "Set.Icc.continuous_convexComb",
+      "unitInterval.toNNReal_continuous",
+      "Path.continuous_uncurry_iff",
+      "Path.symm_continuous_family"
+    ]
+  },
+  "proofnet-358": {
+    "rank_elapsed_ns": 5231627275,
+    "rank_raw_heartbeats": 75850466,
+    "ranked_names": [
+      "tendsto_norm_div_self_nhdsNE",
+      "ContinuousLinearMap.ratio_le_opNorm",
+      "Real.tendsto_log_nhdsNE_zero",
+      "Real.tendsto_sin_pi_div_two",
+      "Real.tendsto_sin_neg_pi_div_two",
+      "tendsto_norm_nhdsNE_zero"
+    ]
+  },
+  "proofnet-53": {
+    "rank_elapsed_ns": 18364386,
+    "rank_raw_heartbeats": 114317,
+    "ranked_names": [
+      "Sylow.normal_of_all_max_subgroups_normal",
+      "Sylow.normal_of_normalizerCondition",
+      "Sylow.normal_of_normalizer_normal",
+      "Sylow.normal_of_subsingleton",
+      "Sylow.ext_iff",
+      "Sylow.exists_comap_eq_of_injective"
+    ]
+  },
+  "proofnet-6": {
+    "rank_elapsed_ns": 4863604,
+    "rank_raw_heartbeats": 3740,
+    "ranked_names": []
+  },
+  "proofnet-61": {
+    "rank_elapsed_ns": 6785754962,
+    "rank_raw_heartbeats": 77520735,
+    "ranked_names": [
+      "MonoidAlgebra.of_mem_span_of_iff",
+      "MonoidAlgebra.single_algebraMap_eq_algebraMap_mul_of",
+      "MonoidAlgebra.of_commute",
+      "MonoidAlgebra.single_eq_algebraMap_mul_of",
+      "MonoidAlgebra.freeAlgebra_lift_of_surjective_of_closure",
+      "MonoidAlgebra.mvPolynomial_aeval_of_surjective_of_closure"
+    ]
+  },
+  "proofnet-75": {
+    "rank_elapsed_ns": 1173220015,
+    "rank_raw_heartbeats": 12610497,
+    "ranked_names": [
+      "Nat.prod_primeFactors_pow_totient_ediv_dvd",
+      "Nat.eight_dvd_sq_sub_one_of_odd",
+      "Nat.pow_sub_one_dvd_pow_sub_one",
+      "Nat.pow_sub_pow_dvd_pow_sub_pow",
+      "Nat.sub_dvd_pow_sub_pow",
+      "Nat.sub_one_dvd_pow_sub_one"
+    ]
+  }
+}

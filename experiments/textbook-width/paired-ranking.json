@@ -1,0 +1,80 @@
+{
+  "proofnet-191": {
+    "bounded": {
+      "rank_elapsed_ns": 2364328628,
+      "rank_raw_heartbeats": 24319560,
+      "ranked_names": [
+        "Ideal.mul_eq_inf_of_coprime",
+        "Ideal.inf_eq_mul_of_isCoprime",
+        "Ideal.mul_eq_inf_of_isCoprime",
+        "Ideal.radical_mul",
+        "Ideal.IsPrime.mul_le",
+        "Submodule.mul_annihilator"
+      ]
+    },
+    "reference": {
+      "rank_elapsed_ns": 5841606023,
+      "rank_raw_heartbeats": 62802326,
+      "ranked_names": [
+        "Ideal.mul_eq_inf_of_coprime",
+        "Ideal.inf_eq_mul_of_isCoprime",
+        "Ideal.mul_eq_inf_of_isCoprime",
+        "Ideal.radical_mul",
+        "Ideal.IsPrime.mul_le",
+        "Submodule.mul_annihilator"
+      ]
+    }
+  },
+  "proofnet-227": {
+    "bounded": {
+      "rank_elapsed_ns": 3177726880,
+      "rank_raw_heartbeats": 41176631,
+      "ranked_names": [
+        "Subgroup.normalizer_le_normalizer_sup_normal",
+        "Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_left",
+        "Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_right",
+        "Subgroup.inf_normalizer_le_normalizer_sup",
+        "Subgroup.normalizer_inf_normalizer_le_normalizer_sup",
+        "Subgroup.closure_mul_le"
+      ]
+    },
+    "reference": {
+      "rank_elapsed_ns": 8279124773,
+      "rank_raw_heartbeats": 100307482,
+      "ranked_names": [
+        "Subgroup.normalizer_le_normalizer_sup_normal",
+        "Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_left",
+        "Subgroup.normalizer_le_normalizer_sup_of_normalizer_le_right",
+        "Subgroup.inf_normalizer_le_normalizer_sup",
+        "Subgroup.normalizer_inf_normalizer_le_normalizer_sup",
+        "Subgroup.closure_mul_le"
+      ]
+    }
+  },
+  "proofnet-53": {
+    "bounded": {
+      "rank_elapsed_ns": 15196474,
+      "rank_raw_heartbeats": 114317,
+      "ranked_names": [
+        "Sylow.normal_of_all_max_subgroups_normal",
+        "Sylow.normal_of_normalizerCondition",
+        "Sylow.normal_of_normalizer_normal",
+        "Sylow.normal_of_subsingleton",
+        "Sylow.ext_iff",
+        "Sylow.exists_comap_eq_of_injective"
+      ]
+    },
+    "reference": {
+      "rank_elapsed_ns": 22156525,
+      "rank_raw_heartbeats": 190946,
+      "ranked_names": [
+        "Sylow.normal_of_all_max_subgroups_normal",
+        "Sylow.normal_of_normalizerCondition",
+        "Sylow.normal_of_normalizer_normal",
+        "Sylow.normal_of_subsingleton",
+        "Sylow.ext_iff",
+        "Sylow.exists_comap_eq_of_injective"
+      ]
+    }
+  }
+}
