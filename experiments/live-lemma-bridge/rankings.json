@@ -1,0 +1,609 @@
+{
+  "declarations": 10275,
+  "rows": [
+    {
+      "id": "mem-reversed-image",
+      "family": "list",
+      "top_six": [
+        "List.attach_reverse",
+        "List.reverse_attach",
+        "List.mem_reverse",
+        "List.mem_reverse._simp_1",
+        "List.pmap_reverse._proof_1",
+        "List.forall_mem_map"
+      ],
+      "reference_rank": 3,
+      "features": {
+        "all": [
+          "List.instMembership",
+          "List.map",
+          "List.reverse",
+          "Membership.mem"
+        ],
+        "goal": [
+          "List.instMembership",
+          "Membership.mem"
+        ]
+      }
+    },
+    {
+      "id": "count-reverse-split",
+      "family": "list",
+      "top_six": [
+        "List.count_append",
+        "List.reverse_append",
+        "List.reverse_eq_append_iff",
+        "List.reverse_eq_append_iff._simp_1",
+        "List.reverseAux_eq",
+        "List.filterTR_loop_eq"
+      ],
+      "reference_rank": 2,
+      "features": {
+        "all": [
+          "HAdd.hAdd",
+          "HAppend.hAppend",
+          "List.count",
+          "List.instAppend",
+          "List.reverse"
+        ],
+        "goal": [
+          "HAdd.hAdd",
+          "HAppend.hAppend",
+          "List.count",
+          "List.instAppend",
+          "List.reverse"
+        ]
+      }
+    },
+    {
+      "id": "pairwise-transformed",
+      "family": "list",
+      "top_six": [
+        "List.pairwise_lt_finRange",
+        "List.pairwise_lt_range",
+        "List.pairwise_iff_getElem",
+        "List.MergeSort.Internal.splitInTwo_fst_pairwise",
+        "List.MergeSort.Internal.splitInTwo_snd_pairwise",
+        "List.pairwise_lt_range'"
+      ],
+      "reference_rank": 10,
+      "features": {
+        "all": [
+          "HAdd.hAdd",
+          "LT.lt",
+          "List.Pairwise"
+        ],
+        "goal": [
+          "HAdd.hAdd",
+          "LT.lt",
+          "List.Pairwise"
+        ]
+      }
+    },
+    {
+      "id": "takes-short",
+      "family": "list",
+      "top_six": [
+        "List.length_take_le",
+        "List.length_take_le'",
+        "List.prefix_take_iff",
+        "List.length_take_of_le",
+        "List.prefix_take_le_iff",
+        "List.le_iff_exists"
+      ],
+      "reference_rank": 9,
+      "features": {
+        "all": [
+          "LE.le",
+          "List.length",
+          "List.take"
+        ],
+        "goal": [
+          "List.take"
+        ]
+      }
+    },
+    {
+      "id": "length-zip-bound",
+      "family": "list",
+      "top_six": [
+        "List.length_zip",
+        "List.zipIdx_eq_zip_range'",
+        "List.zip_eq_append_iff",
+        "List.zip_eq_zip_take_min",
+        "List.getElem?_zip_eq_some",
+        "List.getElem_zip"
+      ],
+      "reference_rank": 1,
+      "features": {
+        "all": [
+          "LE.le",
+          "List.length",
+          "List.zip"
+        ],
+        "goal": [
+          "LE.le",
+          "List.length",
+          "List.zip"
+        ]
+      }
+    },
+    {
+      "id": "append-index-on-left",
+      "family": "list",
+      "top_six": [
+        "List.getElem?_append_left",
+        "List.getElem?_append_right",
+        "List.drop_eq_getElem?_toList_append",
+        "List.drop_sub_one",
+        "List.getElem?_append",
+        "List.getElem?_concat_length"
+      ],
+      "reference_rank": 1,
+      "features": {
+        "all": [
+          "GetElem?.getElem?",
+          "HAppend.hAppend",
+          "LT.lt",
+          "List.instAppend",
+          "List.instGetElem?NatLtLength",
+          "List.length"
+        ],
+        "goal": [
+          "GetElem?.getElem?",
+          "HAppend.hAppend",
+          "LT.lt",
+          "List.instAppend",
+          "List.instGetElem?NatLtLength",
+          "List.length"
+        ]
+      }
+    },
+    {
+      "id": "common-divisor-scaled",
+      "family": "nat",
+      "top_six": [
+        "Nat.dvd_gcd_mul_gcd_iff_dvd_mul",
+        "Nat.dvd_gcd_mul_iff_dvd_mul",
+        "Nat.dvd_mul_gcd_iff_dvd_mul",
+        "Nat.gcd_dvd_gcd_mul_left_left",
+        "Nat.gcd_dvd_gcd_mul_left_right",
+        "Nat.gcd_dvd_gcd_mul_right_left"
+      ],
+      "reference_rank": 50,
+      "features": {
+        "all": [
+          "Dvd.dvd",
+          "HMul.hMul",
+          "Nat.gcd",
+          "Nat.instDvd"
+        ],
+        "goal": [
+          "Dvd.dvd",
+          "HMul.hMul",
+          "Nat.instDvd"
+        ]
+      }
+    },
+    {
+      "id": "divide-positive-smaller",
+      "family": "nat",
+      "top_six": [
+        "Nat.div_pos_iff",
+        "Nat.div_pos_iff._simp_1",
+        "Nat.div_pos",
+        "Nat.div_eq",
+        "Nat.div_eq_ite",
+        "Nat.lt_div_mul_self"
+      ],
+      "reference_rank": 13,
+      "features": {
+        "all": [
+          "HDiv.hDiv",
+          "LE.le",
+          "LT.lt",
+          "Nat.instDiv"
+        ],
+        "goal": [
+          "HDiv.hDiv",
+          "LT.lt",
+          "Nat.instDiv"
+        ]
+      }
+    },
+    {
+      "id": "divisor-of-remainder",
+      "family": "nat",
+      "top_six": [
+        "Nat.decidable_dvd._proof_1",
+        "Nat.dvd_iff_mod_eq_zero",
+        "Nat.dvd_mod_iff",
+        "Nat.dvd_sub_mod",
+        "Nat.mod_eq_sub_iff",
+        "Nat.dvd_of_mod_eq_zero"
+      ],
+      "reference_rank": 3,
+      "features": {
+        "all": [
+          "Dvd.dvd",
+          "HMod.hMod",
+          "Nat.instDvd",
+          "Nat.instMod"
+        ],
+        "goal": [
+          "Dvd.dvd",
+          "HMod.hMod",
+          "Nat.instDvd",
+          "Nat.instMod"
+        ]
+      }
+    },
+    {
+      "id": "le-from-divides",
+      "family": "nat",
+      "top_six": [
+        "Nat.pow_dvd_pow_iff_le_right",
+        "Nat.pow_dvd_pow_iff_pow_le_pow",
+        "Nat.pow_dvd_pow_iff_le_right'",
+        "Nat.dvd_iff_le_div_mul",
+        "Nat.le_of_dvd",
+        "Nat.le_of_lt_add_of_dvd"
+      ],
+      "reference_rank": 5,
+      "features": {
+        "all": [
+          "Dvd.dvd",
+          "LE.le",
+          "LT.lt",
+          "Nat.instDvd"
+        ],
+        "goal": [
+          "LE.le"
+        ]
+      }
+    },
+    {
+      "id": "bounded-remainder-difference",
+      "family": "nat",
+      "top_six": [
+        "Nat.add_div",
+        "Nat.add_mod_eq_ite",
+        "Nat.mod_eq_sub_iff",
+        "Fin.add._proof_3",
+        "Fin.sub._proof_1",
+        "Nat.mod_add_mod_lt_of_add_mod_eq_sub_one"
+      ],
+      "reference_rank": 53,
+      "features": {
+        "all": [
+          "HAdd.hAdd",
+          "HMod.hMod",
+          "LE.le",
+          "LT.lt",
+          "Nat.instMod"
+        ],
+        "goal": [
+          "HAdd.hAdd",
+          "HMod.hMod",
+          "LE.le",
+          "Nat.instMod"
+        ]
+      }
+    },
+    {
+      "id": "gcd-common-sum",
+      "family": "nat",
+      "top_six": [
+        "Nat.dvd_gcd",
+        "Nat.dvd_gcd_iff",
+        "Nat.gcd_dvd",
+        "Nat.gcd_dvd_gcd_of_dvd_left",
+        "Nat.gcd_dvd_gcd_of_dvd_right",
+        "Nat.gcd_dvd_left"
+      ],
+      "reference_rank": 7,
+      "features": {
+        "all": [
+          "Dvd.dvd",
+          "HAdd.hAdd",
+          "Nat.gcd",
+          "Nat.instDvd"
+        ],
+        "goal": [
+          "Dvd.dvd",
+          "HAdd.hAdd",
+          "Nat.gcd",
+          "Nat.instDvd"
+        ]
+      }
+    },
+    {
+      "id": "map-none-backwards",
+      "family": "option",
+      "top_six": [
+        "Option.bind_eq_none_iff",
+        "Option.bind_eq_none_iff._simp_1",
+        "Option.bind_eq_none'",
+        "Option.attach_filter",
+        "Option.map_eq_bind",
+        "Option.attach_bind"
+      ],
+      "reference_rank": 221,
+      "features": {
+        "all": [
+          "HAdd.hAdd",
+          "Option.bind",
+          "Option.map",
+          "Option.none",
+          "Option.some"
+        ],
+        "goal": [
+          "HAdd.hAdd",
+          "Option.bind",
+          "Option.none",
+          "Option.some"
+        ]
+      }
+    },
+    {
+      "id": "map-composition-reversed",
+      "family": "option",
+      "top_six": [
+        "Option.map_id'",
+        "Option.map_id_apply'",
+        "Option.map_inj_right",
+        "Option.all_map",
+        "Option.any_map",
+        "Option.comp_map"
+      ],
+      "reference_rank": 27,
+      "features": {
+        "all": [
+          "Option.map"
+        ],
+        "goal": [
+          "Option.map"
+        ]
+      }
+    },
+    {
+      "id": "bind-present",
+      "family": "option",
+      "top_six": [
+        "Option.isSome_of_isSome_bind",
+        "Option.isSome_apply_of_isSome_bind",
+        "Option.isSome.eq_1",
+        "Option.isSome_iff_exists",
+        "Option.isSome_some",
+        "Option.eq_some_iff_get_eq"
+      ],
+      "reference_rank": 206,
+      "features": {
+        "all": [
+          "Bool.true",
+          "Option.bind",
+          "Option.isSome",
+          "Option.some"
+        ],
+        "goal": [
+          "Bool.true",
+          "Option.isSome"
+        ]
+      }
+    },
+    {
+      "id": "mapped-equality-injective",
+      "family": "option",
+      "top_six": [
+        "Option.map_injective",
+        "Option.map_id'",
+        "Option.map_id_apply'",
+        "Option.map_inj_right",
+        "List.prefix_map_iff_of_injective",
+        "List.suffix_map_iff_of_injective"
+      ],
+      "reference_rank": 562,
+      "features": {
+        "all": [
+          "Function.Injective",
+          "Option.map"
+        ],
+        "goal": []
+      }
+    },
+    {
+      "id": "map-missing-if-absent",
+      "family": "option",
+      "top_six": [
+        "Option.map.eq_2",
+        "Option.map_eq_none_iff",
+        "Option.map_eq_none_iff._simp_1",
+        "Option.map_none",
+        "Option.map.eq_def",
+        "Option.map_dif"
+      ],
+      "reference_rank": 2,
+      "features": {
+        "all": [
+          "Bool.false",
+          "Option.isSome",
+          "Option.map",
+          "Option.none"
+        ],
+        "goal": [
+          "Option.map",
+          "Option.none"
+        ]
+      }
+    },
+    {
+      "id": "bind-on-some-then-map",
+      "family": "option",
+      "top_six": [
+        "Option.map_eq_bind",
+        "Option.attach_bind",
+        "Option.bind_map",
+        "Option.bind_map_comm",
+        "Option.map_bind",
+        "Array.getElem?_zipWith'"
+      ],
+      "reference_rank": 12,
+      "features": {
+        "all": [
+          "Option.bind",
+          "Option.map",
+          "Option.some"
+        ],
+        "goal": [
+          "Option.bind",
+          "Option.map",
+          "Option.some"
+        ]
+      }
+    },
+    {
+      "id": "reflect-zero",
+      "family": "fin",
+      "top_six": [
+        "Fin.val_rev",
+        "Fin.rev.eq_1",
+        "Fin.rev_eq",
+        "Fin.rev_inj",
+        "Fin.rev_inj._simp_1",
+        "Fin.rev_rev"
+      ],
+      "reference_rank": 1,
+      "features": {
+        "all": [
+          "Fin.rev",
+          "Fin.val"
+        ],
+        "goal": [
+          "Fin.rev",
+          "Fin.val"
+        ]
+      }
+    },
+    {
+      "id": "fin-zero-from-sum",
+      "family": "fin",
+      "top_six": [
+        "Fin.val_add",
+        "Fin.add_ofNat",
+        "Fin.ofNat_add",
+        "Fin.val_add_one",
+        "Fin.add_def",
+        "Fin.val_add_one_of_lt"
+      ],
+      "reference_rank": 1,
+      "features": {
+        "all": [
+          "Fin.instAdd",
+          "Fin.val",
+          "HAdd.hAdd"
+        ],
+        "goal": [
+          "Fin.instAdd",
+          "Fin.val",
+          "HAdd.hAdd"
+        ]
+      }
+    },
+    {
+      "id": "fin-reverse-order",
+      "family": "fin",
+      "top_six": [
+        "Fin.val_rev",
+        "Fin.rev.eq_1",
+        "Fin.rev_eq",
+        "Fin.rev_lt_rev",
+        "Fin.rev_lt_rev._simp_1",
+        "Fin.rev_inj"
+      ],
+      "reference_rank": 1,
+      "features": {
+        "all": [
+          "Fin.rev",
+          "Fin.val",
+          "LT.lt"
+        ],
+        "goal": [
+          "Fin.rev",
+          "Fin.val",
+          "LT.lt"
+        ]
+      }
+    },
+    {
+      "id": "fin-last-unique",
+      "family": "fin",
+      "top_six": [
+        "Fin.val_last",
+        "Fin.val_add_one",
+        "Fin.eq_last_of_not_lt",
+        "Fin.pred_add_one",
+        "Fin.cast_last",
+        "Fin.last_le_iff"
+      ],
+      "reference_rank": 1,
+      "features": {
+        "all": [
+          "Fin.last",
+          "Fin.val",
+          "HAdd.hAdd"
+        ],
+        "goal": [
+          "Fin.last",
+          "HAdd.hAdd"
+        ]
+      }
+    },
+    {
+      "id": "fin-rev-swap",
+      "family": "fin",
+      "top_six": [
+        "Fin.rev_inj",
+        "Fin.rev_inj._simp_1",
+        "Fin.rev_rev",
+        "Fin.rev_le_rev",
+        "Fin.rev_le_rev._simp_1",
+        "Fin.rev_lt_rev"
+      ],
+      "reference_rank": 3,
+      "features": {
+        "all": [
+          "Fin.rev"
+        ],
+        "goal": [
+          "Fin.rev"
+        ]
+      }
+    },
+    {
+      "id": "fin-mod-under-bound",
+      "family": "fin",
+      "top_six": [
+        "Fin.mod_val",
+        "Fin.modn_val",
+        "Fin.val_mod",
+        "Fin.coe_mul",
+        "Fin.neg._proof_1",
+        "Fin.val_add"
+      ],
+      "reference_rank": 47,
+      "features": {
+        "all": [
+          "Fin.val",
+          "HMod.hMod",
+          "Nat.instMod"
+        ],
+        "goal": [
+          "Fin.val",
+          "HMod.hMod",
+          "Nat.instMod"
+        ]
+      }
+    }
+  ],
+  "cohort_sha256": "eb984958c4df07abc52a631efcc3e9ac4818aa09a03423cc1829ee668f5a58f1"
+}
