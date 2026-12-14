@@ -10,7 +10,7 @@ theorem putFact (P : Nat → Prop) (n : Nat) (h : P n) :
 
 -- Both local premises match. The second closed specialization has to be
 -- preserved even if the first also succeeds at producing a proposition.
-example (x y : Nat) (_hx : Mark x) (hy : Mark y) : ∃ k, k = y ∧ Mark k := by
+example (x y : Nat) (hx : Mark x) (_hy : Mark y) : ∃ k, k = x ∧ Mark k := by
   zr_forward putFact as fact candidate 1
   exact fact
 

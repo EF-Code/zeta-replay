@@ -167,6 +167,7 @@ FORWARD_SOURCE = Path(__file__).resolve().parents[1] / "lean" / "ForwardApply.le
 FORWARD_CLOSE = """first
   | (assumption; done)
   | (solve_by_elim; done)
+  | (intros; simp_all; done)
   | (grind; done)"""
 
 
@@ -183,7 +184,9 @@ def forward(name):
         "rw [zr_fact]",
         "rw [← zr_fact]",
         "rcases zr_fact with ⟨zr_left, zr_right⟩",
+        "rcases zr_fact with ⟨zr_left, zr_right⟩; refine ⟨zr_left, ?_⟩",
         "rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩",
+        "rcases zr_fact with ⟨zr_witness, zr_property, zr_unique⟩; refine ⟨zr_witness, ?_⟩",
     )
     lines = ["first"]
     for index in range(4):
@@ -200,7 +203,8 @@ def forward(name):
 def render_forward(row, name):
     """Inline the tactic in each isolated Lean subprocess without a cache."""
     imported, body = FORWARD_SOURCE.read_text().split("\n", 1)
-    prelude = imported + "\n" + row["prelude"] + "\n" + body
+    prelude = imported + "\n" + row["prelude"] + "\n" + body + (
+        "\nset_option linter.unusedTactic false\nset_option linter.unreachableTactic false\n")
     return render({**row, "prelude": prelude}, forward(name))
 
 
