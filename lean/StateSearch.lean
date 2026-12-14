@@ -9,6 +9,7 @@ private structure SearchNode where
   depth : Nat
   goals : Nat
   usedHint : Bool
+  usedResidual : Bool
 
 private structure ShortlistCandidate where
   rank : Nat
@@ -45,10 +46,21 @@ private def applicationProbe (root : Tactic.SavedState) (hint : TSyntax `ident) 
   if before == after then return none
   return some (after.length, ← Tactic.saveState)
 
+private def premiseRules (rank : Nat) (hint : TSyntax `ident)
+    (cached : Option Tactic.SavedState := none) : TacticM (Array SearchRule) := do
+  let hterm : TSyntax `term := ⟨hint.raw⟩
+  return #[
+      ⟨rank, ← `(tactic| apply $hint), cached⟩,
+      ⟨rank, ← `(tactic| rw [$hterm:term]), none⟩,
+      ⟨rank, ← `(tactic| rw [← $hterm:term]), none⟩,
+      ⟨rank, ← `(tactic| (zr_forward $hint as hzr candidate 0; rcases hzr with ⟨wzr, pzr, uzr⟩; refine ⟨wzr, ?_⟩)), none⟩,
+      ⟨rank, ← `(tactic| (zr_forward $hint as hzr candidate 0; rcases hzr with ⟨azr, bzr⟩)), none⟩,
+      ⟨rank, ← `(tactic| zr_forward $hint as hzr candidate 0), none⟩]
+
 /-- All arms share the same proof-state queue and global theorem heartbeat budget.
     A useful bounded probe is replayed from its complete saved state, not rerun. -/
-def runPremiseSearch (hints : Array (TSyntax `ident)) (rerank : Bool := false) :
-    TacticM Unit := do
+def runPremiseSearch (hints : Array (TSyntax `ident)) (rerank : Bool := false)
+    (residual : Option (TacticM (String × Option Name)) := none) : TacticM Unit := do
   let searchStart ← IO.getNumHeartbeats
   let goalCount := (← getUnsolvedGoals).length
   let root ← Tactic.saveState
@@ -82,27 +94,24 @@ def runPremiseSearch (hints : Array (TSyntax `ident)) (rerank : Bool := false) :
     ⟨0, ← `(tactic| rfl), none⟩,
     ⟨0, ← `(tactic| simp_all), none⟩]
   for c in candidates do
-    let hint := c.hint
-    let hterm : TSyntax `term := ⟨hint.raw⟩
-    rules := rules ++ #[
-      ⟨c.rank, ← `(tactic| apply $hint), c.cachedApply⟩,
-      ⟨c.rank, ← `(tactic| rw [$hterm:term]), none⟩,
-      ⟨c.rank, ← `(tactic| rw [← $hterm:term]), none⟩,
-      ⟨c.rank, ← `(tactic| (zr_forward $hint as hzr candidate 0; rcases hzr with ⟨wzr, pzr, uzr⟩; refine ⟨wzr, ?_⟩)), none⟩,
-      ⟨c.rank, ← `(tactic| (zr_forward $hint as hzr candidate 0; rcases hzr with ⟨azr, bzr⟩)), none⟩,
-      ⟨c.rank, ← `(tactic| zr_forward $hint as hzr candidate 0), none⟩]
+    rules := rules ++ (← premiseRules c.rank c.hint c.cachedApply)
   rules := rules ++ #[
     ⟨0, ← `(tactic| intro), none⟩,
     ⟨0, ← `(tactic| constructor), none⟩,
     ⟨0, ← `(tactic| (solve_by_elim; done)), none⟩,
     ⟨0, ← `(tactic| (omega; done)), none⟩,
     ⟨0, ← `(tactic| (grind; done)), none⟩]
-  let mut agenda : Array SearchNode := #[⟨root, 0, goalCount, false⟩]
+  let mut agenda : Array SearchNode := #[⟨root, 0, goalCount, false, false⟩]
   let mut expanded : Nat := 0
   let mut hintMoves : Nat := 0
   let mut pendingAfterHint : Nat := 0
   let mut firstUsefulRank : Nat := 0
   let mut reused : Nat := 0
+  let mut lateStatus := "not_attempted"
+  let mut lateName := "-"
+  let mut lateMoves : Nat := 0
+  let mut lateDepth : Nat := 0
+  let mut lateCost : Nat := 0
   while expanded < 16 && !agenda.isEmpty do
     let mut best := 0
     for j in [1:agenda.size] do
@@ -113,7 +122,25 @@ def runPremiseSearch (hints : Array (TSyntax `ident)) (rerank : Bool := false) :
     agenda := agenda.extract 0 best ++ agenda.extract (best + 1) agenda.size
     if node.depth >= 5 then continue
     expanded := expanded + 1
-    for rule in rules do
+    let mut localRules := rules
+    let mut i := 0
+    while i < localRules.size ||
+        (node.usedHint && residual.isSome && lateStatus == "not_attempted") do
+      if i == localRules.size then
+        if let some retrieve := residual then
+          node.saved.restore true
+          let start ← IO.getNumHeartbeats
+          let (status, name) ← retrieve
+          lateCost := (← IO.getNumHeartbeats) - start
+          lateStatus := status
+          lateDepth := node.depth
+          if let some premise := name then
+            lateName := premise.toString
+            localRules := localRules ++ (← premiseRules (hints.size + 1) (mkIdent premise))
+        continue
+      let some rule := localRules[i]? | break
+      i := i + 1
+      let isLate := rule.rank > hints.size
       Core.checkMaxHeartbeats "zr-shortlist"
       let hintRule := rule.rank != 0
       node.saved.restore true
@@ -132,19 +159,20 @@ def runPremiseSearch (hints : Array (TSyntax `ident)) (rerank : Bool := false) :
       if !ok then continue
       let after ← getUnsolvedGoals
       if after == before then continue
+      if isLate then lateMoves := lateMoves + 1
       if hintRule then
         if firstUsefulRank == 0 then firstUsefulRank := rule.rank
         hintMoves := hintMoves + 1
         if !after.isEmpty then pendingAfterHint := pendingAfterHint + 1
       if after.isEmpty then
         let searchCost := (← IO.getNumHeartbeats) - searchStart
-        logInfo m!"zr-search expanded={expanded} hint_moves={hintMoves} residual_moves={pendingAfterHint} proof_depth={node.depth + 1} proof_used_hint={node.usedHint || hintRule} first_useful_rank={firstUsefulRank} probes_useful={probesUseful} reused={reused} order={order} probe_raw_heartbeats={probeCost} search_raw_heartbeats={searchCost}"
+        logInfo m!"zr-search expanded={expanded} hint_moves={hintMoves} residual_moves={pendingAfterHint} proof_depth={node.depth + 1} proof_used_hint={node.usedHint || hintRule} first_useful_rank={firstUsefulRank} probes_useful={probesUseful} reused={reused} order={order} probe_raw_heartbeats={probeCost} search_raw_heartbeats={searchCost} late_status={lateStatus} late_name={lateName} late_depth={lateDepth} late_raw_heartbeats={lateCost} late_moves={lateMoves} proof_used_late={node.usedResidual || isLate}"
         return
       if agenda.size < 64 then
-        agenda := agenda.push ⟨← Tactic.saveState, node.depth + 1, after.length, node.usedHint || hintRule⟩
+        agenda := agenda.push ⟨← Tactic.saveState, node.depth + 1, after.length, node.usedHint || hintRule, node.usedResidual || isLate⟩
   let searchCost := (← IO.getNumHeartbeats) - searchStart
   root.restore true
-  throwError "zr-search expanded={expanded} hint_moves={hintMoves} residual_moves={pendingAfterHint} first_useful_rank={firstUsefulRank} probes_useful={probesUseful} reused={reused} order={order} probe_raw_heartbeats={probeCost} search_raw_heartbeats={searchCost}"
+  throwError "zr-search expanded={expanded} hint_moves={hintMoves} residual_moves={pendingAfterHint} first_useful_rank={firstUsefulRank} probes_useful={probesUseful} reused={reused} order={order} probe_raw_heartbeats={probeCost} search_raw_heartbeats={searchCost} late_status={lateStatus} late_name={lateName} late_depth={lateDepth} late_raw_heartbeats={lateCost} late_moves={lateMoves}"
 
 /-- Retain the entire tactic state, including shared metavariable obligations. -/
 elab "zr_search " hint:ident : tactic => runPremiseSearch #[hint]

@@ -68,3 +68,27 @@ example (l : Left 0) (r : Right 1) : True := by
   trivial
 
 end ShortlistTest
+
+namespace ResidualTest
+
+@[irreducible] def Hidden (n : Nat) : Prop := n = n
+
+theorem closeHidden (n : Nat) : Hidden n := by simp [Hidden]
+
+inductive Wrapped (n : Nat) : Prop where
+  | wrap : Hidden n → Wrapped n
+
+theorem bridge (n : Nat) (h : Hidden n) : Wrapped n := Wrapped.wrap h
+
+open Lean Elab Tactic
+
+elab "zr_fixture_late" : tactic =>
+  ZetaReplay.runPremiseSearch #[mkIdent `bridge] false
+    (some (pure ("ranked", some `closeHidden)))
+
+-- The second premise closes the actual residual obligation.
+example : Wrapped 5 := by
+  fail_if_success zr_search bridge
+  zr_fixture_late
+
+end ResidualTest

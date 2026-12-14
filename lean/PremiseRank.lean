@@ -111,12 +111,18 @@ private def readPostings (dir : System.FilePath) (sym : Name) : TacticM (Array N
   | .error err => throwError "zr-index could not decode shard: {err}"
   | .ok buckets => return (buckets.find? (fun p => p.1 == sym)).map Prod.snd |>.getD #[]
 
-private def rankAccessiblePremises (indexed : Bool) : TacticM (Array Name) := do
+private def deadlineReached (deadline : Option Nat) : TacticM Bool := do
+  if let some limit := deadline then
+    return (← IO.getNumHeartbeats) >= limit
+  return false
+
+private def rankAccessiblePremisesRaw (indexed : Bool) (atRoot : Bool)
+    (deadline : Option Nat := none) : TacticM (Option (Array Name)) := do
   let start ← IO.getNumHeartbeats
   let time ← IO.monoNanosNow
-  evalTactic (← `(tactic| intros))
+  if atRoot then evalTactic (← `(tactic| intros))
   let goal ← getMainGoal
-  let ranked ← goal.withContext do
+  let ranked : Option (Array Name) ← goal.withContext (n := TacticM) do
     let target ← instantiateMVars (← goal.getType)
     let targetSymbols := features target
     let mut contextSymbols : Array Name := #[]
@@ -133,8 +139,16 @@ private def rankAccessiblePremises (indexed : Bool) : TacticM (Array Name) := do
       if (← IO.FS.readFile (dir / "stamp")) != indexStamp env then
         throwError "zr-index: import or toolchain mismatch"
       let mut seen : Std.HashSet Name := {}
+      let mut visits : Nat := 0
       for sym in targetSymbols do
-        for name in (← readPostings dir sym) do
+        if ← deadlineReached deadline then return none
+        let posting ← readPostings dir sym
+        if ← deadlineReached deadline then return none
+        for name in posting do
+          if deadline.isSome then
+            visits := visits + 1
+            if visits % 64 == 0 then
+              if ← deadlineReached deadline then return none
           if seen.contains name then continue
           seen := seen.insert name
           if eligible env name then
@@ -147,12 +161,20 @@ private def rankAccessiblePremises (indexed : Bool) : TacticM (Array Name) := do
           if eligible env name then
             if let some pair := score targetSymbols contextSymbols name thm.type then
               ranked := ranked.push pair
-    return finishRank ranked
+    if ← deadlineReached deadline then return none
+    let finished := finishRank ranked
+    if ← deadlineReached deadline then return none
+    return some finished
+  let some names := ranked | return none
   let consumed := (← IO.getNumHeartbeats) - start
   let ns := (← IO.monoNanosNow) - time
-  logInfo m!"zr-retrieval top={(ranked.toList.map Name.toString)}"
-  logInfo m!"zr-rank raw_heartbeats={consumed} elapsed_ns={ns}"
-  return ranked
+  if atRoot then
+    logInfo m!"zr-retrieval top={(names.toList.map Name.toString)}"
+    logInfo m!"zr-rank raw_heartbeats={consumed} elapsed_ns={ns}"
+  return some names
+
+private def rankAccessiblePremises (indexed : Bool) : TacticM (Array Name) := do
+  return (← rankAccessiblePremisesRaw indexed true).getD #[]
 
 private def searchRetrievedPremise (indexed : Bool) : TacticM Unit := do
   let candidates ← rankAccessiblePremises indexed
@@ -165,6 +187,26 @@ elab "zr_retrieved_search" : tactic => searchRetrievedPremise false
 
 /-- Identical scoring over candidates from precomputed symbol postings. -/
 elab "zr_indexed_search" : tactic => searchRetrievedPremise true
+
+/-- Stop the optional lookup cooperatively. Do not change Lean's global
+    heartbeat context: a local deadline is a normal miss, not a tactic error. -/
+private def retrieveLate (rootHint : Name) : TacticM (String × Option Name) := do
+  let start ← IO.getNumHeartbeats
+  let ctx ← readThe Core.Context
+  let remaining := if ctx.maxHeartbeats == 0 then 75_000_000
+                   else ctx.maxHeartbeats - (start - ctx.initHeartbeats)
+  let allowance := min 55_000_000 (remaining - 20_000_000)
+  if allowance < 5_000_000 then return ("reserve", none)
+  let names ← rankAccessiblePremisesRaw true false (some (start + allowance))
+  Core.checkMaxHeartbeats "zr-late"
+  let some names := names | return ("lookup_cap", none)
+  let some next := names.find? (· != rootHint) | return ("no_new_premise", none)
+  return ("ranked", some next)
+
+elab "zr_indexed_residual" : tactic => do
+  let some top := (← rankAccessiblePremises true)[0]? |
+    throwError "zr-retrieval: no matching accessible theorem"
+  runPremiseSearch #[mkIdent top] false (some (retrieveLate top))
 
 private def searchShortlist (rerank : Bool) : TacticM Unit := do
   let names := (← rankAccessiblePremises true).take 3

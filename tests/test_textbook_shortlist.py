@@ -21,3 +21,15 @@ class ShortlistTest(unittest.TestCase):
         self.assertEqual(result["shortlist_order"], [2, 1, 3])
         self.assertEqual(result["reused"], 1)
         self.assertFalse(result["proof_used_hint"])
+
+    def test_late_lookup_cap_and_proof_provenance(self):
+        timeout = ("late_status=lookup_cap late_name=- late_depth=1 "
+                   "late_raw_heartbeats=55010200 late_moves=0")
+        check = diagnostic({"state": "rejected", "messages": [["error", timeout]]})
+        self.assertEqual(check["late_status"], "lookup_cap")
+        self.assertIsNone(check["proof_used_late"])
+        success = ("late_status=ranked late_name=Extra.close late_depth=2 "
+                   "late_raw_heartbeats=24000 late_moves=1 proof_used_late=true")
+        check = diagnostic({"state": "proved", "messages": [["information", success]]})
+        self.assertEqual(check["late_name"], "Extra.close")
+        self.assertTrue(check["proof_used_late"])
