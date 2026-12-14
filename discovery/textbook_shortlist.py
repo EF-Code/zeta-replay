@@ -179,11 +179,17 @@ def main():
     p.add_argument("--workers", type=int, default=6)
     p.add_argument("--freeze", action="store_true")
     p.add_argument("--residual", action="store_true", help="test one later premise lookup")
+    p.add_argument("--top-two-diagnostic", action="store_true",
+                   help="run only the fixed width-two post hoc control")
     a = p.parse_args()
+    if a.top_two_diagnostic and (not a.residual or a.freeze):
+        p.error("--top-two-diagnostic requires --residual and a frozen cohort")
     suite, salt, old_paths, methods = (
         (LATE_SUITE, LATE_SALT, LATE_OLD, LATE_ARMS)
         if a.residual else (SUITE, SALT, OLD, ARMS)
     )
+    if a.top_two_diagnostic:
+        methods = {"two": "zr_indexed_top_two"}
     per_family = LATE_PER_FAMILY if a.residual else PER_FAMILY
     a.frozen = a.frozen or suite / "frozen.json"
     a.out = a.out or suite / "results.json"

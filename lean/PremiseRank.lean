@@ -213,6 +213,12 @@ private def searchShortlist (rerank : Bool) : TacticM Unit := do
   if names.isEmpty then throwError "zr-retrieval: no matching accessible theorem"
   runPremiseSearch (names.map mkIdent) rerank
 
+/-- Fixed width-two control for measuring the cost of delaying a lookup. -/
+elab "zr_indexed_top_two" : tactic => do
+  let names := (← rankAccessiblePremises true).take 2
+  if names.isEmpty then throwError "zr-retrieval: no matching accessible theorem"
+  runPremiseSearch (names.map mkIdent)
+
 elab "zr_indexed_top_three" : tactic => searchShortlist false
 elab "zr_indexed_probe_three" : tactic => searchShortlist true
 
