@@ -12,7 +12,7 @@ from steps import STEPS
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "lemma-oracle"))
-from check import CASES, accepted, candidate, check, dump, lean_run
+from check import CASES, accepted, candidate, check, dump
 
 BY_ID = {c[0]: c for c in CASES}
 ARMS = ("apply", "residual")
@@ -91,12 +91,16 @@ def score(lean, generation, output):
     observed = {(r["id"], r["arm"], r["model"], r["seed"]) for r in rows}
     if len(rows) != len(expected) or observed != expected:
         raise ValueError("incomplete or unmatched generation")
+    original = {r["id"]: r["prompt"].split("\n\nCandidate lemma:", 1)[0]
+                .removeprefix("Lean 4 goal state:\n").strip()
+                for r in json.loads((ROOT.parent / "lemma-oracle" / "prompts.json").read_text())
+                if r["arm"] == "oracle"}
     def run(r):
         c = BY_ID[r["id"]]
         prefix, suffix = STEPS[r["id"]]
         body = candidate(r["completion"])
-        direct = False
         named = False
+        changed = False
         if body is None:
             verdict, log = "format_rejected", "format rejected"
         elif r["arm"] == "residual":
@@ -112,10 +116,21 @@ def score(lean, generation, output):
             if direct:
                 verdict, log = "direct_proof", "accepted without suffix"
             else:
+                if named:
+                    # Auxiliary execution signal: allow only the expected
+                    # open-goal error, not a parser/elaboration failure.
+                    _, audit = check(lean, c, f'{body}\ntrace "{MARKER}"\ntrace_state')
+                    errors = [line for line in audit.splitlines()
+                              if re.search(r":\d+:\d+: error(?:\(|:)", line)]
+                    if len(errors) == 1 and "unsolved goals" in errors[0] and MARKER+"\n" in audit:
+                        tail = audit.split(MARKER+"\n", 1)[1]
+                        tail = re.split(r"(?m)^/[^\n]+:\d+:\d+:", tail, maxsplit=1)[0].strip()
+                        changed = "⊢" in tail and tail != original[r["id"]]
                 status, log = check(lean, c, body + "\n" + suffix)
                 verdict = "compatible_application" if named and accepted(status, log) else (
                     "compatible_other_prefix" if accepted(status, log) else "application_rejected")
-        return r | {"verdict": verdict, "named_reference_lemma": named, "checker_log": log}
+        return r | {"verdict": verdict, "named_reference_lemma": named,
+                    "named_open_state_change": changed, "checker_log": log}
     with ThreadPoolExecutor(max_workers=4) as e:
         judged = list(e.map(run, rows))
     summary = {m: {a: dict(Counter(r["verdict"] for r in judged if r["arm"] == a and r["model"] == m))
