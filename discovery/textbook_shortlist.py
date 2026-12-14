@@ -33,7 +33,7 @@ OLD = (
     "textbook-state-search/nominees.json",
 )
 LATE_SUITE = prior.EXP / "textbook-residual-retrieval"
-LATE_PER_FAMILY = 3
+LATE_PER_FAMILY = {f: (1 if f == "Axler" else 3) for f in base.FAMILIES}
 LATE_SALT = "zr-residual-retrieval-v2"
 LATE_OLD = OLD + ("textbook-shortlist/frozen.json",
                   "textbook-residual-retrieval/retired-screen.json")
@@ -106,7 +106,8 @@ def freeze(root, lean, workers, *, salt=SALT, old_paths=OLD, per_family=PER_FAMI
     references = [rows[k] for k in sorted(old & rows.keys())]
     for family in base.FAMILIES:
         work = iter(row for row in rows.values() if row["family"] == family and row["case"] not in old)
-        need = per_family
+        target = per_family[family] if isinstance(per_family, dict) else per_family
+        need = target
         while need:
             batch = []
             while len(batch) < need:
@@ -126,7 +127,7 @@ def freeze(root, lean, workers, *, salt=SALT, old_paths=OLD, per_family=PER_FAMI
                     if state == "elaborated":
                         accepted.append(row)
                         need -= 1
-            print(f"{family}: {per_family - need}/{per_family} frozen", flush=True)
+            print(f"{family}: {target - need}/{target} frozen", flush=True)
     return {
         "source_revision": base.REV, "mathlib_revision": index.MATHLIB_REV, "salt": salt,
         "prior_case_count": len(old), "screening": checked,
@@ -140,7 +141,7 @@ def validate_frozen(manifest, rows, old, *, salt=SALT, per_family=PER_FAMILY):
     ):
         raise ValueError("manifest revision drift")
     goals = manifest["goals"]
-    if Counter(x["family"] for x in goals) != Counter({f: per_family for f in base.FAMILIES}):
+    if Counter(x["family"] for x in goals) != Counter(per_family if isinstance(per_family, dict) else {f: per_family for f in base.FAMILIES}):
         raise ValueError("invalid cohort balance")
     references = [rows[k] for k in sorted(old & rows.keys())]
     for x in goals:
