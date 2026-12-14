@@ -121,3 +121,31 @@ gzip -dc data/typed-choices/transfer-structural.json.gz >/tmp/zr-transfer-struct
 python structural_menu.py --choices /tmp/zr-transfer-choices.json --trials /tmp/zr-transfer-structural.json --out /tmp/zr-menu/choices.json
 python rank_choices.py --choices /tmp/zr-menu/choices.json --base /path/to/base --adapter /path/to/adapter --out /tmp/zr-menu --arm shortlist --batch 2
 ```
+
+## Scope-aware retrieval: application versus rewriting
+
+On the same eight transfer states as the surface router, ZetaReplay's
+existing type-symbol ranker returned 33 theorem candidates in scope
+across seven states. Both retrieval and replay run after the same
+`intros` step, and replay verifies the original goal snapshot is
+unchanged by the added tactic import. The augmented direct baseline
+(`intros` plus the residual solver) closed **0/8**. All 33 direct
+applications were rejected. Trying both rewrite directions on the same
+candidates yielded **2/8** changed states and **0/8** proofs, even with
+oracle selection from all 66 rewrite trials. Both productive rewrites
+unfolded `Finset.image` on product-projection goals. Rewriting cost
+twice as many candidate probes as direct application, so the result
+identifies a useful move class, not a cost-matched efficiency gain.
+
+The retrieved results include generated equations and congruence lemmas,
+many irrelevant to the target. The next diagnostic should retrieve by
+conclusion relation and matching head expression, preserve useful
+equations for rewriting, and evaluate their residuals on new sources.
+The production ranker is unchanged by this probe.
+
+```sh
+sh build_rank_probe.sh /tmp/zr-rank-oleans
+export LEAN_PATH="/tmp/zr-rank-oleans:$LEAN_PATH"
+python typed_cardinality.py --mathlib "$MATHLIB" --lean "$LEAN" --results /tmp/zr-oracle/scoped-cardinality.json --out /tmp/zr-typed
+python typed_cardinality.py --mathlib "$MATHLIB" --lean "$LEAN" --results /tmp/zr-oracle/scoped-cardinality.json --out /tmp/zr-typed --action rewrite
+```

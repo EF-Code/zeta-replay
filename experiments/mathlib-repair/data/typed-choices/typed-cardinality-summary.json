@@ -1,0 +1,12 @@
+{
+  "goals": 8,
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "with_ranked_choices": 7,
+  "direct_closes": 0,
+  "top_1_closes": 0,
+  "any_routed_progress": 0,
+  "oracle_closes": 0,
+  "applications": {
+    "rejected": 33
+  }
+}
