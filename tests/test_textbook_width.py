@@ -44,3 +44,20 @@ class WidthTest(unittest.TestCase):
         r = goal(1, "Axler", "exercise_4", "True")
         with self.assertRaisesRegex(RuntimeError, "screening hit timeout"):
             width.freeze({r["case"]: r}, set(), lambda _: {"state": "timeout"})
+
+    def test_paired_report_does_not_count_budget_as_a_proof(self):
+        from discovery.textbook_width_report import summarize
+
+        def record(a, b, c, d):
+            return {"arms": {str(w): {"state": s, "proof_used_hint": w == 6}
+                             for w, s in zip(width.WIDTHS, (a, b, c, d), strict=True)}}
+
+        manifest = {"goals": [{"case": "a"}, {"case": "b"}]}
+        cases = {"a": record("timeout", "budget", "rejected", "proved"),
+                 "b": record("proved", "proved", "proved", "timeout")}
+        summary = summarize(manifest, {"cases": cases})
+        self.assertEqual(summary["counts"]["0"], {"timeout": 1, "proved": 1})
+        self.assertEqual(summary["pairs"]["0->6"],
+                         dict(gained=["a"], lost=["b"], proof_used_hint_on_gain=["a"]))
+        with self.assertRaisesRegex(ValueError, "complete frozen cohort"):
+            summarize(manifest, {"cases": {"a": cases["a"]}})
