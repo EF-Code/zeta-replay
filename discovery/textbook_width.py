@@ -125,15 +125,41 @@ def main():
     if preflight["state"] != "elaborated":
         raise RuntimeError(f"import preflight: {preflight}")
     rows, old = screen.source(root, salt=SALT, old_paths=OLD)
-    if not a.manifest.exists():
-        manifest = freeze(rows, old, lambda r: base.check(a.lean, root, base.render(r, None), False))
-        validate(manifest, rows, old)
-        base.dump(a.manifest, manifest)
-    else:
-        manifest = json.loads(a.manifest.read_text())
-        validate(manifest, rows, old)
-    print("cohort", len(manifest["goals"]), "shortfalls", manifest["shortfalls"], flush=True)
     body = (search.ROOT / "lean" / "PremiseRank.lean").read_text().split("\n", 1)[1]
+    out_index = a.index.resolve()
+    start = time.monotonic()
+    build_source = search.with_tactics({"prelude": base.IMPORTS})["prelude"]
+    index_input = build_source + "\n" + body + "\nset_option maxHeartbeats 0\n" + (
+        f"#zr_build_index {json.dumps(str(out_index))}\n")
+
+    def checked_index():
+        build = base.check(a.lean, root, index_input, False, seconds=180)
+        if build["state"] != "elaborated" or not (out_index / "stamp").is_file():
+            raise RuntimeError(f"index build: {build}")
+        print("index built", round(time.monotonic() - start, 2), "s", flush=True)
+
+    def elaborate(row):
+        return base.check(a.lean, root, base.render(row, None), False)
+
+    with ThreadPoolExecutor(1) as builder:
+        index_job = builder.submit(checked_index)
+        if not a.manifest.exists():
+            chosen = []
+            for family, n in QUOTAS.items():
+                fresh = [r for k, r in rows.items() if k not in old and r["family"] == family]
+                chosen.extend(fresh[:n + 1])
+            with ThreadPoolExecutor(min(3, a.workers)) as prefetch:
+                checked = {r["case"]: prefetch.submit(elaborate, r) for r in chosen}
+                manifest = freeze(rows, old, lambda r: checked[r["case"]].result()
+                                  if r["case"] in checked else elaborate(r))
+            validate(manifest, rows, old)
+            write_checkpoint(a.manifest, manifest)
+        else:
+            manifest = json.loads(a.manifest.read_text())
+            validate(manifest, rows, old)
+        print("cohort", len(manifest["goals"]), "shortfalls", manifest["shortfalls"], flush=True)
+        index_job.result()
+
     metadata = dict(manifest_sha256=base.digest(a.manifest.read_bytes()),
                     lean_version=subprocess.check_output([a.lean, "--version"], text=True).strip(),
                     heartbeats=base.HEARTBEATS, seconds=base.SECONDS, workers=a.workers,
@@ -148,14 +174,6 @@ def main():
     if not remaining:
         print("cohort already complete", flush=True)
         return
-    out_index = a.index.resolve()
-    start = time.monotonic()
-    build_source = search.with_tactics({"prelude": base.IMPORTS})["prelude"]
-    build = base.check(a.lean, root, build_source + "\n" + body + "\nset_option maxHeartbeats 0\n"
-                       + f"#zr_build_index {json.dumps(str(out_index))}\n", False, seconds=180)
-    if build["state"] != "elaborated" or not (out_index / "stamp").is_file():
-        raise RuntimeError(f"index build: {build}")
-    print("index built", round(time.monotonic() - start, 2), "s", flush=True)
     os.environ["ZETA_PREMISE_INDEX"] = str(out_index)
     lock = Lock()
 
