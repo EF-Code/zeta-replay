@@ -96,7 +96,7 @@ def main():
     from safetensors.torch import load_file
     from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
-    torch.set_num_threads(6)
+    torch.set_num_threads(4)
     torch.set_num_interop_threads(1)
     model_path = a.base / "model.safetensors"
     adapter_path = a.adapter / "adapter_model.safetensors"
@@ -132,8 +132,24 @@ def main():
                 raise ValueError("label token crosses prompt boundary")
 
     scores = []
+    checkpoint = a.out / "logits.partial.json"
+    contract = dict(choices_sha256=hashlib.sha256(raw).hexdigest(),
+                    arms=a.arm, batch=a.batch, checkpoints=list(DIGESTS),
+                    torch=str(torch.__version__), peft=peft.__version__,
+                    transformers=transformers.__version__)
+    if checkpoint.exists():
+        progress = json.loads(checkpoint.read_text())
+        if progress["contract"] != contract or progress["offset"] not in range(0, len(variants)+a.batch, a.batch):
+            if not (progress["contract"] == contract and progress["offset"] == len(variants)):
+                raise ValueError("mismatched rank checkpoint")
+        scores = progress["scores"]
+        offset = progress["offset"]
+        if offset > len(variants) or len(scores) != 2*offset:
+            raise ValueError("incomplete rank checkpoint")
+    else:
+        offset = 0
     with torch.inference_mode():
-        for start in range(0, len(variants), a.batch):
+        for start in range(offset, len(variants), a.batch):
             part = variants[start:start+a.batch]
             x = tok([r["prompt"] for r in part], padding=True, return_tensors="pt", add_special_tokens=False)
             for name in ("base", "adapter"):
@@ -141,11 +157,14 @@ def main():
                     logits = model(**x, use_cache=False, logits_to_keep=1).logits[:, -1, [s[0] for s in suffixes]]
                 for v, values in zip(part, logits.float().tolist(), strict=True):
                     scores.append(v | dict(model=name, logits=values[:len(v["order"])]))
+            tmp = checkpoint.with_suffix(".tmp")
+            write(tmp, dict(contract=contract,offset=start+len(part),scores=scores))
+            tmp.replace(checkpoint)
             print(start+len(part), "/", len(variants), flush=True)
     metadata = dict(base_rev=BASE_REV, adapter_rev=ADAPTER_REV, checkpoint_sha256=DIGESTS,
                     choices_sha256=hashlib.sha256(raw).hexdigest(), arms=a.arm,
                     torch=str(torch.__version__), peft=peft.__version__, transformers=transformers.__version__,
-                    dtype="bfloat16", device="cpu", token_ids=[s[0] for s in suffixes])
+                    dtype="bfloat16", device="cpu", batch=a.batch, token_ids=[s[0] for s in suffixes])
     # Prompt text is reproducible from checked choices and the logged order.
     write(a.out / "logits.json", dict(metadata=metadata, scores=[{k:v for k,v in r.items() if k!="prompt"} for r in scores]))
     result = summarize(rows, a.arm, scores)
