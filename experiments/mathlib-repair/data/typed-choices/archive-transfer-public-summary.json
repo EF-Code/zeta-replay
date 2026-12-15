@@ -1,0 +1,49 @@
+{
+  "goals": 7,
+  "source_sha256": {
+    "Mathlib/Data/Finset/Density.lean": "032ae9ace68830317302b92775503201b87f20631c9a0a94d8c4905a04fe3e37",
+    "Mathlib/Data/Finset/Interval.lean": "43123ded534b663fb9393f633a7d4126e5a9c8640837b4355d4281277c5c0aac",
+    "Mathlib/Data/Finset/Piecewise.lean": "0c89bd8f84584af309a3dd2a6bde698ab77495d5db296720b2edc0d981330fc9",
+    "Mathlib/Data/Finset/Sigma.lean": "19a0e74d3d72d5bbb8b46333410d0a394c864b79cdae0e4a755611bd8eba4396",
+    "Mathlib/Data/Finset/Sum.lean": "0f383b603d87d7cdad80e1e86de933f4158edcaa85883521fa8a8fb369673b5b"
+  },
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "thminfo_only": false,
+  "archive_sizes": {
+    "Mathlib/Data/Finset/Density.lean::dens_map_le": 1017,
+    "Mathlib/Data/Finset/Interval.lean::Icc_eq_image_powerset": 2027,
+    "Mathlib/Data/Finset/Interval.lean::Ico_eq_image_ssubsets": 2027,
+    "Mathlib/Data/Finset/Piecewise.lean::piecewise_empty": 835,
+    "Mathlib/Data/Finset/Piecewise.lean::piecewise_same": 835,
+    "Mathlib/Data/Finset/Sigma.lean::sigmaLift_eq_empty": 1358,
+    "Mathlib/Data/Finset/Sum.lean::disjoint_map_inl_map_inr": 952
+  },
+  "direct": {
+    "labels": {
+      "unchanged": 7
+    },
+    "closed": []
+  },
+  "lexical": {
+    "labels": {
+      "unchanged": 7
+    },
+    "closed": [],
+    "single_attempts": {
+      "rejected": 125,
+      "progressed": 1
+    },
+    "goals_with_candidate_progress": 1
+  },
+  "typed": {
+    "labels": {
+      "unchanged": 7
+    },
+    "closed": [],
+    "single_attempts": {
+      "rejected": 118,
+      "progressed": 8
+    },
+    "goals_with_candidate_progress": 3
+  }
+}

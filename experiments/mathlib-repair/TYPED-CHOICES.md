@@ -283,3 +283,45 @@ a proof-rate improvement or replacing greedy search.
 
 Reproduce with `frontier_transfer.py --cohort ablation` and the same pinned
 Mathlib setup used above. The raw receipt is compressed with gzip.
+
+### Source-scoped archive reader pilot
+
+Preselected seven goals from Finset Density, Interval, Piecewise, Sigma,
+and Sum. At each declaration, search only propositions imported under
+`Finset`; earlier local declarations and the target module's completed
+environment are deliberately not indexed. Compare name-word overlap
+against elaborated conclusion symbols plus a relation-head feature,
+using the same candidate pool and up to six distinct exact declarations
+per reader. Both portfolios start with the unchanged finisher, then try
+apply and both directions of rewrite with that finisher under one
+100,000-heartbeat cap. Separate single-action probes measure progress;
+their classifications are not counted as completed proofs.
+
+The initial collector inspected only Lean's `.thmInfo`. This missed
+public imported theorems exposed through `.axiomInfo` in module mode
+(confirmed for `Finset.mem_union`, `Finset.mem_cons`, and
+`Finset.coe_eq_empty`). In the Piecewise scopes, the pool grew from
+**3 to 835** after admitting safe proposition-valued public declarations.
+Across this cohort it grew from **3–25 to 835–2,027**. This is a metadata
+distinction; a closure would still have to pass the separate axiom audit.
+The experimental fix does not change the production ranker.
+
+| Pool | Reader | Goals changed by at least one candidate | Closed by portfolio |
+| --- | --- | ---: | ---: |
+| Theorem metadata only | Lexical | 2/7 | 0/7 |
+| Theorem metadata only | Typed | 3/7 | 0/7 |
+| Public propositions included | Lexical | 1/7 | 0/7 |
+| Public propositions included | Typed | 3/7 | 0/7 |
+
+Direct solved 0/7; the original source proofs passed their checks. In
+the broader pool, typed search changed states in 8/126 single attempts
+versus 1/126 for lexical, but no state led to a proof. The test is too
+small and scope-limited to establish a ranking advantage. It does isolate
+a concrete eligibility problem, and it motivates measuring reference
+premise coverage separately from the ability to compose applicable steps.
+No predictive model was fit: there is no disjoint labeled training corpus
+for this comparison yet.
+
+Rerun `archive_transfer.py --mathlib /path/to/mathlib --lean /path/to/lean
+--out /tmp/archive-public` with the pinned setup and optionally pass
+`--thminfo-only` to reconstruct the original candidate pool.
