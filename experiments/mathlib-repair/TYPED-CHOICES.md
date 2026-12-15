@@ -191,3 +191,19 @@ isolate whether every rewrite in those lists is required.
 ```sh
 python prefix_transfer.py --mathlib "$MATHLIB" --lean "$LEAN" --out /tmp/zr-head-results
 ```
+
+### Which rewrites were necessary?
+
+For each of the five oracle rescues, Lean checked every nonempty
+order-preserving subsequence of the original opening rewrite list,
+then ran the unchanged residual solver (27 probes). A single rewrite
+was enough on **3/5**. One goal needed **2**, and another needed **3**,
+within their respective reference lists. There may be separate shorter
+proofs outside those lists. These results distinguish two concrete
+targets: locating one useful rewrite, and composing rewrites that
+only become applicable after an earlier step. They are not retrieval
+scores because candidate terms and directions came from Mathlib.
+
+```sh
+python rewrite_prefix_ablation.py --mathlib "$MATHLIB" --lean "$LEAN" --prefix-results /tmp/zr-head-results/prefix-transfer.json --out /tmp/zr-head-results
+```

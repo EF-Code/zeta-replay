@@ -1,0 +1,271 @@
+[
+  {
+    "id": "Mathlib/Data/Finset/Finsupp.lean::card_pi",
+    "family": "Mathlib/Data/Finset/Finsupp.lean",
+    "direct": false,
+    "parts": [
+      "pi",
+      "card_finsupp"
+    ],
+    "reference_closed": true,
+    "trials": [
+      {
+        "indices": [
+          0
+        ],
+        "outcome": "progressed",
+        "closed": false
+      },
+      {
+        "indices": [
+          1
+        ],
+        "outcome": "rejected",
+        "closed": false
+      },
+      {
+        "indices": [
+          0,
+          1
+        ],
+        "outcome": "closed",
+        "closed": true
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/NAry.lean::image₂_nonempty_iff",
+    "family": "Mathlib/Data/Finset/NAry.lean",
+    "direct": false,
+    "parts": [
+      "← coe_nonempty",
+      "coe_image₂"
+    ],
+    "reference_closed": true,
+    "trials": [
+      {
+        "indices": [
+          0
+        ],
+        "outcome": "closed",
+        "closed": true
+      },
+      {
+        "indices": [
+          1
+        ],
+        "outcome": "rejected",
+        "closed": false
+      },
+      {
+        "indices": [
+          0,
+          1
+        ],
+        "outcome": "closed",
+        "closed": true
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/NAry.lean::image₂_subset",
+    "family": "Mathlib/Data/Finset/NAry.lean",
+    "direct": false,
+    "parts": [
+      "← coe_subset",
+      "coe_image₂",
+      "coe_image₂"
+    ],
+    "reference_closed": true,
+    "trials": [
+      {
+        "indices": [
+          0
+        ],
+        "outcome": "progressed",
+        "closed": false
+      },
+      {
+        "indices": [
+          1
+        ],
+        "outcome": "rejected",
+        "closed": false
+      },
+      {
+        "indices": [
+          2
+        ],
+        "outcome": "rejected",
+        "closed": false
+      },
+      {
+        "indices": [
+          0,
+          1
+        ],
+        "outcome": "progressed",
+        "closed": false
+      },
+      {
+        "indices": [
+          0,
+          2
+        ],
+        "outcome": "progressed",
+        "closed": false
+      },
+      {
+        "indices": [
+          1,
+          2
+        ],
+        "outcome": "rejected",
+        "closed": false
+      },
+      {
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "outcome": "closed",
+        "closed": true
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::sup'_lt_iff",
+    "family": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "direct": false,
+    "parts": [
+      "← WithBot.coe_lt_coe",
+      "coe_sup'",
+      "Finset.sup_lt_iff (WithBot.bot_lt_coe a)"
+    ],
+    "reference_closed": true,
+    "trials": [
+      {
+        "indices": [
+          0
+        ],
+        "outcome": "closed",
+        "closed": true
+      },
+      {
+        "indices": [
+          1
+        ],
+        "outcome": "rejected",
+        "closed": false
+      },
+      {
+        "indices": [
+          2
+        ],
+        "outcome": "rejected",
+        "closed": false
+      },
+      {
+        "indices": [
+          0,
+          1
+        ],
+        "outcome": "closed",
+        "closed": true
+      },
+      {
+        "indices": [
+          0,
+          2
+        ],
+        "outcome": "rejected",
+        "closed": false
+      },
+      {
+        "indices": [
+          1,
+          2
+        ],
+        "outcome": "rejected",
+        "closed": false
+      },
+      {
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "outcome": "closed",
+        "closed": true
+      }
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::le_sup'_iff",
+    "family": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "direct": false,
+    "parts": [
+      "← WithBot.coe_le_coe",
+      "coe_sup'",
+      "Finset.le_sup_iff (WithBot.bot_lt_coe a)"
+    ],
+    "reference_closed": true,
+    "trials": [
+      {
+        "indices": [
+          0
+        ],
+        "outcome": "closed",
+        "closed": true
+      },
+      {
+        "indices": [
+          1
+        ],
+        "outcome": "rejected",
+        "closed": false
+      },
+      {
+        "indices": [
+          2
+        ],
+        "outcome": "rejected",
+        "closed": false
+      },
+      {
+        "indices": [
+          0,
+          1
+        ],
+        "outcome": "closed",
+        "closed": true
+      },
+      {
+        "indices": [
+          0,
+          2
+        ],
+        "outcome": "rejected",
+        "closed": false
+      },
+      {
+        "indices": [
+          1,
+          2
+        ],
+        "outcome": "rejected",
+        "closed": false
+      },
+      {
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "outcome": "closed",
+        "closed": true
+      }
+    ]
+  }
+]

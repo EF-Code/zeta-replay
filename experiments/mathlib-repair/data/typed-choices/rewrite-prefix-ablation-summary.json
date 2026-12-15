@@ -1,0 +1,11 @@
+{
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "goals": 5,
+  "reference_rescues": 5,
+  "minimum_rewrites_for_rescues": {
+    "2": 1,
+    "1": 3,
+    "3": 1
+  },
+  "total_probes": 27
+}
