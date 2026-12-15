@@ -149,3 +149,28 @@ export LEAN_PATH="/tmp/zr-rank-oleans:$LEAN_PATH"
 python typed_cardinality.py --mathlib "$MATHLIB" --lean "$LEAN" --results /tmp/zr-oracle/scoped-cardinality.json --out /tmp/zr-typed
 python typed_cardinality.py --mathlib "$MATHLIB" --lean "$LEAN" --results /tmp/zr-oracle/scoped-cardinality.json --out /tmp/zr-typed --action rewrite
 ```
+
+## Conclusion-relation filter on new sources
+
+The same type-symbol score and at most eight candidate names were used
+with and without a syntactic conclusion-relation filter. The filter
+requires an exact match of outer constant heads after introducing
+binders. It is a cheap search heuristic, not Lean unification. Both
+rankers ran in the same original theorem contexts on ten proofs from
+five previously unused Finset modules (Grade, Slice, Finsupp, NAry,
+Lattice.Fold). The target declaration itself was outside scope; all
+original proofs replayed independently as controls.
+
+Unfiltered retrieval offered 72 candidate applications and covered all
+10 goals. Relation filtering offered 38 applications and covered only
+5. Neither ranker provided a changing application or a proof, even with
+oracle selection over the whole shortlist. The direct residual solver
+closed 1/10. The relation gate alone therefore removed coverage without
+improving proof yield. These are bounded-scope results for this cohort,
+not a claim that goal-directed type checking is unhelpful in general.
+
+```sh
+python build_head_probe.py /tmp/zr-head-oleans --lean "$LEAN"
+export LEAN_PATH="/tmp/zr-head-oleans:$LEAN_PATH"
+python head_gate_transfer.py --mathlib "$MATHLIB" --lean "$LEAN" --out /tmp/zr-head-results
+```

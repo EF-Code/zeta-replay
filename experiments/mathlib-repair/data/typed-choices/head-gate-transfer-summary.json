@@ -1,0 +1,154 @@
+{
+  "goals": 10,
+  "direct_closed": 1,
+  "scope": {
+    "candidates": 72,
+    "goals_with_candidates": 10,
+    "top1_progress": 0,
+    "top1_closed": 0,
+    "any_progress": 0,
+    "first_checked_closed": 0,
+    "any_closed": 0,
+    "top1_closed_ids": []
+  },
+  "relation": {
+    "candidates": 38,
+    "goals_with_candidates": 5,
+    "top1_progress": 0,
+    "top1_closed": 0,
+    "any_progress": 0,
+    "first_checked_closed": 0,
+    "any_closed": 0,
+    "top1_closed_ids": []
+  },
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source_sha256": {
+    "Mathlib/Data/Finset/Grade.lean": "3f0c21ffe2958af655fa0f54e66301225ce450ef28c8c3e78bc2397951d43b1b",
+    "Mathlib/Data/Finset/Slice.lean": "b7d3102a26131bf8a17e0740bf6bdbf6fbb1f3f95b6682f338974d3890341de5",
+    "Mathlib/Data/Finset/Finsupp.lean": "39a9419e8547b9ced9d0d71e9fc02082b8c153b42d333ab90e602d848e89d73f",
+    "Mathlib/Data/Finset/NAry.lean": "0f594d9781e6f4f1b4adf25b698fb5df48da2f64d919fee889ec20348d40bbf5",
+    "Mathlib/Data/Finset/Lattice/Fold.lean": "78b0459961929f39f811255bd6995beb63ab27a04357e01b920c3b5bce9eeaf3"
+  },
+  "by_family": {
+    "Mathlib/Data/Finset/Grade.lean": {
+      "goals": 1,
+      "direct_closed": 0,
+      "scope": {
+        "candidates": 8,
+        "goals_with_candidates": 1,
+        "top1_progress": 0,
+        "top1_closed": 0,
+        "any_progress": 0,
+        "first_checked_closed": 0,
+        "any_closed": 0,
+        "top1_closed_ids": []
+      },
+      "relation": {
+        "candidates": 0,
+        "goals_with_candidates": 0,
+        "top1_progress": 0,
+        "top1_closed": 0,
+        "any_progress": 0,
+        "first_checked_closed": 0,
+        "any_closed": 0,
+        "top1_closed_ids": []
+      }
+    },
+    "Mathlib/Data/Finset/Slice.lean": {
+      "goals": 1,
+      "direct_closed": 0,
+      "scope": {
+        "candidates": 8,
+        "goals_with_candidates": 1,
+        "top1_progress": 0,
+        "top1_closed": 0,
+        "any_progress": 0,
+        "first_checked_closed": 0,
+        "any_closed": 0,
+        "top1_closed_ids": []
+      },
+      "relation": {
+        "candidates": 8,
+        "goals_with_candidates": 1,
+        "top1_progress": 0,
+        "top1_closed": 0,
+        "any_progress": 0,
+        "first_checked_closed": 0,
+        "any_closed": 0,
+        "top1_closed_ids": []
+      }
+    },
+    "Mathlib/Data/Finset/Finsupp.lean": {
+      "goals": 1,
+      "direct_closed": 0,
+      "scope": {
+        "candidates": 8,
+        "goals_with_candidates": 1,
+        "top1_progress": 0,
+        "top1_closed": 0,
+        "any_progress": 0,
+        "first_checked_closed": 0,
+        "any_closed": 0,
+        "top1_closed_ids": []
+      },
+      "relation": {
+        "candidates": 8,
+        "goals_with_candidates": 1,
+        "top1_progress": 0,
+        "top1_closed": 0,
+        "any_progress": 0,
+        "first_checked_closed": 0,
+        "any_closed": 0,
+        "top1_closed_ids": []
+      }
+    },
+    "Mathlib/Data/Finset/NAry.lean": {
+      "goals": 2,
+      "direct_closed": 0,
+      "scope": {
+        "candidates": 10,
+        "goals_with_candidates": 2,
+        "top1_progress": 0,
+        "top1_closed": 0,
+        "any_progress": 0,
+        "first_checked_closed": 0,
+        "any_closed": 0,
+        "top1_closed_ids": []
+      },
+      "relation": {
+        "candidates": 0,
+        "goals_with_candidates": 0,
+        "top1_progress": 0,
+        "top1_closed": 0,
+        "any_progress": 0,
+        "first_checked_closed": 0,
+        "any_closed": 0,
+        "top1_closed_ids": []
+      }
+    },
+    "Mathlib/Data/Finset/Lattice/Fold.lean": {
+      "goals": 5,
+      "direct_closed": 1,
+      "scope": {
+        "candidates": 38,
+        "goals_with_candidates": 5,
+        "top1_progress": 0,
+        "top1_closed": 0,
+        "any_progress": 0,
+        "first_checked_closed": 0,
+        "any_closed": 0,
+        "top1_closed_ids": []
+      },
+      "relation": {
+        "candidates": 22,
+        "goals_with_candidates": 3,
+        "top1_progress": 0,
+        "top1_closed": 0,
+        "any_progress": 0,
+        "first_checked_closed": 0,
+        "any_closed": 0,
+        "top1_closed_ids": []
+      }
+    }
+  }
+}
