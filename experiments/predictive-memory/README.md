@@ -77,3 +77,33 @@ pattern: predictive 24/24 (stable), 6/24 (changed), and 4/24 (split);
 structural lookahead 24/24 in each. Recency and similarity remained
 0/24 in all three. Across both seed sets the predictive writer scored
 48/48 stable, 11/48 changed, and 4/48 split.
+
+## Follow-up: recover exact evidence from a bounded archive
+
+On a third, disjoint seed set, all policies used the same cold endpoint
+index and exact bridge lookup. Each shortlisted at most two endpoint
+candidates per side, checked at most four pairs, and read at most three
+exact hypotheses. The index is allowed to grow with history; neither its
+storage cost nor its lookup latency is included in the resident budget.
+These are limits on returned metadata and lookups, not on the index's
+internal ranking work.
+
+| Stream regime | Recency first | Predictive first | Predictive with lane diversity |
+| --- | ---: | ---: | ---: |
+| Stable cue | 0/24 | 24/24 | 24/24 |
+| Changed goal | 0/24 | 5/24 | 6/24 |
+| Split evidence | 0/24 | 24/24 | 24/24 |
+
+At **four candidates per side** (at most 16 pair checks, still at most three
+exact reads), all three policies closed **72/72**. The six-candidate check
+also closed 72/72 for each. This isolates the realistic hypothesis:
+prediction may reduce how much metadata must be searched under a tight
+budget and stable cues, but a wider deterministic lookup is more robust to
+goal changes. The setup exploits exact graph keys and generated three-edge
+proofs, so the next validation target is ordinary theorem-library retrieval.
+
+```sh
+python archive_followup.py --top 2 --out /tmp/archive-tight.json
+python archive_followup.py --top 4 --out /tmp/archive-wide.json
+python archive_followup.py --top 6 --out /tmp/archive-wider.json
+```
