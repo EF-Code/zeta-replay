@@ -1,0 +1,60 @@
+{
+  "goals": 11,
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source_sha256": {
+    "Mathlib/Data/Finset/BooleanAlgebra.lean": "07ff19c4d5a40361ebda65b3a2e36a33f99d61729a36956a5bd82c2de05259b8",
+    "Mathlib/Data/Finset/Option.lean": "bc488cce2c0ed82a6bc955f2fdfdc5fe69ce3cb96e57d4d9475eb874ee7c765c",
+    "Mathlib/Data/Finset/PImage.lean": "a959607b78ef41959618990dc8178d2f76095333978e40364086a60262fa34d4",
+    "Mathlib/Data/Finset/Prod.lean": "13c8756add2710072abee567b38e3447ddb798a2cdac3c9e67a72ac896feec92",
+    "Mathlib/Data/Finset/Filter.lean": "5389c4960909fc70a69792801906aa7ed6de59ba4911d1e4499fc05e9629e772",
+    "Mathlib/Data/Finset/Union.lean": "c04fb62156e4dc19aad54581567315d94c75cb5aad8517c938390812aad32a4e"
+  },
+  "arms": {
+    "root": [
+      "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_erase",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_empty",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_none",
+      "Mathlib/Data/Finset/PImage.lean::pimage_empty",
+      "Mathlib/Data/Finset/Prod.lean::product_singleton"
+    ],
+    "ext": [
+      "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_insert",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_map_some",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_empty",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_insertNone",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_none",
+      "Mathlib/Data/Finset/PImage.lean::pimage_empty",
+      "Mathlib/Data/Finset/Prod.lean::product_singleton"
+    ],
+    "root_then_ext": [
+      "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_erase",
+      "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_insert",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_map_some",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_empty",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_insertNone",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_none",
+      "Mathlib/Data/Finset/PImage.lean::pimage_empty",
+      "Mathlib/Data/Finset/Prod.lean::product_singleton"
+    ],
+    "ext_then_root": [
+      "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_erase",
+      "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_insert",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_map_some",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_empty",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_insertNone",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_none",
+      "Mathlib/Data/Finset/PImage.lean::pimage_empty",
+      "Mathlib/Data/Finset/Prod.lean::product_singleton"
+    ],
+    "root_then_ext_then_compose": [
+      "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_erase",
+      "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_insert",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_map_some",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_empty",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_insertNone",
+      "Mathlib/Data/Finset/Option.lean::eraseNone_none",
+      "Mathlib/Data/Finset/PImage.lean::pimage_empty",
+      "Mathlib/Data/Finset/Prod.lean::product_singleton"
+    ]
+  }
+}

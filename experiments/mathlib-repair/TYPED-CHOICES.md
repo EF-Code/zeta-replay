@@ -399,3 +399,30 @@ Reproduce with the same pinned Mathlib setup as above:
 `python residual_retrieval.py --mathlib /path/to/mathlib4 --lean /path/to/lean --out /tmp/zr-residual`.
 See the [summary](data/typed-choices/residual-retrieval-summary.json) and
 [raw receipts](data/typed-choices/residual-retrieval.json.gz).
+
+### Two routes under one heartbeat cap
+
+On the same eleven goals, a Lean `first` portfolio tried the original goal
+and the extensionality branch, accepting each branch only when it closed all
+goals. Both branches share a single 100k heartbeat cap and the same six
+retrieved names. This equal-cap comparison does not measure wall time or
+assert equal actual compute.
+
+| Arm | Accepted |
+| --- | ---: |
+| Original goal only | 5/11 |
+| Extensionality only, original shortlist | 7/11 |
+| Original goal, then extensionality | 8/11 |
+| Extensionality, then original goal | 8/11 |
+| Original goal, extensionality, then joint shortlist simplification | 8/11 |
+
+Both orders recovered exactly the union of the two single-route successes
+within the cap. The extra goal over extensionality alone was
+`compl_erase`. Adding `simp only` over the six names after extensionality
+closed no further goals. This is a same-cohort pilot, not a held-out
+improvement estimate. The comparison neither retrains nor changes the
+production solver.
+
+Run `python residual_portfolio.py --mathlib /path/to/mathlib4 --lean /path/to/lean --out /tmp/zr-portfolio`.
+See the [summary](data/typed-choices/residual-portfolio-summary.json) and
+[raw receipts](data/typed-choices/residual-portfolio.json.gz).
