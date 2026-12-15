@@ -1,0 +1,39 @@
+{
+  "goals": 4,
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "files": {
+    "Mathlib/Data/Finset/BooleanAlgebra.lean": "07ff19c4d5a40361ebda65b3a2e36a33f99d61729a36956a5bd82c2de05259b8"
+  },
+  "frontier_totals": {
+    "expanded": 9,
+    "tried": 25,
+    "duplicates": 3,
+    "unexpanded_queue": 15,
+    "distinct": 22
+  },
+  "direct": {
+    "counts": {
+      "unchanged": 4
+    },
+    "closed_ids": []
+  },
+  "greedy": {
+    "counts": {
+      "progressed": 3,
+      "closed": 1
+    },
+    "closed_ids": [
+      "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_insert"
+    ]
+  },
+  "frontier": {
+    "counts": {
+      "unchanged": 2,
+      "closed": 2
+    },
+    "closed_ids": [
+      "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_erase",
+      "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_insert"
+    ]
+  }
+}

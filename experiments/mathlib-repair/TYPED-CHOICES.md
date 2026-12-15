@@ -225,3 +225,34 @@ loops. The experiment does not evaluate beam search.
 ```sh
 python native_rewrite_transfer.py --mathlib "$MATHLIB" --lean "$LEAN" --out /tmp/zr-head-results
 ```
+
+### Bounded native rewrite frontier
+
+Lean 4.36.0 and the same pinned Mathlib revision. Compare the unchanged
+finisher alone, up to three native greedy `rw?` calls followed by that
+finisher, and a FIFO frontier using native checked rewrites with their
+separate metavariable contexts. The frontier tries the finisher on the
+initial goal and each distinct successor, keeps a maximum depth of three,
+expands at most three states, and takes at most three rewrites per expansion.
+It deduplicates the complete displayed goal list, including hypotheses;
+matching displays are not a proof of definitional equivalence. The arms
+share a 100,000-heartbeat cap per theorem, not equal finisher calls or
+equal elapsed time.
+
+| Cohort | Direct | Greedy | Frontier | Repeated successors / tried |
+| --- | ---: | ---: | ---: | ---: |
+| Prior Finset diagnostic | 1/10 | 1/10 | 2/10 | 12/74 |
+| New Finset BooleanAlgebra source | 0/4 | 1/4 | 2/4 | 3/25 |
+
+All closures passed Lean and the axiom audit at the original declaration
+scope. The frontier retained the baseline successes and added `sup_bot`
+and `compl_erase`. It left 44 and 15 queued states unexpanded respectively
+(including states remaining when a proof was found), so these results do not
+attribute misses uniquely to unavailable rewrites versus scheduling versus
+finisher failure. Not a controlled isolation of cycle removal alone, nor
+evidence of broad transfer. No model calls, training, or reference tactics
+in the search arms.
+
+Run `python frontier_transfer.py --mathlib /path/to/mathlib --lean /path/to/lean
+--cohort diagnostic --out /tmp/zr-frontier` from this directory with Mathlib's
+`LEAN_PATH` from `lake env printenv LEAN_PATH`, and repeat with `--cohort fresh`.

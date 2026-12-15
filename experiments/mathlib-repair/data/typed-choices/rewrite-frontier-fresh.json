@@ -1,0 +1,436 @@
+[
+  {
+    "id": "Mathlib/Data/Finset/BooleanAlgebra.lean::insert_inj_on'",
+    "path": "Mathlib/Data/Finset/BooleanAlgebra.lean",
+    "arm": "direct",
+    "stats": null,
+    "state": "α : Type u_1\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ Set.InjOn (fun a => insert a s) ↑sᶜ",
+    "label": "unchanged",
+    "residual": "α : Type u_1\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ Set.InjOn (fun a => insert a s) ↑sᶜ",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ Set.InjOn (fun a => insert a s) ↑sᶜ"
+      }
+    ],
+    "infos": [
+      "'_private._stdin.0.Finset.zrProbe000' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/BooleanAlgebra.lean::insert_inj_on'",
+    "path": "Mathlib/Data/Finset/BooleanAlgebra.lean",
+    "arm": "greedy",
+    "stats": null,
+    "state": "α : Type u_1\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ Set.InjOn (fun a => insert a s) ↑sᶜ",
+    "label": "progressed",
+    "residual": "α : Type u_1\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ Set.InjOn (fun a => insert a s) ((↑s)ᶜ ∩ Set.univ)",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ Set.InjOn (fun a => insert a s) ((↑s)ᶜ ∩ Set.univ)"
+      }
+    ],
+    "infos": [
+      "Try this:\n  [apply] rw [coe_compl]\n  -- Set.InjOn (fun a => insert a s) (↑s)ᶜ",
+      "Try this:\n  [apply] rw [compl_eq_univ_sdiff]\n  -- Set.InjOn (fun a => insert a s) ↑(univ \\ s)",
+      "Try this:\n  [apply] rw [← nodup_map_iff_injOn]\n  -- (Multiset.map (fun a => insert a s) sᶜ.val).Nodup",
+      "Try this:\n  [apply] rw [Set.injOn_iff_pairwise_ne]\n  -- (↑sᶜ).Pairwise fun x1 x2 => insert x1 s ≠ insert x2 s",
+      "Try this:\n  [apply] rw [Set.injOn_iff_injective]\n  -- Injective ((↑sᶜ).domRestrict fun a => insert a s)",
+      "Try this:\n  [apply] rw [← setOfPred_mem]\n  -- Set.InjOn (fun a => insert a s) {a | a ∈ sᶜ}",
+      "Try this:\n  [apply] rw [← coe_coeEmb]\n  -- Set.InjOn (fun a => insert a s) (coeEmb sᶜ)",
+      "Try this:\n  [apply] rw [← pairwiseDisjoint_singleton_iff_injOn]\n  -- (↑sᶜ).PairwiseDisjoint fun i => {insert i s}",
+      "Try this:\n  [apply] rw [← Set.imageFactorization_injective_iff]\n  -- Injective (Set.imageFactorization (fun a => insert a s) ↑sᶜ)",
+      "Try this:\n  [apply] rw [← SetLike.setOfPred_mem_eq]\n  -- Set.InjOn (fun a => insert a s) {b | b ∈ sᶜ}",
+      "Try this:\n  [apply] rw [← bihimp_bot]\n  -- Set.InjOn (fun a => insert a s) ↑(s ⇔ ⊥)",
+      "Try this:\n  [apply] rw [← bot_bihimp]\n  -- Set.InjOn (fun a => insert a s) ↑(⊥ ⇔ s)",
+      "Try this:\n  [apply] rw [← top_sdiff]\n  -- Set.InjOn (fun a => insert a s) ↑(⊤ \\ s)",
+      "Try this:\n  [apply] rw [← hnot_eq_compl]\n  -- Set.InjOn (fun a => insert a s) ↑(￢s)",
+      "Try this:\n  [apply] rw [← HeytingAlgebra.himp_bot]\n  -- Set.InjOn (fun a => insert a s) ↑(s ⇨ ⊥)",
+      "Try this:\n  [apply] rw [← himp_compl]\n  -- Set.InjOn (fun a => insert a s) ↑(s ⇨ sᶜ)",
+      "Try this:\n  [apply] rw [← compl_compl_compl]\n  -- Set.InjOn (fun a => insert a s) ↑sᶜᶜᶜ",
+      "Try this:\n  [apply] rw [Set.compl_eq_univ_sdiff]\n  -- Set.InjOn (fun a => insert a s) (Set.univ \\ ↑s)",
+      "Try this:\n  [apply] rw [Set.compl_def]\n  -- Set.InjOn (fun a => insert a s) {x | x ∉ ↑s}",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← coe_compl])\n  -- Set.InjOn (fun a => insert a s) ↑sᶜ\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [Set.injOn_iff_pairwise_ne]\n  -- (↑s)ᶜ.Pairwise fun x1 x2 => insert x1 s ≠ insert x2 s",
+      "Try this:\n  [apply] rw [Set.injOn_iff_injective]\n  -- Injective ((↑s)ᶜ.domRestrict fun a => insert a s)",
+      "Try this:\n  [apply] rw [← setOfPred_mem]\n  -- Set.InjOn (fun a => insert a s) {a | a ∈ s}ᶜ",
+      "Try this:\n  [apply] rw [← coe_coeEmb]\n  -- Set.InjOn (fun a => insert a s) (coeEmb s)ᶜ",
+      "Try this:\n  [apply] rw [← pairwiseDisjoint_singleton_iff_injOn]\n  -- (↑s)ᶜ.PairwiseDisjoint fun i => {insert i s}",
+      "Try this:\n  [apply] rw [← Set.imageFactorization_injective_iff]\n  -- Injective (Set.imageFactorization (fun a => insert a s) (↑s)ᶜ)",
+      "Try this:\n  [apply] rw [← bihimp_bot]\n  -- Set.InjOn (fun a => insert a s) (↑s ⇔ ⊥)",
+      "Try this:\n  [apply] rw [← bot_bihimp]\n  -- Set.InjOn (fun a => insert a s) (⊥ ⇔ ↑s)",
+      "Try this:\n  [apply] rw [← top_sdiff]\n  -- Set.InjOn (fun a => insert a s) (⊤ \\ ↑s)",
+      "Try this:\n  [apply] rw [← hnot_eq_compl]\n  -- Set.InjOn (fun a => insert a s) (￢↑s)",
+      "Try this:\n  [apply] rw [← HeytingAlgebra.himp_bot]\n  -- Set.InjOn (fun a => insert a s) (↑s ⇨ ⊥)",
+      "Try this:\n  [apply] rw [← himp_compl]\n  -- Set.InjOn (fun a => insert a s) (↑s ⇨ (↑s)ᶜ)",
+      "Try this:\n  [apply] rw [← compl_compl_compl]\n  -- Set.InjOn (fun a => insert a s) (↑s)ᶜᶜᶜ",
+      "Try this:\n  [apply] rw [← Pi.compl_apply]\n  -- Set.InjOn (fun a => insert a s) (SetLike.coeᶜ s)",
+      "Try this:\n  [apply] rw [← SetLike.setOfPred_mem_eq]\n  -- Set.InjOn (fun a => insert a s) {b | b ∈ s}ᶜ",
+      "Try this:\n  [apply] rw [Set.sdiff_eq_compl_inter]\n  -- Set.InjOn (fun a => insert a s) ((↑s)ᶜ ∩ Set.univ)",
+      "Try this:\n  [apply] rw [Set.sdiff_eq]\n  -- Set.InjOn (fun a => insert a s) (Set.univ ∩ (↑s)ᶜ)",
+      "Try this:\n  [apply] rw [← Set.compl_eq_univ_sdiff]\n  -- Set.InjOn (fun a => insert a s) (↑s)ᶜ",
+      "Try this:\n  [apply] rw [Set.injOn_iff_pairwise_ne]\n  -- (Set.univ \\ ↑s).Pairwise fun x1 x2 => insert x1 s ≠ insert x2 s",
+      "Try this:\n  [apply] rw [Set.injOn_iff_injective]\n  -- Injective ((Set.univ \\ ↑s).domRestrict fun a => insert a s)",
+      "Try this:\n  [apply] rw [← Set.sdiff_self_inter]\n  -- Set.InjOn (fun a => insert a s) (Set.univ \\ (Set.univ ∩ ↑s))",
+      "Try this:\n  [apply] rw [← Set.union_sdiff_left]\n  -- Set.InjOn (fun a => insert a s) ((↑s ∪ Set.univ) \\ ↑s)",
+      "Try this:\n  [apply] rw [← Set.sdiff_inter_self_eq_sdiff]\n  -- Set.InjOn (fun a => insert a s) (Set.univ \\ (↑s ∩ Set.univ))",
+      "Try this:\n  [apply] rw [← Set.ite_empty_left]\n  -- Set.InjOn (fun a => insert a s) ((↑s).ite ∅ Set.univ)",
+      "Try this:\n  [apply] rw [← Set.union_sdiff_right]\n  -- Set.InjOn (fun a => insert a s) ((Set.univ ∪ ↑s) \\ ↑s)",
+      "Try this:\n  [apply] rw [← setOfPred_mem]\n  -- Set.InjOn (fun a => insert a s) (Set.univ \\ {a | a ∈ s})",
+      "Try this:\n  [apply] rw [← coe_coeEmb]\n  -- Set.InjOn (fun a => insert a s) (Set.univ \\ coeEmb s)",
+      "Try this:\n  [apply] rw [← pairwiseDisjoint_singleton_iff_injOn]\n  -- (Set.univ \\ ↑s).PairwiseDisjoint fun i => {insert i s}",
+      "Try this:\n  [apply] rw [← Set.imageFactorization_injective_iff]\n  -- Injective (Set.imageFactorization (fun a => insert a s) (Set.univ \\ ↑s))",
+      "Try this:\n  [apply] rw [← symmDiff_of_le fun ⦃a⦄ a_1 => trivial]\n  -- Set.InjOn (fun a => insert a s) (↑s ∆ Set.univ)",
+      "Try this:\n  [apply] rw [← symmDiff_sdiff_left]\n  -- Set.InjOn (fun a => insert a s) (↑s ∆ Set.univ \\ ↑s)",
+      "Try this:\n  [apply] rw [← symmDiff_sdiff_right]\n  -- Set.InjOn (fun a => insert a s) (Set.univ ∆ ↑s \\ ↑s)",
+      "Try this:\n  [apply] rw [← symmDiff_of_ge fun ⦃a⦄ a_1 => trivial]\n  -- Set.InjOn (fun a => insert a s) (Set.univ ∆ ↑s)",
+      "Try this:\n  [apply] rw [← compl_himp]\n  -- Set.InjOn (fun a => insert a s) (Set.univ ⇨ ↑s)ᶜ",
+      "Try this:\n  [apply] rw [← compl_sdiff_compl]\n  -- Set.InjOn (fun a => insert a s) ((↑s)ᶜ \\ Set.univᶜ)",
+      "'_private._stdin.0.Finset.zrProbe001' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/BooleanAlgebra.lean::insert_inj_on'",
+    "path": "Mathlib/Data/Finset/BooleanAlgebra.lean",
+    "arm": "frontier",
+    "stats": {
+      "expanded": 3,
+      "tried": 9,
+      "duplicates": 1,
+      "unexpanded_queue": 6,
+      "distinct": 8
+    },
+    "state": "α : Type u_1\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ Set.InjOn (fun a => insert a s) ↑sᶜ",
+    "label": "unchanged",
+    "residual": "α : Type u_1\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ Set.InjOn (fun a => insert a s) ↑sᶜ",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ Set.InjOn (fun a => insert a s) ↑sᶜ"
+      }
+    ],
+    "infos": [
+      "zr-frontier 3 9 1 6 8",
+      "'_private._stdin.0.Finset.zrProbe002' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/BooleanAlgebra.lean::Nonempty.eq_univ",
+    "path": "Mathlib/Data/Finset/BooleanAlgebra.lean",
+    "arm": "direct",
+    "stats": null,
+    "state": "α : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : Subsingleton α\n⊢ s.Nonempty → s = univ",
+    "label": "unchanged",
+    "residual": "α : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : Subsingleton α\n⊢ s.Nonempty → s = univ",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : Subsingleton α\n⊢ s.Nonempty → s = univ"
+      }
+    ],
+    "infos": [
+      "'_private._stdin.0.Finset.zrProbe003' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/BooleanAlgebra.lean::Nonempty.eq_univ",
+    "path": "Mathlib/Data/Finset/BooleanAlgebra.lean",
+    "arm": "greedy",
+    "stats": null,
+    "state": "α : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : Subsingleton α\n⊢ s.Nonempty → s = univ",
+    "label": "progressed",
+    "residual": "α : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : Subsingleton α\n⊢ s.Nonempty → ∀ (x : α), x ∈ s",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : Subsingleton α\n⊢ s.Nonempty → ∀ (x : α), x ∈ s"
+      }
+    ],
+    "infos": [
+      "Try this:\n  [apply] rw [eq_univ_iff_forall]\n  -- s.Nonempty → ∀ (x : α), x ∈ s",
+      "Try this:\n  [apply] rw [Subset.antisymm_iff]\n  -- s.Nonempty → s ⊆ univ ∧ univ ⊆ s",
+      "Try this:\n  [apply] rw [Finset.ext_iff]\n  -- s.Nonempty → ∀ (a : α), a ∈ s ↔ a ∈ univ",
+      "Try this:\n  [apply] rw [← coe_eq_univ]\n  -- s.Nonempty → ↑s = Set.univ",
+      "Try this:\n  [apply] rw [← Finset.perm_toList]\n  -- s.Nonempty → s.toList.Perm univ.toList",
+      "Try this:\n  [apply] rw [nonempty_iff_ne_empty]\n  -- s ≠ ∅ → s = univ",
+      "Try this:\n  [apply] rw [nonempty_def]\n  -- (∃ x, x ∈ s) → s = univ",
+      "Try this:\n  [apply] rw [← attach_nonempty_iff]\n  -- s.attach.Nonempty → s = univ",
+      "Try this:\n  [apply] rw [← nonempty_coe_sort]\n  -- Nonempty ↥s → s = univ",
+      "Try this:\n  [apply] rw [← coe_nonempty]\n  -- (↑s).Nonempty → s = univ",
+      "Try this:\n  [apply] rw [← empty_ssubset]\n  -- ∅ ⊂ s → s = univ",
+      "Try this:\n  [apply] rw [nonempty_iff_ne_empty]\n  -- s ≠ ∅ → ∀ (x : α), x ∈ s",
+      "Try this:\n  [apply] rw [nonempty_def]\n  -- (∃ x, x ∈ s) → ∀ (x : α), x ∈ s",
+      "Try this:\n  [apply] rw [← attach_nonempty_iff]\n  -- s.attach.Nonempty → ∀ (x : α), x ∈ s",
+      "Try this:\n  [apply] rw [← nonempty_coe_sort]\n  -- Nonempty ↥s → ∀ (x : α), x ∈ s",
+      "Try this:\n  [apply] rw [← coe_nonempty]\n  -- (↑s).Nonempty → ∀ (x : α), x ∈ s",
+      "Try this:\n  [apply] rw [← empty_ssubset]\n  -- ∅ ⊂ s → ∀ (x : α), x ∈ s",
+      "Try this:\n  [apply] rw [← nonempty_iff_ne_empty]\n  -- s.Nonempty → ∀ (x : α), x ∈ s",
+      "Try this:\n  [apply] rw [Ne.eq_def]\n  -- ¬s = ∅ → ∀ (x : α), x ∈ s",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [propext (Disjoint.ne_iff fun ⦃x⦄ a a_1 => a_1)])\n  -- s ≠ ⊥ ∨ ∅ ≠ ⊥ → ∀ (x : α), x ∈ s\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [ne_comm]\n  -- ∅ ≠ s → ∀ (x : α), x ∈ s",
+      "Try this:\n  [apply] rw [← disjoint_singleton]\n  -- Disjoint {s} {∅} → ∀ (x : α), x ∈ s",
+      "Try this:\n  [apply] rw [← notMem_singleton]\n  -- s ∉ {∅} → ∀ (x : α), x ∈ s",
+      "Try this:\n  [apply] rw [← Set.mem_compl_singleton_iff]\n  -- s ∈ {∅}ᶜ → ∀ (x : α), x ∈ s",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← sdiff_ne_sdiff_iff])\n  -- s \\ ∅ ≠ ∅ \\ s → ∀ (x : α), x ∈ s\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← SetLike.coe_ne_coe])\n  -- ↑s ≠ ↑∅ → ∀ (x : α), x ∈ s\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← inf_lt_sup])\n  -- s ∩ ∅ ⊂ s ∪ ∅ → ∀ (x : α), x ∈ s\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← bne_iff_ne])\n  -- (s != ∅) = true → ∀ (x : α), x ∈ s\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← beq_eq_false_iff_ne])\n  -- (s == ∅) = false → ∀ (x : α), x ∈ s\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← image_empty fun a => a])\n  -- s ≠ image (fun a => a) ∅ → ∀ (x : α), x ∈ s\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← inter_empty s])\n  -- s ≠ s ∩ ∅ → ∀ (x : α), x ∈ s\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← empty_inter s])\n  -- s ≠ ∅ ∩ s → ∀ (x : α), x ∈ s\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← Finset.sdiff_self s])\n  -- s ≠ s \\ s → ∀ (x : α), x ∈ s\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← empty_sdiff s])\n  -- s ≠ ∅ \\ s → ∀ (x : α), x ∈ s\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← sdiff_inter_self s s])\n  -- s ≠ s \\ s ∩ s → ∀ (x : α), x ∈ s\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← inter_sdiff_self s s])\n  -- s ≠ s ∩ (s \\ s) → ∀ (x : α), x ∈ s\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← filter_false s])\n  -- s ≠ {x ∈ s | False} → ∀ (x : α), x ∈ s\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "'_private._stdin.0.Finset.zrProbe004' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/BooleanAlgebra.lean::Nonempty.eq_univ",
+    "path": "Mathlib/Data/Finset/BooleanAlgebra.lean",
+    "arm": "frontier",
+    "stats": {
+      "expanded": 3,
+      "tried": 9,
+      "duplicates": 1,
+      "unexpanded_queue": 6,
+      "distinct": 8
+    },
+    "state": "α : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : Subsingleton α\n⊢ s.Nonempty → s = univ",
+    "label": "unchanged",
+    "residual": "α : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : Subsingleton α\n⊢ s.Nonempty → s = univ",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : Subsingleton α\n⊢ s.Nonempty → s = univ"
+      }
+    ],
+    "infos": [
+      "zr-frontier 3 9 1 6 8",
+      "'_private._stdin.0.Finset.zrProbe005' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_erase",
+    "path": "Mathlib/Data/Finset/BooleanAlgebra.lean",
+    "arm": "direct",
+    "stats": null,
+    "state": "α : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\na : α\n⊢ (s.erase a)ᶜ = insert a sᶜ",
+    "label": "unchanged",
+    "residual": "α : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\na : α\n⊢ (s.erase a)ᶜ = insert a sᶜ",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\na : α\n⊢ (s.erase a)ᶜ = insert a sᶜ"
+      }
+    ],
+    "infos": [
+      "'_private._stdin.0.Finset.zrProbe006' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_erase",
+    "path": "Mathlib/Data/Finset/BooleanAlgebra.lean",
+    "arm": "greedy",
+    "stats": null,
+    "state": "α : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\na : α\n⊢ (s.erase a)ᶜ = insert a sᶜ",
+    "label": "progressed",
+    "residual": "α : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\na : α\n⊢ (insert a sᶜ)ᶜ = s.erase a",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\na : α\n⊢ (insert a sᶜ)ᶜ = s.erase a"
+      }
+    ],
+    "infos": [
+      "Try this:\n  [apply] rw [compl_eq_comm]\n  -- (insert a sᶜ)ᶜ = s.erase a",
+      "Try this:\n  [apply] rw [compl_eq_iff_isCompl]\n  -- IsCompl (s.erase a) (insert a sᶜ)",
+      "Try this:\n  [apply] rw [Finset.ext_iff]\n  -- ∀ (a_1 : α), a_1 ∈ (s.erase a)ᶜ ↔ a_1 ∈ insert a sᶜ",
+      "Try this:\n  [apply] rw [Subset.antisymm_iff]\n  -- (s.erase a)ᶜ ⊆ insert a sᶜ ∧ insert a sᶜ ⊆ (s.erase a)ᶜ",
+      "Try this:\n  [apply] rw [compl_eq_univ_sdiff]\n  -- univ \\ s.erase a = insert a sᶜ",
+      "Try this:\n  [apply] rw [insert_eq]\n  -- (s.erase a)ᶜ = {a} ∪ sᶜ",
+      "Try this:\n  [apply] rw [insert_def]\n  -- (s.erase a)ᶜ = { val := Multiset.ndinsert a sᶜ.val, nodup := ⋯ }",
+      "Try this:\n  [apply] rw [← Finset.perm_toList]\n  -- (s.erase a)ᶜ.toList.Perm (insert a sᶜ).toList",
+      "Try this:\n  [apply] rw [erase_eq]\n  -- (s \\ {a})ᶜ = insert a sᶜ",
+      "Try this:\n  [apply] rw [← union_singleton]\n  -- (s.erase a)ᶜ = sᶜ ∪ {a}",
+      "Try this:\n  [apply] rw [← insert_erase_eq_insert]\n  -- (s.erase a)ᶜ = insert a (sᶜ.erase a)",
+      "Try this:\n  [apply] rw [← insert_idem]\n  -- (s.erase a)ᶜ = insert a (insert a sᶜ)",
+      "Try this:\n  [apply] rw [← bihimp_bot]\n  -- s.erase a ⇔ ⊥ = insert a sᶜ",
+      "Try this:\n  [apply] rw [← bot_bihimp]\n  -- ⊥ ⇔ s.erase a = insert a sᶜ",
+      "Try this:\n  [apply] rw [← top_sdiff]\n  -- ⊤ \\ s.erase a = insert a sᶜ",
+      "Try this:\n  [apply] rw [← hnot_eq_compl]\n  -- ￢s.erase a = insert a sᶜ",
+      "Try this:\n  [apply] rw [← HeytingAlgebra.himp_bot]\n  -- s.erase a ⇨ ⊥ = insert a sᶜ",
+      "Try this:\n  [apply] rw [← himp_compl]\n  -- s.erase a ⇨ (s.erase a)ᶜ = insert a sᶜ",
+      "Try this:\n  [apply] rw [← compl_compl_compl]\n  -- (s.erase a)ᶜᶜᶜ = insert a sᶜ",
+      "Try this:\n  [apply] rw [← Pi.compl_apply]\n  -- s.eraseᶜ a = insert a sᶜ",
+      "Try this:\n  [apply] rw [compl_eq_comm]\n  -- (s.erase a)ᶜ = insert a sᶜ",
+      "Try this:\n  [apply] rw [compl_eq_iff_isCompl]\n  -- IsCompl (insert a sᶜ) (s.erase a)",
+      "Try this:\n  [apply] rw [Finset.ext_iff]\n  -- ∀ (a_1 : α), a_1 ∈ (insert a sᶜ)ᶜ ↔ a_1 ∈ s.erase a",
+      "Try this:\n  [apply] rw [Subset.antisymm_iff]\n  -- (insert a sᶜ)ᶜ ⊆ s.erase a ∧ s.erase a ⊆ (insert a sᶜ)ᶜ",
+      "Try this:\n  [apply] rw [compl_eq_univ_sdiff]\n  -- univ \\ insert a sᶜ = s.erase a",
+      "Try this:\n  [apply] rw [insert_eq]\n  -- ({a} ∪ sᶜ)ᶜ = s.erase a",
+      "Try this:\n  [apply] rw [insert_def]\n  -- { val := Multiset.ndinsert a sᶜ.val, nodup := ⋯ }ᶜ = s.erase a",
+      "Try this:\n  [apply] rw [← Finset.perm_toList]\n  -- (insert a sᶜ)ᶜ.toList.Perm (s.erase a).toList",
+      "Try this:\n  [apply] rw [← union_singleton]\n  -- (sᶜ ∪ {a})ᶜ = s.erase a",
+      "Try this:\n  [apply] rw [← insert_erase_eq_insert]\n  -- (insert a (sᶜ.erase a))ᶜ = s.erase a",
+      "Try this:\n  [apply] rw [← insert_idem]\n  -- (insert a (insert a sᶜ))ᶜ = s.erase a",
+      "Try this:\n  [apply] rw [erase_eq]\n  -- (insert a sᶜ)ᶜ = s \\ {a}",
+      "Try this:\n  [apply] rw [← bihimp_bot]\n  -- insert a sᶜ ⇔ ⊥ = s.erase a",
+      "Try this:\n  [apply] rw [← bot_bihimp]\n  -- ⊥ ⇔ insert a sᶜ = s.erase a",
+      "Try this:\n  [apply] rw [← top_sdiff]\n  -- ⊤ \\ insert a sᶜ = s.erase a",
+      "Try this:\n  [apply] rw [← hnot_eq_compl]\n  -- ￢insert a sᶜ = s.erase a",
+      "Try this:\n  [apply] rw [← HeytingAlgebra.himp_bot]\n  -- insert a sᶜ ⇨ ⊥ = s.erase a",
+      "Try this:\n  [apply] rw [← himp_compl]\n  -- insert a sᶜ ⇨ (insert a sᶜ)ᶜ = s.erase a",
+      "Try this:\n  [apply] rw [← compl_compl_compl]\n  -- (insert a sᶜ)ᶜᶜᶜ = s.erase a",
+      "Try this:\n  [apply] rw [← Pi.compl_apply]\n  -- (insert a)ᶜ sᶜ = s.erase a",
+      "Try this:\n  [apply] rw [compl_eq_comm]\n  -- (insert a sᶜ)ᶜ = s.erase a",
+      "Try this:\n  [apply] rw [compl_eq_iff_isCompl]\n  -- IsCompl (s.erase a) (insert a sᶜ)",
+      "Try this:\n  [apply] rw [Finset.ext_iff]\n  -- ∀ (a_1 : α), a_1 ∈ (s.erase a)ᶜ ↔ a_1 ∈ insert a sᶜ",
+      "Try this:\n  [apply] rw [Subset.antisymm_iff]\n  -- (s.erase a)ᶜ ⊆ insert a sᶜ ∧ insert a sᶜ ⊆ (s.erase a)ᶜ",
+      "Try this:\n  [apply] rw [compl_eq_univ_sdiff]\n  -- univ \\ s.erase a = insert a sᶜ",
+      "Try this:\n  [apply] rw [insert_eq]\n  -- (s.erase a)ᶜ = {a} ∪ sᶜ",
+      "Try this:\n  [apply] rw [insert_def]\n  -- (s.erase a)ᶜ = { val := Multiset.ndinsert a sᶜ.val, nodup := ⋯ }",
+      "Try this:\n  [apply] rw [← Finset.perm_toList]\n  -- (s.erase a)ᶜ.toList.Perm (insert a sᶜ).toList",
+      "Try this:\n  [apply] rw [erase_eq]\n  -- (s \\ {a})ᶜ = insert a sᶜ",
+      "Try this:\n  [apply] rw [← union_singleton]\n  -- (s.erase a)ᶜ = sᶜ ∪ {a}",
+      "Try this:\n  [apply] rw [← insert_erase_eq_insert]\n  -- (s.erase a)ᶜ = insert a (sᶜ.erase a)",
+      "Try this:\n  [apply] rw [← insert_idem]\n  -- (s.erase a)ᶜ = insert a (insert a sᶜ)",
+      "Try this:\n  [apply] rw [← bihimp_bot]\n  -- s.erase a ⇔ ⊥ = insert a sᶜ",
+      "Try this:\n  [apply] rw [← bot_bihimp]\n  -- ⊥ ⇔ s.erase a = insert a sᶜ",
+      "Try this:\n  [apply] rw [← top_sdiff]\n  -- ⊤ \\ s.erase a = insert a sᶜ",
+      "Try this:\n  [apply] rw [← hnot_eq_compl]\n  -- ￢s.erase a = insert a sᶜ",
+      "Try this:\n  [apply] rw [← HeytingAlgebra.himp_bot]\n  -- s.erase a ⇨ ⊥ = insert a sᶜ",
+      "Try this:\n  [apply] rw [← himp_compl]\n  -- s.erase a ⇨ (s.erase a)ᶜ = insert a sᶜ",
+      "Try this:\n  [apply] rw [← compl_compl_compl]\n  -- (s.erase a)ᶜᶜᶜ = insert a sᶜ",
+      "Try this:\n  [apply] rw [← Pi.compl_apply]\n  -- s.eraseᶜ a = insert a sᶜ",
+      "'_private._stdin.0.Finset.zrProbe007' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_erase",
+    "path": "Mathlib/Data/Finset/BooleanAlgebra.lean",
+    "arm": "frontier",
+    "stats": {
+      "expanded": 2,
+      "tried": 6,
+      "duplicates": 1,
+      "unexpanded_queue": 3,
+      "distinct": 5
+    },
+    "state": "α : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\na : α\n⊢ (s.erase a)ᶜ = insert a sᶜ",
+    "label": "closed",
+    "residual": null,
+    "hints": [],
+    "errors": [],
+    "infos": [
+      "zr-frontier 2 6 1 3 5",
+      "'_private._stdin.0.Finset.zrProbe008' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_insert",
+    "path": "Mathlib/Data/Finset/BooleanAlgebra.lean",
+    "arm": "direct",
+    "stats": null,
+    "state": "α : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\na : α\n⊢ (insert a s)ᶜ = sᶜ.erase a",
+    "label": "unchanged",
+    "residual": "α : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\na : α\n⊢ (insert a s)ᶜ = sᶜ.erase a",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\na : α\n⊢ (insert a s)ᶜ = sᶜ.erase a"
+      }
+    ],
+    "infos": [
+      "'_private._stdin.0.Finset.zrProbe009' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_insert",
+    "path": "Mathlib/Data/Finset/BooleanAlgebra.lean",
+    "arm": "greedy",
+    "stats": null,
+    "state": "α : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\na : α\n⊢ (insert a s)ᶜ = sᶜ.erase a",
+    "label": "closed",
+    "residual": null,
+    "hints": [],
+    "errors": [],
+    "infos": [
+      "Try this:\n  [apply] rw [compl_eq_comm]\n  -- (sᶜ.erase a)ᶜ = insert a s",
+      "Try this:\n  [apply] rw [compl_eq_iff_isCompl]\n  -- IsCompl (insert a s) (sᶜ.erase a)",
+      "Try this:\n  [apply] rw [Finset.ext_iff]\n  -- ∀ (a_1 : α), a_1 ∈ (insert a s)ᶜ ↔ a_1 ∈ sᶜ.erase a",
+      "Try this:\n  [apply] rw [Subset.antisymm_iff]\n  -- (insert a s)ᶜ ⊆ sᶜ.erase a ∧ sᶜ.erase a ⊆ (insert a s)ᶜ",
+      "Try this:\n  [apply] rw [compl_eq_univ_sdiff]\n  -- univ \\ insert a s = sᶜ.erase a",
+      "Try this:\n  [apply] rw [insert_eq]\n  -- ({a} ∪ s)ᶜ = sᶜ.erase a",
+      "Try this:\n  [apply] rw [insert_def]\n  -- { val := Multiset.ndinsert a s.val, nodup := ⋯ }ᶜ = sᶜ.erase a",
+      "Try this:\n  [apply] rw [← Finset.perm_toList]\n  -- (insert a s)ᶜ.toList.Perm (sᶜ.erase a).toList",
+      "Try this:\n  [apply] rw [← union_singleton]\n  -- (s ∪ {a})ᶜ = sᶜ.erase a",
+      "Try this:\n  [apply] rw [← insert_erase_eq_insert]\n  -- (insert a (s.erase a))ᶜ = sᶜ.erase a",
+      "Try this:\n  [apply] rw [← insert_idem]\n  -- (insert a (insert a s))ᶜ = sᶜ.erase a",
+      "Try this:\n  [apply] rw [erase_eq]\n  -- (insert a s)ᶜ = sᶜ \\ {a}",
+      "Try this:\n  [apply] rw [← bihimp_bot]\n  -- insert a s ⇔ ⊥ = sᶜ.erase a",
+      "Try this:\n  [apply] rw [← bot_bihimp]\n  -- ⊥ ⇔ insert a s = sᶜ.erase a",
+      "Try this:\n  [apply] rw [← top_sdiff]\n  -- ⊤ \\ insert a s = sᶜ.erase a",
+      "Try this:\n  [apply] rw [← hnot_eq_compl]\n  -- ￢insert a s = sᶜ.erase a",
+      "Try this:\n  [apply] rw [← HeytingAlgebra.himp_bot]\n  -- insert a s ⇨ ⊥ = sᶜ.erase a",
+      "Try this:\n  [apply] rw [← himp_compl]\n  -- insert a s ⇨ (insert a s)ᶜ = sᶜ.erase a",
+      "Try this:\n  [apply] rw [← compl_compl_compl]\n  -- (insert a s)ᶜᶜᶜ = sᶜ.erase a",
+      "Try this:\n  [apply] rw [← Pi.compl_apply]\n  -- (insert a)ᶜ s = sᶜ.erase a",
+      "Try this:\n  [apply] rw [compl_erase]\n  -- insert a sᶜᶜ = insert a s",
+      "Try this:\n  [apply] rw [compl_eq_comm]\n  -- (insert a s)ᶜ = sᶜ.erase a",
+      "Try this:\n  [apply] rw [compl_eq_iff_isCompl]\n  -- IsCompl (sᶜ.erase a) (insert a s)",
+      "Try this:\n  [apply] rw [Finset.ext_iff]\n  -- ∀ (a_1 : α), a_1 ∈ (sᶜ.erase a)ᶜ ↔ a_1 ∈ insert a s",
+      "Try this:\n  [apply] rw [Subset.antisymm_iff]\n  -- (sᶜ.erase a)ᶜ ⊆ insert a s ∧ insert a s ⊆ (sᶜ.erase a)ᶜ",
+      "Try this:\n  [apply] rw [compl_eq_univ_sdiff]\n  -- univ \\ sᶜ.erase a = insert a s",
+      "Try this:\n  [apply] rw [insert_eq]\n  -- (sᶜ.erase a)ᶜ = {a} ∪ s",
+      "Try this:\n  [apply] rw [insert_def]\n  -- (sᶜ.erase a)ᶜ = { val := Multiset.ndinsert a s.val, nodup := ⋯ }",
+      "Try this:\n  [apply] rw [← Finset.perm_toList]\n  -- (sᶜ.erase a)ᶜ.toList.Perm (insert a s).toList",
+      "Try this:\n  [apply] rw [erase_eq]\n  -- (sᶜ \\ {a})ᶜ = insert a s",
+      "Try this:\n  [apply] rw [← union_singleton]\n  -- (sᶜ.erase a)ᶜ = s ∪ {a}",
+      "Try this:\n  [apply] rw [← insert_erase_eq_insert]\n  -- (sᶜ.erase a)ᶜ = insert a (s.erase a)",
+      "Try this:\n  [apply] rw [← insert_idem]\n  -- (sᶜ.erase a)ᶜ = insert a (insert a s)",
+      "Try this:\n  [apply] rw [← bihimp_bot]\n  -- sᶜ.erase a ⇔ ⊥ = insert a s",
+      "Try this:\n  [apply] rw [← bot_bihimp]\n  -- ⊥ ⇔ sᶜ.erase a = insert a s",
+      "Try this:\n  [apply] rw [← top_sdiff]\n  -- ⊤ \\ sᶜ.erase a = insert a s",
+      "Try this:\n  [apply] rw [← hnot_eq_compl]\n  -- ￢sᶜ.erase a = insert a s",
+      "Try this:\n  [apply] rw [← HeytingAlgebra.himp_bot]\n  -- sᶜ.erase a ⇨ ⊥ = insert a s",
+      "Try this:\n  [apply] rw [← himp_compl]\n  -- sᶜ.erase a ⇨ (sᶜ.erase a)ᶜ = insert a s",
+      "Try this:\n  [apply] rw [← compl_compl_compl]\n  -- (sᶜ.erase a)ᶜᶜᶜ = insert a s",
+      "Try this:\n  [apply] rw [compl_compl]\n  -- no goals",
+      "'_private._stdin.0.Finset.zrProbe010' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/BooleanAlgebra.lean::compl_insert",
+    "path": "Mathlib/Data/Finset/BooleanAlgebra.lean",
+    "arm": "frontier",
+    "stats": {
+      "expanded": 1,
+      "tried": 1,
+      "duplicates": 0,
+      "unexpanded_queue": 0,
+      "distinct": 1
+    },
+    "state": "α : Type u_1\ns : Finset α\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\na : α\n⊢ (insert a s)ᶜ = sᶜ.erase a",
+    "label": "closed",
+    "residual": null,
+    "hints": [],
+    "errors": [],
+    "infos": [
+      "zr-frontier 1 1 0 0 1",
+      "'_private._stdin.0.Finset.zrProbe011' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  }
+]

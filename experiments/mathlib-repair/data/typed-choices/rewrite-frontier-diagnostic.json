@@ -1,0 +1,1132 @@
+[
+  {
+    "id": "Mathlib/Data/Finset/Grade.lean::covBy_iff_card_sdiff_eq_one",
+    "path": "Mathlib/Data/Finset/Grade.lean",
+    "arm": "direct",
+    "stats": null,
+    "state": "α : Type u_1\ns t : Finset α\ninst✝ : DecidableEq α\n⊢ t ⋖ s ↔ t ⊆ s ∧ #(s \\ t) = 1",
+    "label": "unchanged",
+    "residual": "α : Type u_1\ns t : Finset α\ninst✝ : DecidableEq α\n⊢ t ⋖ s ↔ t ⊆ s ∧ #(s \\ t) = 1",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\ns t : Finset α\ninst✝ : DecidableEq α\n⊢ t ⋖ s ↔ t ⊆ s ∧ #(s \\ t) = 1"
+      }
+    ],
+    "infos": [
+      "'_private._stdin.0.Finset.zrProbe000' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Grade.lean::covBy_iff_card_sdiff_eq_one",
+    "path": "Mathlib/Data/Finset/Grade.lean",
+    "arm": "greedy",
+    "stats": null,
+    "state": "α : Type u_1\ns t : Finset α\ninst✝ : DecidableEq α\n⊢ t ⋖ s ↔ t ⊆ s ∧ #(s \\ t) = 1",
+    "label": "progressed",
+    "residual": "α : Type u_1\ns t : Finset α\ninst✝ : DecidableEq α\n⊢ t ⊆ s ∧ #t + 1 = #s ↔ t ⊆ s ∧ ∃! a, a ∈ s \\ t",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\ns t : Finset α\ninst✝ : DecidableEq α\n⊢ t ⊆ s ∧ #t + 1 = #s ↔ t ⊆ s ∧ ∃! a, a ∈ s \\ t"
+      }
+    ],
+    "infos": [
+      "Try this:\n  [apply] rw [card_eq_one_iff_existsUnique]\n  -- t ⋖ s ↔ t ⊆ s ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [card_eq_one]\n  -- t ⋖ s ↔ t ⊆ s ∧ ∃ a, s \\ t = {a}",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [card_eq_succ])\n  -- t ⋖ s ↔ t ⊆ s ∧ ∃ a t_1, a ∉ t_1 ∧ insert a t_1 = s \\ t ∧ #t_1 = 0\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [card_eq_succ_iff_cons]\n  -- t ⋖ s ↔ t ⊆ s ∧ ∃ a t_1, ∃ (h : a ∉ t_1), cons a t_1 h = s \\ t ∧ #t_1 = 0",
+      "Try this:\n  [apply] rw [card_sdiff]\n  -- t ⋖ s ↔ t ⊆ s ∧ #s - #(t ∩ s) = 1",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [covBy_iff_exists_insert])\n  -- (∃ a ∉ t, insert a t = s) ↔ t ⊆ s ∧ #(s \\ t) = 1\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [covBy_iff_exists_cons]\n  -- (∃ a, ∃ (ha : a ∉ t), cons a t ha = s) ↔ t ⊆ s ∧ #(s \\ t) = 1",
+      "Try this:\n  [apply] rw [and_symm_right]\n  -- t ⋖ s ↔ t ⊆ s ∧ 1 = #(s \\ t)",
+      "Try this:\n  [apply] rw [subset_iff]\n  -- t ⋖ s ↔ (∀ ⦃x : α⦄, x ∈ t → x ∈ s) ∧ #(s \\ t) = 1",
+      "Try this:\n  [apply] rw [subset_def]\n  -- t ⋖ s ↔ t.val ⊆ s.val ∧ #(s \\ t) = 1",
+      "Try this:\n  [apply] rw [subset_iff_notMem]\n  -- t ⋖ s ↔ (∀ ⦃a : α⦄, a ∉ s → a ∉ t) ∧ #(s \\ t) = 1",
+      "Try this:\n  [apply] rw [Nat.dvd_antisymm_iff]\n  -- t ⋖ s ↔ t ⊆ s ∧ #(s \\ t) ∣ 1 ∧ 1 ∣ #(s \\ t)",
+      "Try this:\n  [apply] rw [Nat.eq_iff_testBit_eq]\n  -- t ⋖ s ↔ t ⊆ s ∧ ∀ (i : ℕ), (#(s \\ t)).testBit i = Nat.testBit 1 i",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [propext (Nat.ext_div_mod_iff Nat.zero (#(s \\ t)) 1)])\n  -- t ⋖ s ↔ t ⊆ s ∧ #(s \\ t) / Nat.zero = 1 / Nat.zero ∧ #(s \\ t) % Nat.zero = 1 % Nat.zero\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [Nat.le_antisymm_iff]\n  -- t ⋖ s ↔ t ⊆ s ∧ #(s \\ t) ≤ 1 ∧ 1 ≤ #(s \\ t)",
+      "Try this:\n  [apply] rw [sdiff_eq_filter]\n  -- t ⋖ s ↔ t ⊆ s ∧ #({x ∈ s | x ∉ t}) = 1",
+      "Try this:\n  [apply] rw [← Nat.one_eq_digitChar]\n  -- t ⋖ s ↔ t ⊆ s ∧ '1' = (#(s \\ t)).digitChar",
+      "Try this:\n  [apply] rw [← Nat.digitChar_eq_one]\n  -- t ⋖ s ↔ t ⊆ s ∧ (#(s \\ t)).digitChar = '1'",
+      "Try this:\n  [apply] rw [← Nat.coprime_zero_left]\n  -- t ⋖ s ↔ t ⊆ s ∧ Nat.Coprime 0 #(s \\ t)",
+      "Try this:\n  [apply] rw [← Nat.coprime_self]\n  -- t ⋖ s ↔ t ⊆ s ∧ (#(s \\ t)).Coprime #(s \\ t)",
+      "Try this:\n  [apply] rw [covBy_iff_exists_insert]\n  -- (∃ a ∉ t, insert a t = s) ↔ t ⊆ s ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [covBy_iff_exists_cons]\n  -- (∃ a, ∃ (ha : a ∉ t), cons a t ha = s) ↔ t ⊆ s ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [subset_iff]\n  -- t ⋖ s ↔ (∀ ⦃x : α⦄, x ∈ t → x ∈ s) ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [subset_def]\n  -- t ⋖ s ↔ t.val ⊆ s.val ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [subset_iff_notMem]\n  -- t ⋖ s ↔ (∀ ⦃a : α⦄, a ∉ s → a ∉ t) ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [sdiff_eq_filter]\n  -- t ⋖ s ↔ t ⊆ s ∧ ∃! a, a ∈ {x ∈ s | x ∉ t}",
+      "Try this:\n  [apply] rw [← card_eq_one_iff_existsUnique]\n  -- t ⋖ s ↔ t ⊆ s ∧ #(s \\ t) = 1",
+      "Try this:\n  [apply] rw [← singleton_iff_unique_mem]\n  -- t ⋖ s ↔ t ⊆ s ∧ ∃ a, s \\ t = {a}",
+      "Try this:\n  [apply] rw [iff_eq_eq]\n  -- (t ⋖ s) = (t ⊆ s ∧ ∃! a, a ∈ s \\ t)",
+      "Try this:\n  [apply] rw [iff_iff_and_or_not_and_not]\n  -- (t ⋖ s ∧ t ⊆ s ∧ ∃! a, a ∈ s \\ t) ∨ ¬t ⋖ s ∧ ¬(t ⊆ s ∧ ∃! a, a ∈ s \\ t)",
+      "Try this:\n  [apply] rw [iff_iff_not_or_and_or_not]\n  -- (¬t ⋖ s ∨ t ⊆ s ∧ ∃! a, a ∈ s \\ t) ∧ (t ⋖ s ∨ ¬(t ⊆ s ∧ ∃! a, a ∈ s \\ t))",
+      "Try this:\n  [apply] rw [iff_comm_eq]\n  -- (t ⊆ s ∧ ∃! a, a ∈ s \\ t) ↔ t ⋖ s",
+      "Try this:\n  [apply] rw [iff_def']\n  -- ((t ⊆ s ∧ ∃! a, a ∈ s \\ t) → t ⋖ s) ∧ (t ⋖ s → t ⊆ s ∧ ∃! a, a ∈ s \\ t)",
+      "Try this:\n  [apply] rw [iff_iff_implies_and_implies]\n  -- (t ⋖ s → t ⊆ s ∧ ∃! a, a ∈ s \\ t) ∧ ((t ⊆ s ∧ ∃! a, a ∈ s \\ t) → t ⋖ s)",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [SetLike.covBy_iff])\n  -- (t ⊂ s ∧ ∀ (H : Finset α) (g : α), t ⊆ H → H ⊆ s → g ∉ t → g ∈ H → H = s) ↔ t ⊆ s ∧ ∃! a, a ∈ s \\ t\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [SetLike.covBy_iff'])\n  -- (t ⊂ s ∧ ∀ (H : Finset α) (g : α), t ⊆ H → H ⊆ s → g ∉ H → g ∈ s → H = t) ↔ t ⊆ s ∧ ∃! a, a ∈ s \\ t\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [covBy_iff_Ioo_eq]\n  -- t ⊂ s ∧ Set.Ioo t s = ∅ ↔ t ⊆ s ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [covBy_iff_wcovBy_and_lt]\n  -- t ⩿ s ∧ t ⊂ s ↔ t ⊆ s ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [covBy_iff_wcovBy_and_ne]\n  -- t ⩿ s ∧ t ≠ s ↔ t ⊆ s ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [covBy_iff_wcovBy_and_not_le]\n  -- t ⩿ s ∧ ¬s ⊆ t ↔ t ⊆ s ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [exists_eq_insert_iff]\n  -- t ⊆ s ∧ #t + 1 = #s ↔ t ⊆ s ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [subset_iff]\n  -- (∃ a ∉ t, insert a t = s) ↔ (∀ ⦃x : α⦄, x ∈ t → x ∈ s) ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [subset_def]\n  -- (∃ a ∉ t, insert a t = s) ↔ t.val ⊆ s.val ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [subset_iff_notMem]\n  -- (∃ a ∉ t, insert a t = s) ↔ (∀ ⦃a : α⦄, a ∉ s → a ∉ t) ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [sdiff_eq_filter]\n  -- (∃ a ∉ t, insert a t = s) ↔ t ⊆ s ∧ ∃! a, a ∈ {x ∈ s | x ∉ t}",
+      "Try this:\n  [apply] rw [← card_eq_one_iff_existsUnique]\n  -- (∃ a ∉ t, insert a t = s) ↔ t ⊆ s ∧ #(s \\ t) = 1",
+      "Try this:\n  [apply] rw [← singleton_iff_unique_mem]\n  -- (∃ a ∉ t, insert a t = s) ↔ t ⊆ s ∧ ∃ a, s \\ t = {a}",
+      "Try this:\n  [apply] rw [iff_eq_eq]\n  -- (∃ a ∉ t, insert a t = s) = (t ⊆ s ∧ ∃! a, a ∈ s \\ t)",
+      "Try this:\n  [apply] rw [iff_iff_and_or_not_and_not]\n  -- ((∃ a ∉ t, insert a t = s) ∧ t ⊆ s ∧ ∃! a, a ∈ s \\ t) ∨ (¬∃ a ∉ t, insert a t = s) ∧ ¬(t ⊆ s ∧ ∃! a, a ∈ s \\ t)",
+      "Try this:\n  [apply] rw [iff_iff_not_or_and_or_not]\n  -- ((¬∃ a ∉ t, insert a t = s) ∨ t ⊆ s ∧ ∃! a, a ∈ s \\ t) ∧ ((∃ a ∉ t, insert a t = s) ∨ ¬(t ⊆ s ∧ ∃! a, a ∈ s \\ t))",
+      "Try this:\n  [apply] rw [iff_comm_eq]\n  -- (t ⊆ s ∧ ∃! a, a ∈ s \\ t) ↔ ∃ a ∉ t, insert a t = s",
+      "Try this:\n  [apply] rw [iff_def']\n  -- ((t ⊆ s ∧ ∃! a, a ∈ s \\ t) → ∃ a ∉ t, insert a t = s) ∧ ((∃ a ∉ t, insert a t = s) → t ⊆ s ∧ ∃! a, a ∈ s \\ t)",
+      "Try this:\n  [apply] rw [iff_iff_implies_and_implies]\n  -- ((∃ a ∉ t, insert a t = s) → t ⊆ s ∧ ∃! a, a ∈ s \\ t) ∧ ((t ⊆ s ∧ ∃! a, a ∈ s \\ t) → ∃ a ∉ t, insert a t = s)",
+      "Try this:\n  [apply] rw [← Set.exists_mem_ofPred]\n  -- (∃ x ∈ {x | x ∉ t}, insert x t = s) ↔ t ⊆ s ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [← bex_def]\n  -- (∃ x, ∃ (_ : x ∉ t), insert x t = s) ↔ t ⊆ s ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [← covBy_iff_exists_insert]\n  -- t ⋖ s ↔ t ⊆ s ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [And.comm]\n  -- (∃ a ∉ t, insert a t = s) ↔ (∃! a, a ∈ s \\ t) ∧ t ⊆ s",
+      "Try this:\n  [apply] rw [and_iff_not_or_not]\n  -- (∃ a ∉ t, insert a t = s) ↔ ¬(¬t ⊆ s ∨ ¬∃! a, a ∈ s \\ t)",
+      "Try this:\n  [apply] rw [le_iff_lt_or_antisymmRel]\n  -- (∃ a ∉ t, insert a t = s) ↔ (t ⊂ s ∨ AntisymmRel (fun x1 x2 => x1 ⊆ x2) t s) ∧ ∃! a, a ∈ s \\ t",
+      "Try this:\n  [apply] rw [le_iff_exists_sup]\n  -- (∃ a ∉ t, insert a t = s) ↔ (∃ c, s = t ∪ c) ∧ ∃! a, a ∈ s \\ t",
+      "'_private._stdin.0.Finset.zrProbe001' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Grade.lean::covBy_iff_card_sdiff_eq_one",
+    "path": "Mathlib/Data/Finset/Grade.lean",
+    "arm": "frontier",
+    "stats": {
+      "expanded": 3,
+      "tried": 9,
+      "duplicates": 0,
+      "unexpanded_queue": 7,
+      "distinct": 9
+    },
+    "state": "α : Type u_1\ns t : Finset α\ninst✝ : DecidableEq α\n⊢ t ⋖ s ↔ t ⊆ s ∧ #(s \\ t) = 1",
+    "label": "unchanged",
+    "residual": "α : Type u_1\ns t : Finset α\ninst✝ : DecidableEq α\n⊢ t ⋖ s ↔ t ⊆ s ∧ #(s \\ t) = 1",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\ns t : Finset α\ninst✝ : DecidableEq α\n⊢ t ⋖ s ↔ t ⊆ s ∧ #(s \\ t) = 1"
+      }
+    ],
+    "infos": [
+      "zr-frontier 3 9 0 7 9",
+      "'_private._stdin.0.Finset.zrProbe002' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Slice.lean::sum_card_slice",
+    "path": "Mathlib/Data/Finset/Slice.lean",
+    "arm": "direct",
+    "stats": null,
+    "state": "α : Type u_1\n𝒜 : Finset (Finset α)\ninst✝ : Fintype α\n⊢ ∑ r ≤ Fintype.card α, #(𝒜 # r) = #𝒜",
+    "label": "unchanged",
+    "residual": "α : Type u_1\n𝒜 : Finset (Finset α)\ninst✝ : Fintype α\n⊢ ∑ r ≤ Fintype.card α, #(𝒜 # r) = #𝒜",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\n𝒜 : Finset (Finset α)\ninst✝ : Fintype α\n⊢ ∑ r ≤ Fintype.card α, #(𝒜 # r) = #𝒜"
+      }
+    ],
+    "infos": [
+      "'_private._stdin.0.Finset.zrProbe000' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Slice.lean::sum_card_slice",
+    "path": "Mathlib/Data/Finset/Slice.lean",
+    "arm": "greedy",
+    "stats": null,
+    "state": "α : Type u_1\n𝒜 : Finset (Finset α)\ninst✝ : Fintype α\n⊢ ∑ r ≤ Fintype.card α, #(𝒜 # r) = #𝒜",
+    "label": "progressed",
+    "residual": "α : Type u_1\n𝒜 : Finset (Finset α)\ninst✝ : Fintype α\n⊢ ∑ r ≤ Fintype.card α, #(𝒜 # r) ∣ #𝒜 ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\n𝒜 : Finset (Finset α)\ninst✝ : Fintype α\n⊢ ∑ r ≤ Fintype.card α, #(𝒜 # r) ∣ #𝒜 ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)"
+      }
+    ],
+    "infos": [
+      "Try this:\n  [apply] rw [Nat.dvd_antisymm_iff]\n  -- ∑ r ≤ Fintype.card α, #(𝒜 # r) ∣ #𝒜 ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "Try this:\n  [apply] rw [eq_iff_testBit_eq]\n  -- ∀ (i : ℕ), (∑ r ≤ Fintype.card α, #(𝒜 # r)).testBit i = (#𝒜).testBit i",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [propext (ext_div_mod_iff zero (∑ r ≤ Fintype.card α, #(𝒜 # r)) #𝒜)])\n  -- (∑ r ≤ Fintype.card α, #(𝒜 # r)) / zero = #𝒜 / zero ∧ (∑ r ≤ Fintype.card α, #(𝒜 # r)) % zero = #𝒜 % zero\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [Nat.le_antisymm_iff]\n  -- ∑ r ≤ Fintype.card α, #(𝒜 # r) ≤ #𝒜 ∧ #𝒜 ≤ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "Try this:\n  [apply] rw [← Fin.equiv_iff_eq]\n  -- Nonempty (Fin (∑ r ≤ Fintype.card α, #(𝒜 # r)) ≃ Fin #𝒜)",
+      "Try this:\n  [apply] rw [← dvd_right_iff_eq]\n  -- ∀ (a : ℕ), ∑ r ≤ Fintype.card α, #(𝒜 # r) ∣ a ↔ #𝒜 ∣ a",
+      "Try this:\n  [apply] rw [← dvd_left_iff_eq]\n  -- ∀ (a : ℕ), a ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r) ↔ a ∣ #𝒜",
+      "Try this:\n  [apply] rw [← Rat.ofNat_eq_ofNat]\n  -- OfNat.ofNat (∑ r ≤ Fintype.card α, #(𝒜 # r)) = OfNat.ofNat #𝒜",
+      "Try this:\n  [apply] rw [← Int.negSucc_add_one_eq_neg_ofNat_iff]\n  -- Int.negSucc (∑ r ≤ Fintype.card α, #(𝒜 # r)) + 1 = -↑(#𝒜)",
+      "Try this:\n  [apply] rw [← Int.neg_ofNat_eq_negSucc_add_one_iff]\n  -- -↑(∑ r ≤ Fintype.card α, #(𝒜 # r)) = Int.negSucc #𝒜 + 1",
+      "Try this:\n  [apply] rw [← Int.subNat_eq_zero_iff]\n  -- Int.subNatNat (∑ r ≤ Fintype.card α, #(𝒜 # r)) #𝒜 = 0",
+      "Try this:\n  [apply] rw [← Nat.compare_eq_eq]\n  -- compare (∑ r ≤ Fintype.card α, #(𝒜 # r)) #𝒜 = Ordering.eq",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← propext Nat.add_left_cancel_iff])\n  -- zero + ∑ r ≤ Fintype.card α, #(𝒜 # r) = zero + #𝒜\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← propext Nat.add_right_cancel_iff])\n  -- ∑ r ≤ Fintype.card α, #(𝒜 # r) + zero = #𝒜 + zero\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← beq_eq_true_eq]\n  -- (∑ r ≤ Fintype.card α, #(𝒜 # r) == #𝒜) = true",
+      "Try this:\n  [apply] rw [← beq_eq]\n  -- (∑ r ≤ Fintype.card α, #(𝒜 # r)).beq #𝒜 = true",
+      "Try this:\n  [apply] rw [sum_eq_fold]\n  -- fold (fun x1 x2 => x1 + x2) 0 (fun r => #(𝒜 # r)) (Iic (Fintype.card α)) = #𝒜",
+      "Try this:\n  [apply] rw [sum_eq_multiset_sum]\n  -- (Multiset.map (fun r => #(𝒜 # r)) (Iic (Fintype.card α)).val).sum = #𝒜",
+      "Try this:\n  [apply] rw [Iic_eq_cons_Iio]\n  -- ∑ r ∈ cons (Fintype.card α) (Iio (Fintype.card α)) ⋯, #(𝒜 # r) = #𝒜",
+      "Try this:\n  [apply] rw [Iic_eq_Icc]\n  -- ∑ r ∈ Icc ⊥ (Fintype.card α), #(𝒜 # r) = #𝒜",
+      "Try this:\n  [apply] rw [← Nat.dvd_antisymm_iff]\n  -- ∑ r ≤ Fintype.card α, #(𝒜 # r) = #𝒜",
+      "Try this:\n  [apply] rw [dvd_iff_dvd_dvd]\n  -- (∀ (k : ℕ), k ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r) → k ∣ #𝒜) ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "Try this:\n  [apply] rw [dvd_iff_le_div_mul]\n  -- #𝒜 ≤ (#𝒜 / ∑ r ≤ Fintype.card α, #(𝒜 # r)) * ∑ r ≤ Fintype.card α, #(𝒜 # r) ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "Try this:\n  [apply] rw [dvd_iff_div_mul_eq]\n  -- (#𝒜 / ∑ r ≤ Fintype.card α, #(𝒜 # r)) * ∑ r ≤ Fintype.card α, #(𝒜 # r) = #𝒜 ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [propext (Nat.dvd_add_iff_left (Exists.intro zero rfl))])\n  -- ∑ r ≤ Fintype.card α, #(𝒜 # r) ∣ #𝒜 + zero ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [propext (Nat.dvd_add_iff_right (Exists.intro zero rfl))])\n  -- ∑ r ≤ Fintype.card α, #(𝒜 # r) ∣ zero + #𝒜 ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [dvd_iff_mod_eq_zero]\n  -- #𝒜 % ∑ r ≤ Fintype.card α, #(𝒜 # r) = 0 ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "Try this:\n  [apply] rw [and_iff_not_or_not]\n  -- ¬(¬∑ r ≤ Fintype.card α, #(𝒜 # r) ∣ #𝒜 ∨ ¬#𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r))",
+      "Try this:\n  [apply] rw [and_comm]\n  -- #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r) ∧ ∑ r ≤ Fintype.card α, #(𝒜 # r) ∣ #𝒜",
+      "Try this:\n  [apply] rw [dvd_iff_exists_eq_mul_left]\n  -- (∃ c, #𝒜 = c * ∑ r ≤ Fintype.card α, #(𝒜 # r)) ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "Try this:\n  [apply] rw [dvd_iff_exists_eq_mul_right]\n  -- (∃ c, #𝒜 = (∑ r ≤ Fintype.card α, #(𝒜 # r)) * c) ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "Try this:\n  [apply] rw [← Nat.dvd_add_self_left]\n  -- ∑ r ≤ Fintype.card α, #(𝒜 # r) ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r) + #𝒜 ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "Try this:\n  [apply] rw [← Nat.dvd_add_self_right]\n  -- ∑ r ≤ Fintype.card α, #(𝒜 # r) ∣ #𝒜 + ∑ r ≤ Fintype.card α, #(𝒜 # r) ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "Try this:\n  [apply] rw [← Int.natCast_dvd_natCast]\n  -- ↑(∑ r ≤ Fintype.card α, #(𝒜 # r)) ∣ ↑(#𝒜) ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "Try this:\n  [apply] rw [← lcm_eq_left_iff_dvd]\n  -- (#𝒜).lcm (∑ r ≤ Fintype.card α, #(𝒜 # r)) = #𝒜 ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "Try this:\n  [apply] rw [← lcm_eq_right_iff_dvd]\n  -- (∑ r ≤ Fintype.card α, #(𝒜 # r)).lcm #𝒜 = #𝒜 ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "Try this:\n  [apply] rw [← mul_div_eq_iff_dvd]\n  -- (∑ r ≤ Fintype.card α, #(𝒜 # r)) * (#𝒜 / ∑ r ≤ Fintype.card α, #(𝒜 # r)) = #𝒜 ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "Try this:\n  [apply] rw [← gcd_eq_right_iff_dvd]\n  -- (#𝒜).gcd (∑ r ≤ Fintype.card α, #(𝒜 # r)) = ∑ r ≤ Fintype.card α, #(𝒜 # r) ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "Try this:\n  [apply] rw [← gcd_eq_left_iff_dvd]\n  -- (∑ r ≤ Fintype.card α, #(𝒜 # r)).gcd #𝒜 = ∑ r ≤ Fintype.card α, #(𝒜 # r) ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← propext (dvd_mod_iff (Exists.intro zero rfl))])\n  -- ∑ r ≤ Fintype.card α, #(𝒜 # r) ∣ #𝒜 % zero ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [Nat.dvd_antisymm_iff]\n  -- ∑ r ≤ Fintype.card α, #(𝒜 # r) ∣ #𝒜 ∧ #𝒜 ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "Try this:\n  [apply] rw [eq_iff_testBit_eq]\n  -- ∀ (i : ℕ), (∑ r ≤ Fintype.card α, #(𝒜 # r)).testBit i = (#𝒜).testBit i",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [propext (ext_div_mod_iff zero (∑ r ≤ Fintype.card α, #(𝒜 # r)) #𝒜)])\n  -- (∑ r ≤ Fintype.card α, #(𝒜 # r)) / zero = #𝒜 / zero ∧ (∑ r ≤ Fintype.card α, #(𝒜 # r)) % zero = #𝒜 % zero\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [Nat.le_antisymm_iff]\n  -- ∑ r ≤ Fintype.card α, #(𝒜 # r) ≤ #𝒜 ∧ #𝒜 ≤ ∑ r ≤ Fintype.card α, #(𝒜 # r)",
+      "Try this:\n  [apply] rw [← Fin.equiv_iff_eq]\n  -- Nonempty (Fin (∑ r ≤ Fintype.card α, #(𝒜 # r)) ≃ Fin #𝒜)",
+      "Try this:\n  [apply] rw [← dvd_right_iff_eq]\n  -- ∀ (a : ℕ), ∑ r ≤ Fintype.card α, #(𝒜 # r) ∣ a ↔ #𝒜 ∣ a",
+      "Try this:\n  [apply] rw [← dvd_left_iff_eq]\n  -- ∀ (a : ℕ), a ∣ ∑ r ≤ Fintype.card α, #(𝒜 # r) ↔ a ∣ #𝒜",
+      "Try this:\n  [apply] rw [← Rat.ofNat_eq_ofNat]\n  -- OfNat.ofNat (∑ r ≤ Fintype.card α, #(𝒜 # r)) = OfNat.ofNat #𝒜",
+      "Try this:\n  [apply] rw [← Int.negSucc_add_one_eq_neg_ofNat_iff]\n  -- Int.negSucc (∑ r ≤ Fintype.card α, #(𝒜 # r)) + 1 = -↑(#𝒜)",
+      "Try this:\n  [apply] rw [← Int.neg_ofNat_eq_negSucc_add_one_iff]\n  -- -↑(∑ r ≤ Fintype.card α, #(𝒜 # r)) = Int.negSucc #𝒜 + 1",
+      "Try this:\n  [apply] rw [← Int.subNat_eq_zero_iff]\n  -- Int.subNatNat (∑ r ≤ Fintype.card α, #(𝒜 # r)) #𝒜 = 0",
+      "Try this:\n  [apply] rw [← Nat.compare_eq_eq]\n  -- compare (∑ r ≤ Fintype.card α, #(𝒜 # r)) #𝒜 = Ordering.eq",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← propext Nat.add_left_cancel_iff])\n  -- zero + ∑ r ≤ Fintype.card α, #(𝒜 # r) = zero + #𝒜\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← propext Nat.add_right_cancel_iff])\n  -- ∑ r ≤ Fintype.card α, #(𝒜 # r) + zero = #𝒜 + zero\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← beq_eq_true_eq]\n  -- (∑ r ≤ Fintype.card α, #(𝒜 # r) == #𝒜) = true",
+      "Try this:\n  [apply] rw [← beq_eq]\n  -- (∑ r ≤ Fintype.card α, #(𝒜 # r)).beq #𝒜 = true",
+      "Try this:\n  [apply] rw [sum_eq_fold]\n  -- fold (fun x1 x2 => x1 + x2) 0 (fun r => #(𝒜 # r)) (Iic (Fintype.card α)) = #𝒜",
+      "Try this:\n  [apply] rw [sum_eq_multiset_sum]\n  -- (Multiset.map (fun r => #(𝒜 # r)) (Iic (Fintype.card α)).val).sum = #𝒜",
+      "Try this:\n  [apply] rw [Iic_eq_cons_Iio]\n  -- ∑ r ∈ cons (Fintype.card α) (Iio (Fintype.card α)) ⋯, #(𝒜 # r) = #𝒜",
+      "Try this:\n  [apply] rw [Iic_eq_Icc]\n  -- ∑ r ∈ Icc ⊥ (Fintype.card α), #(𝒜 # r) = #𝒜",
+      "'_private._stdin.0.Finset.zrProbe001' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Slice.lean::sum_card_slice",
+    "path": "Mathlib/Data/Finset/Slice.lean",
+    "arm": "frontier",
+    "stats": {
+      "expanded": 3,
+      "tried": 9,
+      "duplicates": 1,
+      "unexpanded_queue": 6,
+      "distinct": 8
+    },
+    "state": "α : Type u_1\n𝒜 : Finset (Finset α)\ninst✝ : Fintype α\n⊢ ∑ r ≤ Fintype.card α, #(𝒜 # r) = #𝒜",
+    "label": "unchanged",
+    "residual": "α : Type u_1\n𝒜 : Finset (Finset α)\ninst✝ : Fintype α\n⊢ ∑ r ≤ Fintype.card α, #(𝒜 # r) = #𝒜",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\n𝒜 : Finset (Finset α)\ninst✝ : Fintype α\n⊢ ∑ r ≤ Fintype.card α, #(𝒜 # r) = #𝒜"
+      }
+    ],
+    "infos": [
+      "zr-frontier 3 9 1 6 8",
+      "'_private._stdin.0.Finset.zrProbe002' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Finsupp.lean::card_pi",
+    "path": "Mathlib/Data/Finset/Finsupp.lean",
+    "arm": "direct",
+    "stats": null,
+    "state": "ι : Type u_1\nα : Type u_2\ninst✝ : Zero α\nf : ι →₀ Finset α\n⊢ #f.pi = f.prod fun i => ↑(#(f i))",
+    "label": "unchanged",
+    "residual": "ι : Type u_1\nα : Type u_2\ninst✝ : Zero α\nf : ι →₀ Finset α\n⊢ #f.pi = f.prod fun i => ↑(#(f i))",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nι : Type u_1\nα : Type u_2\ninst✝ : Zero α\nf : ι →₀ Finset α\n⊢ #f.pi = f.prod fun i => ↑(#(f i))"
+      }
+    ],
+    "infos": [
+      "'_private._stdin.0.Finsupp.zrProbe000' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Finsupp.lean::card_pi",
+    "path": "Mathlib/Data/Finset/Finsupp.lean",
+    "arm": "greedy",
+    "stats": null,
+    "state": "ι : Type u_1\nα : Type u_2\ninst✝ : Zero α\nf : ι →₀ Finset α\n⊢ #f.pi = f.prod fun i => ↑(#(f i))",
+    "label": "progressed",
+    "residual": "ι : Type u_1\nα : Type u_2\ninst✝ : Zero α\nf : ι →₀ Finset α\n⊢ (#f.pi ∣ f.prod fun i => ↑(#(f i))) ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nι : Type u_1\nα : Type u_2\ninst✝ : Zero α\nf : ι →₀ Finset α\n⊢ (#f.pi ∣ f.prod fun i => ↑(#(f i))) ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi"
+      }
+    ],
+    "infos": [
+      "Try this:\n  [apply] rw [Nat.dvd_antisymm_iff]\n  -- (#f.pi ∣ f.prod fun i => ↑(#(f i))) ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+      "Try this:\n  [apply] rw [Nat.eq_iff_testBit_eq]\n  -- ∀ (i : ℕ), (#f.pi).testBit i = (f.prod fun i => ↑(#(f i))).testBit i",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [propext (Nat.ext_div_mod_iff Nat.zero (#f.pi) (f.prod fun i => ↑(#(f i))))])\n  -- #f.pi / Nat.zero = (f.prod fun i => ↑(#(f i))) / Nat.zero ∧\n    #f.pi % Nat.zero = (f.prod fun i => ↑(#(f i))) % Nat.zero\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [Nat.le_antisymm_iff]\n  -- (#f.pi ≤ f.prod fun i => ↑(#(f i))) ∧ (f.prod fun i => ↑(#(f i))) ≤ #f.pi",
+      "Try this:\n  [apply] rw [← Fin.equiv_iff_eq]\n  -- Nonempty (Fin #f.pi ≃ Fin (f.prod fun i => ↑(#(f i))))",
+      "Try this:\n  [apply] rw [← Nat.dvd_right_iff_eq]\n  -- ∀ (a : ℕ), #f.pi ∣ a ↔ (f.prod fun i => ↑(#(f i))) ∣ a",
+      "Try this:\n  [apply] rw [← Nat.dvd_left_iff_eq]\n  -- ∀ (a : ℕ), a ∣ #f.pi ↔ a ∣ f.prod fun i => ↑(#(f i))",
+      "Try this:\n  [apply] rw [← Rat.ofNat_eq_ofNat]\n  -- OfNat.ofNat #f.pi = OfNat.ofNat (f.prod fun i => ↑(#(f i)))",
+      "Try this:\n  [apply] rw [← Int.negSucc_add_one_eq_neg_ofNat_iff]\n  -- Int.negSucc #f.pi + 1 = -↑(f.prod fun i => ↑(#(f i)))",
+      "Try this:\n  [apply] rw [← Int.neg_ofNat_eq_negSucc_add_one_iff]\n  -- -↑(#f.pi) = Int.negSucc (f.prod fun i => ↑(#(f i))) + 1",
+      "Try this:\n  [apply] rw [← Int.subNat_eq_zero_iff]\n  -- Int.subNatNat (#f.pi) (f.prod fun i => ↑(#(f i))) = 0",
+      "Try this:\n  [apply] rw [← Nat.compare_eq_eq]\n  -- compare (#f.pi) (f.prod fun i => ↑(#(f i))) = Ordering.eq",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← propext Nat.add_left_cancel_iff])\n  -- Nat.zero + #f.pi = Nat.zero + f.prod fun i => ↑(#(f i))\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← propext Nat.add_right_cancel_iff])\n  -- #f.pi + Nat.zero = (f.prod fun i => ↑(#(f i))) + Nat.zero\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← Nat.beq_eq_true_eq]\n  -- (#f.pi == f.prod fun i => ↑(#(f i))) = true",
+      "Try this:\n  [apply] rw [← Nat.beq_eq]\n  -- (#f.pi).beq (f.prod fun i => ↑(#(f i))) = true",
+      "Try this:\n  [apply] rw [card_eq_sum_ones]\n  -- ∑ x ∈ f.pi, 1 = f.prod fun i => ↑(#(f i))",
+      "Try this:\n  [apply] rw [card_def]\n  -- f.pi.val.card = f.prod fun i => ↑(#(f i))",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← Fintype.card_coe])\n  -- Fintype.card ↥f.pi = f.prod fun i => ↑(#(f i))\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← diag_card]\n  -- #f.pi.diag = f.prod fun i => ↑(#(f i))",
+      "Try this:\n  [apply] rw [← Nat.dvd_antisymm_iff]\n  -- #f.pi = f.prod fun i => ↑(#(f i))",
+      "Try this:\n  [apply] rw [Nat.dvd_iff_dvd_dvd]\n  -- (∀ (k : ℕ), k ∣ #f.pi → k ∣ f.prod fun i => ↑(#(f i))) ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+      "Try this:\n  [apply] rw [Nat.dvd_iff_le_div_mul]\n  -- (f.prod fun i => ↑(#(f i))) ≤ (f.prod fun i => ↑(#(f i))) / #f.pi * #f.pi ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+      "Try this:\n  [apply] rw [Nat.dvd_iff_div_mul_eq]\n  -- ((f.prod fun i => ↑(#(f i))) / #f.pi * #f.pi = f.prod fun i => ↑(#(f i))) ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [propext (Nat.dvd_add_iff_left (Exists.intro Nat.zero rfl))])\n  -- #f.pi ∣ (f.prod fun i => ↑(#(f i))) + Nat.zero ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [propext (Nat.dvd_add_iff_right (Exists.intro Nat.zero rfl))])\n  -- (#f.pi ∣ Nat.zero + f.prod fun i => ↑(#(f i))) ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [Nat.dvd_iff_mod_eq_zero]\n  -- (f.prod fun i => ↑(#(f i))) % #f.pi = 0 ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+      "Try this:\n  [apply] rw [and_iff_not_or_not]\n  -- ¬((¬#f.pi ∣ f.prod fun i => ↑(#(f i))) ∨ ¬(f.prod fun i => ↑(#(f i))) ∣ #f.pi)",
+      "Try this:\n  [apply] rw [and_comm]\n  -- (f.prod fun i => ↑(#(f i))) ∣ #f.pi ∧ #f.pi ∣ f.prod fun i => ↑(#(f i))",
+      "Try this:\n  [apply] rw [dvd_iff_exists_eq_mul_left]\n  -- (∃ c, (f.prod fun i => ↑(#(f i))) = c * #f.pi) ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+      "Try this:\n  [apply] rw [dvd_iff_exists_eq_mul_right]\n  -- (∃ c, (f.prod fun i => ↑(#(f i))) = #f.pi * c) ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+      "Try this:\n  [apply] rw [← Nat.dvd_add_self_left]\n  -- (#f.pi ∣ #f.pi + f.prod fun i => ↑(#(f i))) ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+      "Try this:\n  [apply] rw [← Nat.dvd_add_self_right]\n  -- #f.pi ∣ (f.prod fun i => ↑(#(f i))) + #f.pi ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+      "Try this:\n  [apply] rw [← Int.natCast_dvd_natCast]\n  -- ↑(#f.pi) ∣ ↑(f.prod fun i => ↑(#(f i))) ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+      "Try this:\n  [apply] rw [← Nat.lcm_eq_left_iff_dvd]\n  -- ((f.prod fun i => ↑(#(f i))).lcm #f.pi = f.prod fun i => ↑(#(f i))) ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+      "Try this:\n  [apply] rw [← Nat.lcm_eq_right_iff_dvd]\n  -- ((#f.pi).lcm (f.prod fun i => ↑(#(f i))) = f.prod fun i => ↑(#(f i))) ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+      "Try this:\n  [apply] rw [← Nat.mul_div_eq_iff_dvd]\n  -- (#f.pi * ((f.prod fun i => ↑(#(f i))) / #f.pi) = f.prod fun i => ↑(#(f i))) ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+      "Try this:\n  [apply] rw [← Nat.gcd_eq_right_iff_dvd]\n  -- (f.prod fun i => ↑(#(f i))).gcd #f.pi = #f.pi ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+      "Try this:\n  [apply] rw [← Nat.gcd_eq_left_iff_dvd]\n  -- (#f.pi).gcd (f.prod fun i => ↑(#(f i))) = #f.pi ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← propext (Nat.dvd_mod_iff (Exists.intro Nat.zero rfl))])\n  -- #f.pi ∣ (f.prod fun i => ↑(#(f i))) % Nat.zero ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [Nat.dvd_antisymm_iff]\n  -- (#f.pi ∣ f.prod fun i => ↑(#(f i))) ∧ (f.prod fun i => ↑(#(f i))) ∣ #f.pi",
+      "Try this:\n  [apply] rw [Nat.eq_iff_testBit_eq]\n  -- ∀ (i : ℕ), (#f.pi).testBit i = (f.prod fun i => ↑(#(f i))).testBit i",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [propext (Nat.ext_div_mod_iff Nat.zero (#f.pi) (f.prod fun i => ↑(#(f i))))])\n  -- #f.pi / Nat.zero = (f.prod fun i => ↑(#(f i))) / Nat.zero ∧\n    #f.pi % Nat.zero = (f.prod fun i => ↑(#(f i))) % Nat.zero\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [Nat.le_antisymm_iff]\n  -- (#f.pi ≤ f.prod fun i => ↑(#(f i))) ∧ (f.prod fun i => ↑(#(f i))) ≤ #f.pi",
+      "Try this:\n  [apply] rw [← Fin.equiv_iff_eq]\n  -- Nonempty (Fin #f.pi ≃ Fin (f.prod fun i => ↑(#(f i))))",
+      "Try this:\n  [apply] rw [← Nat.dvd_right_iff_eq]\n  -- ∀ (a : ℕ), #f.pi ∣ a ↔ (f.prod fun i => ↑(#(f i))) ∣ a",
+      "Try this:\n  [apply] rw [← Nat.dvd_left_iff_eq]\n  -- ∀ (a : ℕ), a ∣ #f.pi ↔ a ∣ f.prod fun i => ↑(#(f i))",
+      "Try this:\n  [apply] rw [← Rat.ofNat_eq_ofNat]\n  -- OfNat.ofNat #f.pi = OfNat.ofNat (f.prod fun i => ↑(#(f i)))",
+      "Try this:\n  [apply] rw [← Int.negSucc_add_one_eq_neg_ofNat_iff]\n  -- Int.negSucc #f.pi + 1 = -↑(f.prod fun i => ↑(#(f i)))",
+      "Try this:\n  [apply] rw [← Int.neg_ofNat_eq_negSucc_add_one_iff]\n  -- -↑(#f.pi) = Int.negSucc (f.prod fun i => ↑(#(f i))) + 1",
+      "Try this:\n  [apply] rw [← Int.subNat_eq_zero_iff]\n  -- Int.subNatNat (#f.pi) (f.prod fun i => ↑(#(f i))) = 0",
+      "Try this:\n  [apply] rw [← Nat.compare_eq_eq]\n  -- compare (#f.pi) (f.prod fun i => ↑(#(f i))) = Ordering.eq",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← propext Nat.add_left_cancel_iff])\n  -- Nat.zero + #f.pi = Nat.zero + f.prod fun i => ↑(#(f i))\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← propext Nat.add_right_cancel_iff])\n  -- #f.pi + Nat.zero = (f.prod fun i => ↑(#(f i))) + Nat.zero\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← Nat.beq_eq_true_eq]\n  -- (#f.pi == f.prod fun i => ↑(#(f i))) = true",
+      "Try this:\n  [apply] rw [← Nat.beq_eq]\n  -- (#f.pi).beq (f.prod fun i => ↑(#(f i))) = true",
+      "Try this:\n  [apply] rw [card_eq_sum_ones]\n  -- ∑ x ∈ f.pi, 1 = f.prod fun i => ↑(#(f i))",
+      "Try this:\n  [apply] rw [card_def]\n  -- f.pi.val.card = f.prod fun i => ↑(#(f i))",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← Fintype.card_coe])\n  -- Fintype.card ↥f.pi = f.prod fun i => ↑(#(f i))\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← diag_card]\n  -- #f.pi.diag = f.prod fun i => ↑(#(f i))",
+      "'_private._stdin.0.Finsupp.zrProbe001' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Finsupp.lean::card_pi",
+    "path": "Mathlib/Data/Finset/Finsupp.lean",
+    "arm": "frontier",
+    "stats": {
+      "expanded": 3,
+      "tried": 9,
+      "duplicates": 1,
+      "unexpanded_queue": 6,
+      "distinct": 8
+    },
+    "state": "ι : Type u_1\nα : Type u_2\ninst✝ : Zero α\nf : ι →₀ Finset α\n⊢ #f.pi = f.prod fun i => ↑(#(f i))",
+    "label": "unchanged",
+    "residual": "ι : Type u_1\nα : Type u_2\ninst✝ : Zero α\nf : ι →₀ Finset α\n⊢ #f.pi = f.prod fun i => ↑(#(f i))",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nι : Type u_1\nα : Type u_2\ninst✝ : Zero α\nf : ι →₀ Finset α\n⊢ #f.pi = f.prod fun i => ↑(#(f i))"
+      }
+    ],
+    "infos": [
+      "zr-frontier 3 9 1 6 8",
+      "'_private._stdin.0.Finsupp.zrProbe002' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/NAry.lean::image₂_nonempty_iff",
+    "path": "Mathlib/Data/Finset/NAry.lean",
+    "arm": "direct",
+    "stats": null,
+    "state": "α : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns : Finset α\nt : Finset β\n⊢ (image₂ f s t).Nonempty ↔ s.Nonempty ∧ t.Nonempty",
+    "label": "unchanged",
+    "residual": "α : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns : Finset α\nt : Finset β\n⊢ (image₂ f s t).Nonempty ↔ s.Nonempty ∧ t.Nonempty",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns : Finset α\nt : Finset β\n⊢ (image₂ f s t).Nonempty ↔ s.Nonempty ∧ t.Nonempty"
+      }
+    ],
+    "infos": [
+      "'_private._stdin.0.Finset.zrProbe000' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/NAry.lean::image₂_nonempty_iff",
+    "path": "Mathlib/Data/Finset/NAry.lean",
+    "arm": "greedy",
+    "stats": null,
+    "state": "α : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns : Finset α\nt : Finset β\n⊢ (image₂ f s t).Nonempty ↔ s.Nonempty ∧ t.Nonempty",
+    "label": "progressed",
+    "residual": "α : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns : Finset α\nt : Finset β\n⊢ (image₂ f s t).Nonempty ↔ (s ×ˢ t).Nonempty",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns : Finset α\nt : Finset β\n⊢ (image₂ f s t).Nonempty ↔ (s ×ˢ t).Nonempty"
+      }
+    ],
+    "infos": [
+      "Try this:\n  [apply] rw [← nonempty_product]\n  -- (image₂ f s t).Nonempty ↔ (s ×ˢ t).Nonempty",
+      "Try this:\n  [apply] rw [iff_eq_eq]\n  -- (image₂ f s t).Nonempty = (s.Nonempty ∧ t.Nonempty)",
+      "Try this:\n  [apply] rw [iff_iff_and_or_not_and_not]\n  -- (image₂ f s t).Nonempty ∧ s.Nonempty ∧ t.Nonempty ∨ ¬(image₂ f s t).Nonempty ∧ ¬(s.Nonempty ∧ t.Nonempty)",
+      "Try this:\n  [apply] rw [iff_iff_not_or_and_or_not]\n  -- (¬(image₂ f s t).Nonempty ∨ s.Nonempty ∧ t.Nonempty) ∧ ((image₂ f s t).Nonempty ∨ ¬(s.Nonempty ∧ t.Nonempty))",
+      "Try this:\n  [apply] rw [iff_comm_eq]\n  -- s.Nonempty ∧ t.Nonempty ↔ (image₂ f s t).Nonempty",
+      "Try this:\n  [apply] rw [iff_def']\n  -- (s.Nonempty ∧ t.Nonempty → (image₂ f s t).Nonempty) ∧ ((image₂ f s t).Nonempty → s.Nonempty ∧ t.Nonempty)",
+      "Try this:\n  [apply] rw [iff_iff_implies_and_implies]\n  -- ((image₂ f s t).Nonempty → s.Nonempty ∧ t.Nonempty) ∧ (s.Nonempty ∧ t.Nonempty → (image₂ f s t).Nonempty)",
+      "Try this:\n  [apply] rw [nonempty_iff_ne_empty]\n  -- image₂ f s t ≠ ∅ ↔ s.Nonempty ∧ t.Nonempty",
+      "Try this:\n  [apply] rw [nonempty_def]\n  -- (∃ x, x ∈ image₂ f s t) ↔ s.Nonempty ∧ t.Nonempty",
+      "Try this:\n  [apply] rw [and_iff_not_or_not]\n  -- (image₂ f s t).Nonempty ↔ ¬(¬s.Nonempty ∨ ¬t.Nonempty)",
+      "Try this:\n  [apply] rw [and_comm]\n  -- (image₂ f s t).Nonempty ↔ t.Nonempty ∧ s.Nonempty",
+      "Try this:\n  [apply] rw [← bihimp_iff_iff]\n  -- bihimp (image₂ f s t).Nonempty (s.Nonempty ∧ t.Nonempty)",
+      "Try this:\n  [apply] rw [← not_xor]\n  -- ¬Xor (image₂ f s t).Nonempty (s.Nonempty ∧ t.Nonempty)",
+      "Try this:\n  [apply] rw [← xor_not_left]\n  -- Xor (¬(image₂ f s t).Nonempty) (s.Nonempty ∧ t.Nonempty)",
+      "Try this:\n  [apply] rw [← xor_not_right]\n  -- Xor (image₂ f s t).Nonempty ¬(s.Nonempty ∧ t.Nonempty)",
+      "Try this:\n  [apply] rw [← not_iff_not]\n  -- ¬(image₂ f s t).Nonempty ↔ ¬(s.Nonempty ∧ t.Nonempty)",
+      "Try this:\n  [apply] rw [← diag_nonempty]\n  -- (image₂ f s t).diag.Nonempty ↔ s.Nonempty ∧ t.Nonempty",
+      "Try this:\n  [apply] rw [← attach_nonempty_iff]\n  -- (image₂ f s t).attach.Nonempty ↔ s.Nonempty ∧ t.Nonempty",
+      "Try this:\n  [apply] rw [← card_ne_zero]\n  -- #(image₂ f s t) ≠ 0 ↔ s.Nonempty ∧ t.Nonempty",
+      "Try this:\n  [apply] rw [← one_le_card]\n  -- 1 ≤ #(image₂ f s t) ↔ s.Nonempty ∧ t.Nonempty",
+      "Try this:\n  [apply] rw [nonempty_product]\n  -- (image₂ f s t).Nonempty ↔ s.Nonempty ∧ t.Nonempty",
+      "Try this:\n  [apply] rw [← map_swap_product]\n  -- (image₂ f s t).Nonempty ↔ (map { toFun := Prod.swap, inj' := ⋯ } (t ×ˢ s)).Nonempty",
+      "Try this:\n  [apply] rw [← product_eq_sprod]\n  -- (image₂ f s t).Nonempty ↔ (s.product t).Nonempty",
+      "Try this:\n  [apply] rw [iff_eq_eq]\n  -- (image₂ f s t).Nonempty = (s ×ˢ t).Nonempty",
+      "Try this:\n  [apply] rw [iff_iff_and_or_not_and_not]\n  -- (image₂ f s t).Nonempty ∧ (s ×ˢ t).Nonempty ∨ ¬(image₂ f s t).Nonempty ∧ ¬(s ×ˢ t).Nonempty",
+      "Try this:\n  [apply] rw [iff_iff_not_or_and_or_not]\n  -- (¬(image₂ f s t).Nonempty ∨ (s ×ˢ t).Nonempty) ∧ ((image₂ f s t).Nonempty ∨ ¬(s ×ˢ t).Nonempty)",
+      "Try this:\n  [apply] rw [iff_comm_eq]\n  -- (s ×ˢ t).Nonempty ↔ (image₂ f s t).Nonempty",
+      "Try this:\n  [apply] rw [iff_def']\n  -- ((s ×ˢ t).Nonempty → (image₂ f s t).Nonempty) ∧ ((image₂ f s t).Nonempty → (s ×ˢ t).Nonempty)",
+      "Try this:\n  [apply] rw [iff_iff_implies_and_implies]\n  -- ((image₂ f s t).Nonempty → (s ×ˢ t).Nonempty) ∧ ((s ×ˢ t).Nonempty → (image₂ f s t).Nonempty)",
+      "Try this:\n  [apply] rw [nonempty_iff_ne_empty]\n  -- image₂ f s t ≠ ∅ ↔ (s ×ˢ t).Nonempty",
+      "Try this:\n  [apply] rw [nonempty_def]\n  -- (∃ x, x ∈ image₂ f s t) ↔ (s ×ˢ t).Nonempty",
+      "Try this:\n  [apply] rw [← bihimp_iff_iff]\n  -- bihimp (image₂ f s t).Nonempty (s ×ˢ t).Nonempty",
+      "Try this:\n  [apply] rw [← not_xor]\n  -- ¬Xor (image₂ f s t).Nonempty (s ×ˢ t).Nonempty",
+      "Try this:\n  [apply] rw [← xor_not_left]\n  -- Xor (¬(image₂ f s t).Nonempty) (s ×ˢ t).Nonempty",
+      "Try this:\n  [apply] rw [← xor_not_right]\n  -- Xor (image₂ f s t).Nonempty ¬(s ×ˢ t).Nonempty",
+      "Try this:\n  [apply] rw [← not_iff_not]\n  -- ¬(image₂ f s t).Nonempty ↔ ¬(s ×ˢ t).Nonempty",
+      "Try this:\n  [apply] rw [← diag_nonempty]\n  -- (image₂ f s t).diag.Nonempty ↔ (s ×ˢ t).Nonempty",
+      "Try this:\n  [apply] rw [← attach_nonempty_iff]\n  -- (image₂ f s t).attach.Nonempty ↔ (s ×ˢ t).Nonempty",
+      "Try this:\n  [apply] rw [← card_ne_zero]\n  -- #(image₂ f s t) ≠ 0 ↔ (s ×ˢ t).Nonempty",
+      "Try this:\n  [apply] rw [← one_le_card]\n  -- 1 ≤ #(image₂ f s t) ↔ (s ×ˢ t).Nonempty",
+      "Try this:\n  [apply] rw [← nonempty_product]\n  -- (image₂ f s t).Nonempty ↔ (s ×ˢ t).Nonempty",
+      "Try this:\n  [apply] rw [iff_eq_eq]\n  -- (image₂ f s t).Nonempty = (s.Nonempty ∧ t.Nonempty)",
+      "Try this:\n  [apply] rw [iff_iff_and_or_not_and_not]\n  -- (image₂ f s t).Nonempty ∧ s.Nonempty ∧ t.Nonempty ∨ ¬(image₂ f s t).Nonempty ∧ ¬(s.Nonempty ∧ t.Nonempty)",
+      "Try this:\n  [apply] rw [iff_iff_not_or_and_or_not]\n  -- (¬(image₂ f s t).Nonempty ∨ s.Nonempty ∧ t.Nonempty) ∧ ((image₂ f s t).Nonempty ∨ ¬(s.Nonempty ∧ t.Nonempty))",
+      "Try this:\n  [apply] rw [iff_comm_eq]\n  -- s.Nonempty ∧ t.Nonempty ↔ (image₂ f s t).Nonempty",
+      "Try this:\n  [apply] rw [iff_def']\n  -- (s.Nonempty ∧ t.Nonempty → (image₂ f s t).Nonempty) ∧ ((image₂ f s t).Nonempty → s.Nonempty ∧ t.Nonempty)",
+      "Try this:\n  [apply] rw [iff_iff_implies_and_implies]\n  -- ((image₂ f s t).Nonempty → s.Nonempty ∧ t.Nonempty) ∧ (s.Nonempty ∧ t.Nonempty → (image₂ f s t).Nonempty)",
+      "Try this:\n  [apply] rw [nonempty_iff_ne_empty]\n  -- image₂ f s t ≠ ∅ ↔ s.Nonempty ∧ t.Nonempty",
+      "Try this:\n  [apply] rw [nonempty_def]\n  -- (∃ x, x ∈ image₂ f s t) ↔ s.Nonempty ∧ t.Nonempty",
+      "Try this:\n  [apply] rw [and_iff_not_or_not]\n  -- (image₂ f s t).Nonempty ↔ ¬(¬s.Nonempty ∨ ¬t.Nonempty)",
+      "Try this:\n  [apply] rw [and_comm]\n  -- (image₂ f s t).Nonempty ↔ t.Nonempty ∧ s.Nonempty",
+      "Try this:\n  [apply] rw [← bihimp_iff_iff]\n  -- bihimp (image₂ f s t).Nonempty (s.Nonempty ∧ t.Nonempty)",
+      "Try this:\n  [apply] rw [← not_xor]\n  -- ¬Xor (image₂ f s t).Nonempty (s.Nonempty ∧ t.Nonempty)",
+      "Try this:\n  [apply] rw [← xor_not_left]\n  -- Xor (¬(image₂ f s t).Nonempty) (s.Nonempty ∧ t.Nonempty)",
+      "Try this:\n  [apply] rw [← xor_not_right]\n  -- Xor (image₂ f s t).Nonempty ¬(s.Nonempty ∧ t.Nonempty)",
+      "Try this:\n  [apply] rw [← not_iff_not]\n  -- ¬(image₂ f s t).Nonempty ↔ ¬(s.Nonempty ∧ t.Nonempty)",
+      "Try this:\n  [apply] rw [← diag_nonempty]\n  -- (image₂ f s t).diag.Nonempty ↔ s.Nonempty ∧ t.Nonempty",
+      "Try this:\n  [apply] rw [← attach_nonempty_iff]\n  -- (image₂ f s t).attach.Nonempty ↔ s.Nonempty ∧ t.Nonempty",
+      "Try this:\n  [apply] rw [← card_ne_zero]\n  -- #(image₂ f s t) ≠ 0 ↔ s.Nonempty ∧ t.Nonempty",
+      "Try this:\n  [apply] rw [← one_le_card]\n  -- 1 ≤ #(image₂ f s t) ↔ s.Nonempty ∧ t.Nonempty",
+      "'_private._stdin.0.Finset.zrProbe001' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/NAry.lean::image₂_nonempty_iff",
+    "path": "Mathlib/Data/Finset/NAry.lean",
+    "arm": "frontier",
+    "stats": {
+      "expanded": 3,
+      "tried": 9,
+      "duplicates": 2,
+      "unexpanded_queue": 5,
+      "distinct": 7
+    },
+    "state": "α : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns : Finset α\nt : Finset β\n⊢ (image₂ f s t).Nonempty ↔ s.Nonempty ∧ t.Nonempty",
+    "label": "unchanged",
+    "residual": "α : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns : Finset α\nt : Finset β\n⊢ (image₂ f s t).Nonempty ↔ s.Nonempty ∧ t.Nonempty",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns : Finset α\nt : Finset β\n⊢ (image₂ f s t).Nonempty ↔ s.Nonempty ∧ t.Nonempty"
+      }
+    ],
+    "infos": [
+      "zr-frontier 3 9 2 5 7",
+      "'_private._stdin.0.Finset.zrProbe002' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/NAry.lean::image₂_subset",
+    "path": "Mathlib/Data/Finset/NAry.lean",
+    "arm": "direct",
+    "stats": null,
+    "state": "α : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns s' : Finset α\nt t' : Finset β\nhs : s ⊆ s'\nht : t ⊆ t'\n⊢ image₂ f s t ⊆ image₂ f s' t'",
+    "label": "unchanged",
+    "residual": "α : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns s' : Finset α\nt t' : Finset β\nhs : s ⊆ s'\nht : t ⊆ t'\n⊢ image₂ f s t ⊆ image₂ f s' t'",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns s' : Finset α\nt t' : Finset β\nhs : s ⊆ s'\nht : t ⊆ t'\n⊢ image₂ f s t ⊆ image₂ f s' t'"
+      }
+    ],
+    "infos": [
+      "'_private._stdin.0.Finset.zrProbe003' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/NAry.lean::image₂_subset",
+    "path": "Mathlib/Data/Finset/NAry.lean",
+    "arm": "greedy",
+    "stats": null,
+    "state": "α : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns s' : Finset α\nt t' : Finset β\nhs : s ⊆ s'\nht : t ⊆ t'\n⊢ image₂ f s t ⊆ image₂ f s' t'",
+    "label": "progressed",
+    "residual": "α : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns s' : Finset α\nt t' : Finset β\nhs : s ⊆ s'\nht : t ⊆ t'\n⊢ ∀ ⦃x : γ⦄, x ∈ image₂ f s t → x ∈ image₂ f s' t'",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns s' : Finset α\nt t' : Finset β\nhs : s ⊆ s'\nht : t ⊆ t'\n⊢ ∀ ⦃x : γ⦄, x ∈ image₂ f s t → x ∈ image₂ f s' t'"
+      }
+    ],
+    "infos": [
+      "Try this:\n  [apply] rw [subset_iff]\n  -- ∀ ⦃x : γ⦄, x ∈ image₂ f s t → x ∈ image₂ f s' t'",
+      "Try this:\n  [apply] rw [subset_def]\n  -- (image₂ f s t).val ⊆ (image₂ f s' t').val",
+      "Try this:\n  [apply] rw [subset_iff_notMem]\n  -- ∀ ⦃a : γ⦄, a ∉ image₂ f s' t' → a ∉ image₂ f s t",
+      "Try this:\n  [apply] rw [le_iff_lt_or_antisymmRel]\n  -- image₂ f s t ⊂ image₂ f s' t' ∨ AntisymmRel (fun x1 x2 => x1 ⊆ x2) (image₂ f s t) (image₂ f s' t')",
+      "Try this:\n  [apply] rw [le_iff_exists_sup]\n  -- ∃ c, image₂ f s' t' = image₂ f s t ∪ c",
+      "Try this:\n  [apply] rw [le_iff_exists_inf]\n  -- ∃ c, image₂ f s t = image₂ f s' t' ∩ c",
+      "Try this:\n  [apply] rw [subset_iff_ssubset_or_eq]\n  -- image₂ f s t ⊂ image₂ f s' t' ∨ image₂ f s t = image₂ f s' t'",
+      "Try this:\n  [apply] rw [Decidable.le_iff_eq_or_lt]\n  -- image₂ f s t = image₂ f s' t' ∨ image₂ f s t ⊂ image₂ f s' t'",
+      "Try this:\n  [apply] rw [le_iff_eq_or_lt']\n  -- image₂ f s' t' = image₂ f s t ∨ image₂ f s t ⊂ image₂ f s' t'",
+      "Try this:\n  [apply] rw [Decidable.le_iff_lt_or_eq']\n  -- image₂ f s t ⊂ image₂ f s' t' ∨ image₂ f s' t' = image₂ f s t",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← sdiff_eq_empty_iff_subset])\n  -- image₂ f s t \\ image₂ f s' t' = ∅\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← inter_eq_left])\n  -- image₂ f s t ∩ image₂ f s' t' = image₂ f s t\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← inter_eq_right])\n  -- image₂ f s' t' ∩ image₂ f s t = image₂ f s t\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← left_eq_union])\n  -- image₂ f s' t' = image₂ f s' t' ∪ image₂ f s t\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← union_eq_right])\n  -- image₂ f s t ∪ image₂ f s' t' = image₂ f s' t'\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← right_eq_union])\n  -- image₂ f s' t' = image₂ f s t ∪ image₂ f s' t'\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← union_eq_left])\n  -- image₂ f s' t' ∪ image₂ f s t = image₂ f s' t'\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← coe_subset]\n  -- ↑(image₂ f s t) ⊆ ↑(image₂ f s' t')",
+      "Try this:\n  [apply] rw [← val_le_iff]\n  -- (image₂ f s t).val ≤ (image₂ f s' t').val",
+      "Try this:\n  [apply] rw [← WithTop.coe_le_coe]\n  -- ↑(image₂ f s t) ≤ ↑(image₂ f s' t')",
+      "'_private._stdin.0.Finset.zrProbe004' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/NAry.lean::image₂_subset",
+    "path": "Mathlib/Data/Finset/NAry.lean",
+    "arm": "frontier",
+    "stats": {
+      "expanded": 3,
+      "tried": 6,
+      "duplicates": 1,
+      "unexpanded_queue": 3,
+      "distinct": 5
+    },
+    "state": "α : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns s' : Finset α\nt t' : Finset β\nhs : s ⊆ s'\nht : t ⊆ t'\n⊢ image₂ f s t ⊆ image₂ f s' t'",
+    "label": "unchanged",
+    "residual": "α : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns s' : Finset α\nt t' : Finset β\nhs : s ⊆ s'\nht : t ⊆ t'\n⊢ image₂ f s t ⊆ image₂ f s' t'",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_1\nβ : Type u_3\nγ : Type u_5\ninst✝ : DecidableEq γ\nf : α → β → γ\ns s' : Finset α\nt t' : Finset β\nhs : s ⊆ s'\nht : t ⊆ t'\n⊢ image₂ f s t ⊆ image₂ f s' t'"
+      }
+    ],
+    "infos": [
+      "zr-frontier 3 6 1 3 5",
+      "'_private._stdin.0.Finset.zrProbe005' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::sup_bot",
+    "path": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "arm": "direct",
+    "stats": null,
+    "state": "α : Type u_2\nβ : Type u_3\ninst✝¹ : SemilatticeSup α\ninst✝ : OrderBot α\ns : Finset β\n⊢ (s.sup fun x => ⊥) = ⊥",
+    "label": "unchanged",
+    "residual": "α : Type u_2\nβ : Type u_3\ninst✝¹ : SemilatticeSup α\ninst✝ : OrderBot α\ns : Finset β\n⊢ (s.sup fun x => ⊥) = ⊥",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_2\nβ : Type u_3\ninst✝¹ : SemilatticeSup α\ninst✝ : OrderBot α\ns : Finset β\n⊢ (s.sup fun x => ⊥) = ⊥"
+      }
+    ],
+    "infos": [
+      "'_private._stdin.0.Finset.zrProbe000' depends on axioms: [propext, sorryAx, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::sup_bot",
+    "path": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "arm": "greedy",
+    "stats": null,
+    "state": "α : Type u_2\nβ : Type u_3\ninst✝¹ : SemilatticeSup α\ninst✝ : OrderBot α\ns : Finset β\n⊢ (s.sup fun x => ⊥) = ⊥",
+    "label": "progressed",
+    "residual": "α : Type u_2\nβ : Type u_3\ninst✝¹ : SemilatticeSup α\ninst✝ : OrderBot α\ns : Finset β\n⊢ (s.sup fun x => ⊥) ≤ ⊥",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_2\nβ : Type u_3\ninst✝¹ : SemilatticeSup α\ninst✝ : OrderBot α\ns : Finset β\n⊢ (s.sup fun x => ⊥) ≤ ⊥"
+      }
+    ],
+    "infos": [
+      "Try this:\n  [apply] rw [eq_bot_iff]\n  -- (s.sup fun x => ⊥) ≤ ⊥",
+      "Try this:\n  [apply] rw [← WithTop.coe_eq_bot]\n  -- ↑(s.sup fun x => ⊥) = ⊥",
+      "Try this:\n  [apply] rw [← disjoint_self]\n  -- Disjoint (s.sup fun x => ⊥) (s.sup fun x => ⊥)",
+      "Try this:\n  [apply] rw [← not_bot_lt_iff]\n  -- ¬⊥ < s.sup fun x => ⊥",
+      "Try this:\n  [apply] rw [← toDual_eq_top]\n  -- toDual (s.sup fun x => ⊥) = ⊤",
+      "Try this:\n  [apply] rw [← isMin_iff_eq_bot]\n  -- IsMin (s.sup fun x => ⊥)",
+      "Try this:\n  [apply] rw [← isBot_iff_eq_bot]\n  -- IsBot (s.sup fun x => ⊥)",
+      "Try this:\n  [apply] rw [sup_def]\n  -- (Multiset.map (fun x => ⊥) s.val).sup = ⊥",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← sup_empty])\n  -- (s.sup fun x => ∅.sup fun a => a) = ∅.sup fun a => a\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← ULift.down_bot])\n  -- (s.sup fun x => ⊥.down) = ⊥.down\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← ofDual_top]\n  -- (s.sup fun x => ofDual ⊤) = ofDual ⊤",
+      "Try this:\n  [apply] rw [← Multiset.sup_zero]\n  -- (s.sup fun x => Multiset.sup 0) = Multiset.sup 0",
+      "Try this:\n  [apply] rw [le_bot_iff]\n  -- (s.sup fun x => ⊥) = ⊥",
+      "Try this:\n  [apply] rw [Finset.sup_le_iff]\n  -- ∀ b ∈ s, ⊥ ≤ ⊥",
+      "Try this:\n  [apply] rw [le_iff_lt_or_antisymmRel]\n  -- (s.sup fun x => ⊥) < ⊥ ∨ AntisymmRel (fun x1 x2 => x1 ≤ x2) (s.sup fun x => ⊥) ⊥",
+      "Try this:\n  [apply] rw [le_iff_exists_sup]\n  -- ∃ c, ⊥ = (s.sup fun x => ⊥) ⊔ c",
+      "Try this:\n  [apply] rw [le_iff_eq_or_lt']\n  -- (⊥ = s.sup fun x => ⊥) ∨ (s.sup fun x => ⊥) < ⊥",
+      "Try this:\n  [apply] rw [le_iff_eq_or_lt]\n  -- (s.sup fun x => ⊥) = ⊥ ∨ (s.sup fun x => ⊥) < ⊥",
+      "Try this:\n  [apply] rw [le_iff_lt_or_eq]\n  -- (s.sup fun x => ⊥) < ⊥ ∨ (s.sup fun x => ⊥) = ⊥",
+      "Try this:\n  [apply] rw [le_iff_lt_or_eq']\n  -- (s.sup fun x => ⊥) < ⊥ ∨ ⊥ = s.sup fun x => ⊥",
+      "Try this:\n  [apply] rw [sup_def]\n  -- (Multiset.map (fun x => ⊥) s.val).sup ≤ ⊥",
+      "Try this:\n  [apply] rw [← WithTop.coe_le_coe]\n  -- ↑(s.sup fun x => ⊥) ≤ ↑⊥",
+      "Try this:\n  [apply] rw [← Set.left_mem_Icc]\n  -- (s.sup fun x => ⊥) ∈ Set.Icc (s.sup fun x => ⊥) ⊥",
+      "Try this:\n  [apply] rw [← Set.Ici_subset_Ici]\n  -- Set.Ici ⊥ ⊆ Set.Ici (s.sup fun x => ⊥)",
+      "Try this:\n  [apply] rw [← Set.nonempty_Icc]\n  -- (Set.Icc (s.sup fun x => ⊥) ⊥).Nonempty",
+      "Try this:\n  [apply] rw [← Set.Iic_subset_Iic]\n  -- Set.Iic (s.sup fun x => ⊥) ⊆ Set.Iic ⊥",
+      "Try this:\n  [apply] rw [← Set.right_mem_Icc]\n  -- ⊥ ∈ Set.Icc (s.sup fun x => ⊥) ⊥",
+      "Try this:\n  [apply] rw [← toAntisymmetrization_le_toAntisymmetrization_iff]\n  -- toAntisymmetrization (fun x1 x2 => x1 ≤ x2) (s.sup fun x => ⊥) ≤ toAntisymmetrization (fun x1 x2 => x1 ≤ x2) ⊥",
+      "Try this:\n  [apply] rw [← Set.mem_Iic]\n  -- (s.sup fun x => ⊥) ∈ Set.Iic ⊥",
+      "Try this:\n  [apply] rw [← Set.mem_Ici]\n  -- ⊥ ∈ Set.Ici (s.sup fun x => ⊥)",
+      "Try this:\n  [apply] rw [← left_eq_sup]\n  -- ⊥ = ⊥ ⊔ s.sup fun x => ⊥",
+      "Try this:\n  [apply] rw [← sup_eq_right]\n  -- (s.sup fun x => ⊥) ⊔ ⊥ = ⊥",
+      "Try this:\n  [apply] rw [eq_bot_iff]\n  -- (s.sup fun x => ⊥) ≤ ⊥",
+      "Try this:\n  [apply] rw [← WithTop.coe_eq_bot]\n  -- ↑(s.sup fun x => ⊥) = ⊥",
+      "Try this:\n  [apply] rw [← disjoint_self]\n  -- Disjoint (s.sup fun x => ⊥) (s.sup fun x => ⊥)",
+      "Try this:\n  [apply] rw [← not_bot_lt_iff]\n  -- ¬⊥ < s.sup fun x => ⊥",
+      "Try this:\n  [apply] rw [← toDual_eq_top]\n  -- toDual (s.sup fun x => ⊥) = ⊤",
+      "Try this:\n  [apply] rw [← isMin_iff_eq_bot]\n  -- IsMin (s.sup fun x => ⊥)",
+      "Try this:\n  [apply] rw [← isBot_iff_eq_bot]\n  -- IsBot (s.sup fun x => ⊥)",
+      "Try this:\n  [apply] rw [sup_def]\n  -- (Multiset.map (fun x => ⊥) s.val).sup = ⊥",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← sup_empty])\n  -- (s.sup fun x => ∅.sup fun a => a) = ∅.sup fun a => a\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← ULift.down_bot])\n  -- (s.sup fun x => ⊥.down) = ⊥.down\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← ofDual_top]\n  -- (s.sup fun x => ofDual ⊤) = ofDual ⊤",
+      "Try this:\n  [apply] rw [← Multiset.sup_zero]\n  -- (s.sup fun x => Multiset.sup 0) = Multiset.sup 0",
+      "'_private._stdin.0.Finset.zrProbe001' depends on axioms: [propext, sorryAx, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::sup_bot",
+    "path": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "arm": "frontier",
+    "stats": {
+      "expanded": 2,
+      "tried": 5,
+      "duplicates": 1,
+      "unexpanded_queue": 2,
+      "distinct": 4
+    },
+    "state": "α : Type u_2\nβ : Type u_3\ninst✝¹ : SemilatticeSup α\ninst✝ : OrderBot α\ns : Finset β\n⊢ (s.sup fun x => ⊥) = ⊥",
+    "label": "closed",
+    "residual": null,
+    "hints": [],
+    "errors": [],
+    "infos": [
+      "zr-frontier 2 5 1 2 4",
+      "'_private._stdin.0.Finset.zrProbe002' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::sup_erase_bot",
+    "path": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "arm": "direct",
+    "stats": null,
+    "state": "α : Type u_2\ninst✝² : SemilatticeSup α\ninst✝¹ : OrderBot α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ (s.erase ⊥).sup id = s.sup id",
+    "label": "unchanged",
+    "residual": "α : Type u_2\ninst✝² : SemilatticeSup α\ninst✝¹ : OrderBot α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ (s.erase ⊥).sup id = s.sup id",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_2\ninst✝² : SemilatticeSup α\ninst✝¹ : OrderBot α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ (s.erase ⊥).sup id = s.sup id"
+      }
+    ],
+    "infos": [
+      "'_private._stdin.0.Finset.zrProbe003' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::sup_erase_bot",
+    "path": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "arm": "greedy",
+    "stats": null,
+    "state": "α : Type u_2\ninst✝² : SemilatticeSup α\ninst✝¹ : OrderBot α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ (s.erase ⊥).sup id = s.sup id",
+    "label": "progressed",
+    "residual": "α : Type u_2\ninst✝² : SemilatticeSup α\ninst✝¹ : OrderBot α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ (s.val.erase ⊥).sup = s.sup id",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_2\ninst✝² : SemilatticeSup α\ninst✝¹ : OrderBot α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ (s.val.erase ⊥).sup = s.sup id"
+      }
+    ],
+    "infos": [
+      "Try this:\n  [apply] rw [sup_def]\n  -- (Multiset.map id (s.erase ⊥).val).sup = s.sup id",
+      "Try this:\n  [apply] rw [erase_eq]\n  -- (s \\ {⊥}).sup id = s.sup id",
+      "Try this:\n  [apply] rw [Function.id_def]\n  -- ((s.erase ⊥).sup fun x => x) = s.sup fun x => x",
+      "Try this:\n  [apply] rw [← sup_attach]\n  -- ((s.erase ⊥).attach.sup fun x => id ↑x) = s.sup id",
+      "Try this:\n  [apply] rw [← erase_insert_eq_erase]\n  -- ((insert ⊥ s).erase ⊥).sup id = s.sup id",
+      "Try this:\n  [apply] rw [← filter_ne']\n  -- {a ∈ s | a ≠ ⊥}.sup id = s.sup id",
+      "Try this:\n  [apply] rw [← filter_ne]\n  -- {a ∈ s | ⊥ ≠ a}.sup id = s.sup id",
+      "Try this:\n  [apply] rw [← erase_idem]\n  -- ((s.erase ⊥).erase ⊥).sup id = s.sup id",
+      "Try this:\n  [apply] rw [← Multiset.sup_zero]\n  -- (s.erase (Multiset.sup 0)).sup id = s.sup id",
+      "Try this:\n  [apply] rw [← ofDual_top]\n  -- (s.erase (ofDual ⊤)).sup id = s.sup id",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← ULift.down_bot])\n  -- (s.erase ⊥.down).sup id = s.sup id\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← sup_bot s])\n  -- (s.erase (s.sup fun x => ⊥)).sup id = s.sup id\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← sup_empty])\n  -- (s.erase (∅.sup fun a => a)).sup id = s.sup id\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← SupBotHom.coe_id])\n  -- (s.erase ⊥).sup ⇑(SupBotHom.id α) = s.sup ⇑(SupBotHom.id α)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← SupHom.coe_id])\n  -- (s.erase ⊥).sup ⇑(SupHom.id α) = s.sup ⇑(SupHom.id α)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← BotHom.coe_id])\n  -- (s.erase ⊥).sup ⇑(BotHom.id α) = s.sup ⇑(BotHom.id α)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← OrderIso.coe_refl])\n  -- (s.erase ⊥).sup ⇑(OrderIso.refl α) = s.sup ⇑(OrderIso.refl α)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← OrderEmbedding.coe_id])\n  -- (s.erase ⊥).sup ⇑(OrderEmbedding.id α) = s.sup ⇑(OrderEmbedding.id α)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← OrderHom.id_coe])\n  -- (s.erase ⊥).sup ⇑OrderHom.id = s.sup ⇑OrderHom.id\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← Embedding.coe_refl]\n  -- (s.erase ⊥).sup ⇑(Embedding.refl α) = s.sup ⇑(Embedding.refl α)",
+      "Try this:\n  [apply] rw [map_id]\n  -- (s.erase ⊥).val.sup = s.sup id",
+      "Try this:\n  [apply] rw [erase_val]\n  -- (Multiset.map id (s.val.erase ⊥)).sup = s.sup id",
+      "Try this:\n  [apply] rw [← sup_def]\n  -- (s.erase ⊥).sup id = s.sup id",
+      "Try this:\n  [apply] rw [Function.id_def]\n  -- (Multiset.map (fun x => x) (s.erase ⊥).val).sup = s.sup fun x => x",
+      "Try this:\n  [apply] rw [erase_eq]\n  -- (Multiset.map id (s \\ {⊥}).val).sup = s.sup id",
+      "Try this:\n  [apply] rw [sup_def]\n  -- (Multiset.map id (s.erase ⊥).val).sup = (Multiset.map id s.val).sup",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← sup_dedup])\n  -- (Multiset.map id (s.erase ⊥).val).dedup.sup = s.sup id\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← mapAddMonoidHom_apply]\n  -- ((mapAddMonoidHom id) (s.erase ⊥).val).sup = s.sup id",
+      "Try this:\n  [apply] rw [← attach_map_val']\n  -- (Multiset.map (fun i => id ↑i) (s.erase ⊥).val.attach).sup = s.sup id",
+      "Try this:\n  [apply] rw [← filterMap_eq_map]\n  -- (Multiset.filterMap (some ∘ id) (s.erase ⊥).val).sup = s.sup id",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← SupBotHom.coe_id])\n  -- (Multiset.map (⇑(SupBotHom.id α)) (s.erase ⊥).val).sup = s.sup ⇑(SupBotHom.id α)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← SupHom.coe_id])\n  -- (Multiset.map (⇑(SupHom.id α)) (s.erase ⊥).val).sup = s.sup ⇑(SupHom.id α)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← BotHom.coe_id])\n  -- (Multiset.map (⇑(BotHom.id α)) (s.erase ⊥).val).sup = s.sup ⇑(BotHom.id α)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← OrderIso.coe_refl])\n  -- (Multiset.map (⇑(OrderIso.refl α)) (s.erase ⊥).val).sup = s.sup ⇑(OrderIso.refl α)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← OrderEmbedding.coe_id])\n  -- (Multiset.map (⇑(OrderEmbedding.id α)) (s.erase ⊥).val).sup = s.sup ⇑(OrderEmbedding.id α)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← OrderHom.id_coe])\n  -- (Multiset.map (⇑OrderHom.id) (s.erase ⊥).val).sup = s.sup ⇑OrderHom.id\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← Embedding.coe_refl]\n  -- (Multiset.map (⇑(Embedding.refl α)) (s.erase ⊥).val).sup = s.sup ⇑(Embedding.refl α)",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← iterate_zero fun a => a])\n  -- (Multiset.map (fun a => a)^[0] (s.erase ⊥).val).sup = s.sup (fun a => a)^[0]\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← iterate_id Nat.zero])\n  -- (Multiset.map id^[Nat.zero] (s.erase ⊥).val).sup = s.sup id^[Nat.zero]\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← ofDual_comp_toDual]\n  -- (Multiset.map (⇑ofDual ∘ ⇑toDual) (s.erase ⊥).val).sup = s.sup (⇑ofDual ∘ ⇑toDual)",
+      "Try this:\n  [apply] rw [erase_val]\n  -- (s.val.erase ⊥).sup = s.sup id",
+      "Try this:\n  [apply] rw [erase_eq]\n  -- (s \\ {⊥}).val.sup = s.sup id",
+      "Try this:\n  [apply] rw [sup_def]\n  -- (s.erase ⊥).val.sup = (Multiset.map id s.val).sup",
+      "Try this:\n  [apply] rw [Function.id_def]\n  -- (s.erase ⊥).val.sup = s.sup fun x => x",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← sup_dedup])\n  -- (s.erase ⊥).val.dedup.sup = s.sup id\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← coe_toList]\n  -- (↑(s.erase ⊥).toList).sup = s.sup id",
+      "Try this:\n  [apply] rw [← erase_insert_eq_erase]\n  -- ((insert ⊥ s).erase ⊥).val.sup = s.sup id",
+      "Try this:\n  [apply] rw [← filter_ne']\n  -- {a ∈ s | a ≠ ⊥}.val.sup = s.sup id",
+      "Try this:\n  [apply] rw [← filter_ne]\n  -- {a ∈ s | ⊥ ≠ a}.val.sup = s.sup id",
+      "Try this:\n  [apply] rw [← erase_idem]\n  -- ((s.erase ⊥).erase ⊥).val.sup = s.sup id",
+      "Try this:\n  [apply] rw [← Multiset.sup_zero]\n  -- (s.erase (Multiset.sup 0)).val.sup = s.sup id",
+      "Try this:\n  [apply] rw [← ofDual_top]\n  -- (s.erase (ofDual ⊤)).val.sup = s.sup id",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← ULift.down_bot])\n  -- (s.erase ⊥.down).val.sup = s.sup id\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← sup_bot s])\n  -- (s.erase (s.sup fun x => ⊥)).val.sup = s.sup id\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← sup_empty])\n  -- (s.erase (∅.sup fun a => a)).val.sup = s.sup id\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← sup_attach]\n  -- (s.erase ⊥).val.sup = s.attach.sup fun x => id ↑x",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← SupBotHom.coe_id])\n  -- (s.erase ⊥).val.sup = s.sup ⇑(SupBotHom.id α)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← SupHom.coe_id])\n  -- (s.erase ⊥).val.sup = s.sup ⇑(SupHom.id α)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← BotHom.coe_id])\n  -- (s.erase ⊥).val.sup = s.sup ⇑(BotHom.id α)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← OrderIso.coe_refl])\n  -- (s.erase ⊥).val.sup = s.sup ⇑(OrderIso.refl α)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "'_private._stdin.0.Finset.zrProbe004' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::sup_erase_bot",
+    "path": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "arm": "frontier",
+    "stats": {
+      "expanded": 3,
+      "tried": 9,
+      "duplicates": 2,
+      "unexpanded_queue": 5,
+      "distinct": 7
+    },
+    "state": "α : Type u_2\ninst✝² : SemilatticeSup α\ninst✝¹ : OrderBot α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ (s.erase ⊥).sup id = s.sup id",
+    "label": "unchanged",
+    "residual": "α : Type u_2\ninst✝² : SemilatticeSup α\ninst✝¹ : OrderBot α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ (s.erase ⊥).sup id = s.sup id",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_2\ninst✝² : SemilatticeSup α\ninst✝¹ : OrderBot α\ninst✝ : DecidableEq α\ns : Finset α\n⊢ (s.erase ⊥).sup id = s.sup id"
+      }
+    ],
+    "infos": [
+      "zr-frontier 3 9 2 5 7",
+      "'_private._stdin.0.Finset.zrProbe005' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::sup_eq_bot_of_isEmpty",
+    "path": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "arm": "direct",
+    "stats": null,
+    "state": "α : Type u_2\nβ : Type u_3\ninst✝² : SemilatticeSup α\ninst✝¹ : OrderBot α\ninst✝ : IsEmpty β\nf : β → α\nS : Finset β\n⊢ S.sup f = ⊥",
+    "label": "closed",
+    "residual": null,
+    "hints": [],
+    "errors": [],
+    "infos": [
+      "'_private._stdin.0.Finset.zrProbe006' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::sup_eq_bot_of_isEmpty",
+    "path": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "arm": "greedy",
+    "stats": null,
+    "state": "α : Type u_2\nβ : Type u_3\ninst✝² : SemilatticeSup α\ninst✝¹ : OrderBot α\ninst✝ : IsEmpty β\nf : β → α\nS : Finset β\n⊢ S.sup f = ⊥",
+    "label": "closed",
+    "residual": null,
+    "hints": [],
+    "errors": [],
+    "infos": [
+      "Try this:\n  [apply] rw [Finset.sup_eq_bot_iff]\n  -- ∀ s ∈ S, f s = ⊥",
+      "Try this:\n  [apply] rw [eq_bot_iff]\n  -- S.sup f ≤ ⊥",
+      "Try this:\n  [apply] rw [← WithTop.coe_eq_bot]\n  -- ↑(S.sup f) = ⊥",
+      "Try this:\n  [apply] rw [← disjoint_self]\n  -- Disjoint (S.sup f) (S.sup f)",
+      "Try this:\n  [apply] rw [← not_bot_lt_iff]\n  -- ¬⊥ < S.sup f",
+      "Try this:\n  [apply] rw [← toDual_eq_top]\n  -- toDual (S.sup f) = ⊤",
+      "Try this:\n  [apply] rw [← isMin_iff_eq_bot]\n  -- IsMin (S.sup f)",
+      "Try this:\n  [apply] rw [← isBot_iff_eq_bot]\n  -- IsBot (S.sup f)",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [sup_congr rfl fun a => congrFun rfl])\n  -- S.sup f = ⊥\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [sup_def]\n  -- (Multiset.map f S.val).sup = ⊥",
+      "Try this:\n  [apply] rw [← sup_attach]\n  -- (S.attach.sup fun x => f ↑x) = ⊥",
+      "Try this:\n  [apply] rw [← Multiset.sup_zero]\n  -- S.sup f = Multiset.sup 0",
+      "Try this:\n  [apply] rw [← ofDual_top]\n  -- S.sup f = ofDual ⊤",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← ULift.down_bot])\n  -- S.sup f = ⊥.down\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← sup_bot S])\n  -- S.sup f = S.sup fun x => ⊥\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← sup_empty])\n  -- S.sup f = ∅.sup fun a => a\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← sup_empty])\n  -- ∀ s ∈ S, f s = ∅.sup fun a => a\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← sup_bot S])\n  -- ∀ s ∈ S, f s = S.sup fun x => ⊥\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← ULift.down_bot])\n  -- ∀ s ∈ S, f s = ⊥.down\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← ofDual_top]\n  -- ∀ s ∈ S, f s = ofDual ⊤",
+      "Try this:\n  [apply] rw [← Multiset.sup_zero]\n  -- ∀ s ∈ S, f s = Multiset.sup 0",
+      "Try this:\n  [apply] rw [sup_empty]\n  -- ∀ s ∈ S, f s = ⊥",
+      "Try this:\n  [apply] rw [← bot_eq_empty]\n  -- ∀ s ∈ S, f s = ⊥.sup fun a => a",
+      "Try this:\n  [apply] rw [← mk_zero]\n  -- ∀ s ∈ S, f s = { val := 0, nodup := ⋯ }.sup fun a => a",
+      "Try this:\n  [apply] rw [sup_def]\n  -- ∀ s ∈ S, f s = (Multiset.map (fun a => a) ∅.val).sup",
+      "Try this:\n  [apply] rw [← sup_attach]\n  -- ∀ s ∈ S, f s = ∅.attach.sup fun x => ↑x",
+      "'_private._stdin.0.Finset.zrProbe007' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::sup_eq_bot_of_isEmpty",
+    "path": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "arm": "frontier",
+    "stats": {
+      "expanded": 0,
+      "tried": 0,
+      "duplicates": 0,
+      "unexpanded_queue": 0,
+      "distinct": 0
+    },
+    "state": "α : Type u_2\nβ : Type u_3\ninst✝² : SemilatticeSup α\ninst✝¹ : OrderBot α\ninst✝ : IsEmpty β\nf : β → α\nS : Finset β\n⊢ S.sup f = ⊥",
+    "label": "closed",
+    "residual": null,
+    "hints": [],
+    "errors": [],
+    "infos": [
+      "zr-frontier 0 0 0 0 0",
+      "'_private._stdin.0.Finset.zrProbe008' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::sup'_lt_iff",
+    "path": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "arm": "direct",
+    "stats": null,
+    "state": "α : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ s.sup' H f < a ↔ ∀ i ∈ s, f i < a",
+    "label": "unchanged",
+    "residual": "α : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ s.sup' H f < a ↔ ∀ i ∈ s, f i < a",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ s.sup' H f < a ↔ ∀ i ∈ s, f i < a"
+      }
+    ],
+    "infos": [
+      "'_private._stdin.0.Finset.zrProbe009' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::sup'_lt_iff",
+    "path": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "arm": "greedy",
+    "stats": null,
+    "state": "α : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ s.sup' H f < a ↔ ∀ i ∈ s, f i < a",
+    "label": "progressed",
+    "residual": "α : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ (s.sup' H f < a) = ∀ i ∈ s, f i < a",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ (s.sup' H f < a) = ∀ i ∈ s, f i < a"
+      }
+    ],
+    "infos": [
+      "Try this:\n  [apply] rw [iff_eq_eq]\n  -- (s.sup' H f < a) = ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [iff_iff_and_or_not_and_not]\n  -- (s.sup' H f < a ∧ ∀ i ∈ s, f i < a) ∨ ¬s.sup' H f < a ∧ ¬∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [iff_iff_not_or_and_or_not]\n  -- (¬s.sup' H f < a ∨ ∀ i ∈ s, f i < a) ∧ (s.sup' H f < a ∨ ¬∀ i ∈ s, f i < a)",
+      "Try this:\n  [apply] rw [iff_comm_eq]\n  -- (∀ i ∈ s, f i < a) ↔ s.sup' H f < a",
+      "Try this:\n  [apply] rw [iff_def']\n  -- ((∀ i ∈ s, f i < a) → s.sup' H f < a) ∧ (s.sup' H f < a → ∀ i ∈ s, f i < a)",
+      "Try this:\n  [apply] rw [iff_iff_implies_and_implies]\n  -- (s.sup' H f < a → ∀ i ∈ s, f i < a) ∧ ((∀ i ∈ s, f i < a) → s.sup' H f < a)",
+      "Try this:\n  [apply] rw [lt_iff_le_and_ne']\n  -- s.sup' H f ≤ a ∧ a ≠ s.sup' H f ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [lt_iff_le_and_ne]\n  -- s.sup' H f ≤ a ∧ s.sup' H f ≠ a ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [lt_iff_not_ge]\n  -- ¬a ≤ s.sup' H f ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [Preorder.lt_iff_le_not_ge]\n  -- s.sup' H f ≤ a ∧ ¬a ≤ s.sup' H f ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← bihimp_iff_iff]\n  -- bihimp (s.sup' H f < a) (∀ i ∈ s, f i < a)",
+      "Try this:\n  [apply] rw [← not_xor]\n  -- ¬Xor (s.sup' H f < a) (∀ i ∈ s, f i < a)",
+      "Try this:\n  [apply] rw [← xor_not_left]\n  -- Xor (¬s.sup' H f < a) (∀ i ∈ s, f i < a)",
+      "Try this:\n  [apply] rw [← xor_not_right]\n  -- Xor (s.sup' H f < a) ¬∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← not_iff_not]\n  -- ¬s.sup' H f < a ↔ ¬∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← WithBot.coe_lt_coe]\n  -- ↑(s.sup' H f) < ↑a ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← Set.Ici_subset_Ioi]\n  -- Set.Ici a ⊆ Set.Ioi (s.sup' H f) ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← Set.right_mem_Ioc]\n  -- a ∈ Set.Ioc (s.sup' H f) a ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← Set.Iic_ssubset_Iic]\n  -- Set.Iic (s.sup' H f) ⊂ Set.Iic a ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← Set.nonempty_Ico]\n  -- (Set.Ico (s.sup' H f) a).Nonempty ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [propext_iff]\n  -- s.sup' H f < a ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [Subtype.forall']\n  -- (s.sup' H f < a) = ∀ (x : ↥s), f ↑x < a",
+      "Try this:\n  [apply] rw [lt_iff_le_and_ne']\n  -- (s.sup' H f ≤ a ∧ a ≠ s.sup' H f) = ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [lt_iff_le_and_ne]\n  -- (s.sup' H f ≤ a ∧ s.sup' H f ≠ a) = ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [lt_iff_not_ge]\n  -- (¬a ≤ s.sup' H f) = ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [Preorder.lt_iff_le_not_ge]\n  -- (s.sup' H f ≤ a ∧ ¬a ≤ s.sup' H f) = ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← iInf_Prop_eq]\n  -- (s.sup' H f < a) = ⨅ i, (i ∈ s → f i < a)",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← card_filter_eq_iff])\n  -- (s.sup' H f < a) = (#({i ∈ s | f i < a}) = #s)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← filter_eq_self])\n  -- (s.sup' H f < a) = ({i ∈ s | f i < a} = s)\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← Set.forall_mem_univ]\n  -- (s.sup' H f < a) = ∀ x ∈ Set.univ, x ∈ s → f x < a",
+      "Try this:\n  [apply] rw [← Set.forall_mem_ofPred]\n  -- (s.sup' H f < a) = ∀ x ∈ {x | x ∈ s}, f x < a",
+      "Try this:\n  [apply] rw [← Set.ofPred_subset_ofPred]\n  -- (s.sup' H f < a) = ({a | a ∈ s} ⊆ {a_1 | f a_1 < a})",
+      "Try this:\n  [apply] rw [← Std.Do.SPred.entails_1]\n  -- (s.sup' H f < a) = ((fun i => { down := i ∈ s }) ⊢ₛ fun i => { down := f i < a })",
+      "Try this:\n  [apply] rw [← not_exists_not]\n  -- (s.sup' H f < a) = ¬∃ x, ¬(x ∈ s → f x < a)",
+      "Try this:\n  [apply] rw [← WithBot.coe_lt_coe]\n  -- (↑(s.sup' H f) < ↑a) = ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← Set.Ici_subset_Ioi]\n  -- (Set.Ici a ⊆ Set.Ioi (s.sup' H f)) = ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← Set.right_mem_Ioc]\n  -- (a ∈ Set.Ioc (s.sup' H f) a) = ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← Set.Iic_ssubset_Iic]\n  -- (Set.Iic (s.sup' H f) ⊂ Set.Iic a) = ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← Set.nonempty_Ico]\n  -- (Set.Ico (s.sup' H f) a).Nonempty = ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← Set.Iic_subset_Iio]\n  -- (Set.Iic (s.sup' H f) ⊆ Set.Iio a) = ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [iff_eq_eq]\n  -- (s.sup' H f < a) = ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [iff_iff_and_or_not_and_not]\n  -- (s.sup' H f < a ∧ ∀ i ∈ s, f i < a) ∨ ¬s.sup' H f < a ∧ ¬∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [iff_iff_not_or_and_or_not]\n  -- (¬s.sup' H f < a ∨ ∀ i ∈ s, f i < a) ∧ (s.sup' H f < a ∨ ¬∀ i ∈ s, f i < a)",
+      "Try this:\n  [apply] rw [iff_comm_eq]\n  -- (∀ i ∈ s, f i < a) ↔ s.sup' H f < a",
+      "Try this:\n  [apply] rw [iff_def']\n  -- ((∀ i ∈ s, f i < a) → s.sup' H f < a) ∧ (s.sup' H f < a → ∀ i ∈ s, f i < a)",
+      "Try this:\n  [apply] rw [iff_iff_implies_and_implies]\n  -- (s.sup' H f < a → ∀ i ∈ s, f i < a) ∧ ((∀ i ∈ s, f i < a) → s.sup' H f < a)",
+      "Try this:\n  [apply] rw [lt_iff_le_and_ne']\n  -- s.sup' H f ≤ a ∧ a ≠ s.sup' H f ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [lt_iff_le_and_ne]\n  -- s.sup' H f ≤ a ∧ s.sup' H f ≠ a ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [lt_iff_not_ge]\n  -- ¬a ≤ s.sup' H f ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [Preorder.lt_iff_le_not_ge]\n  -- s.sup' H f ≤ a ∧ ¬a ≤ s.sup' H f ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← bihimp_iff_iff]\n  -- bihimp (s.sup' H f < a) (∀ i ∈ s, f i < a)",
+      "Try this:\n  [apply] rw [← not_xor]\n  -- ¬Xor (s.sup' H f < a) (∀ i ∈ s, f i < a)",
+      "Try this:\n  [apply] rw [← xor_not_left]\n  -- Xor (¬s.sup' H f < a) (∀ i ∈ s, f i < a)",
+      "Try this:\n  [apply] rw [← xor_not_right]\n  -- Xor (s.sup' H f < a) ¬∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← not_iff_not]\n  -- ¬s.sup' H f < a ↔ ¬∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← WithBot.coe_lt_coe]\n  -- ↑(s.sup' H f) < ↑a ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← Set.Ici_subset_Ioi]\n  -- Set.Ici a ⊆ Set.Ioi (s.sup' H f) ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← Set.right_mem_Ioc]\n  -- a ∈ Set.Ioc (s.sup' H f) a ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← Set.Iic_ssubset_Iic]\n  -- Set.Iic (s.sup' H f) ⊂ Set.Iic a ↔ ∀ i ∈ s, f i < a",
+      "Try this:\n  [apply] rw [← Set.nonempty_Ico]\n  -- (Set.Ico (s.sup' H f) a).Nonempty ↔ ∀ i ∈ s, f i < a",
+      "'_private._stdin.0.Finset.zrProbe010' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::sup'_lt_iff",
+    "path": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "arm": "frontier",
+    "stats": {
+      "expanded": 3,
+      "tried": 9,
+      "duplicates": 2,
+      "unexpanded_queue": 5,
+      "distinct": 7
+    },
+    "state": "α : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ s.sup' H f < a ↔ ∀ i ∈ s, f i < a",
+    "label": "unchanged",
+    "residual": "α : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ s.sup' H f < a ↔ ∀ i ∈ s, f i < a",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ s.sup' H f < a ↔ ∀ i ∈ s, f i < a"
+      }
+    ],
+    "infos": [
+      "zr-frontier 3 9 2 5 7",
+      "'_private._stdin.0.Finset.zrProbe011' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::le_sup'_iff",
+    "path": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "arm": "direct",
+    "stats": null,
+    "state": "α : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ a ≤ s.sup' H f ↔ ∃ b ∈ s, a ≤ f b",
+    "label": "unchanged",
+    "residual": "α : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ a ≤ s.sup' H f ↔ ∃ b ∈ s, a ≤ f b",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ a ≤ s.sup' H f ↔ ∃ b ∈ s, a ≤ f b"
+      }
+    ],
+    "infos": [
+      "'_private._stdin.0.Finset.zrProbe012' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::le_sup'_iff",
+    "path": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "arm": "greedy",
+    "stats": null,
+    "state": "α : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ a ≤ s.sup' H f ↔ ∃ b ∈ s, a ≤ f b",
+    "label": "progressed",
+    "residual": "α : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ (a ≤ s.sup' H f) = ∃ b ∈ s, a ≤ f b",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ (a ≤ s.sup' H f) = ∃ b ∈ s, a ≤ f b"
+      }
+    ],
+    "infos": [
+      "Try this:\n  [apply] rw [iff_eq_eq]\n  -- (a ≤ s.sup' H f) = ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [iff_iff_and_or_not_and_not]\n  -- (a ≤ s.sup' H f ∧ ∃ b ∈ s, a ≤ f b) ∨ ¬a ≤ s.sup' H f ∧ ¬∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [iff_iff_not_or_and_or_not]\n  -- (¬a ≤ s.sup' H f ∨ ∃ b ∈ s, a ≤ f b) ∧ (a ≤ s.sup' H f ∨ ¬∃ b ∈ s, a ≤ f b)",
+      "Try this:\n  [apply] rw [iff_comm_eq]\n  -- (∃ b ∈ s, a ≤ f b) ↔ a ≤ s.sup' H f",
+      "Try this:\n  [apply] rw [iff_def']\n  -- ((∃ b ∈ s, a ≤ f b) → a ≤ s.sup' H f) ∧ (a ≤ s.sup' H f → ∃ b ∈ s, a ≤ f b)",
+      "Try this:\n  [apply] rw [iff_iff_implies_and_implies]\n  -- (a ≤ s.sup' H f → ∃ b ∈ s, a ≤ f b) ∧ ((∃ b ∈ s, a ≤ f b) → a ≤ s.sup' H f)",
+      "Try this:\n  [apply] rw [le_iff_lt_or_antisymmRel]\n  -- a < s.sup' H f ∨ AntisymmRel (fun x1 x2 => x1 ≤ x2) a (s.sup' H f) ↔ ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [le_iff_exists_sup]\n  -- (∃ c, s.sup' H f = max a c) ↔ ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [le_iff_exists_inf]\n  -- (∃ c, a = min (s.sup' H f) c) ↔ ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [Decidable.le_iff_eq_or_lt]\n  -- a = s.sup' H f ∨ a < s.sup' H f ↔ ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [le_iff_eq_or_lt']\n  -- s.sup' H f = a ∨ a < s.sup' H f ↔ ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [Decidable.le_iff_lt_or_eq]\n  -- a < s.sup' H f ∨ a = s.sup' H f ↔ ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [Decidable.le_iff_lt_or_eq']\n  -- a < s.sup' H f ∨ s.sup' H f = a ↔ ∃ b ∈ s, a ≤ f b",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← exists_mem_image])\n  -- a ≤ s.sup' H f ↔ ∃ y ∈ image f s, a ≤ y\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← filter_nonempty_iff])\n  -- a ≤ s.sup' H f ↔ {b ∈ s | a ≤ f b}.Nonempty\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← Set.exists_mem_ofPred]\n  -- a ≤ s.sup' H f ↔ ∃ x ∈ {x | x ∈ s}, a ≤ f x",
+      "Try this:\n  [apply] rw [← exists_exists_and_eq_and]\n  -- a ≤ s.sup' H f ↔ ∃ b, (∃ a ∈ s, f a = b) ∧ a ≤ b",
+      "Try this:\n  [apply] rw [← bex_def]\n  -- a ≤ s.sup' H f ↔ ∃ x, ∃ (_ : x ∈ s), a ≤ f x",
+      "Try this:\n  [apply] rw [← bihimp_iff_iff]\n  -- bihimp (a ≤ s.sup' H f) (∃ b ∈ s, a ≤ f b)",
+      "Try this:\n  [apply] rw [← not_xor]\n  -- ¬Xor (a ≤ s.sup' H f) (∃ b ∈ s, a ≤ f b)",
+      "Try this:\n  [apply] rw [propext_iff]\n  -- a ≤ s.sup' H f ↔ ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [le_iff_lt_or_antisymmRel]\n  -- (a < s.sup' H f ∨ AntisymmRel (fun x1 x2 => x1 ≤ x2) a (s.sup' H f)) = ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [le_iff_exists_sup]\n  -- (∃ c, s.sup' H f = max a c) = ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [le_iff_exists_inf]\n  -- (∃ c, a = min (s.sup' H f) c) = ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [Decidable.le_iff_eq_or_lt]\n  -- (a = s.sup' H f ∨ a < s.sup' H f) = ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [le_iff_eq_or_lt']\n  -- (s.sup' H f = a ∨ a < s.sup' H f) = ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [Decidable.le_iff_lt_or_eq]\n  -- (a < s.sup' H f ∨ a = s.sup' H f) = ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [Decidable.le_iff_lt_or_eq']\n  -- (a < s.sup' H f ∨ s.sup' H f = a) = ∃ b ∈ s, a ≤ f b",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← exists_mem_image])\n  -- (a ≤ s.sup' H f) = ∃ y ∈ image f s, a ≤ y\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← filter_nonempty_iff])\n  -- (a ≤ s.sup' H f) = {b ∈ s | a ≤ f b}.Nonempty\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← Set.exists_mem_ofPred]\n  -- (a ≤ s.sup' H f) = ∃ x ∈ {x | x ∈ s}, a ≤ f x",
+      "Try this:\n  [apply] rw [← exists_exists_and_eq_and]\n  -- (a ≤ s.sup' H f) = ∃ b, (∃ a ∈ s, f a = b) ∧ a ≤ b",
+      "Try this:\n  [apply] rw [← bex_def]\n  -- (a ≤ s.sup' H f) = ∃ x, ∃ (_ : x ∈ s), a ≤ f x",
+      "Try this:\n  [apply] rw [← dcomp_def]\n  -- (a ≤ s.sup' H f) = Exists ((fun b => And (b ∈ s)) ∘' fun b => a ≤ f b)",
+      "Try this:\n  [apply] rw [← WithTop.coe_le_coe]\n  -- (↑a ≤ ↑(s.sup' H f)) = ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [← Set.left_mem_Icc]\n  -- (a ∈ Set.Icc a (s.sup' H f)) = ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [← Set.subsingleton_Icc_iff]\n  -- (Set.Icc (s.sup' H f) a).Subsingleton = ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [← Set.Ici_subset_Ici]\n  -- (Set.Ici (s.sup' H f) ⊆ Set.Ici a) = ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [← Set.nonempty_Icc]\n  -- (Set.Icc a (s.sup' H f)).Nonempty = ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [← Set.Iic_subset_Iic]\n  -- (Set.Iic a ⊆ Set.Iic (s.sup' H f)) = ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [iff_eq_eq]\n  -- (a ≤ s.sup' H f) = ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [iff_iff_and_or_not_and_not]\n  -- (a ≤ s.sup' H f ∧ ∃ b ∈ s, a ≤ f b) ∨ ¬a ≤ s.sup' H f ∧ ¬∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [iff_iff_not_or_and_or_not]\n  -- (¬a ≤ s.sup' H f ∨ ∃ b ∈ s, a ≤ f b) ∧ (a ≤ s.sup' H f ∨ ¬∃ b ∈ s, a ≤ f b)",
+      "Try this:\n  [apply] rw [iff_comm_eq]\n  -- (∃ b ∈ s, a ≤ f b) ↔ a ≤ s.sup' H f",
+      "Try this:\n  [apply] rw [iff_def']\n  -- ((∃ b ∈ s, a ≤ f b) → a ≤ s.sup' H f) ∧ (a ≤ s.sup' H f → ∃ b ∈ s, a ≤ f b)",
+      "Try this:\n  [apply] rw [iff_iff_implies_and_implies]\n  -- (a ≤ s.sup' H f → ∃ b ∈ s, a ≤ f b) ∧ ((∃ b ∈ s, a ≤ f b) → a ≤ s.sup' H f)",
+      "Try this:\n  [apply] rw [le_iff_lt_or_antisymmRel]\n  -- a < s.sup' H f ∨ AntisymmRel (fun x1 x2 => x1 ≤ x2) a (s.sup' H f) ↔ ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [le_iff_exists_sup]\n  -- (∃ c, s.sup' H f = max a c) ↔ ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [le_iff_exists_inf]\n  -- (∃ c, a = min (s.sup' H f) c) ↔ ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [Decidable.le_iff_eq_or_lt]\n  -- a = s.sup' H f ∨ a < s.sup' H f ↔ ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [le_iff_eq_or_lt']\n  -- s.sup' H f = a ∨ a < s.sup' H f ↔ ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [Decidable.le_iff_lt_or_eq]\n  -- a < s.sup' H f ∨ a = s.sup' H f ↔ ∃ b ∈ s, a ≤ f b",
+      "Try this:\n  [apply] rw [Decidable.le_iff_lt_or_eq']\n  -- a < s.sup' H f ∨ s.sup' H f = a ↔ ∃ b ∈ s, a ≤ f b",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← exists_mem_image])\n  -- a ≤ s.sup' H f ↔ ∃ y ∈ image f s, a ≤ y\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "found an applicable rewrite lemma, but the corresponding tactic failed:\n  (expose_names; rw [← filter_nonempty_iff])\n  -- a ≤ s.sup' H f ↔ {b ∈ s | a ≤ f b}.Nonempty\n\nIt may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.",
+      "Try this:\n  [apply] rw [← Set.exists_mem_ofPred]\n  -- a ≤ s.sup' H f ↔ ∃ x ∈ {x | x ∈ s}, a ≤ f x",
+      "Try this:\n  [apply] rw [← exists_exists_and_eq_and]\n  -- a ≤ s.sup' H f ↔ ∃ b, (∃ a ∈ s, f a = b) ∧ a ≤ b",
+      "Try this:\n  [apply] rw [← bex_def]\n  -- a ≤ s.sup' H f ↔ ∃ x, ∃ (_ : x ∈ s), a ≤ f x",
+      "Try this:\n  [apply] rw [← bihimp_iff_iff]\n  -- bihimp (a ≤ s.sup' H f) (∃ b ∈ s, a ≤ f b)",
+      "Try this:\n  [apply] rw [← not_xor]\n  -- ¬Xor (a ≤ s.sup' H f) (∃ b ∈ s, a ≤ f b)",
+      "'_private._stdin.0.Finset.zrProbe013' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "id": "Mathlib/Data/Finset/Lattice/Fold.lean::le_sup'_iff",
+    "path": "Mathlib/Data/Finset/Lattice/Fold.lean",
+    "arm": "frontier",
+    "stats": {
+      "expanded": 3,
+      "tried": 9,
+      "duplicates": 2,
+      "unexpanded_queue": 5,
+      "distinct": 7
+    },
+    "state": "α : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ a ≤ s.sup' H f ↔ ∃ b ∈ s, a ≤ f b",
+    "label": "unchanged",
+    "residual": "α : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ a ≤ s.sup' H f ↔ ∃ b ∈ s, a ≤ f b",
+    "hints": [],
+    "errors": [
+      {
+        "kind": "Tactic.unsolvedGoals",
+        "data": "unsolved goals\nα : Type u_2\nι : Type u_5\ninst✝ : LinearOrder α\ns : Finset ι\nH : s.Nonempty\nf : ι → α\na : α\n⊢ a ≤ s.sup' H f ↔ ∃ b ∈ s, a ≤ f b"
+      }
+    ],
+    "infos": [
+      "zr-frontier 3 9 2 5 7",
+      "'_private._stdin.0.Finset.zrProbe014' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ]
+  }
+]
