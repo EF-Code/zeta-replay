@@ -1,0 +1,89 @@
+{
+  "goals": 22,
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "files": {
+    "Mathlib/Data/Finset/Basic.lean": "02dde12ae4a26fd7ea95440465144aa18a501ac161fcc443c2ef1f34c2434d36",
+    "Mathlib/Data/Finset/Dedup.lean": "c9269f0f665730d613570e0cb9df81f5a14e7cad4ee2d33d71a96d99340e26f8",
+    "Mathlib/Data/Finset/Image.lean": "f4a95cbd5b1da920b6b76f9cdd804bf40d7eab250bf44ee1e50cc37a4c9cf957",
+    "Mathlib/Data/Finset/Insert.lean": "1e465087981ff376291ee28e7e060a36d143502b255773fb2afce914c41b22b5",
+    "Mathlib/Data/Finset/Sym.lean": "842ee9f5b5a9b322e90ae3ee757806cbe4ca2468bebf582c1deebefd7002aa5b"
+  },
+  "frontier_totals": {
+    "expanded": 49,
+    "tried": 128,
+    "duplicates": 21,
+    "unexpanded_queue": 73,
+    "distinct": 107
+  },
+  "direct": {
+    "counts": {
+      "unchanged": 19,
+      "closed": 3
+    },
+    "closed_ids": [
+      "Mathlib/Data/Finset/Dedup.lean::val_toFinset",
+      "Mathlib/Data/Finset/Insert.lean::coe_cons",
+      "Mathlib/Data/Finset/Insert.lean::ne_insert_of_notMem"
+    ]
+  },
+  "greedy": {
+    "counts": {
+      "progressed": 14,
+      "closed": 8
+    },
+    "closed_ids": [
+      "Mathlib/Data/Finset/Basic.lean::toFinset_inter",
+      "Mathlib/Data/Finset/Basic.lean::toFinset_union",
+      "Mathlib/Data/Finset/Dedup.lean::toList_toFinset",
+      "Mathlib/Data/Finset/Dedup.lean::toFinset_ssubset",
+      "Mathlib/Data/Finset/Dedup.lean::val_toFinset",
+      "Mathlib/Data/Finset/Image.lean::finsetCongr_refl",
+      "Mathlib/Data/Finset/Insert.lean::coe_cons",
+      "Mathlib/Data/Finset/Insert.lean::ne_insert_of_notMem"
+    ]
+  },
+  "frontier": {
+    "counts": {
+      "unchanged": 15,
+      "closed": 7
+    },
+    "closed_ids": [
+      "Mathlib/Data/Finset/Basic.lean::toFinset_inter",
+      "Mathlib/Data/Finset/Basic.lean::toFinset_union",
+      "Mathlib/Data/Finset/Dedup.lean::toList_toFinset",
+      "Mathlib/Data/Finset/Dedup.lean::val_toFinset",
+      "Mathlib/Data/Finset/Image.lean::finsetCongr_refl",
+      "Mathlib/Data/Finset/Insert.lean::coe_cons",
+      "Mathlib/Data/Finset/Insert.lean::ne_insert_of_notMem"
+    ],
+    "stats": {
+      "expanded": 49,
+      "tried": 128,
+      "duplicates": 21,
+      "unexpanded_queue": 73,
+      "distinct": 107
+    }
+  },
+  "frontier_unpruned": {
+    "counts": {
+      "unchanged": 15,
+      "closed": 7
+    },
+    "closed_ids": [
+      "Mathlib/Data/Finset/Basic.lean::toFinset_inter",
+      "Mathlib/Data/Finset/Basic.lean::toFinset_union",
+      "Mathlib/Data/Finset/Dedup.lean::toList_toFinset",
+      "Mathlib/Data/Finset/Dedup.lean::val_toFinset",
+      "Mathlib/Data/Finset/Image.lean::finsetCongr_refl",
+      "Mathlib/Data/Finset/Insert.lean::coe_cons",
+      "Mathlib/Data/Finset/Insert.lean::ne_insert_of_notMem"
+    ],
+    "stats": {
+      "expanded": 49,
+      "tried": 128,
+      "duplicates": 21,
+      "unexpanded_queue": 94,
+      "distinct": 107
+    }
+  }
+}

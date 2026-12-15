@@ -17,7 +17,7 @@ private meta def finish (tac : Syntax) : TacticM Bool := do
   state.restore
   return false
 
-elab "zr_frontier" " => " finisher:tacticSeq : tactic => do
+private meta def frontier (prune : Bool) (finisher : Syntax) : TacticM Unit := do
   if ← finish finisher then
     logInfo "zr-frontier 0 0 0 0 0"
     return
@@ -48,11 +48,16 @@ elab "zr_frontier" " => " finisher:tacticSeq : tactic => do
       let k ← key
       if seen.contains k then
         duplicates := duplicates + 1
-        continue
-      seen := k :: seen
+        if prune then continue
+      else
+        seen := k :: seen
       if ← finish finisher then
         solved := true
       else if depth + 1 < 3 then
         queue := queue ++ [(← saveState, depth + 1)]
   if !solved then start.restore
   logInfo m!"zr-frontier {expanded} {tried} {duplicates} {queue.length} {seen.length - 1}"
+
+elab "zr_frontier" " => " finisher:tacticSeq : tactic => frontier true finisher
+
+elab "zr_frontier_unpruned" " => " finisher:tacticSeq : tactic => frontier false finisher

@@ -256,3 +256,30 @@ in the search arms.
 Run `python frontier_transfer.py --mathlib /path/to/mathlib --lean /path/to/lean
 --cohort diagnostic --out /tmp/zr-frontier` from this directory with Mathlib's
 `LEAN_PATH` from `lake env printenv LEAN_PATH`, and repeat with `--cohort fresh`.
+
+### Duplicate-state ablation on five fresh Finset modules
+
+Held the native candidate generator, finisher, FIFO order, depth (three),
+width (three), expansion cap (three), and 100,000-heartbeat theorem limit
+fixed. The only treatment was whether a repeated displayed goal list was
+skipped or also given a finisher attempt and eligible for the queue.
+The 22 goals come from Basic, Dedup, Image, Insert, and Sym; each source
+proof served as a positive control, not as search input.
+
+| Arm | Lean-accepted |
+| --- | ---: |
+| Direct finisher | 3/22 |
+| Native greedy `rw?` chain | 8/22 |
+| Frontier, repeats skipped | 7/22 |
+| Frontier, repeats retained | 7/22 |
+
+Both frontier variants closed the same goals and detected 21 repeated
+successors in 128 candidates across 49 expansions. Skipping repeats left
+73 states queued but unexpanded instead of 94, without changing coverage.
+Greedy additionally closed `Dedup.lean::toFinset_ssubset` (see exact result ID in
+the receipt). This fresh cohort does not reproduce the earlier frontier
+advantage. It supports keeping deduplication as queue hygiene, not claiming
+a proof-rate improvement or replacing greedy search.
+
+Reproduce with `frontier_transfer.py --cohort ablation` and the same pinned
+Mathlib setup used above. The raw receipt is compressed with gzip.
