@@ -367,3 +367,35 @@ with `LEAN_PATH` from that checkout's `lake env printenv LEAN_PATH`.
 The [summary](data/typed-choices/archive-dependencies-summary.json) and
 [full receipts](data/typed-choices/archive-dependencies.json.gz) include the
 pinned source digests, shortlists, and oracle outcomes.
+
+### Reranking after Finset extensionality
+
+A fresh source-position cohort from BooleanAlgebra, Option, PImage, Prod,
+Filter, and Union used the first six hash-ordered miner candidates per file
+(18 available in total). Eleven changed goal state under the fixed
+`apply Finset.ext; intro zrElement` prefix; seven rejected the prefix and are
+not in the paired comparison. All eleven original controls replayed and
+passed the axiom audit. The scope and original typed scorer were held fixed.
+The two retrieval arms used six candidate slots each; all four used the
+same finisher and 100k Lean heartbeat cap per attempt.
+
+| Arm | Accepted |
+| --- | ---: |
+| Rank on original goal, no extensionality prefix | 5/11 |
+| Extensionality prefix, no shortlist | 6/11 |
+| Extensionality prefix, original shortlist | 7/11 |
+| Extensionality prefix, residual shortlist | 6/11 |
+
+Reranking changed all eleven lists, rescued no goals, and dropped
+`product_singleton` compared with reusing the original shortlist after
+extensionality. Without the prefix the solver also closed `compl_erase`,
+which the three extensionality arms missed. The branches therefore have
+complementary successes, but their union is not an equal-budget portfolio
+result. The next test should share one heartbeat limit across a backtracking
+portfolio, and test whether applying several shortlisted rewrites together
+can help where individual application failed.
+
+Reproduce with the same pinned Mathlib setup as above:
+`python residual_retrieval.py --mathlib /path/to/mathlib4 --lean /path/to/lean --out /tmp/zr-residual`.
+See the [summary](data/typed-choices/residual-retrieval-summary.json) and
+[raw receipts](data/typed-choices/residual-retrieval.json.gz).
