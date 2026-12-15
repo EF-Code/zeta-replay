@@ -207,3 +207,21 @@ scores because candidate terms and directions came from Mathlib.
 ```sh
 python rewrite_prefix_ablation.py --mathlib "$MATHLIB" --lean "$LEAN" --prefix-results /tmp/zr-head-results/prefix-transfer.json --out /tmp/zr-head-results
 ```
+
+## Native rewrite-search baseline
+
+Native Lean `rw?` was allowed zero, one, two, or three successive
+greedy calls on the same ten goals, each followed by the same residual
+solver under the same enclosing heartbeat limit. It was given no
+reference lemma names. One call changed all ten displayed states,
+but every depth still closed only the same **1/10** as the direct
+solver. After two calls, **6/10** displayed states matched their
+original state again, even though those states had changed after one
+call. Treat this as observed state repetition, not proof that every
+case used an exact inverse lemma. Merely increasing sequential greedy
+depth is not a substitute for ranking alternative states and preventing
+loops. The experiment does not evaluate beam search.
+
+```sh
+python native_rewrite_transfer.py --mathlib "$MATHLIB" --lean "$LEAN" --out /tmp/zr-head-results
+```

@@ -1,0 +1,63 @@
+{
+  "goals": 10,
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source_sha256": {
+    "Mathlib/Data/Finset/Grade.lean": "3f0c21ffe2958af655fa0f54e66301225ce450ef28c8c3e78bc2397951d43b1b",
+    "Mathlib/Data/Finset/Slice.lean": "b7d3102a26131bf8a17e0740bf6bdbf6fbb1f3f95b6682f338974d3890341de5",
+    "Mathlib/Data/Finset/Finsupp.lean": "39a9419e8547b9ced9d0d71e9fc02082b8c153b42d333ab90e602d848e89d73f",
+    "Mathlib/Data/Finset/NAry.lean": "0f594d9781e6f4f1b4adf25b698fb5df48da2f64d919fee889ec20348d40bbf5",
+    "Mathlib/Data/Finset/Lattice/Fold.lean": "78b0459961929f39f811255bd6995beb63ab27a04357e01b920c3b5bce9eeaf3"
+  },
+  "depths": {
+    "0": {
+      "prefix": {
+        "unchanged": 10
+      },
+      "after_solver": {
+        "unchanged": 9,
+        "closed": 1
+      },
+      "closed_ids": [
+        "Mathlib/Data/Finset/Lattice/Fold.lean::sup_eq_bot_of_isEmpty"
+      ]
+    },
+    "1": {
+      "prefix": {
+        "progressed": 10
+      },
+      "after_solver": {
+        "progressed": 9,
+        "closed": 1
+      },
+      "closed_ids": [
+        "Mathlib/Data/Finset/Lattice/Fold.lean::sup_eq_bot_of_isEmpty"
+      ]
+    },
+    "2": {
+      "prefix": {
+        "progressed": 4,
+        "unchanged": 6
+      },
+      "after_solver": {
+        "progressed": 3,
+        "unchanged": 6,
+        "closed": 1
+      },
+      "closed_ids": [
+        "Mathlib/Data/Finset/Lattice/Fold.lean::sup_eq_bot_of_isEmpty"
+      ]
+    },
+    "3": {
+      "prefix": {
+        "progressed": 10
+      },
+      "after_solver": {
+        "progressed": 9,
+        "closed": 1
+      },
+      "closed_ids": [
+        "Mathlib/Data/Finset/Lattice/Fold.lean::sup_eq_bot_of_isEmpty"
+      ]
+    }
+  }
+}
