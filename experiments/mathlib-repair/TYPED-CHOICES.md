@@ -174,3 +174,20 @@ python build_head_probe.py /tmp/zr-head-oleans --lean "$LEAN"
 export LEAN_PATH="/tmp/zr-head-oleans:$LEAN_PATH"
 python head_gate_transfer.py --mathlib "$MATHLIB" --lean "$LEAN" --out /tmp/zr-head-results
 ```
+
+## Reference-prefix diagnostic on the fresh cohort
+
+On the same ten goals, the residual solver closed **1/10** from the
+original state, and **6/10** after the earliest checkable incomplete
+prefix of the original Mathlib proof. All ten had a valid prefix.
+Trying any of the 16 admissible prefixes did not add a rescue beyond
+the earliest prefix. All five newly closed goals began with an ordered
+`rw` list containing two or three rewrites. This exposes an actionable
+gap with the tested retrieval policy, which tries one `apply` at a
+time, and with scores that judge each lemma in isolation. It does not
+show a learned tactic can find the reference prefix, and it does not
+isolate whether every rewrite in those lists is required.
+
+```sh
+python prefix_transfer.py --mathlib "$MATHLIB" --lean "$LEAN" --out /tmp/zr-head-results
+```

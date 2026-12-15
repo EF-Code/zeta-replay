@@ -1,0 +1,91 @@
+{
+  "goals": 10,
+  "goals_with_valid_prefix": 10,
+  "prefixes_tested": 16,
+  "direct_closes": 1,
+  "first_prefix_closes": 6,
+  "any_prefix_closes": 6,
+  "first_prefix_rescue_ids": [
+    "Mathlib/Data/Finset/Finsupp.lean::card_pi",
+    "Mathlib/Data/Finset/Lattice/Fold.lean::le_sup'_iff",
+    "Mathlib/Data/Finset/Lattice/Fold.lean::sup'_lt_iff",
+    "Mathlib/Data/Finset/NAry.lean::image₂_nonempty_iff",
+    "Mathlib/Data/Finset/NAry.lean::image₂_subset"
+  ],
+  "any_prefix_rescue_ids": [
+    "Mathlib/Data/Finset/Finsupp.lean::card_pi",
+    "Mathlib/Data/Finset/Lattice/Fold.lean::le_sup'_iff",
+    "Mathlib/Data/Finset/Lattice/Fold.lean::sup'_lt_iff",
+    "Mathlib/Data/Finset/NAry.lean::image₂_nonempty_iff",
+    "Mathlib/Data/Finset/NAry.lean::image₂_subset"
+  ],
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "by_family": {
+    "Mathlib/Data/Finset/Grade.lean": {
+      "goals": 1,
+      "goals_with_valid_prefix": 1,
+      "prefixes_tested": 3,
+      "direct_closes": 0,
+      "first_prefix_closes": 0,
+      "any_prefix_closes": 0,
+      "first_prefix_rescue_ids": [],
+      "any_prefix_rescue_ids": []
+    },
+    "Mathlib/Data/Finset/Slice.lean": {
+      "goals": 1,
+      "goals_with_valid_prefix": 1,
+      "prefixes_tested": 2,
+      "direct_closes": 0,
+      "first_prefix_closes": 0,
+      "any_prefix_closes": 0,
+      "first_prefix_rescue_ids": [],
+      "any_prefix_rescue_ids": []
+    },
+    "Mathlib/Data/Finset/Finsupp.lean": {
+      "goals": 1,
+      "goals_with_valid_prefix": 1,
+      "prefixes_tested": 1,
+      "direct_closes": 0,
+      "first_prefix_closes": 1,
+      "any_prefix_closes": 1,
+      "first_prefix_rescue_ids": [
+        "Mathlib/Data/Finset/Finsupp.lean::card_pi"
+      ],
+      "any_prefix_rescue_ids": [
+        "Mathlib/Data/Finset/Finsupp.lean::card_pi"
+      ]
+    },
+    "Mathlib/Data/Finset/NAry.lean": {
+      "goals": 2,
+      "goals_with_valid_prefix": 2,
+      "prefixes_tested": 2,
+      "direct_closes": 0,
+      "first_prefix_closes": 2,
+      "any_prefix_closes": 2,
+      "first_prefix_rescue_ids": [
+        "Mathlib/Data/Finset/NAry.lean::image₂_nonempty_iff",
+        "Mathlib/Data/Finset/NAry.lean::image₂_subset"
+      ],
+      "any_prefix_rescue_ids": [
+        "Mathlib/Data/Finset/NAry.lean::image₂_nonempty_iff",
+        "Mathlib/Data/Finset/NAry.lean::image₂_subset"
+      ]
+    },
+    "Mathlib/Data/Finset/Lattice/Fold.lean": {
+      "goals": 5,
+      "goals_with_valid_prefix": 5,
+      "prefixes_tested": 8,
+      "direct_closes": 1,
+      "first_prefix_closes": 3,
+      "any_prefix_closes": 3,
+      "first_prefix_rescue_ids": [
+        "Mathlib/Data/Finset/Lattice/Fold.lean::le_sup'_iff",
+        "Mathlib/Data/Finset/Lattice/Fold.lean::sup'_lt_iff"
+      ],
+      "any_prefix_rescue_ids": [
+        "Mathlib/Data/Finset/Lattice/Fold.lean::le_sup'_iff",
+        "Mathlib/Data/Finset/Lattice/Fold.lean::sup'_lt_iff"
+      ]
+    }
+  }
+}
