@@ -325,3 +325,45 @@ for this comparison yet.
 Rerun `archive_transfer.py --mathlib /path/to/mathlib --lean /path/to/lean
 --out /tmp/archive-public` with the pinned setup and optionally pass
 `--thminfo-only` to reconstruct the original candidate pool.
+
+### Direct proof-dependency audit
+
+On the same seven pinned goals, extract each accepted reference proof's direct
+kernel-expression constants at the original source position. Replay each
+reference with the existing axiom audit. These are proof-term occurrences,
+not a minimal premise set or an annotation of which tactic caused progress.
+Do not feed these labels to either archived reader.
+
+| Diagnostic | Goals tried | Goals with a changed state from a supplied reference premise | Goals closed |
+| --- | ---: | ---: | ---: |
+| Same-scope reference shortlist | 3 | 2 | 0 |
+| Wider-scope reference shortlist | 7 | 6 | 0 |
+| Replayed original proof | 7 | — | 7 |
+
+Five goal–premise occurrences across three goals met the original archive
+scope. Lexical retrieved one and typed retrieved none. Three further
+occurrences were public declarations in the current source module, excluded
+by the archive's imported-only rule; 83 were eligible theorem/axiom constants
+outside its namespace. The oracle arms put up to six matching reference
+names first, followed by the previous typed shortlist as filler to six unique
+slots. Same-scope excludes goals with no eligible reference name. Wider-scope
+prioritizes same-scope then current-module then other public names, each
+sorted by name. Both use the unchanged direct/apply/rewrite/residual portfolio
+and its 100k heartbeat limit. This wider diagnostic is not an exhaustive
+oracle and generic actions (e.g. applying transitivity) count as changed
+states, not as useful progress.
+
+The clearest application case is the two Interval goals: both readers missed
+`Finset.ext`. Providing it allowed the unchanged `apply` to change the goal
+in both cases, yet neither full portfolio closed the proof. Scope and ranking
+therefore miss some actual reference premises, and better retrieval alone
+did not overcome this solver's application limit. A focused follow-up would
+rerank on the residual membership goal after extensionality, with equal
+heartbeat limits and the model weights still frozen.
+
+Reproduce using the pinned Mathlib checkout and its cached dependencies:
+`python archive_dependencies.py --mathlib /path/to/mathlib4 --lean /path/to/lean --out /tmp/zr-deps`
+with `LEAN_PATH` from that checkout's `lake env printenv LEAN_PATH`.
+The [summary](data/typed-choices/archive-dependencies-summary.json) and
+[full receipts](data/typed-choices/archive-dependencies.json.gz) include the
+pinned source digests, shortlists, and oracle outcomes.
