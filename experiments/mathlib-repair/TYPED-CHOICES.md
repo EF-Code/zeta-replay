@@ -426,3 +426,31 @@ production solver.
 Run `python residual_portfolio.py --mathlib /path/to/mathlib4 --lean /path/to/lean --out /tmp/zr-portfolio`.
 See the [summary](data/typed-choices/residual-portfolio-summary.json) and
 [raw receipts](data/typed-choices/residual-portfolio.json.gz).
+
+### Held-out test of the two-route solver
+
+The root-first portfolio was frozen before running this comparison. The
+typed scorer, six-name shortlist, finisher and single 100k heartbeat cap
+were unchanged. All accepted proofs and reference controls passed the
+existing axiom audit.
+
+The fixed source scan applied the original miner (at most eight hash-ordered
+candidates per file) to Max, Sups, Lattice/Fold, Preimage, SymmDiff, and SDiff
+at the pinned Mathlib revision. It screened **17 declarations**;
+**none** admitted the exact `apply Finset.ext; intro zrElement` prefix.
+This is a cohort eligibility failure, not a result of zero proofs in
+17 solver attempts. Selection by file and proof shape does not guarantee
+a top-level Finset equality.
+
+The separately specified fallback had 12 compositional identities using
+union, intersection, difference, and filtering. All 12 admitted the
+prefix. The direct, extensionality-only, and combined arms each closed
+**12/12**, the same goals. There was no gain on these controls, and the
+natural transfer question remains unresolved. A stronger next evaluation
+should select eligible equality goals before judging solver outcomes,
+then ensure the direct baseline is not already at ceiling. No model
+weights or production configuration changed.
+
+Run `python portfolio_holdout.py --mathlib /path/to/mathlib4 --lean /path/to/lean --out /tmp/zr-holdout`.
+See the [summary](data/typed-choices/portfolio-holdout-summary.json)
+and [raw receipts](data/typed-choices/portfolio-holdout.json.gz).

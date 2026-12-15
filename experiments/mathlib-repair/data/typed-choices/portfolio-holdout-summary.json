@@ -1,0 +1,48 @@
+{
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "cohorts": {
+    "natural": {
+      "screened": 17,
+      "eligible": 0,
+      "gate": {
+        "rejected": 17
+      },
+      "source_sha256": {
+        "Mathlib/Data/Finset/Max.lean": "65dcedfd8e4b6f00db76fc55a0b298fc88259c0d9e8f585d00bc8dcdab9a334c",
+        "Mathlib/Data/Finset/Sups.lean": "e33147cb3c5068a1d5797c0f7744341f3add85ef4ca4204d588c0ca88f9e24aa",
+        "Mathlib/Data/Finset/Lattice/Fold.lean": "78b0459961929f39f811255bd6995beb63ab27a04357e01b920c3b5bce9eeaf3",
+        "Mathlib/Data/Finset/Preimage.lean": "f7b8dc2d3416258e2926b9a8296335aaea3aa1e49b57b38859e868b9b18ace8b",
+        "Mathlib/Data/Finset/SymmDiff.lean": "7714bfb74729f2ff4e9dc0b28738a76f4e881797ce71906872f678ed6a6ef45f",
+        "Mathlib/Data/Finset/SDiff.lean": "c266e0a084e1a4eb68ef8d5452fb2c2fb73a1ffd4395743f1a379bda01bcc455"
+      },
+      "accepted": {
+        "direct": 0,
+        "ext": 0,
+        "portfolio": 0
+      },
+      "direct_only": [],
+      "ext_only": [],
+      "combined_extra_vs_ext": [],
+      "combined_misses_vs_union": []
+    },
+    "composition": {
+      "screened": 12,
+      "eligible": 12,
+      "gate": {
+        "progressed": 12
+      },
+      "source_sha256": {
+        "generated": "f4dd68a383232cd58b275cdaae0d6ee840ed46c9aa25945c2c11f07bdeb125ee"
+      },
+      "accepted": {
+        "direct": 12,
+        "ext": 12,
+        "portfolio": 12
+      },
+      "direct_only": [],
+      "ext_only": [],
+      "combined_extra_vs_ext": [],
+      "combined_misses_vs_union": []
+    }
+  }
+}
