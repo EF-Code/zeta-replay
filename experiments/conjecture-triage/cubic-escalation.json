@@ -1,0 +1,50 @@
+{
+  "base_results_sha256": "32a476bae28778c1e61a5cdfd5656867c9f79489f93ba109e45dee5a4dd3f4d5",
+  "cases": [
+    {
+      "id": "case_1_2_3_119",
+      "modulus": 49,
+      "receipt": {
+        "accepted": true,
+        "receipt": "'case_1_2_3_119_wide_modulus' depends on axioms: [propext, Quot.sound]"
+      },
+      "verdict": "proved",
+      "witness": null
+    },
+    {
+      "id": "case_1_2_3_56",
+      "modulus": 49,
+      "receipt": {
+        "accepted": true,
+        "receipt": "'case_1_2_3_56_wide_modulus' depends on axioms: [propext, Quot.sound]"
+      },
+      "verdict": "proved",
+      "witness": null
+    },
+    {
+      "id": "case_2_5_3_142",
+      "modulus": null,
+      "verdict": "unresolved",
+      "witness": null
+    },
+    {
+      "id": "case_2_5_3_103",
+      "modulus": null,
+      "verdict": "unresolved",
+      "witness": null
+    },
+    {
+      "id": "case_2_5_3_96",
+      "modulus": 64,
+      "receipt": {
+        "accepted": true,
+        "receipt": "'case_2_5_3_96_wide_modulus' depends on axioms: [propext, Quot.sound]"
+      },
+      "verdict": "proved",
+      "witness": null
+    }
+  ],
+  "exploratory": true,
+  "max_modulus": 256,
+  "witness_radius": 1000
+}

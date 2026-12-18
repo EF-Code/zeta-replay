@@ -38,6 +38,15 @@ ending at **33 proofs, 15 refutations, and zero unresolved**. The false box
 control was rejected. This is within-family transfer across constants, not
 evidence of performance on unseen theorem families.
 
+## Exploratory follow-up: wider cubic residue search
+
+Extending the ordinary modulus ceiling from 31 to 256 on the five remaining
+original cubic cases produced three further Lean proofs: first obstructions
+at 49, 49, and 64. No refutations appeared in the expanded [-1000, 1000]²
+search. The remaining two have no certificate from these bounded searches;
+this is not a claim about their truth. The follow-up reused known residuals
+and is not part of either frozen score.
+
 ## Separate novelty check
 
 The sum-of-two-squares family is already characterized in
@@ -56,6 +65,8 @@ python -m discovery.quadratic_box --out /tmp/triage --freeze
 python -m discovery.quadratic_box --out /tmp/triage
 lean /tmp/triage/Certificates.lean
 lean /tmp/triage/QuadraticCertificates.lean
+python -m discovery.cubic_escalation --out /tmp/triage
+lean /tmp/triage/CubicCertificates.lean
 ```
 
 The archive records candidate manifests, outcomes and full replayable proof
