@@ -1,0 +1,1171 @@
+{
+  "rows": [
+    {
+      "a": 2,
+      "b": 1,
+      "baseline": "unresolved",
+      "bounds": [
+        14,
+        11
+      ],
+      "box": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_p1_3_347_box' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "c": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_p1_3_347",
+      "modulus": null,
+      "n": 347,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 1 * x * y + 3 * y ^ 2 ≠ 347",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "baseline": "proved",
+      "bounds": [
+        14,
+        11
+      ],
+      "c": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_p1_3_330",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_p1_3_330_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 25,
+      "n": 330,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 1 * x * y + 3 * y ^ 2 ≠ 330",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "baseline": "proved",
+      "bounds": [
+        15,
+        12
+      ],
+      "c": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_p1_3_388",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_p1_3_388_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 23,
+      "n": 388,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 1 * x * y + 3 * y ^ 2 ≠ 388",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "baseline": "unresolved",
+      "bounds": [
+        14,
+        12
+      ],
+      "box": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_p1_3_371_box' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "c": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_p1_3_371",
+      "modulus": null,
+      "n": 371,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 1 * x * y + 3 * y ^ 2 ≠ 371",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "baseline": "proved",
+      "bounds": [
+        15,
+        13
+      ],
+      "c": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_p1_3_420",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_p1_3_420_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 25,
+      "n": 420,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 1 * x * y + 3 * y ^ 2 ≠ 420",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "baseline": "proved",
+      "bounds": [
+        14,
+        11
+      ],
+      "c": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_p1_3_342",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_p1_3_342_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 23,
+      "n": 342,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 1 * x * y + 3 * y ^ 2 ≠ 342",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "baseline": "proved",
+      "bounds": [
+        15,
+        13
+      ],
+      "c": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_p1_3_430",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_p1_3_430_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 25,
+      "n": 430,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 1 * x * y + 3 * y ^ 2 ≠ 430",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "baseline": "proved",
+      "bounds": [
+        15,
+        12
+      ],
+      "c": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_p1_3_411",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_p1_3_411_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 23,
+      "n": 411,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 1 * x * y + 3 * y ^ 2 ≠ 411",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "baseline": "refuted",
+      "bounds": [
+        15,
+        12
+      ],
+      "c": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_p1_3_397",
+      "modulus": null,
+      "n": 397,
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_p1_3_397_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 1 * x * y + 3 * y ^ 2 ≠ 397",
+      "verdict": "refuted",
+      "witness": [
+        -14,
+        5
+      ]
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "baseline": "proved",
+      "bounds": [
+        16,
+        13
+      ],
+      "c": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_p1_3_471",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_p1_3_471_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 23,
+      "n": 471,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 1 * x * y + 3 * y ^ 2 ≠ 471",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "baseline": "proved",
+      "bounds": [
+        16,
+        13
+      ],
+      "c": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_p1_3_470",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_p1_3_470_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 23,
+      "n": 470,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 1 * x * y + 3 * y ^ 2 ≠ 470",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "baseline": "proved",
+      "bounds": [
+        14,
+        12
+      ],
+      "c": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_p1_3_355",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_p1_3_355_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 23,
+      "n": 355,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 1 * x * y + 3 * y ^ 2 ≠ 355",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": -3,
+      "baseline": "unresolved",
+      "bounds": [
+        17,
+        11
+      ],
+      "box": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_m3_5_403_box' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_m3_5_403",
+      "modulus": null,
+      "n": 403,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 - 3 * x * y + 5 * y ^ 2 ≠ 403",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": -3,
+      "baseline": "proved",
+      "bounds": [
+        16,
+        10
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_m3_5_383",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_m3_5_383_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 31,
+      "n": 383,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 - 3 * x * y + 5 * y ^ 2 ≠ 383",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": -3,
+      "baseline": "proved",
+      "bounds": [
+        17,
+        11
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_m3_5_398",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_m3_5_398_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 31,
+      "n": 398,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 - 3 * x * y + 5 * y ^ 2 ≠ 398",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": -3,
+      "baseline": "refuted",
+      "bounds": [
+        16,
+        10
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_m3_5_360",
+      "modulus": null,
+      "n": 360,
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_m3_5_360_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 2 * x ^ 2 - 3 * x * y + 5 * y ^ 2 ≠ 360",
+      "verdict": "refuted",
+      "witness": [
+        -15,
+        -6
+      ]
+    },
+    {
+      "a": 2,
+      "b": -3,
+      "baseline": "proved",
+      "bounds": [
+        17,
+        11
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_m3_5_406",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_m3_5_406_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 31,
+      "n": 406,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 - 3 * x * y + 5 * y ^ 2 ≠ 406",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": -3,
+      "baseline": "proved",
+      "bounds": [
+        15,
+        10
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_m3_5_332",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_m3_5_332_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 31,
+      "n": 332,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 - 3 * x * y + 5 * y ^ 2 ≠ 332",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": -3,
+      "baseline": "proved",
+      "bounds": [
+        15,
+        9
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_m3_5_313",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_m3_5_313_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 31,
+      "n": 313,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 - 3 * x * y + 5 * y ^ 2 ≠ 313",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": -3,
+      "baseline": "unresolved",
+      "bounds": [
+        17,
+        11
+      ],
+      "box": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_m3_5_423_box' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_m3_5_423",
+      "modulus": null,
+      "n": 423,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 - 3 * x * y + 5 * y ^ 2 ≠ 423",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": -3,
+      "baseline": "proved",
+      "bounds": [
+        17,
+        11
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_m3_5_415",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_m3_5_415_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 31,
+      "n": 415,
+      "statement": "(x y : ℤ) : 2 * x ^ 2 - 3 * x * y + 5 * y ^ 2 ≠ 415",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": -3,
+      "baseline": "refuted",
+      "bounds": [
+        18,
+        11
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_m3_5_454",
+      "modulus": null,
+      "n": 454,
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_m3_5_454_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 2 * x ^ 2 - 3 * x * y + 5 * y ^ 2 ≠ 454",
+      "verdict": "refuted",
+      "witness": [
+        -17,
+        -4
+      ]
+    },
+    {
+      "a": 2,
+      "b": -3,
+      "baseline": "refuted",
+      "bounds": [
+        15,
+        10
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_m3_5_315",
+      "modulus": null,
+      "n": 315,
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_m3_5_315_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 2 * x ^ 2 - 3 * x * y + 5 * y ^ 2 ≠ 315",
+      "verdict": "refuted",
+      "witness": [
+        -6,
+        -9
+      ]
+    },
+    {
+      "a": 2,
+      "b": -3,
+      "baseline": "refuted",
+      "bounds": [
+        15,
+        10
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_2_m3_5_329",
+      "modulus": null,
+      "n": 329,
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_m3_5_329_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 2 * x ^ 2 - 3 * x * y + 5 * y ^ 2 ≠ 329",
+      "verdict": "refuted",
+      "witness": [
+        -12,
+        1
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "baseline": "proved",
+      "bounds": [
+        14,
+        11
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_p4_5_428",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_p4_5_428_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 11,
+      "n": 428,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 + 4 * x * y + 5 * y ^ 2 ≠ 428",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "baseline": "proved",
+      "bounds": [
+        14,
+        11
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_p4_5_381",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_p4_5_381_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 11,
+      "n": 381,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 + 4 * x * y + 5 * y ^ 2 ≠ 381",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "baseline": "proved",
+      "bounds": [
+        14,
+        11
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_p4_5_402",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_p4_5_402_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 4,
+      "n": 402,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 + 4 * x * y + 5 * y ^ 2 ≠ 402",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "baseline": "refuted",
+      "bounds": [
+        13,
+        10
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_p4_5_356",
+      "modulus": null,
+      "n": 356,
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_p4_5_356_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 3 * x ^ 2 + 4 * x * y + 5 * y ^ 2 ≠ 356",
+      "verdict": "refuted",
+      "witness": [
+        -12,
+        2
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "baseline": "refuted",
+      "bounds": [
+        15,
+        12
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_p4_5_463",
+      "modulus": null,
+      "n": 463,
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_p4_5_463_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 3 * x ^ 2 + 4 * x * y + 5 * y ^ 2 ≠ 463",
+      "verdict": "refuted",
+      "witness": [
+        -1,
+        10
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "baseline": "refuted",
+      "bounds": [
+        13,
+        10
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_p4_5_355",
+      "modulus": null,
+      "n": 355,
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_p4_5_355_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 3 * x ^ 2 + 4 * x * y + 5 * y ^ 2 ≠ 355",
+      "verdict": "refuted",
+      "witness": [
+        -1,
+        -8
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "baseline": "proved",
+      "bounds": [
+        15,
+        12
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_p4_5_479",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_p4_5_479_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 11,
+      "n": 479,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 + 4 * x * y + 5 * y ^ 2 ≠ 479",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "baseline": "proved",
+      "bounds": [
+        14,
+        11
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_p4_5_384",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_p4_5_384_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 11,
+      "n": 384,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 + 4 * x * y + 5 * y ^ 2 ≠ 384",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "baseline": "proved",
+      "bounds": [
+        13,
+        10
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_p4_5_362",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_p4_5_362_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 4,
+      "n": 362,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 + 4 * x * y + 5 * y ^ 2 ≠ 362",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "baseline": "proved",
+      "bounds": [
+        15,
+        12
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_p4_5_481",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_p4_5_481_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 11,
+      "n": 481,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 + 4 * x * y + 5 * y ^ 2 ≠ 481",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "baseline": "refuted",
+      "bounds": [
+        14,
+        11
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_p4_5_405",
+      "modulus": null,
+      "n": 405,
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_p4_5_405_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 3 * x ^ 2 + 4 * x * y + 5 * y ^ 2 ≠ 405",
+      "verdict": "refuted",
+      "witness": [
+        -12,
+        9
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "baseline": "proved",
+      "bounds": [
+        13,
+        10
+      ],
+      "c": 5,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_p4_5_338",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_p4_5_338_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 4,
+      "n": 338,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 + 4 * x * y + 5 * y ^ 2 ≠ 338",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": -5,
+      "baseline": "unresolved",
+      "bounds": [
+        15,
+        10
+      ],
+      "box": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_443_box' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "c": 7,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_m5_7_443",
+      "modulus": null,
+      "n": 443,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 - 5 * x * y + 7 * y ^ 2 ≠ 443",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": -5,
+      "baseline": "unresolved",
+      "bounds": [
+        13,
+        9
+      ],
+      "box": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_351_box' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "c": 7,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_m5_7_351",
+      "modulus": null,
+      "n": 351,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 - 5 * x * y + 7 * y ^ 2 ≠ 351",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": -5,
+      "baseline": "refuted",
+      "bounds": [
+        14,
+        9
+      ],
+      "c": 7,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_m5_7_363",
+      "modulus": null,
+      "n": 363,
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_363_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 3 * x ^ 2 - 5 * x * y + 7 * y ^ 2 ≠ 363",
+      "verdict": "refuted",
+      "witness": [
+        -11,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": -5,
+      "baseline": "unresolved",
+      "bounds": [
+        15,
+        10
+      ],
+      "box": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_460_box' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "c": 7,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_m5_7_460",
+      "modulus": null,
+      "n": 460,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 - 5 * x * y + 7 * y ^ 2 ≠ 460",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": -5,
+      "baseline": "proved",
+      "bounds": [
+        15,
+        10
+      ],
+      "c": 7,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_m5_7_438",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_438_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 4,
+      "n": 438,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 - 5 * x * y + 7 * y ^ 2 ≠ 438",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": -5,
+      "baseline": "proved",
+      "bounds": [
+        14,
+        9
+      ],
+      "c": 7,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_m5_7_386",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_386_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 4,
+      "n": 386,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 - 5 * x * y + 7 * y ^ 2 ≠ 386",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": -5,
+      "baseline": "unresolved",
+      "bounds": [
+        15,
+        10
+      ],
+      "box": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_437_box' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "c": 7,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_m5_7_437",
+      "modulus": null,
+      "n": 437,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 - 5 * x * y + 7 * y ^ 2 ≠ 437",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": -5,
+      "baseline": "unresolved",
+      "bounds": [
+        13,
+        9
+      ],
+      "box": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_341_box' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "c": 7,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_m5_7_341",
+      "modulus": null,
+      "n": 341,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 - 5 * x * y + 7 * y ^ 2 ≠ 341",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": -5,
+      "baseline": "unresolved",
+      "bounds": [
+        15,
+        10
+      ],
+      "box": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_445_box' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "c": 7,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_m5_7_445",
+      "modulus": null,
+      "n": 445,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 - 5 * x * y + 7 * y ^ 2 ≠ 445",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": -5,
+      "baseline": "refuted",
+      "bounds": [
+        15,
+        10
+      ],
+      "c": 7,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_m5_7_420",
+      "modulus": null,
+      "n": 420,
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_420_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 3 * x ^ 2 - 5 * x * y + 7 * y ^ 2 ≠ 420",
+      "verdict": "refuted",
+      "witness": [
+        -14,
+        -6
+      ]
+    },
+    {
+      "a": 3,
+      "b": -5,
+      "baseline": "unresolved",
+      "bounds": [
+        13,
+        9
+      ],
+      "box": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_337_box' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "c": 7,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_m5_7_337",
+      "modulus": null,
+      "n": 337,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 - 5 * x * y + 7 * y ^ 2 ≠ 337",
+      "verdict": "proved"
+    },
+    {
+      "a": 3,
+      "b": -5,
+      "baseline": "unresolved",
+      "bounds": [
+        15,
+        10
+      ],
+      "box": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_473_box' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "c": 7,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_mixed_3_m5_7_473",
+      "modulus": null,
+      "n": 473,
+      "statement": "(x y : ℤ) : 3 * x ^ 2 - 5 * x * y + 7 * y ^ 2 ≠ 473",
+      "verdict": "proved"
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "proved": 25,
+      "refuted": 11,
+      "unresolved": 12
+    },
+    "box_attempts": 12,
+    "candidate_sha256": "cd5f2db302a6e54bc5b745391831d6a19bf36b0608ae5270f2ccfc94ccb1b678",
+    "false_control": {
+      "accepted": false,
+      "receipt": "Attempt.lean:33:148: error: Tactic `decide` proved that the proposition"
+    },
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "trained": false,
+    "verdicts": {
+      "proved": 37,
+      "refuted": 11
+    }
+  }
+}
