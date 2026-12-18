@@ -44,3 +44,17 @@ python -m discovery.mixed_quadratic --lean /path/to/lean --out experiments/mixed
 /path/to/lean experiments/mixed-quadratic/Certificates.lean
 python -m unittest discover -s tests -p test_mixed_quadratic.py
 ```
+
+## Exploratory wider-modulus control
+
+On the 12 baseline residuals only, searching moduli 32–256 found obstructions
+for 10. Lean certified nine under the same per-attempt checker; the modulus-169
+script timed out. Two had no obstruction in the tested range. The finite-box
+stage therefore added three accepted verdicts on top of what this exploratory
+wider search actually certified. This does not rule out larger moduli or a
+more efficient certificate. Timing-dependent timeouts can vary across hosts.
+
+```sh
+python -m discovery.mixed_quadratic_wide --lean /path/to/lean --out experiments/mixed-quadratic
+/path/to/lean experiments/mixed-quadratic/WideModuli.lean
+```

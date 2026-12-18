@@ -1,0 +1,100 @@
+{
+  "certified": 9,
+  "exploratory": true,
+  "moduli": [
+    32,
+    256
+  ],
+  "residuals": 12,
+  "results_sha256": "a7f001b430e13187770a4808b55e43252606f6704ae4c0d17e785db8717f2bda",
+  "rows": [
+    {
+      "id": "case_mixed_2_p1_3_347",
+      "modulus": null
+    },
+    {
+      "check": {
+        "accepted": true,
+        "receipt": "'case_mixed_2_p1_3_371_wide' depends on axioms: [propext, Quot.sound]"
+      },
+      "id": "case_mixed_2_p1_3_371",
+      "modulus": 49
+    },
+    {
+      "check": {
+        "accepted": false,
+        "receipt": "wall timeout"
+      },
+      "id": "case_mixed_2_m3_5_403",
+      "modulus": 169
+    },
+    {
+      "id": "case_mixed_2_m3_5_423",
+      "modulus": null
+    },
+    {
+      "check": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_443_wide' depends on axioms: [propext, Quot.sound]"
+      },
+      "id": "case_mixed_3_m5_7_443",
+      "modulus": 59
+    },
+    {
+      "check": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_351_wide' depends on axioms: [propext, Quot.sound]"
+      },
+      "id": "case_mixed_3_m5_7_351",
+      "modulus": 59
+    },
+    {
+      "check": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_460_wide' depends on axioms: [propext, Quot.sound]"
+      },
+      "id": "case_mixed_3_m5_7_460",
+      "modulus": 59
+    },
+    {
+      "check": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_437_wide' depends on axioms: [propext, Quot.sound]"
+      },
+      "id": "case_mixed_3_m5_7_437",
+      "modulus": 59
+    },
+    {
+      "check": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_341_wide' depends on axioms: [propext, Quot.sound]"
+      },
+      "id": "case_mixed_3_m5_7_341",
+      "modulus": 121
+    },
+    {
+      "check": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_445_wide' depends on axioms: [propext, Quot.sound]"
+      },
+      "id": "case_mixed_3_m5_7_445",
+      "modulus": 59
+    },
+    {
+      "check": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_337_wide' depends on axioms: [propext, Quot.sound]"
+      },
+      "id": "case_mixed_3_m5_7_337",
+      "modulus": 59
+    },
+    {
+      "check": {
+        "accepted": true,
+        "receipt": "'case_mixed_3_m5_7_473_wide' depends on axioms: [propext, Quot.sound]"
+      },
+      "id": "case_mixed_3_m5_7_473",
+      "modulus": 121
+    }
+  ]
+}
