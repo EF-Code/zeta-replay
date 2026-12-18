@@ -1,0 +1,1431 @@
+{
+  "rows": [
+    {
+      "a": 1,
+      "b": 1,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_1_2_114",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_1_2_114_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 9,
+      "n": 114,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 1 * y ^ 2 ≠ 114",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_1_2_89",
+      "modulus": null,
+      "n": 89,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_1_1_2_89_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 1 * y ^ 2 ≠ 89",
+      "verdict": "refuted",
+      "witness": [
+        -8,
+        -5
+      ]
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_1_2_32",
+      "modulus": null,
+      "n": 32,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_1_1_2_32_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 1 * y ^ 2 ≠ 32",
+      "verdict": "refuted",
+      "witness": [
+        -4,
+        -4
+      ]
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_1_2_38",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_1_2_38_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 8,
+      "n": 38,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 1 * y ^ 2 ≠ 38",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_1_2_111",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_1_2_111_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 4,
+      "n": 111,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 1 * y ^ 2 ≠ 111",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_1_2_143",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_1_2_143_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 4,
+      "n": 143,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 1 * y ^ 2 ≠ 143",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_1_2_147",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_1_2_147_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 4,
+      "n": 147,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 1 * y ^ 2 ≠ 147",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_1_2_121",
+      "modulus": null,
+      "n": 121,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_1_1_2_121_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 1 * y ^ 2 ≠ 121",
+      "verdict": "refuted",
+      "witness": [
+        -11,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_1_2_131",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_1_2_131_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 4,
+      "n": 131,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 1 * y ^ 2 ≠ 131",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_1_2_70",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_1_2_70_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 8,
+      "n": 70,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 1 * y ^ 2 ≠ 70",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_1_2_48",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_1_2_48_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 9,
+      "n": 48,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 1 * y ^ 2 ≠ 48",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_1_2_23",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_1_2_23_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 4,
+      "n": 23,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 1 * y ^ 2 ≠ 23",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_2_90",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_2_2_90_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 16,
+      "n": 90,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 2 * y ^ 2 ≠ 90",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_2_63",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_2_2_63_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 8,
+      "n": 63,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 2 * y ^ 2 ≠ 63",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_2_96",
+      "modulus": null,
+      "n": 96,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_1_2_2_96_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 2 * y ^ 2 ≠ 96",
+      "verdict": "refuted",
+      "witness": [
+        -8,
+        -4
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_2_112",
+      "modulus": null,
+      "n": 112,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 2 * y ^ 2 ≠ 112",
+      "verdict": "unresolved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_2_122",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_2_2_122_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 16,
+      "n": 122,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 2 * y ^ 2 ≠ 122",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_2_31",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_2_2_31_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 8,
+      "n": 31,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 2 * y ^ 2 ≠ 31",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_2_145",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_2_2_145_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 25,
+      "n": 145,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 2 * y ^ 2 ≠ 145",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_2_127",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_2_2_127_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 8,
+      "n": 127,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 2 * y ^ 2 ≠ 127",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_2_53",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_2_2_53_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 8,
+      "n": 53,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 2 * y ^ 2 ≠ 53",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_2_76",
+      "modulus": null,
+      "n": 76,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_1_2_2_76_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 2 * y ^ 2 ≠ 76",
+      "verdict": "refuted",
+      "witness": [
+        -2,
+        -6
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_2_92",
+      "modulus": null,
+      "n": 92,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 2 * y ^ 2 ≠ 92",
+      "verdict": "unresolved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_2_98",
+      "modulus": null,
+      "n": 98,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_1_2_2_98_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 2 * y ^ 2 ≠ 98",
+      "verdict": "refuted",
+      "witness": [
+        0,
+        -7
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_3_2_90",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_3_2_90_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 4,
+      "n": 90,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 3 * y ^ 2 ≠ 90",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_3_2_144",
+      "modulus": null,
+      "n": 144,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_1_3_2_144_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 3 * y ^ 2 ≠ 144",
+      "verdict": "refuted",
+      "witness": [
+        -12,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_3_2_79",
+      "modulus": null,
+      "n": 79,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_1_3_2_79_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 3 * y ^ 2 ≠ 79",
+      "verdict": "refuted",
+      "witness": [
+        -2,
+        -5
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_3_2_58",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_3_2_58_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 4,
+      "n": 58,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 3 * y ^ 2 ≠ 58",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_3_2_68",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_3_2_68_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 3,
+      "n": 68,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 3 * y ^ 2 ≠ 68",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_3_2_33",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_3_2_33_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 9,
+      "n": 33,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 3 * y ^ 2 ≠ 33",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_3_2_118",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_3_2_118_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 4,
+      "n": 118,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 3 * y ^ 2 ≠ 118",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_3_2_43",
+      "modulus": null,
+      "n": 43,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_1_3_2_43_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 3 * y ^ 2 ≠ 43",
+      "verdict": "refuted",
+      "witness": [
+        -4,
+        -3
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_3_2_132",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_3_2_132_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 9,
+      "n": 132,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 3 * y ^ 2 ≠ 132",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_3_2_150",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_3_2_150_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 4,
+      "n": 150,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 3 * y ^ 2 ≠ 150",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_3_2_32",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_3_2_32_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 3,
+      "n": 32,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 3 * y ^ 2 ≠ 32",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_3_2_135",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_3_2_135_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 25,
+      "n": 135,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 2 + 3 * y ^ 2 ≠ 135",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_3_2_37",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_2_3_2_37_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 3,
+      "n": 37,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 3 * y ^ 2 ≠ 37",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_3_2_73",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_2_3_2_73_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 3,
+      "n": 73,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 3 * y ^ 2 ≠ 73",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_3_2_111",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_2_3_2_111_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 8,
+      "n": 111,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 3 * y ^ 2 ≠ 111",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_3_2_40",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_2_3_2_40_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 3,
+      "n": 40,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 3 * y ^ 2 ≠ 40",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_3_2_81",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_2_3_2_81_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 8,
+      "n": 81,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 3 * y ^ 2 ≠ 81",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_3_2_58",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_2_3_2_58_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 3,
+      "n": 58,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 3 * y ^ 2 ≠ 58",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_3_2_49",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_2_3_2_49_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 3,
+      "n": 49,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 3 * y ^ 2 ≠ 49",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_3_2_77",
+      "modulus": null,
+      "n": 77,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_2_3_2_77_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 3 * y ^ 2 ≠ 77",
+      "verdict": "refuted",
+      "witness": [
+        -5,
+        -3
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_3_2_48",
+      "modulus": null,
+      "n": 48,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_2_3_2_48_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 3 * y ^ 2 ≠ 48",
+      "verdict": "refuted",
+      "witness": [
+        0,
+        -4
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_3_2_68",
+      "modulus": null,
+      "n": 68,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 3 * y ^ 2 ≠ 68",
+      "verdict": "unresolved"
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_3_2_134",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_2_3_2_134_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 16,
+      "n": 134,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 3 * y ^ 2 ≠ 134",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "degree": 2,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_3_2_43",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_2_3_2_43_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 3,
+      "n": 43,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 2 + 3 * y ^ 2 ≠ 43",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_3_64",
+      "modulus": null,
+      "n": 64,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_1_2_3_64_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 1 * x ^ 3 + 2 * y ^ 3 ≠ 64",
+      "verdict": "refuted",
+      "witness": [
+        -4,
+        4
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_3_119",
+      "modulus": null,
+      "n": 119,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 3 + 2 * y ^ 3 ≠ 119",
+      "verdict": "unresolved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_3_132",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_2_3_132_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 8,
+      "n": 132,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 3 + 2 * y ^ 3 ≠ 132",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_3_63",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_2_3_63_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 27,
+      "n": 63,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 3 + 2 * y ^ 3 ≠ 63",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_3_141",
+      "modulus": null,
+      "n": 141,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_1_2_3_141_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 1 * x ^ 3 + 2 * y ^ 3 ≠ 141",
+      "verdict": "refuted",
+      "witness": [
+        5,
+        2
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_3_129",
+      "modulus": null,
+      "n": 129,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_1_2_3_129_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 1 * x ^ 3 + 2 * y ^ 3 ≠ 129",
+      "verdict": "refuted",
+      "witness": [
+        1,
+        4
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_3_82",
+      "modulus": null,
+      "n": 82,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_1_2_3_82_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 1 * x ^ 3 + 2 * y ^ 3 ≠ 82",
+      "verdict": "refuted",
+      "witness": [
+        14,
+        -11
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_3_80",
+      "modulus": null,
+      "n": 80,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_1_2_3_80_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 1 * x ^ 3 + 2 * y ^ 3 ≠ 80",
+      "verdict": "refuted",
+      "witness": [
+        4,
+        2
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_3_139",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_2_3_139_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 9,
+      "n": 139,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 3 + 2 * y ^ 3 ≠ 139",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_3_113",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_2_3_113_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 9,
+      "n": 113,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 3 + 2 * y ^ 3 ≠ 113",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_3_14",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_1_2_3_14_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 9,
+      "n": 14,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 3 + 2 * y ^ 3 ≠ 14",
+      "verdict": "proved"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_1_2_3_56",
+      "modulus": null,
+      "n": 56,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 1 * x ^ 3 + 2 * y ^ 3 ≠ 56",
+      "verdict": "unresolved"
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_5_3_100",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_2_5_3_100_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 8,
+      "n": 100,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 3 + 5 * y ^ 3 ≠ 100",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_5_3_81",
+      "modulus": null,
+      "n": 81,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_2_5_3_81_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 2 * x ^ 3 + 5 * y ^ 3 ≠ 81",
+      "verdict": "refuted",
+      "witness": [
+        -3,
+        3
+      ]
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_5_3_18",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_2_5_3_18_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 27,
+      "n": 18,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 3 + 5 * y ^ 3 ≠ 18",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_5_3_142",
+      "modulus": null,
+      "n": 142,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 3 + 5 * y ^ 3 ≠ 142",
+      "verdict": "unresolved"
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_5_3_104",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_2_5_3_104_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 7,
+      "n": 104,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 3 + 5 * y ^ 3 ≠ 104",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_5_3_115",
+      "modulus": null,
+      "n": 115,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_2_5_3_115_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 2 * x ^ 3 + 5 * y ^ 3 ≠ 115",
+      "verdict": "refuted",
+      "witness": [
+        5,
+        -3
+      ]
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_5_3_37",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_2_5_3_37_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 9,
+      "n": 37,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 3 + 5 * y ^ 3 ≠ 37",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_5_3_63",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_2_5_3_63_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 27,
+      "n": 63,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 3 + 5 * y ^ 3 ≠ 63",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_5_3_112",
+      "modulus": null,
+      "n": 112,
+      "novelty": "not_assessed",
+      "refutation": {
+        "accepted": true,
+        "receipt": "'case_2_5_3_112_refutation' does not depend on any axioms"
+      },
+      "statement": "(x y : ℤ) : 2 * x ^ 3 + 5 * y ^ 3 ≠ 112",
+      "verdict": "refuted",
+      "witness": [
+        6,
+        -4
+      ]
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_5_3_103",
+      "modulus": null,
+      "n": 103,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 3 + 5 * y ^ 3 ≠ 103",
+      "verdict": "unresolved"
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_5_3_120",
+      "modular": {
+        "accepted": true,
+        "receipt": "'case_2_5_3_120_modular' depends on axioms: [propext, Quot.sound]"
+      },
+      "modulus": 7,
+      "n": 120,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 3 + 5 * y ^ 3 ≠ 120",
+      "verdict": "proved"
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "degree": 3,
+      "grind": {
+        "accepted": false,
+        "receipt": "Attempt.lean:9:2: error: `grind` failed"
+      },
+      "id": "case_2_5_3_96",
+      "modulus": null,
+      "n": 96,
+      "novelty": "not_assessed",
+      "statement": "(x y : ℤ) : 2 * x ^ 3 + 5 * y ^ 3 ≠ 96",
+      "verdict": "unresolved"
+    }
+  ],
+  "summary": {
+    "admission_rejected": true,
+    "candidate_sha256": "850068eec29f1275c0ec312af88495c0bb6fbf9178b5c3cf20ed958ce0788729",
+    "grind_proved": 0,
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "modular_proved": 45,
+    "n": 72,
+    "novelty_claims": 0,
+    "trained": false,
+    "verdicts": {
+      "proved": 45,
+      "refuted": 19,
+      "unresolved": 8
+    }
+  }
+}
