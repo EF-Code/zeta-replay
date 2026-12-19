@@ -1,0 +1,80 @@
+{
+  "ids": [
+    {
+      "case": "proofnet-217",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_1_1_29",
+      "src_sha256": "b02375df0c9dbc4e62c2f19067a1c218e39473777e857421bc2d653a42b29e06"
+    },
+    {
+      "case": "proofnet-50",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_4_4_7",
+      "src_sha256": "f903b8cbdabdcc86d9f060058ba913c7c4eb54fbd4d982f306e18ac2603bc560"
+    },
+    {
+      "case": "proofnet-36",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_1_6_17",
+      "src_sha256": "ef072ef864d8ad362baa885aa523b33d196c58a2d61ed162df43f261244e19ab"
+    },
+    {
+      "case": "proofnet-60",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_7_1_15",
+      "src_sha256": "5944fd3c42fbec0cf2ddae7e60503dcaede0eb11c20cca2d2c7b293aeba2a1d7"
+    },
+    {
+      "case": "proofnet-222",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_2_4_16a",
+      "src_sha256": "317418ef98fe94693dd40e6cb75b808fc87b00a8079a42484ff4c5da454c45a1"
+    },
+    {
+      "case": "proofnet-242",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_7_1_2",
+      "src_sha256": "2d85685c88bbf39ab4d99aa5cf6e36a106804804e6940a55a017832f590b7268"
+    },
+    {
+      "case": "proofnet-213",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_1_1_15",
+      "src_sha256": "7a58d8dfed709bba33c6880b0f55058bb71e7e18742017ed41c236e833e770b3"
+    },
+    {
+      "case": "proofnet-234",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_4_4_8a",
+      "src_sha256": "a181fc6780fe97884fcecae818d79280f6cf05995ac83507e5da560137d067c6"
+    },
+    {
+      "case": "proofnet-38",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_2_4_4",
+      "src_sha256": "209c3f93d1ab809c6b208a5b4b05d6471000114a95aae2ce6e2590bd7d1fcea8"
+    },
+    {
+      "case": "proofnet-246",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_7_4_27",
+      "src_sha256": "10ef9c6efbad708b9bf4c710e4ad14137a05c177ae4ca2a97972fc44d97eac2a"
+    },
+    {
+      "case": "proofnet-245",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_7_3_16",
+      "src_sha256": "99c188d7d07e16d4637143d0762abcc31f471e2ae56639c20aace3fbfb927083"
+    },
+    {
+      "case": "proofnet-224",
+      "family": "Dummit",
+      "name": "Dummit_Foote_exercise_3_1_22a",
+      "src_sha256": "b560821315ba669b09022687e919f1147fd7e8468b2f55cc0ff95828c762e0b3"
+    }
+  ],
+  "revision": "57c4e00534b242138713909050dcaf2162e34c4b",
+  "slot_heartbeats": 250000,
+  "slot_wall_seconds": 50,
+  "slots": 4
+}
