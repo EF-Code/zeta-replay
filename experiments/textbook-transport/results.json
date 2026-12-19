@@ -1,0 +1,379 @@
+{
+  "manifest_sha256": "684447648c469a75621e4941f9e9173f55472392daa67e6802a7aa89203b9a68",
+  "rows": [
+    {
+      "arms": {
+        "bare_instance": {
+          "first_error": [
+            "failed to synthesize instance of type class\n  atTop.IsCountablyGenerated\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+          ],
+          "script_sha256": "f944b20c7d7b27179198087ef845137f3ed4489b14e13cdecbf22e912443091c",
+          "state": "rejected",
+          "tactic": "infer_instance",
+          "wall_seconds": 1.0765
+        },
+        "normalize_instance": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "9cd70c1f97b80e439de3c2ab47deafe84aac4133e85aa6cc19d11b546c14128d",
+          "state": "proved",
+          "tactic": "rw [\u2190 Filter.prod_atTop_atTop_eq]\nfirst | (infer_instance; done) | (first | (assumption; done) | (rfl; done) | (simp_all; done) | (solve_by_elim; done))",
+          "wall_seconds": 0.9954
+        },
+        "normalize_native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "d18fe0e9d119b7bdf6bb2600ab27b570b5f1f30caa9f7fe883aed7debfa75942",
+          "state": "rejected",
+          "tactic": "rw [\u2190 Filter.prod_atTop_atTop_eq]\nfirst | (assumption; done) | (rfl; done) | (simp_all; done) | (solve_by_elim; done)",
+          "wall_seconds": 1.2294
+        }
+      },
+      "case": "filter-product",
+      "elaboration": "elaborated",
+      "order": [
+        "normalize_native",
+        "normalize_instance",
+        "bare_instance"
+      ],
+      "partition": "natural-class",
+      "source_file_sha256": "3c1d68629ce12667363796008d575e8289344ffface525bafae8e9db5e57b909"
+    },
+    {
+      "arms": {
+        "bare_instance": {
+          "first_error": [
+            "failed to synthesize instance of type class\n  Finite \u2191(f.seq s)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+          ],
+          "script_sha256": "44403077bd493c760c7e3c7aef34c967cf66d6e53e183e1980eaa2a2f1d90c17",
+          "state": "rejected",
+          "tactic": "infer_instance",
+          "wall_seconds": 1.2413
+        },
+        "normalize_instance": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "a95e9056db1c580e8ab5e8c893dc10ab230fee55e276407988c373d8a02f7047",
+          "state": "proved",
+          "tactic": "rw [Set.seq_def]\nfirst | (infer_instance; done) | (first | (assumption; done) | (rfl; done) | (simp_all; done) | (solve_by_elim; done))",
+          "wall_seconds": 1.2434
+        },
+        "normalize_native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "17aa8bb61a63b1cb25c3a5abee40e401b7a3e441ca9005d442ca4139247fbaef",
+          "state": "rejected",
+          "tactic": "rw [Set.seq_def]\nfirst | (assumption; done) | (rfl; done) | (simp_all; done) | (solve_by_elim; done)",
+          "wall_seconds": 1.0666
+        }
+      },
+      "case": "finite-set-sequence",
+      "elaboration": "elaborated",
+      "order": [
+        "bare_instance",
+        "normalize_native",
+        "normalize_instance"
+      ],
+      "partition": "natural-class",
+      "source_file_sha256": "d91d389c6d851be95a1f353be2bcf82185f2e17057dfc63b5a34ca4ee6054907"
+    },
+    {
+      "arms": {
+        "bare_instance": {
+          "first_error": [
+            "failed to synthesize instance of type class\n  Finite \u2191t\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+          ],
+          "script_sha256": "a9a1fc5dc1b4fc5bed9b9b69617ce7b921b128ca7cfbc0775d9b028889e15eb6",
+          "state": "rejected",
+          "tactic": "infer_instance",
+          "wall_seconds": 0.9858
+        },
+        "normalize_instance": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "a9cf6bbf6c8d987fa143016b5c29050eaeea83a5d6f4ea82ad9fa1431c5e289d",
+          "state": "proved",
+          "tactic": "rw [\u2190 Set.sep_eq_of_subset h]\nfirst | (infer_instance; done) | (first | (assumption; done) | (rfl; done) | (simp_all; done) | (solve_by_elim; done))",
+          "wall_seconds": 1.1722
+        },
+        "normalize_native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "c7839b2e649287e9ec717a78b7e698fc4b1eddb49bc9722e430cf6ac45119892",
+          "state": "rejected",
+          "tactic": "rw [\u2190 Set.sep_eq_of_subset h]\nfirst | (assumption; done) | (rfl; done) | (simp_all; done) | (solve_by_elim; done)",
+          "wall_seconds": 1.2631
+        }
+      },
+      "case": "finite-subset",
+      "elaboration": "elaborated",
+      "order": [
+        "bare_instance",
+        "normalize_native",
+        "normalize_instance"
+      ],
+      "partition": "natural-class",
+      "source_file_sha256": "63d8d4380f87f94c5723361cb6f2e789056126c583770e5e0adba4bee9f3f934"
+    },
+    {
+      "arms": {
+        "bare_instance": {
+          "first_error": [
+            "failed to synthesize instance of type class\n  (\ud835\udcdd[\u2260] \u221e).NeBot\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+          ],
+          "script_sha256": "5cd9655b074081b6e7b62a7a2d8a53803f84e4c8098fbccbac555b5340338cbd",
+          "state": "rejected",
+          "tactic": "infer_instance",
+          "wall_seconds": 1.1537
+        },
+        "normalize_instance": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "b31fb484bbf0e3e65291d7aefb9c40613220cd3255cc946547e9e3568cc729e3",
+          "state": "proved",
+          "tactic": "rw [OnePoint.nhdsNE_infty_eq]\nfirst | (infer_instance; done) | (first | (assumption; done) | (rfl; done) | (simp_all; done) | (solve_by_elim; done))",
+          "wall_seconds": 1.3879
+        },
+        "normalize_native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "f9d59d1f8cb7381be176d4fe0c8b4d331f8aedc1bb1a13b6ee561d120b77f4d5",
+          "state": "rejected",
+          "tactic": "rw [OnePoint.nhdsNE_infty_eq]\nfirst | (assumption; done) | (rfl; done) | (simp_all; done) | (solve_by_elim; done)",
+          "wall_seconds": 1.2487
+        }
+      },
+      "case": "point-at-infinity",
+      "elaboration": "elaborated",
+      "order": [
+        "normalize_native",
+        "normalize_instance",
+        "bare_instance"
+      ],
+      "partition": "natural-class",
+      "source_file_sha256": "94ca5accdd8acbcbc21aa024323adb8f93098430bc1dfc70559014d21e1747a0"
+    },
+    {
+      "arms": {
+        "bare_instance": {
+          "first_error": [
+            "failed to synthesize instance of type class\n  Finite \u2191u\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+          ],
+          "script_sha256": "015666d6bede4e47deeda5aefb3b16dcf730c44c7085564edda8cdb53989d7d8",
+          "state": "rejected",
+          "tactic": "infer_instance",
+          "wall_seconds": 1.0892
+        },
+        "normalize_instance": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "590d3c795c3f7916415d2a6f4f02ad3c3a8f793300835732da9d39ae68cddf46",
+          "state": "rejected",
+          "tactic": "rw [\u2190 h]\nfirst | (infer_instance; done) | (first | (assumption; done) | (rfl; done) | (simp_all; done) | (solve_by_elim; done))",
+          "wall_seconds": 1.1167
+        },
+        "normalize_native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "988fb380d2a5b2669cee9104c24bb7221d3e006246c84e7cb3cfb0d167cb2a54",
+          "state": "rejected",
+          "tactic": "rw [\u2190 h]\nfirst | (assumption; done) | (rfl; done) | (simp_all; done) | (solve_by_elim; done)",
+          "wall_seconds": 1.1262
+        }
+      },
+      "case": "finite-product-index",
+      "elaboration": "elaborated",
+      "order": [
+        "bare_instance",
+        "normalize_native",
+        "normalize_instance"
+      ],
+      "partition": "derived-class",
+      "source_file_sha256": "63d8d4380f87f94c5723361cb6f2e789056126c583770e5e0adba4bee9f3f934"
+    },
+    {
+      "arms": {
+        "bare_instance": {
+          "first_error": [
+            "failed to synthesize instance of type class\n  Nonempty \u2191u\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+          ],
+          "script_sha256": "2c28040bbd2b9f0b0768a28b06e638029d7d28678a09660ba3a3b12679c666f4",
+          "state": "rejected",
+          "tactic": "infer_instance",
+          "wall_seconds": 1.1071
+        },
+        "normalize_instance": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "99cfacfb202d7d99f4bd5b365b2ae62e6023882e6f6e3ef98e99103b22ee7189",
+          "state": "proved",
+          "tactic": "rw [h]\nfirst | (infer_instance; done) | (first | (assumption; done) | (rfl; done) | (simp_all; done) | (solve_by_elim; done))",
+          "wall_seconds": 1.1619
+        },
+        "normalize_native": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "f73ab338503317d8513ed4fa51351a3bd935bf6230b71110b640516c3b089dbb",
+          "state": "proved",
+          "tactic": "rw [h]\nfirst | (assumption; done) | (rfl; done) | (simp_all; done) | (solve_by_elim; done)",
+          "wall_seconds": 1.0355
+        }
+      },
+      "case": "product-nonempty",
+      "elaboration": "elaborated",
+      "order": [
+        "bare_instance",
+        "normalize_native",
+        "normalize_instance"
+      ],
+      "partition": "derived-class",
+      "source_file_sha256": "63d8d4380f87f94c5723361cb6f2e789056126c583770e5e0adba4bee9f3f934"
+    },
+    {
+      "arms": {
+        "bare_instance": {
+          "first_error": [
+            "type class instance expected\n  IsOpenEmbedding \u2191e"
+          ],
+          "script_sha256": "befb2eefd88164dd6da3765aea7325968183963b827b571c5daa6356fdf6486d",
+          "state": "rejected",
+          "tactic": "infer_instance",
+          "wall_seconds": 1.2544
+        },
+        "normalize_instance": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "d0b18560f73288b86995f5e3a56a6756cf5e09794088aa3346ed8c046f149129",
+          "state": "rejected",
+          "tactic": "rw [h] at *\nfirst | (infer_instance; done) | (first | (assumption; done) | (rfl; done) | (simp_all; done) | (solve_by_elim; done))",
+          "wall_seconds": 1.1509
+        },
+        "normalize_native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "5798658e5338e31c00b71a47ba0b4c23054037f3b40abd43ab35c4bc5306ec4f",
+          "state": "rejected",
+          "tactic": "rw [h] at *\nfirst | (assumption; done) | (rfl; done) | (simp_all; done) | (solve_by_elim; done)",
+          "wall_seconds": 1.1593
+        }
+      },
+      "case": "source-open-embedding",
+      "elaboration": "elaborated",
+      "order": [
+        "normalize_instance",
+        "bare_instance",
+        "normalize_native"
+      ],
+      "partition": "natural-hard-nonclass",
+      "source_file_sha256": "c0a50ce74ed65fe5dd9fa25f901c9eeeb3241e3da4539805d58893ef8a6563a3"
+    },
+    {
+      "arms": {
+        "bare_instance": {
+          "first_error": [
+            "type class instance expected\n  s.Subsingleton"
+          ],
+          "script_sha256": "29ad7619547ded30e55fb95d4a4619d42613b081748324f06ad35ffa85c35766",
+          "state": "rejected",
+          "tactic": "infer_instance",
+          "wall_seconds": 1.1847
+        },
+        "normalize_instance": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "26490425daca2896e87dcadceb87ed11b8c18e9f9d669116dc74e9fafddce7d0",
+          "state": "rejected",
+          "tactic": "rw [Set.einfsep_top] at hs\nfirst | (infer_instance; done) | (first | (assumption; done) | (rfl; done) | (simp_all; done) | (solve_by_elim; done))",
+          "wall_seconds": 1.4567
+        },
+        "normalize_native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "76ada557d9068c9c2964aa33eae78b63bd5904ef46313e974c5eec05520d6267",
+          "state": "rejected",
+          "tactic": "rw [Set.einfsep_top] at hs\nfirst | (assumption; done) | (rfl; done) | (simp_all; done) | (solve_by_elim; done)",
+          "wall_seconds": 1.3742
+        }
+      },
+      "case": "infinite-einfsep",
+      "elaboration": "elaborated",
+      "order": [
+        "normalize_native",
+        "normalize_instance",
+        "bare_instance"
+      ],
+      "partition": "natural-hard-nonclass",
+      "source_file_sha256": "8ffb90aea9e681822d6efbab17491fb7d3de601e93af3cb0e471fbec8baf7015"
+    }
+  ],
+  "runner_sha256": "cf5ce82ff77f89410646b657cbe93ebb561e6455bf7b1e1663bcf2ac2a977042",
+  "summary": {
+    "natural-class": {
+      "bare_instance": {
+        "rejected": 4
+      },
+      "normalize_native": {
+        "rejected": 4
+      },
+      "normalize_instance": {
+        "proved": 4
+      }
+    },
+    "derived-class": {
+      "bare_instance": {
+        "rejected": 2
+      },
+      "normalize_native": {
+        "rejected": 1,
+        "proved": 1
+      },
+      "normalize_instance": {
+        "rejected": 1,
+        "proved": 1
+      }
+    },
+    "natural-hard-nonclass": {
+      "bare_instance": {
+        "rejected": 2
+      },
+      "normalize_native": {
+        "rejected": 2
+      },
+      "normalize_instance": {
+        "rejected": 2
+      }
+    }
+  }
+}
