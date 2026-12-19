@@ -1,0 +1,28 @@
+{
+  "arms": {
+    "name_visible": {
+      "axioms": null,
+      "script_sha256": "dda9d6793cf44f6a319cd353ccfedff1b1b19791a0b800cd7030ca3ce8f35bf5",
+      "state": "rejected",
+      "tactic": "have hName := h\ninfer_instance"
+    },
+    "rewrite_then_instance": {
+      "axioms": [],
+      "independent_replay": "proved",
+      "script_sha256": "dbc99865d48033a85726d6d9dc04bd23f2f755436c2a9e8d48bbda5a932ae6f2",
+      "state": "proved",
+      "tactic": "rw [h]\ninfer_instance"
+    },
+    "root_instance": {
+      "axioms": null,
+      "script_sha256": "4dd0eb27d9d51d9913c73cff9d25d9f8da60a90cfa50609d03c6ad5bbecf2561",
+      "state": "rejected",
+      "tactic": "infer_instance"
+    }
+  },
+  "prelude": "class Ready (b : Bool) : Prop where\n  witness : True\ninstance : Ready true := ⟨True.intro⟩",
+  "slot_heartbeats": 250000,
+  "slot_wall_seconds": 50,
+  "statement": "(b : Bool) (h : b = true) : Ready b",
+  "status": "synthetic mechanism control, not a held-out score"
+}
