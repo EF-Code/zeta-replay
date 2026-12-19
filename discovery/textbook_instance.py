@@ -67,7 +67,9 @@ def main():
                 if w["state"]!="proved" or w["axioms"]!=v["axioms"]:
                     v.update(state="verification_disagreed", first_attempt_state="proved",
                              script_sha256=tb.digest(script.encode()),
-                             independent_replay=w["state"], replay_axioms=w.get("axioms"))
+                             independent_replay=w["state"], replay_axioms=w.get("axioms"),
+                             replay_errors=[(level,msg[:300]) for level,msg in w.get("messages",())
+                                            if level in ("error","process")])
                 else:
                     v.update(tactic=tactics[k],script_sha256=tb.digest(script.encode()),independent_replay="proved")
             arms[k]=v
