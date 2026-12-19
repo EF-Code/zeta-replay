@@ -1,0 +1,57 @@
+{
+  "lean": "4.34.0",
+  "mathlib_revision": "5ed2965256430c3649e86755f9576b54eca72435",
+  "algorithm_commit": "2443e7681bfe63cc777de7624884e663173ea404",
+  "per_arm_slots": 1,
+  "per_slot_heartbeats": 250000,
+  "per_slot_wall_seconds": 50,
+  "rules": "at most eight local equality/iff directions then at most sixteen directions ranked by Lean's pinned discrimination tree; one rewrite with assumption-only side conditions, then typeclass synthesis; no hints read from manifest; exact natural target instances removed; no exact? or source proof poses",
+  "rows": [
+    {
+      "case": "graph-union-fintype",
+      "partition": "natural-graph",
+      "module": "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "source": "Mathlib/Combinatorics/SimpleGraph/Basic.lean",
+      "anchor": "instance fintypeEdgeSetSup",
+      "prelude": "open SimpleGraph\nattribute [-instance] SimpleGraph.fintypeEdgeSetSup",
+      "statement": "{V : Type*} [DecidableEq V] {G₁ G₂ : SimpleGraph V} [Fintype G₁.edgeSet] [Fintype G₂.edgeSet] : Fintype (G₁ ⊔ G₂).edgeSet"
+    },
+    {
+      "case": "empty-space-finite-measure",
+      "partition": "natural-measure",
+      "module": "Mathlib.MeasureTheory.Measure.Typeclasses.Finite",
+      "source": "Mathlib/MeasureTheory/Measure/Typeclasses/Finite.lean",
+      "anchor": "isFiniteMeasureOfIsEmpty [IsEmpty α]",
+      "prelude": "open MeasureTheory\nattribute [-instance] MeasureTheory.isFiniteMeasureOfIsEmpty",
+      "statement": "{α : Type*} [MeasurableSpace α] (μ : Measure α) [IsEmpty α] : IsFiniteMeasure μ"
+    },
+    {
+      "case": "top-subobject-isomorphism",
+      "partition": "natural-category",
+      "module": "Mathlib.CategoryTheory.Subobject.Lattice",
+      "source": "Mathlib/CategoryTheory/Subobject/Lattice.lean",
+      "anchor": "instance top_arrow_isIso",
+      "prelude": "open CategoryTheory\nattribute [-instance] CategoryTheory.Subobject.top_arrow_isIso",
+      "statement": "{C : Type*} [Category C] {B : C} : IsIso (⊤ : Subobject B).arrow"
+    },
+    {
+      "case": "empty-graph-edge-abstain",
+      "partition": "negative-class",
+      "module": "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "source": "Mathlib/Combinatorics/SimpleGraph/Basic.lean",
+      "anchor": "theorem edgeSet_bot",
+      "prelude": "open SimpleGraph",
+      "statement": ": Nonempty ((⊥ : SimpleGraph Bool).edgeSet)"
+    },
+    {
+      "case": "graph-edge-intersection",
+      "partition": "nonclass",
+      "module": "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "source": "Mathlib/Combinatorics/SimpleGraph/Basic.lean",
+      "anchor": "theorem edgeSet_inf",
+      "prelude": "open SimpleGraph",
+      "statement": "{V : Type*} (G H : SimpleGraph V) : (G ⊓ H).edgeSet = G.edgeSet ∩ H.edgeSet"
+    }
+  ],
+  "selection": "Three named natural class instances, one per disjoint module/family (graph edge finiteness, finite measures on empty spaces, and categorical subobject isomorphism). Fixed shape filter: an explicit natural instance proof whose tactic body is a single rewrite then infer_instance. No performance-based screening, derivatives, or uniformity cases. Two separate controls."
+}
