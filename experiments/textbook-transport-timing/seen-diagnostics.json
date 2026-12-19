@@ -1,0 +1,115 @@
+{
+  "diagnostic_sha256": "7b8bf783989db52fd0bf11c3a233a77477d2c1e18870fd3658562ea121a22c48",
+  "hard_cap_heartbeats": 250000,
+  "hard_cap_seconds": 50,
+  "reserve_heartbeats": 10000,
+  "rows": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "id": "Real.isFiniteMeasure_restrict_Ioo",
+      "independent_replay": "proved",
+      "source_sha256": "bcb14e34cad2ed7144032e42d5bafb7a332ab99ec66ca42fccad97dc73bd28bd",
+      "state": "proved",
+      "trace": [
+        {
+          "accepted": 1,
+          "attempted": 2,
+          "changed": 2,
+          "exceptions": 0,
+          "indexed": 16,
+          "local": 0,
+          "lost_class": 1,
+          "no_instance": 0,
+          "raw_heartbeats": 445011,
+          "reason": "proved",
+          "unchanged": 0
+        }
+      ]
+    },
+    {
+      "id": "Quot.compactSpace",
+      "source_sha256": "4f9e3e179f69f9dd8b37e04d0f92d0c9675a1a5d6efee38be6353a9370699eb1",
+      "state": "rejected",
+      "trace": [
+        {
+          "accepted": 0,
+          "attempted": 1,
+          "changed": 1,
+          "exceptions": 0,
+          "indexed": 1,
+          "local": 0,
+          "lost_class": 1,
+          "no_instance": 0,
+          "raw_heartbeats": 199039,
+          "reason": "exhausted",
+          "unchanged": 0
+        }
+      ]
+    },
+    {
+      "id": "MeasureTheory.isProbabilityMeasure_comap_down",
+      "source_sha256": "08cc05c0f644db6b91c7b0136b486d2b841f8028c407b6c4c9e79b98c622b541",
+      "state": "rejected",
+      "trace": [
+        {
+          "accepted": 0,
+          "attempted": 7,
+          "changed": 3,
+          "exceptions": 0,
+          "indexed": 7,
+          "local": 0,
+          "lost_class": 2,
+          "no_instance": 1,
+          "raw_heartbeats": 323197,
+          "reason": "exhausted",
+          "unchanged": 0
+        }
+      ]
+    },
+    {
+      "id": "Finite.Set.finite_biUnion'",
+      "source_sha256": "c6bce2582d26a544e394ba782d74128a0a7359bd664c9601083096169e30d656",
+      "state": "rejected",
+      "trace": [
+        {
+          "accepted": 0,
+          "attempted": 16,
+          "changed": 2,
+          "exceptions": 0,
+          "indexed": 16,
+          "local": 0,
+          "lost_class": 1,
+          "no_instance": 1,
+          "raw_heartbeats": 318975,
+          "reason": "exhausted",
+          "unchanged": 0
+        }
+      ]
+    },
+    {
+      "id": "previous-nonclass-graph-intersection",
+      "source_sha256": "39f6c44395e47635302b7086ae455b595fe12c9e8e9bf741b85c63bca66e464a",
+      "state": "rejected",
+      "trace": [
+        {
+          "accepted": 0,
+          "attempted": 0,
+          "changed": 0,
+          "exceptions": 0,
+          "indexed": 0,
+          "local": 0,
+          "lost_class": 0,
+          "no_instance": 0,
+          "raw_heartbeats": 157,
+          "reason": "nonclass",
+          "unchanged": 0
+        }
+      ]
+    }
+  ],
+  "scope": "structural diagnostic on fixed seen cases; not scored"
+}
