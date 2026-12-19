@@ -4,7 +4,7 @@ import subprocess
 import time
 from . import textbook_transfer as tb
 
-PROPOSAL = re.compile(r"(?m)^\s*\[apply\] refine ((?:[A-Za-z_][\w']*\.)*[A-Za-z_][\w']*) (?:\?_)(?: \?_){0,3}\s*$")
+PROPOSAL = re.compile(r"(?m)^\s*\[apply\] (?:refine|exact) ((?:[A-Za-z_][\w']*\.)*[A-Za-z_][\w']*)(?=\s|$)")
 SHARED = """first
   | (intros; simp_all; done)
   | (intros; grind; done)
@@ -41,6 +41,10 @@ def run_case(lean, root, row):
     def attempt(tactic, audited=True):
         started = time.monotonic()
         src = tb.render(row, tactic)
+        if not audited:
+            # Force diagnostics to survive even if apply? produces a closed
+            # exploratory term. This run is never a proof certificate.
+            src += '\n#check zr_nonexistent_exploratory_sentinel\n'
         r = tb.check(lean, root, src, True)
         r["elapsed_seconds"] = round(time.monotonic() - started, 3)
         if audited and r["state"] == "proved":
