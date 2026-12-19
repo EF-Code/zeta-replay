@@ -12,3 +12,9 @@ export LEAN_PATH="$(cd "$MATHLIB" && lake env printenv LEAN_PATH)"
 python -m discovery.textbook_auto_wide --lean "$LEAN" --mathlib "$MATHLIB" \
   --manifest experiments/textbook-auto-wide/manifest.json --out /tmp/textbook-auto-wide.json
 ```
+
+## Exploratory result
+
+[Full immutable receipt](results.json). All **11/11** registered natural cases elaborated under their source-directed imports and masks, with no exclusions or substitutions. The automatic route proved **7/11** versus **1/11** for the same native portfolio, with **6 paired gains and 0 losses**. The gains spanned the second marginal of a finite measure, four category-theory classes, and finiteness of a matroid contraction. There were no recorded wall/heartbeat caps or independent replay disagreements. The two reused controls behaved identically in both arms: abstention on the false graph target and success on the non-class graph equality. They are outside the fresh denominator.
+
+This is a score-blind, deterministic sample within a mechanism-enriched source slice, below the intended confirmatory cohort size. It establishes regression-testable breadth for a narrow transport mechanism, not an unconditioned theorem-proving success rate or frontier claim. A stronger next test should lock a source partition without a rewrite-proof-shape filter, compare a stronger audited external baseline under equal total resources, and report both positive and mixed-goal fallback costs.
