@@ -130,6 +130,9 @@ def main():
     replay_p=commands.add_parser("replay", help="replay fixed public benchmark successes")
     replay_p.add_argument("--mathlib",type=Path,required=True)
     replay_p.add_argument("--out",type=Path)
+    diag=commands.add_parser("diagnose", help="attribute fixed seen-case transport outcomes")
+    diag.add_argument("--mathlib",type=Path,required=True)
+    diag.add_argument("--out",type=Path)
     a=p.parse_args()
     lean=compiler(a.lean)
     if a.action=="compile":
@@ -137,7 +140,11 @@ def main():
     elif a.action=="smoke":
         smoke(lean)
     else:
-        r=replay(lean,a.mathlib.resolve())
+        if a.action=="diagnose":
+            from . import transport_diagnostics
+            r=transport_diagnostics.run(lean,a.mathlib.resolve())
+        else:
+            r=replay(lean,a.mathlib.resolve())
         if a.out:
             tb.dump(a.out,r)
         print(json.dumps(r,indent=2))
