@@ -14,3 +14,9 @@ python -m discovery.textbook_depth --lean "$LEAN" --proofnet "$PROOFNET" \
 ```
 
 Reuse the same output file to resume its verified case prefix with the same runner and manifest. The first admitted proof would fail the kernel audit and is never eligible.
+
+## Result
+
+[Final receipt](results.json) · [Root-application attribution](posthoc-root-attribution.json)
+
+The two matched retrieval arms each proved the same **5/14 registered goals (5/13 scorable)**. Four passed the shared native portfolio; one additional proof (ProofNet 150) used the retrieved `Eq.symm`. That gain is against the first native pass, not an equally resourced native-only control. The independently audited attribution passed with the explicit root application and failed with identical leaf solvers alone. Eight cases yielded a distinct child proposal; no proof required it. One goal did not elaborate with the fixed imports, and one native shared attempt reached its heartbeat cap. No change to production defaults or model weights is justified. The next benchmark should add an equal-slot native-only or pinned external prover arm on a broader new source, without tuning these held-out targets.
