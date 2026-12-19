@@ -19,6 +19,15 @@ AUTO = NATIVE + "\n  | zr_auto_transport"
 TACTICS = {"native": NATIVE, "automatic": AUTO}
 
 
+def render(row, tactic):
+    source = tb.render(row, tactic)
+    # A class witness such as Fintype lives in Type, not Prop; still audit
+    # its checked declaration using the identical #print axioms boundary.
+    if tactic is not None and row["statement"].split(" : ")[-1].startswith("Fintype "):
+        source = source.replace(f"theorem {tb.ID} ", f"noncomputable def {tb.ID} ", 1)
+    return source
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("mathlib","manifest","out"):
@@ -63,7 +72,7 @@ def main():
             rec["order"]=keys
             for k in keys:
                 tactic=TACTICS[k]
-                src=tb.render(row,tactic)
+                src=render(row,tactic)
                 start=time.monotonic()
                 v=tb.check(a.lean,root,src,True)
                 state=v["state"]
@@ -78,7 +87,7 @@ def main():
                     out["first_error"]=[s[:200] for l,s in v.get("messages",()) if l=="error"][:1]
             if rec["arms"]["automatic"]["state"]=="proved" and rec["arms"]["native"]["state"]!="proved":
                 # Independent diagnostics only; force retention of logged rewrite.
-                diag=tb.check(a.lean,root,tb.render(row,AUTO)+"\n#check zr_nonexistent_diagnostics_marker\n",True)
+                diag=tb.check(a.lean,root,render(row,AUTO)+"\n#check zr_nonexistent_diagnostics_marker\n",True)
                 rec["selected_trace"]=[msg for sev,msg in diag.get("messages",())
                                        if sev=="information" and msg.startswith("zr-transport selected ")]
             return rec
