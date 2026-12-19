@@ -1,0 +1,18 @@
+{
+  "archive_entry_sha256": "06ad682c04fd13890b8f6b6cb77fbe71501237c4da4de46b4bc2aa727cd2e31a",
+  "case": "proofnet-213",
+  "first": {
+    "axioms": [
+      "propext"
+    ],
+    "state": "proved"
+  },
+  "independent_replay": {
+    "axioms": [
+      "propext"
+    ],
+    "state": "proved"
+  },
+  "script_sha256": "b38c8f07e324e5bbb7f824e3132f29c6a7cd7dc7e301e50c45ca158eabd268a3",
+  "status": "same capped archived proof retried without concurrent benchmark"
+}
