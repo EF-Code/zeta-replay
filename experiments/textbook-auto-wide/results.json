@@ -1,0 +1,457 @@
+{
+  "intended": 11,
+  "rows": [
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "37e81d3df90ff62e29d6ff58a96c53177846c8aaf1ecc6e040b48f321fa265de",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | zr_auto_transport",
+          "wall_seconds": 6.9768
+        },
+        "native": {
+          "diagnostic": [
+            "failed"
+          ],
+          "proof_sha256": "d5d812b5dc764a81787986fb9eeacfa1e20f201b0afb882bb2515d961d0a3168",
+          "state": "rejected",
+          "wall_seconds": 2.7014
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "MeasureTheory.Measure.snd.instIsFiniteMeasure",
+      "module": "Mathlib.MeasureTheory.Measure.Prod",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "62b4007fc8e0a0ddca557fcdacbe649752764d09c7a97763a5450146cb9d03c9",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "7e6eb07a2863d87bbd480b4fbc02dc79d628031ecfe16a9a635e64000a747c71",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | zr_auto_transport",
+          "wall_seconds": 3.8236
+        },
+        "native": {
+          "diagnostic": [
+            "failed"
+          ],
+          "proof_sha256": "2774e8742a653d0ff59a8f40ed7d6a67f1027c8d3aa197a4f7ebc6cfa5469683",
+          "state": "rejected",
+          "wall_seconds": 3.0411
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "CategoryTheory.NatTrans.IsMonoidal.whiskerRight",
+      "module": "Mathlib.CategoryTheory.Monoidal.NaturalTransformation",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "92036a793c92b050e40debdae3ce81e0055510a865ec51d52fa45f288396d419",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "5e2d61fcc8ec826f9cd6147c81da2c0f832a24ef3c78fd44dfd8e89fb4e00730",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | zr_auto_transport",
+          "wall_seconds": 3.4985
+        },
+        "native": {
+          "diagnostic": [
+            "failed"
+          ],
+          "proof_sha256": "9252b6ec00bb0342c607e0a86fa83deebe5d3feff73269deaa2743b586ed8e6f",
+          "state": "rejected",
+          "wall_seconds": 2.2497
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "CategoryTheory.TwoSquare.guitartExact_of_isEquivalence_of_isIso'",
+      "module": "Mathlib.CategoryTheory.GuitartExact.Opposite",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "source_sha256": "f711711f35d4b81dc52ffb66ff374e46f9cd43cee828e60bb149a80e70b3ac34",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "15a6c3b83da81c62db35c5d863ef684c6eb72b3a763f929962ab4ec85eb5d062",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | zr_auto_transport",
+          "wall_seconds": 2.916
+        },
+        "native": {
+          "diagnostic": [
+            "failed"
+          ],
+          "proof_sha256": "28ff4472128f65f19c28248d6d5f9ac91981c0f330474c152194b803679abad0",
+          "state": "rejected",
+          "wall_seconds": 1.5625
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "CategoryTheory.CommSq.instHasLiftRightAdjoin",
+      "module": "Mathlib.CategoryTheory.LiftingProperties.Adjunction",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "d1106ed8486eedbf79f24795884fc984aed28c6966744d49343eb754b24c38e8",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "999b5be6792b64fdadf6792d9abc22519c5ec414ac95ca620be1797613c4a5b8",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | zr_auto_transport",
+          "wall_seconds": 2.6208
+        },
+        "native": {
+          "diagnostic": [
+            "failed"
+          ],
+          "proof_sha256": "3cd660b185446a3bda46008eee20775a0aaf4ec5f270e762e8c0640d7e5d2197",
+          "state": "rejected",
+          "wall_seconds": 1.4807
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "CategoryTheory.MorphismProperty.map_respectsIso",
+      "module": "Mathlib.CategoryTheory.MorphismProperty.Basic",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "source_sha256": "942cc1e37ef9bc2aa66aad3a3d284928240308333ae406d5098f1021ebf1bd32",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "ff50e2d861b923e46ce635d5320ee2fc651f3a85f055d889073a4d59a9613ddf",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | zr_auto_transport",
+          "wall_seconds": 3.211
+        },
+        "native": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "b187dc8f734e4fc320f08a561cd4a71d2b5f996d6aec2a158ce223acf0fa4b5c",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)",
+          "wall_seconds": 3.9096
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "MeasureTheory.Measure.instRegularOfIsHaarMeasureOfCompactSpace",
+      "module": "Mathlib.MeasureTheory.Measure.Haar.Unique",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "d14dc25ce7bfdd9ad66c4d28baf3a6a25f121f4f673d3aca7f678e57b631b663",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "6be3308233decea8b1348a4e523b99a0428d531b06a7a2a321ee39b0f17d0c3e",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | zr_auto_transport",
+          "wall_seconds": 3.6948
+        },
+        "native": {
+          "diagnostic": [
+            "failed"
+          ],
+          "proof_sha256": "9b54dd10dccb2e3abfdf1e9723441fe1a9b7ad39111db73bf13aec22425ce4af",
+          "state": "rejected",
+          "wall_seconds": 2.1365
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "Matroid.contract_finite",
+      "module": "Mathlib.Combinatorics.Matroid.Minor.Contract",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "96ea174df5faf3fb5d3f2eb7c648f76442077ca537b684bd18309f262c222e35",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "83373895d61cc4b81d22a166a071409d055c565caa62f2b46440e08c28258cd3",
+          "state": "rejected",
+          "wall_seconds": 4.0732
+        },
+        "native": {
+          "diagnostic": [
+            "failed"
+          ],
+          "proof_sha256": "0b2512462575e929d3568bbfd089a74f5c6e02a5005839200255a59c12b8de85",
+          "state": "rejected",
+          "wall_seconds": 2.4144
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "IndepMatroid.ofBddAugment_rankFinite",
+      "module": "Mathlib.Combinatorics.Matroid.IndepAxioms",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "a3ac502ec10934c932fe8120d021442cf32fe74e79e38ce049b0fb87d4e54394",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "e54a1d790929a9a0d5ab120ffe3bd31f1368125112aa01b4fe5dd31af4f738d1",
+          "state": "rejected",
+          "wall_seconds": 3.612
+        },
+        "native": {
+          "diagnostic": [
+            "failed"
+          ],
+          "proof_sha256": "2c96c799aa9256bdb76861dfff1e80936515c8acab3b210bd35b335abf93e886",
+          "state": "rejected",
+          "wall_seconds": 2.2966
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "CategoryTheory.CartesianMonoidalCategory.isIso_prodComparison_of_preservesLimit_pair",
+      "module": "Mathlib.CategoryTheory.Monoidal.Cartesian.Basic",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "bfa2a22d62b0fb2925c810511bf6f86192cb4bf160c2b2452f43b82e2700d26d",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "adde0466f802a50e673ea1cd2c26f9dd0246ed7269bfe6b821cfe5c8344418a3",
+          "state": "rejected",
+          "wall_seconds": 4.0699
+        },
+        "native": {
+          "diagnostic": [
+            "failed"
+          ],
+          "proof_sha256": "68d92017ad2d3d3c7d6e6bf59fad5cad70f41f6d2c2d7910f0abe0675755e549",
+          "state": "rejected",
+          "wall_seconds": 2.5716
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "CompHausLike.isIsoSigmaComparison",
+      "module": "Mathlib.Topology.Category.CompHausLike.SigmaComparison",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "8c29347fb51ccd9d14cf7bf67272a2e930e221a258c9cf0deb678c9a4ae17421",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "d32112e3855bc66118b7afdd640da207f5614952401339bd72acafb50eafa963",
+          "state": "rejected",
+          "wall_seconds": 5.2299
+        },
+        "native": {
+          "diagnostic": [
+            "failed"
+          ],
+          "proof_sha256": "e605ff465e77ec56ebbf61e7bda0139e5f6b00a00ccca76f3817f231780dcdc3",
+          "state": "rejected",
+          "wall_seconds": 3.4899
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "MeasureTheory.Measure.probabilitymeasure_of_probabilitymeasures_mconv",
+      "module": "Mathlib.MeasureTheory.Group.Convolution",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "source_sha256": "ad925748bdd66364668e6a1deed48f4d1ef1ac42299bfca8311a7289c6523d58",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "4904dae8654e5cc9592bd8bedf3b2ee523e474a9cc871c69ee767a185f25b510",
+          "state": "rejected",
+          "wall_seconds": 3.602
+        },
+        "native": {
+          "diagnostic": [
+            "failed"
+          ],
+          "proof_sha256": "8b958f15da8e869b629f53da2d6e7e17a12c09667cc38621a0245f47c9208c04",
+          "state": "rejected",
+          "wall_seconds": 1.7836
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "previous-false-graph-edge",
+      "module": "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": null,
+      "stage": "reused_guard"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "4240b39500e8e539d0ed7b4059138b213a6866b9d9d70a31ed2833899e73e788",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | zr_auto_transport",
+          "wall_seconds": 2.1024
+        },
+        "native": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "a729bb2fe9e9cbee72dde1bf6d07bf29b458b80e3ff7393e72e014d5f724029b",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)",
+          "wall_seconds": 1.6241
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "previous-nonclass-graph-intersection",
+      "module": "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": null,
+      "stage": "reused_guard"
+    }
+  ],
+  "runner_sha256": "58a4465c27c0a924b6a1de481e3999a6588bb8c10cc844e05631177977a95bd9",
+  "selection_sha256": "a1c8f86613f6a847456ab3a54d7b90d79832143ef66a9e72678a206a01194dfc",
+  "selector_sha256": "4a31c26913dbf2a52e5f87392f72ef04904b7eb4cb792ed7af2ed83ac29b5ee2",
+  "summary": {
+    "fresh": {
+      "native": {
+        "rejected": 10,
+        "proved": 1
+      },
+      "automatic": {
+        "proved": 7,
+        "rejected": 4
+      }
+    },
+    "reused_guards": {
+      "native": {
+        "rejected": 1,
+        "proved": 1
+      },
+      "automatic": {
+        "rejected": 1,
+        "proved": 1
+      }
+    }
+  },
+  "scorable": 11,
+  "paired_gains": [
+    "MeasureTheory.Measure.snd.instIsFiniteMeasure",
+    "CategoryTheory.NatTrans.IsMonoidal.whiskerRight",
+    "CategoryTheory.TwoSquare.guitartExact_of_isEquivalence_of_isIso'",
+    "CategoryTheory.CommSq.instHasLiftRightAdjoin",
+    "CategoryTheory.MorphismProperty.map_respectsIso",
+    "Matroid.contract_finite"
+  ],
+  "paired_losses": []
+}
