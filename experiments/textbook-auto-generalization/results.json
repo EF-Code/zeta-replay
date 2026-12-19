@@ -1,0 +1,182 @@
+{
+  "algorithm_sha256": "4a31c26913dbf2a52e5f87392f72ef04904b7eb4cb792ed7af2ed83ac29b5ee2",
+  "manifest_sha256": "506957dded932254a4fc30ebbc02944dab8c526a63ce179a3701cca118a2d96b",
+  "rows": [
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "1c36e253f97a068286e7838ca8b27833db8546bc7112b71c04fb967d543dfedb",
+          "search_wall_seconds": 3.0741,
+          "state": "proved",
+          "tactic": "first\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | zr_auto_transport"
+        },
+        "native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "2d8d686f876d4a4bedd6f640728072821aeca33018154bab30618791ffaf183c",
+          "search_wall_seconds": 1.9208,
+          "state": "rejected"
+        }
+      },
+      "case": "graph-union-fintype",
+      "elaboration": "elaborated",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "partition": "natural-graph",
+      "selected_trace": [
+        "zr-transport selected @edgeSet_sup"
+      ],
+      "source_sha256": "97f49ff9b52fe1906b6a2071422b35ec496cd6b3d9d81043e77e56efceb0a73f"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "first_error": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "script_sha256": "57694ac4606d02732c736c679dc81159450e915641f989c55398a582072e4cb6",
+          "search_wall_seconds": 5.5952,
+          "state": "rejected"
+        },
+        "native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "074354619c543c389ad05bd7c40e3a9f1c98123e89bff2c79d21cc14bfc3363a",
+          "search_wall_seconds": 5.9278,
+          "state": "rejected"
+        }
+      },
+      "case": "empty-space-finite-measure",
+      "elaboration": "elaborated",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "partition": "natural-measure",
+      "source_sha256": "85441ff9c83adc73e3c3f560dd7e4e083c34de3c7da15d97f530ca7fe21d2bd7"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "df6325008f607c9fa2c5837ba86b27ecfa198e97d7483156e01c17761cfd8a25",
+          "search_wall_seconds": 2.2548,
+          "state": "proved",
+          "tactic": "first\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | zr_auto_transport"
+        },
+        "native": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "24edcb2a084f7d206c5ba1c81452ae026af78c8fb0d24d76ebb2e779ffd50e34",
+          "search_wall_seconds": 2.1251,
+          "state": "proved",
+          "tactic": "first\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)"
+        }
+      },
+      "case": "top-subobject-isomorphism",
+      "elaboration": "elaborated",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "partition": "natural-category",
+      "source_sha256": "0f7c0577b69151c888dd8d42ef08c69ae40672689b13b26435351b572d503e27"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "first_error": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "script_sha256": "ff48fcda6e61ce6c5056dd54ca5602942973b83757357add3cdf9c63a872a466",
+          "search_wall_seconds": 3.4857,
+          "state": "rejected"
+        },
+        "native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "09c587cff05d5b440db888ca37248737f3d2aa3b658e72e0fe19a2dcec4f0733",
+          "search_wall_seconds": 1.7136,
+          "state": "rejected"
+        }
+      },
+      "case": "empty-graph-edge-abstain",
+      "elaboration": "elaborated",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "partition": "negative-class",
+      "source_sha256": "97f49ff9b52fe1906b6a2071422b35ec496cd6b3d9d81043e77e56efceb0a73f"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "0db4b249735c227175e8adf12e2076c512677cb8cadf2626c655909045ddf8ee",
+          "search_wall_seconds": 1.7781,
+          "state": "proved",
+          "tactic": "first\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | zr_auto_transport"
+        },
+        "native": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "f575b7aa18b1c017af6254a7b798b0654fd41287461461358bc1fe44cb654142",
+          "search_wall_seconds": 1.6747,
+          "state": "proved",
+          "tactic": "first\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)"
+        }
+      },
+      "case": "graph-edge-intersection",
+      "elaboration": "elaborated",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "partition": "nonclass",
+      "source_sha256": "97f49ff9b52fe1906b6a2071422b35ec496cd6b3d9d81043e77e56efceb0a73f"
+    }
+  ],
+  "summary": {
+    "native": {
+      "rejected": 3,
+      "proved": 2
+    },
+    "automatic": {
+      "proved": 3,
+      "rejected": 2
+    }
+  },
+  "runner_commit": "d6bf418793a6772b9b3a99443e58556d5f2bc22d",
+  "independent_negative": "empty-negative.lean",
+  "note": "First invocation fetched a pre-Fintype certificate format and was discarded. This complete run uses the validated noncomputable-def wrapper; no search policy, cohort or caps changed."
+}
