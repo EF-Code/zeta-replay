@@ -1,0 +1,158 @@
+{
+  "manifest_sha256": "5119311fa0ce4c1fc351e03547afb6d5a4d9fec1f7d8441ae3151b132082062d",
+  "rows": [
+    {
+      "arms": {
+        "focused": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-219",
+      "elaboration": "elaborated",
+      "order": [
+        "ordinary",
+        "focused"
+      ]
+    },
+    {
+      "arms": {
+        "focused": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "a45af795adf6da5dd9cf0f9c3883f4afe5118f31b055e935ba485e1682437bce",
+          "state": "proved",
+          "tactic": "first\n  | (intros; infer_instance; done)\n  | (intros; constructor <;> infer_instance; done)\n  | (intros; apply_assumption; done)\n  | (intros; simp_all; done)\n  | (intros; grind; done)\n  | (intros; exact? +grind; done)\n  | (intros; solve_by_elim; done)"
+        },
+        "ordinary": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "cd283be8cb07e7c731c3dc2283f4cf6908edc20707fbf08c1ea2b67d6482445e",
+          "state": "proved",
+          "tactic": "first\n  | (intros; simp_all; done)\n  | (intros; grind; done)\n  | (intros; exact? +grind; done)\n  | (intros; solve_by_elim; done)"
+        }
+      },
+      "case": "proofnet-49",
+      "elaboration": "elaborated",
+      "order": [
+        "focused",
+        "ordinary"
+      ]
+    },
+    {
+      "arms": {},
+      "case": "proofnet-46",
+      "elaboration": "rejected"
+    },
+    {
+      "arms": {
+        "focused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "80c68ab0b7c06b04d9551d43bad7603c9ef65c23d6659ca8b366f7b7cabd04fa",
+          "state": "proved",
+          "tactic": "first\n  | (intros; infer_instance; done)\n  | (intros; constructor <;> infer_instance; done)\n  | (intros; apply_assumption; done)\n  | (intros; simp_all; done)\n  | (intros; grind; done)\n  | (intros; exact? +grind; done)\n  | (intros; solve_by_elim; done)"
+        },
+        "ordinary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "67be8b74e66be6cdab11b2d558d634388d676dd5dc415fdf9d92bda50883a143",
+          "state": "proved",
+          "tactic": "first\n  | (intros; simp_all; done)\n  | (intros; grind; done)\n  | (intros; exact? +grind; done)\n  | (intros; solve_by_elim; done)"
+        }
+      },
+      "case": "proofnet-58",
+      "elaboration": "elaborated",
+      "order": [
+        "focused",
+        "ordinary"
+      ]
+    },
+    {
+      "arms": {
+        "focused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "9de0f262b208bcff2c1d5a69f62a62bdcc4bd1b4f0ba763224964aa23412db50",
+          "state": "proved",
+          "tactic": "first\n  | (intros; infer_instance; done)\n  | (intros; constructor <;> infer_instance; done)\n  | (intros; apply_assumption; done)\n  | (intros; simp_all; done)\n  | (intros; grind; done)\n  | (intros; exact? +grind; done)\n  | (intros; solve_by_elim; done)"
+        },
+        "ordinary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "13ea87ce2f631aec7c664167b8273bb7920d39896d58be5e9fb08d3ac846bf36",
+          "state": "proved",
+          "tactic": "first\n  | (intros; simp_all; done)\n  | (intros; grind; done)\n  | (intros; exact? +grind; done)\n  | (intros; solve_by_elim; done)"
+        }
+      },
+      "case": "proofnet-40",
+      "elaboration": "elaborated",
+      "order": [
+        "ordinary",
+        "focused"
+      ]
+    },
+    {
+      "arms": {
+        "focused": {
+          "state": "timeout"
+        },
+        "ordinary": {
+          "state": "timeout"
+        }
+      },
+      "case": "proofnet-220",
+      "elaboration": "elaborated",
+      "order": [
+        "ordinary",
+        "focused"
+      ]
+    },
+    {
+      "arms": {},
+      "case": "proofnet-233",
+      "elaboration": "timeout"
+    }
+  ],
+  "summary": {
+    "ordinary": {
+      "rejected": 1,
+      "proved": 3,
+      "timeout": 1
+    },
+    "focused": {
+      "rejected": 1,
+      "proved": 3,
+      "timeout": 1
+    }
+  },
+  "unscorable": [
+    "proofnet-46",
+    "proofnet-233"
+  ],
+  "note": "First pilot invocation stopped on an independent replay disagreement before persisting that case or its detailed verifier state. This all-cases rerun used identical policies and caps with stronger diagnostic reporting, and did not reproduce a verification disagreement."
+}
