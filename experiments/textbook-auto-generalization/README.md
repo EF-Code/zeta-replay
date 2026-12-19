@@ -11,3 +11,7 @@ python -m discovery.textbook_auto_transport --lean "$LEAN" --mathlib "$MATHLIB" 
 ```
 
 For a witness in `Type` such as `Fintype`, the driver audits a checked noncomputable definition rather than a proposition theorem, with the same axiom allowlist and independent replay. An initial invocation fetched the preceding certificate-format driver before that change landed; its full output is not the scored run. No goal, search tactic, ranking rule or resource cap was changed.
+
+## Result
+
+[Immutable result](results.json). All five goals elaborated and every success was independently reproduced. The automatic arm proved **3/5** versus **2/5** native. Among the three natural class goals the count was **2/3 vs 1/3**. The one differential gain was from graph combinatorics: the selector found `edgeSet_sup` without an oracle and proved the union-edge `Fintype` witness. The finite-measure target did not close in either arm; the categorical statement and non-class graph equality were shared successes. Both abstained from the [independently refuted](empty-negative.lean) false graph target. No caps or replay disagreements. This demonstrates one transferable behavior beyond uniformity in a small enriched tranche, not a claim of general benchmark leadership.
