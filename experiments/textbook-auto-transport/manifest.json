@@ -66,7 +66,7 @@
       "partition": "nonclass",
       "module": "Mathlib.Topology.Clopen",
       "source": "Mathlib/Topology/Clopen.lean",
-      "anchor": "namespace Set",
+      "anchor": "theorem IsClopen.inter",
       "prelude": "open Set",
       "statement": "{X : Type*} [TopologicalSpace X] {s t : Set X} (hs : IsClosed s) (ht : IsClosed t) : IsClosed (s ∩ t)"
     }
