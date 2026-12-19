@@ -1,0 +1,90 @@
+{
+  "mathlib_revision": "5ed2965256430c3649e86755f9576b54eca72435",
+  "lean": "4.34.0",
+  "solver_slots_per_arm": 1,
+  "heartbeat_cap": 250000,
+  "wall_seconds": 50,
+  "selection": "mechanism-enriched statement-only external declarations or labeled derivatives; six class targets and two non-class controls; no previous benchmark target; fixed rewrite supplied equally to both normalized arms",
+  "rows": [
+    {
+      "case": "filter-product",
+      "source": "Mathlib/Order/Filter/AtTopBot/CountablyGenerated.lean",
+      "anchor": "instance instIsCountablyGeneratedAtTopProd ",
+      "module": "Mathlib.Order.Filter.AtTopBot.CountablyGenerated",
+      "mode": "natural-class",
+      "prelude": "open Filter\nattribute [-instance] Filter.instIsCountablyGeneratedAtTopProd",
+      "stmt": "{α β : Type*} [Preorder α] [Filter.IsCountablyGenerated (Filter.atTop : Filter α)] [Preorder β] [Filter.IsCountablyGenerated (Filter.atTop : Filter β)] : Filter.IsCountablyGenerated (Filter.atTop : Filter (α × β))",
+      "rewrite": "rw [← Filter.prod_atTop_atTop_eq]"
+    },
+    {
+      "case": "finite-set-sequence",
+      "source": "Mathlib/Data/Set/Finite/Monad.lean",
+      "anchor": "instance finite_seq",
+      "module": "Mathlib.Data.Set.Finite.Monad",
+      "mode": "natural-class",
+      "prelude": "open Set\nattribute [-instance] Finite.Set.finite_seq",
+      "stmt": "{α β : Type*} (f : Set (α → β)) (s : Set α) [Finite f] [Finite s] : Finite (f.seq s)",
+      "rewrite": "rw [Set.seq_def]"
+    },
+    {
+      "case": "finite-subset",
+      "source": "Mathlib/Data/Set/Finite/Basic.lean",
+      "anchor": "protected theorem subset (s : Set α)",
+      "module": "Mathlib.Data.Set.Finite.Basic",
+      "mode": "natural-class",
+      "prelude": "open Set",
+      "stmt": "{α : Type*} (s : Set α) {t : Set α} [Finite s] (h : t ⊆ s) : Finite t",
+      "rewrite": "rw [← Set.sep_eq_of_subset h]"
+    },
+    {
+      "case": "point-at-infinity",
+      "source": "Mathlib/Topology/Compactification/OnePoint/Basic.lean",
+      "anchor": "instance nhdsNE_infty_neBot ",
+      "module": "Mathlib.Topology.Compactification.OnePoint.Basic",
+      "mode": "natural-class",
+      "prelude": "open Filter OnePoint\nopen scoped Topology\nattribute [-instance] OnePoint.nhdsNE_infty_neBot",
+      "stmt": "{X : Type*} [TopologicalSpace X] [NoncompactSpace X] : NeBot (𝓝[≠] (∞ : OnePoint X))",
+      "rewrite": "rw [OnePoint.nhdsNE_infty_eq]"
+    },
+    {
+      "case": "finite-product-index",
+      "source": "Mathlib/Data/Set/Finite/Basic.lean",
+      "anchor": "instance finite_union",
+      "module": "Mathlib.Data.Set.Finite.Basic",
+      "mode": "derived-class",
+      "prelude": "open Set",
+      "stmt": "{α β : Type*} (s : Set α) (t : Set β) (u : Set (α × β)) [Finite s] [Finite t] (h : s ×ˢ t = u) : Finite u",
+      "rewrite": "rw [← h]"
+    },
+    {
+      "case": "product-nonempty",
+      "source": "Mathlib/Data/Set/Finite/Basic.lean",
+      "anchor": "instance finite_union",
+      "module": "Mathlib.Data.Set.Finite.Basic",
+      "mode": "derived-class",
+      "prelude": "open Set",
+      "stmt": "{α β : Type*} (s : Set α) (t : Set β) (u : Set (α × β)) [Nonempty s] [Nonempty t] (h : u = s ×ˢ t) : Nonempty u",
+      "rewrite": "rw [h]"
+    },
+    {
+      "case": "source-open-embedding",
+      "source": "Mathlib/Topology/OpenPartialHomeomorph/Basic.lean",
+      "anchor": "theorem isOpenEmbedding (h",
+      "module": "Mathlib.Topology.OpenPartialHomeomorph.Basic",
+      "mode": "natural-hard-nonclass",
+      "prelude": "open Set Topology",
+      "stmt": "{X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (e : OpenPartialHomeomorph X Y) (h : e.source = Set.univ) : IsOpenEmbedding e",
+      "rewrite": "rw [h] at *"
+    },
+    {
+      "case": "infinite-einfsep",
+      "source": "Mathlib/Topology/MetricSpace/Infsep.lean",
+      "anchor": "theorem subsingleton_of_einfsep_eq_top ",
+      "module": "Mathlib.Topology.MetricSpace.Infsep",
+      "mode": "natural-hard-nonclass",
+      "prelude": "open ENNReal Set",
+      "stmt": "{α : Type*} [PseudoMetricSpace α] {s : Set α} (hs : s.einfsep = ∞) : s.Subsingleton",
+      "rewrite": "rw [Set.einfsep_top] at hs"
+    }
+  ]
+}
