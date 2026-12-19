@@ -1,0 +1,275 @@
+{
+  "benchmark_type": "CPU Lean tactics only; no model inference or weight changes",
+  "counts": {
+    "given_no_rewrite": {
+      "budget": 2,
+      "rejected": 11
+    },
+    "given_with_rewrite": {
+      "budget": 2,
+      "rejected": 11
+    },
+    "irrelevant": {
+      "rejected": 13
+    },
+    "ordinary": {
+      "rejected": 10,
+      "timeout": 3
+    }
+  },
+  "heartbeats": 250000,
+  "hints_sha256": "8c931ca866f612c9a8a4729ba1c2ff52869303453b1d389994ece70a1b337ca7",
+  "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+  "paired_sha256": "81fc673f21321b5fe0dd67995b8b6f440800a44eb214824881c64269c371ae13",
+  "seconds": 50,
+  "source_revision": "57c4e00534b242138713909050dcaf2162e34c4b",
+  "trials": [
+    {
+      "arms": {
+        "given_no_rewrite": {
+          "state": "budget"
+        },
+        "given_with_rewrite": {
+          "state": "budget"
+        },
+        "irrelevant": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "timeout"
+        }
+      },
+      "case": "proofnet-184",
+      "family": "Artin",
+      "hint": "mul_inv_cancel_right"
+    },
+    {
+      "arms": {
+        "given_no_rewrite": {
+          "state": "rejected"
+        },
+        "given_with_rewrite": {
+          "state": "rejected"
+        },
+        "irrelevant": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "timeout"
+        }
+      },
+      "case": "proofnet-7",
+      "family": "Artin",
+      "hint": "Subgroup.closure_le"
+    },
+    {
+      "arms": {
+        "given_no_rewrite": {
+          "state": "rejected"
+        },
+        "given_with_rewrite": {
+          "state": "rejected"
+        },
+        "irrelevant": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "timeout"
+        }
+      },
+      "case": "proofnet-17",
+      "family": "Axler",
+      "hint": "LinearMap.existsUnique_eq_smul_id_of_finrank_eq_one"
+    },
+    {
+      "arms": {
+        "given_no_rewrite": {
+          "state": "rejected"
+        },
+        "given_with_rewrite": {
+          "state": "rejected"
+        },
+        "irrelevant": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-22",
+      "family": "Axler",
+      "hint": "norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero"
+    },
+    {
+      "arms": {
+        "given_no_rewrite": {
+          "state": "rejected"
+        },
+        "given_with_rewrite": {
+          "state": "rejected"
+        },
+        "irrelevant": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-44",
+      "family": "Dummit",
+      "hint": "CommGroup.is_simple_iff_prime_card"
+    },
+    {
+      "arms": {
+        "given_no_rewrite": {
+          "state": "rejected"
+        },
+        "given_with_rewrite": {
+          "state": "rejected"
+        },
+        "irrelevant": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-30",
+      "family": "Dummit",
+      "hint": "orderOf_dvd_iff_pow_eq_one"
+    },
+    {
+      "arms": {
+        "given_no_rewrite": {
+          "state": "rejected"
+        },
+        "given_with_rewrite": {
+          "state": "rejected"
+        },
+        "irrelevant": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-29",
+      "family": "Dummit",
+      "hint": "zero_mul"
+    },
+    {
+      "arms": {
+        "given_no_rewrite": {
+          "state": "rejected"
+        },
+        "given_with_rewrite": {
+          "state": "rejected"
+        },
+        "irrelevant": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-74",
+      "family": "Herstein",
+      "hint": "Subgroup.mem_centralizer_iff"
+    },
+    {
+      "arms": {
+        "given_no_rewrite": {
+          "state": "rejected"
+        },
+        "given_with_rewrite": {
+          "state": "rejected"
+        },
+        "irrelevant": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-82",
+      "family": "Herstein",
+      "hint": "Sylow.unique_of_normal"
+    },
+    {
+      "arms": {
+        "given_no_rewrite": {
+          "state": "rejected"
+        },
+        "given_with_rewrite": {
+          "state": "rejected"
+        },
+        "irrelevant": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-302",
+      "family": "Munkres",
+      "hint": "IsConnected.iUnion_of_reflTransGen"
+    },
+    {
+      "arms": {
+        "given_no_rewrite": {
+          "state": "rejected"
+        },
+        "given_with_rewrite": {
+          "state": "rejected"
+        },
+        "irrelevant": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-303",
+      "family": "Munkres",
+      "hint": "IsPreconnected.subset_or_subset"
+    },
+    {
+      "arms": {
+        "given_no_rewrite": {
+          "state": "rejected"
+        },
+        "given_with_rewrite": {
+          "state": "rejected"
+        },
+        "irrelevant": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-311",
+      "family": "Munkres",
+      "hint": "dense_pi"
+    },
+    {
+      "arms": {
+        "given_no_rewrite": {
+          "state": "budget"
+        },
+        "given_with_rewrite": {
+          "state": "budget"
+        },
+        "irrelevant": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-352",
+      "family": "Rudin",
+      "hint": "UniformContinuous.comp_cauchySeq"
+    }
+  ]
+}

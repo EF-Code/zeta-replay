@@ -60,3 +60,22 @@ evidence of held-out transfer.
 python -m discovery.textbook_partial_probe --lean "$LEAN" --proofnet "$PROOFNET" \
   --out /tmp/textbook-partial-probe.json
 ```
+
+## Four-arm retrospective result
+
+| Arm | Kernel-accepted | Rejected | Heartbeat cap | Wall timeout |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary | 0 | 10 | 0 | 3 |
+| Irrelevant lemma | 0 | 13 | 0 | 0 |
+| Nominated lemma, no rewrites | 0 | 11 | 2 | 0 |
+| Nominated lemma, rewrites | 0 | 11 | 2 | 0 |
+
+All 52 scheduled attempts are in [the receipt](results.json). The three ordinary
+wall timeouts occurred early during a cold, resource-constrained run, so the
+wall statuses are not a comparative latency result. The nominated arms hit
+heartbeat limits on the same cases (Artin 184 and Rudin 352). In particular,
+this narrow staged stack did not reprove the prior stack's one textbook win;
+keep the prior portfolio rather than replacing it. The new single-case
+partial-suggestion recovery is separate from this score. A useful next test
+would prospectively evaluate kernel-replayed partial suggestions and targeted
+leaf solvers on new statement-only problems with equal per-arm budgets.
