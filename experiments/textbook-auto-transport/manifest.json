@@ -1,0 +1,74 @@
+{
+  "lean": "4.34.0",
+  "mathlib_revision": "5ed2965256430c3649e86755f9576b54eca72435",
+  "algorithm_commit": "2443e7681bfe63cc777de7624884e663173ea404",
+  "per_arm_slots": 1,
+  "per_slot_heartbeats": 250000,
+  "per_slot_wall_seconds": 50,
+  "rules": "at most eight local equality/iff directions then at most sixteen directions ranked by Lean's pinned discrimination tree; one rewrite with assumption-only side conditions, then typeclass synthesis; no hints read from manifest; exact natural target instances removed; no exact? or source proof poses",
+  "rows": [
+    {
+      "case": "uniformity-sum-countable",
+      "partition": "natural-class",
+      "module": "Mathlib.Topology.UniformSpace.Basic",
+      "source": "Mathlib/Topology/UniformSpace/Basic.lean",
+      "anchor": "IsCountablyGenerated (𝓤 (α ⊕ β)) := by",
+      "prelude": "open Filter\nopen scoped Uniformity\nattribute [-instance] instIsCountablyGeneratedProdSumUniformity",
+      "statement": "{α β : Type*} [UniformSpace α] [UniformSpace β] [Filter.IsCountablyGenerated (𝓤 α)] [Filter.IsCountablyGenerated (𝓤 β)] : Filter.IsCountablyGenerated (𝓤 (α ⊕ β))"
+    },
+    {
+      "case": "uniformity-product-countable",
+      "partition": "natural-class",
+      "module": "Mathlib.Topology.UniformSpace.Basic",
+      "source": "Mathlib/Topology/UniformSpace/Basic.lean",
+      "anchor": "IsCountablyGenerated (𝓤 (α × β)) := by",
+      "prelude": "open Filter\nopen scoped Uniformity\nattribute [-instance] instIsCountablyGeneratedProdUniformity",
+      "statement": "{α β : Type*} [UniformSpace α] [UniformSpace β] [Filter.IsCountablyGenerated (𝓤 α)] [Filter.IsCountablyGenerated (𝓤 β)] : Filter.IsCountablyGenerated (𝓤 (α × β))"
+    },
+    {
+      "case": "uniformity-dependent-product-countable",
+      "partition": "natural-class",
+      "module": "Mathlib.Topology.UniformSpace.Pi",
+      "source": "Mathlib/Topology/UniformSpace/Pi.lean",
+      "anchor": "IsCountablyGenerated (𝓤 (∀ i, α i)) := by",
+      "prelude": "open Filter\nopen scoped Uniformity\nattribute [-instance] instIsCountablyGeneratedProdForallUniformityOfCountable",
+      "statement": "{ι : Type*} {α : ι → Type*} [∀ i, UniformSpace (α i)] [Countable ι] [∀ i, Filter.IsCountablyGenerated (𝓤 (α i))] : Filter.IsCountablyGenerated (𝓤 (∀ i, α i))"
+    },
+    {
+      "case": "finite-intersection-alias",
+      "partition": "derived-class",
+      "module": "Mathlib.Data.Set.Finite.Basic",
+      "source": "Mathlib/Data/Set/Finite/Basic.lean",
+      "anchor": "instance finite_inter_of_left",
+      "prelude": "open Set",
+      "statement": "{α : Type*} (u v w : Set α) [Finite u] (h : u ∩ v = w) : Finite w"
+    },
+    {
+      "case": "pure-filter-alias",
+      "partition": "derived-class",
+      "module": "Mathlib.Order.Filter.CountablyGenerated",
+      "source": "Mathlib/Order/Filter/CountablyGenerated.lean",
+      "anchor": "namespace Filter",
+      "prelude": "open Filter",
+      "statement": "{α : Type*} (a : α) (f : Filter α) (h : f = pure a) : NeBot f"
+    },
+    {
+      "case": "empty-subtype-abstain",
+      "partition": "negative-class",
+      "module": "Mathlib.Data.Set.Finite.Basic",
+      "source": "Mathlib/Data/Set/Finite/Basic.lean",
+      "anchor": "namespace Set",
+      "prelude": "open Set",
+      "statement": ": Nonempty (∅ : Set Bool)"
+    },
+    {
+      "case": "closed-intersection",
+      "partition": "nonclass",
+      "module": "Mathlib.Topology.Clopen",
+      "source": "Mathlib/Topology/Clopen.lean",
+      "anchor": "namespace Set",
+      "prelude": "open Set",
+      "statement": "{X : Type*} [TopologicalSpace X] {s t : Set X} (hs : IsClosed s) (ht : IsClosed t) : IsClosed (s ∩ t)"
+    }
+  ]
+}
