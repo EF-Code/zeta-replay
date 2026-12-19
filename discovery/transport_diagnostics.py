@@ -26,7 +26,7 @@ def parse(text):
     return rows
 
 
-def run(lean, root):
+def run(lean, root, leaf=False):
     from . import transport_replay as rep
     if subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()!=rep.MATHLIB:
         raise ValueError("Mathlib revision mismatch")
@@ -45,7 +45,8 @@ def run(lean, root):
                 guard=name in controls
                 row=rep.replay_spec((controls if guard else candidates)[name],guard)
                 row["prelude"]=row["prelude"].replace("import ZrTransportAuto","import ZrTransportDiagnostics")
-                snippet=f"intros\nzr_transport_diagnose {RESERVE}"
+                route="zr_transport_leaf_diagnose" if leaf else "zr_transport_diagnose"
+                snippet=f"intros\n{route} {RESERVE}"
                 script=tb.render(row,snippet).replace(f"theorem {tb.ID} ",f"noncomputable def {tb.ID} ",1)
                 file=lib/"Profile.lean"
                 file.write_text(script)
@@ -66,7 +67,7 @@ def run(lean, root):
                 os.environ.pop("LEAN_PATH",None)
             else:
                 os.environ["LEAN_PATH"]=prior_env
-    return dict(scope="structural diagnostic on fixed seen cases; not scored",
+    return dict(scope="structural diagnostic on fixed seen cases; not scored",ordinary_leaf=leaf,
                 hard_cap_heartbeats=tb.HEARTBEATS,hard_cap_seconds=tb.SECONDS,reserve_heartbeats=RESERVE,
                 diagnostic_sha256=tb.digest(source.read_bytes()),rows=result)
 
@@ -77,8 +78,9 @@ def main():
     p.add_argument("--mathlib",type=Path,required=True)
     p.add_argument("--lean",required=True)
     p.add_argument("--out",type=Path)
+    p.add_argument("--leaf",action="store_true")
     a=p.parse_args()
-    result=run(rep.compiler(a.lean),a.mathlib.resolve())
+    result=run(rep.compiler(a.lean),a.mathlib.resolve(),leaf=a.leaf)
     if a.out:
         tb.dump(a.out,result)
     print(json.dumps(result,indent=2))
