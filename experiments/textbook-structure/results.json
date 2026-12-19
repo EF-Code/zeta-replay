@@ -1,0 +1,99 @@
+{
+  "counts": {
+    "decomposition": {
+      "budget": 1,
+      "rejected": 3,
+      "timeout": 1
+    },
+    "ordinary": {
+      "rejected": 5
+    }
+  },
+  "manifest_sha256": "f0a49fd770e30e238e3551c987c8efe662fea95f857c0353d266c7433ea0e003",
+  "metrics": {
+    "scorable": 5
+  },
+  "registered": 5,
+  "rows": [
+    {
+      "arms": {
+        "decomposition": {
+          "state": "timeout"
+        },
+        "ordinary": {
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-158",
+      "elaboration": "elaborated",
+      "order": [
+        "ordinary",
+        "decomposition"
+      ]
+    },
+    {
+      "arms": {
+        "decomposition": {
+          "state": "budget"
+        },
+        "ordinary": {
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-338",
+      "elaboration": "elaborated",
+      "order": [
+        "decomposition",
+        "ordinary"
+      ]
+    },
+    {
+      "arms": {
+        "decomposition": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-351",
+      "elaboration": "elaborated",
+      "order": [
+        "ordinary",
+        "decomposition"
+      ]
+    },
+    {
+      "arms": {
+        "decomposition": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-357",
+      "elaboration": "elaborated",
+      "order": [
+        "ordinary",
+        "decomposition"
+      ]
+    },
+    {
+      "arms": {
+        "decomposition": {
+          "state": "rejected"
+        },
+        "ordinary": {
+          "state": "rejected"
+        }
+      },
+      "case": "proofnet-85",
+      "elaboration": "elaborated",
+      "order": [
+        "ordinary",
+        "decomposition"
+      ]
+    }
+  ]
+}
