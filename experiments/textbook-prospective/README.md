@@ -14,3 +14,9 @@ python -m discovery.textbook_prospective --lean "$LEAN" --proofnet "$PROOFNET" \
 ```
 
 A published receipt can omit raw Lean diagnostics. Every accepted attempt retains its tactic and the SHA-256 of its complete generated Lean certificate, recoverable with the pinned source, manifest and runner.
+
+## Result
+
+[Preregistration](https://github.com/EF-Code/zeta-replay/commit/30902bfe9c74286735fcb71b46d7ce6d67961d1a) · [Kernel verdicts and proof reconstruction receipts](results.json)
+
+Both arms accepted **3/12 registered goals (3/11 scorable)**. All three wins were shared baseline proofs. Among the eight scorable residual goals, six yielded an eligible proposal but did not close under replay, and two yielded no proposal in the accepted format. No resource caps triggered. One frozen statement (ProofNet 316) lacked `CompletelyRegularSpace` under the frozen imports and was unscorable; it was not replaced. A run started before cache extraction finished was discarded because its errors were missing compiled imports; the published verdicts come from the completed-cache rerun. This small null result does not justify enabling one-name replay by default. A useful next diagnostic would distinguish failure to apply the proposed lemma from failure to close its resulting goals, before increasing retrieval breadth.
