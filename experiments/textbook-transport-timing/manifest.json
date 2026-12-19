@@ -1,0 +1,18 @@
+{
+  "source_results_commit": "23e5ed8e4a9540177a2ddefcf1c6d632df023601",
+  "source_results_sha256": "e09d49a2735bd51ba6b627fea5743bcc6f8a33f428c388382aa717cd58a04f3e",
+  "repeat_seeds": [
+    "zr-order-000",
+    "zr-order-001",
+    "zr-order-002"
+  ],
+  "workers": 1,
+  "max_heartbeats": 250000,
+  "wall_cap_seconds": 50,
+  "policies": [
+    "native_first",
+    "transport_first"
+  ],
+  "purpose": "Timing-only profile of previously scored natural statement-only cases and their two historical guards. No claim of new accuracy. Both arms share exact source masks, imported modules, bounded Aesop, automatic candidate cap, and follow-up verification. The two policy strings have exactly the same branches in different orders.",
+  "measurement": "End-to-end Lean process wall seconds, including startup and module load; independent rechecks excluded from measured search timings. Each repeated pair runs serially, sources/arm start order digest-balanced; report actual outcome differences, no optimization recommendation if proof coverage decreases."
+}
