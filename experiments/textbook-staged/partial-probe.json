@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    "Nat.dvd_prime",
+    "Eq.to_iff",
+    "iff_iff_implies_and_implies.mpr",
+    "iff_comm.mp"
+  ],
+  "case": "proofnet-30",
+  "preset": "minimal pinned imports; retrospective control",
+  "replays": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "Nat.dvd_prime",
+      "state": "proved",
+      "tactic": "rw [← orderOf_dvd_iff_pow_eq_one]\napply Nat.dvd_prime <;> (first | assumption | rfl | decide)"
+    }
+  ],
+  "source_revision": "57c4e00534b242138713909050dcaf2162e34c4b",
+  "suggestion_state": "audit_rejected"
+}
