@@ -1,0 +1,78 @@
+{
+  "revision": "57c4e00534b242138713909050dcaf2162e34c4b",
+  "rows": [
+    {
+      "case": "proofnet-126",
+      "family": "Munkres",
+      "name": "Munkres_exercise_29_1",
+      "src_sha256": "259baced1bb03ea1a9ddc1e766f3184572b86ecfc9cd0238e915fad44c2e14b9"
+    },
+    {
+      "case": "proofnet-105",
+      "family": "Munkres",
+      "name": "Munkres_exercise_13_1",
+      "src_sha256": "d0270208c4432ad88af4986ee44062d41b06780749e36d5bbb4a11b70c8e03ee"
+    },
+    {
+      "case": "proofnet-315",
+      "family": "Munkres",
+      "name": "Munkres_exercise_32_2c",
+      "src_sha256": "a19f4d7d20530b80fab02017860c73c33fbd690b880a72ecfe6a98df89efbfd0"
+    },
+    {
+      "case": "proofnet-123",
+      "family": "Munkres",
+      "name": "Munkres_exercise_26_11",
+      "src_sha256": "35726e9fb90c45f53ae1a66f1ac08c436507ff2d0cf8033bd66e56ab89e8aa61"
+    },
+    {
+      "case": "proofnet-316",
+      "family": "Munkres",
+      "name": "Munkres_exercise_33_7",
+      "src_sha256": "918f7298adbf3f21e6f6822d0a0f35f6af8074131a871f9ed0809bcc2e121d60"
+    },
+    {
+      "case": "proofnet-294",
+      "family": "Munkres",
+      "name": "Munkres_exercise_16_1",
+      "src_sha256": "adc3af6d3a3dfecb608c1d177a64fa967c3c091907cc1afe280946f583ddc273"
+    },
+    {
+      "case": "proofnet-130",
+      "family": "Munkres",
+      "name": "Munkres_exercise_32_1",
+      "src_sha256": "d62b6d165f2b3e27d5565ade5d2dd3fe15dbeeaece10f67991ccc2cf5eaf3d76"
+    },
+    {
+      "case": "proofnet-116",
+      "family": "Munkres",
+      "name": "Munkres_exercise_21_8",
+      "src_sha256": "168351afb0f7cc85ad6026e349a3049deb75d454bbc4903604ad2aae49973479"
+    },
+    {
+      "case": "proofnet-304",
+      "family": "Munkres",
+      "name": "Munkres_exercise_23_11",
+      "src_sha256": "30b2c2735ca18a06112e8c30abff97f077c0ec4ad54243bc8c6c954c13490bc7"
+    },
+    {
+      "case": "proofnet-114",
+      "family": "Munkres",
+      "name": "Munkres_exercise_19_6a",
+      "src_sha256": "07d7eec7dc2ec8b18f63e850c0a45c4007c61939289018803ef0d6ce5c700ea2"
+    },
+    {
+      "case": "proofnet-318",
+      "family": "Munkres",
+      "name": "Munkres_exercise_43_2",
+      "src_sha256": "6058872363f62e7ccf67d19911253ed5e99c2035b46e7d56e93c2f7f0f305cec"
+    },
+    {
+      "case": "proofnet-113",
+      "family": "Munkres",
+      "name": "Munkres_exercise_18_8b",
+      "src_sha256": "4fb688f19d97ddc3e30c0b97a4af01f0421fb5d764c50cef5533b7fb4a3e3d8c"
+    }
+  ],
+  "salt": "zr-prospective-2026-12-19-v1"
+}
