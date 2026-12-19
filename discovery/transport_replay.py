@@ -133,6 +133,7 @@ def main():
     diag=commands.add_parser("diagnose", help="attribute fixed seen-case transport outcomes")
     diag.add_argument("--mathlib",type=Path,required=True)
     diag.add_argument("--out",type=Path)
+    diag.add_argument("--leaf",action="store_true", help="opt in to the known-case ordinary leaf exercise")
     a=p.parse_args()
     lean=compiler(a.lean)
     if a.action=="compile":
@@ -142,7 +143,7 @@ def main():
     else:
         if a.action=="diagnose":
             from . import transport_diagnostics
-            r=transport_diagnostics.run(lean,a.mathlib.resolve())
+            r=transport_diagnostics.run(lean,a.mathlib.resolve(),leaf=a.leaf)
         else:
             r=replay(lean,a.mathlib.resolve())
         if a.out:
