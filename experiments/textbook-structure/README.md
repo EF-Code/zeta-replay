@@ -12,3 +12,7 @@ python -m discovery.textbook_structure --lean "$LEAN" --proofnet "$PROOFNET" \
 ```
 
 The small matched pilot can identify new valid proofs but cannot justify a frontier-performance claim.
+
+## Result
+
+[Final receipt](results.json): both arms proved **0/5**, and all five goals elaborated. The decomposition arm had one heartbeat cap and one wall timeout; the ordinary arm rejected all five. This is not a latency measurement, and it gives no evidence for switching to the structural variant.
