@@ -1,0 +1,246 @@
+{
+  "algorithm_sha256": "4a31c26913dbf2a52e5f87392f72ef04904b7eb4cb792ed7af2ed83ac29b5ee2",
+  "manifest_sha256": "ce2d7d32838034be07976666b413e906f2189e3b7eee63fd1900867254d1bfc8",
+  "rows": [
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "f183ffab70faed649776e620a6f8ce7109b034a9dcbf194e2af156aec392fd0d",
+          "search_wall_seconds": 4.2083,
+          "state": "proved",
+          "tactic": "first\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | zr_auto_transport"
+        },
+        "native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "b31c3dc671ba705a456ffac4255f6b0b6a8fbbd5f775205295fc259fdccb47e9",
+          "search_wall_seconds": 1.411,
+          "state": "rejected"
+        }
+      },
+      "case": "uniformity-sum-countable",
+      "elaboration": "elaborated",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "partition": "natural-class",
+      "selected_trace": [
+        "zr-transport selected @Sum.uniformity"
+      ],
+      "source_sha256": "1455e892d410ad15f2c00ad98949a63ec9a01fb065a36c5cefae9e78ba526ff3"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "791c121ca3c6501027174f1455c864ec8d4a98f4d394ed37348ec0b3c9aa2f0f",
+          "search_wall_seconds": 4.3463,
+          "state": "proved",
+          "tactic": "first\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | zr_auto_transport"
+        },
+        "native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "b14628bd8b9288ce4682a5d737fb0e2aa3e075af203f8444f9e26f9136dab3a2",
+          "search_wall_seconds": 1.4046,
+          "state": "rejected"
+        }
+      },
+      "case": "uniformity-product-countable",
+      "elaboration": "elaborated",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "partition": "natural-class",
+      "selected_trace": [
+        "zr-transport selected @uniformity_prod_eq_comap_prod"
+      ],
+      "source_sha256": "1455e892d410ad15f2c00ad98949a63ec9a01fb065a36c5cefae9e78ba526ff3"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "5e2d63f2dbb5a23ef983fd6c2f430d5e2bba75dd5283864cc0c03261ee3e94c4",
+          "search_wall_seconds": 2.9963,
+          "state": "proved",
+          "tactic": "first\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | zr_auto_transport"
+        },
+        "native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "bd54daca58dbe9e60ba2fe3fb24ff2be6fd95d3c4046cffb8c5d5f6e6eb3d7ae",
+          "search_wall_seconds": 1.6659,
+          "state": "rejected"
+        }
+      },
+      "case": "uniformity-dependent-product-countable",
+      "elaboration": "elaborated",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "partition": "natural-class",
+      "selected_trace": [
+        "zr-transport selected @Pi.uniformity"
+      ],
+      "source_sha256": "a6e3776c278da178a9a5f37342e310f75463acb206fb21e96cb0c75e10e70f49"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "d383e9a77ad55e8c32a4d86ad5a67e9ab1e021a576087b950756b17301080aa7",
+          "search_wall_seconds": 1.7521,
+          "state": "proved",
+          "tactic": "first\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | zr_auto_transport"
+        },
+        "native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "03d34d01f18141a971c1d20390fbcea86497aae903d6ec59fe2f62dbdec09d4a",
+          "search_wall_seconds": 1.454,
+          "state": "rejected"
+        }
+      },
+      "case": "finite-intersection-alias",
+      "elaboration": "elaborated",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "partition": "derived-class",
+      "selected_trace": [
+        "zr-transport selected \u2190 h"
+      ],
+      "source_sha256": "63d8d4380f87f94c5723361cb6f2e789056126c583770e5e0adba4bee9f3f934"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "f09f73e1c545582e5428fbe99404f2a885a5389965bfc43914a49bfe2767a055",
+          "search_wall_seconds": 1.6534,
+          "state": "proved",
+          "tactic": "first\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | zr_auto_transport"
+        },
+        "native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "ac845b1779613c22d7cdfb8b208a014ce691917a3f313c84ba7cbd08684a536d",
+          "search_wall_seconds": 1.5733,
+          "state": "rejected"
+        }
+      },
+      "case": "pure-filter-alias",
+      "elaboration": "elaborated",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "partition": "derived-class",
+      "selected_trace": [
+        "zr-transport selected h"
+      ],
+      "source_sha256": "5628113472da223e2345cc12426ec269ca87c2e233eb76e9789ed1c21719f2d0"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "first_error": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "script_sha256": "368f7c13c83a649ab48db67c46120165234c0fcfddc4d9da9640eafc45d6e0e6",
+          "search_wall_seconds": 2.508,
+          "state": "rejected"
+        },
+        "native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "c7d0cadf7f09e8747c611df759c74304dfde9022222b6130b28bc267ef563084",
+          "search_wall_seconds": 1.3651,
+          "state": "rejected"
+        }
+      },
+      "case": "empty-subtype-abstain",
+      "elaboration": "elaborated",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "partition": "negative-class",
+      "source_sha256": "63d8d4380f87f94c5723361cb6f2e789056126c583770e5e0adba4bee9f3f934"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "first_error": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "script_sha256": "2153831c80b68fa7f4d360b706f7ec753c1c811d11e1dc51236ce909f071e51a",
+          "search_wall_seconds": 2.5664,
+          "state": "rejected"
+        },
+        "native": {
+          "first_error": [
+            "failed"
+          ],
+          "script_sha256": "023e0dad47c7254afd6802d586e8ff432b57b73781a39e620a67ca5a52175751",
+          "search_wall_seconds": 1.2713,
+          "state": "rejected"
+        }
+      },
+      "case": "closed-intersection",
+      "elaboration": "elaborated",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "partition": "nonclass",
+      "source_sha256": "6d03864f22f15b391134231c8d400bc2f3b2c0d3e4eb879b5fd62ed093c15f47"
+    }
+  ],
+  "summary": {
+    "native": {
+      "rejected": 7
+    },
+    "automatic": {
+      "proved": 5,
+      "rejected": 2
+    }
+  },
+  "independent_negative": "empty-negative.lean"
+}
