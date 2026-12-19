@@ -138,9 +138,17 @@ def main():
                 raise RuntimeError("certificate independent replay disagreed")
             r["independent_replay"] = second["state"]
         return dict(case=row["case"], elaboration=ell["state"], **result)
-    receipt = dict(manifest_sha256=tb.digest(a.manifest.read_bytes()), rows=[])
+    receipt = dict(manifest_sha256=tb.digest(a.manifest.read_bytes()),
+                   runner_sha256=tb.digest(Path(__file__).read_bytes()), rows=[])
+    if a.out.exists():
+        saved = json.loads(a.out.read_text())
+        if any(saved[k] != receipt[k] for k in ("manifest_sha256", "runner_sha256")):
+            raise ValueError("cannot resume with a different manifest or runner")
+        if [r["case"] for r in saved["rows"]] != [r["case"] for r in rows[:len(saved["rows"])]]:
+            raise ValueError("checkpoint is not an exact prefix of the registered cohort")
+        receipt = saved
     with ThreadPoolExecutor(max_workers=2) as pool:
-        for result in pool.map(trial, rows):
+        for result in pool.map(trial, rows[len(receipt["rows"]):]):
             receipt["rows"].append(result)
             tb.dump(a.out, receipt)
             print(result["case"], [r["final"]["state"] for r in result["arms"].values()], flush=True)
