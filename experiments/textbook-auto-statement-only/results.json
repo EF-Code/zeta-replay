@@ -1,0 +1,422 @@
+{
+  "intended": 10,
+  "native_aesop": {
+    "maxGoals": 32,
+    "maxRuleApplicationDepth": 12,
+    "maxRuleApplications": 64
+  },
+  "rows": [
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "cc6e515acfa7509ecd33efdeb4721594c1e55374825a908cee25fd481ed78034",
+          "state": "rejected",
+          "wall_seconds": 3.5322
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type u_1\n  \u03b9\u271d : Type u_2\n  s\u271d : Set \u03b9\u271d\n  inst\u271d\u00b9 : Finite \u2191s\u271d\n  t\u271d : \u03b9\u271d \u2192 Set \u03b1\u271d\n  inst\u271d : \u2200 (i : \u03b9\u271d), Finite \u2191(t\u271d i)\n  \u22a2 Finite \u2191(\u22c3 x \u2208 s\u271d,"
+          ],
+          "proof_sha256": "737df277216240ed6989dc972dd06d15d34c00209866c98d9a94a6ba23ed8748",
+          "state": "rejected",
+          "wall_seconds": 1.8586
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "Finite.Set.finite_biUnion'",
+      "module": "Mathlib.Data.Set.Finite.Lattice",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "488957f635426291d2dc7bdceec7f7b69156e79261463bde40530273a62d8099",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "ba95a34e48e0d985e5ed97b37a3127dd410cf15e59326b83c3732f4660f270cb",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | (aesop (config := {maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12}); done)\n  | zr_auto_transport",
+          "wall_seconds": 6.0425
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  x\u271d y\u271d : \u211d\n  \u22a2 MeasureTheory.IsFiniteMeasure (MeasureTheory.volume.restrict (Set.Ioo x\u271d y\u271d))"
+          ],
+          "proof_sha256": "a11882682f8e86a91917cd0daa02881f9cbe4ed6f836a2c30c5d93d943076fed",
+          "state": "rejected",
+          "wall_seconds": 2.5348
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "Real.isFiniteMeasure_restrict_Ioo",
+      "module": "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "628bcfc45fabd59501cdebf1cc3a8003ef3aba18fc7de4710ca9ffc1033b32d7",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "ee5c06eab68f7afc1cc94ddf987cf1750dbd834ee274ad197b0d304ce799ddbc",
+          "state": "rejected",
+          "wall_seconds": 2.4863
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type u_1\n  a\u271d : \u03b1\u271d\n  \u22a2 (pure a\u271d).NeBot"
+          ],
+          "proof_sha256": "f95807f928f4abaf58e0d479a3ca9d152ecbb382fb7035c5442b2a43e6aeb809",
+          "state": "rejected",
+          "wall_seconds": 1.4573
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "Filter.pure_neBot",
+      "module": "Mathlib.Order.Filter.Map",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "2a509759894d88e7f3c8bd8d84f28fadeb740560441cbd1ceb17303ccde119aa",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "40ffe1dcb999ae721707b66ecac59274bb5f11ad529b194a111d94f10378e648",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | (aesop (config := {maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12}); done)\n  | zr_auto_transport",
+          "wall_seconds": 3.9134
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type u_1\n  m\u271d m0\u271d : MeasurableSpace \u03b1\u271d\n  \u03bc\u271d : MeasureTheory.Measure \u03b1\u271d\n  hm\u271d : m\u271d \u2264 m0\u271d\n  inst\u271d : MeasureTheory.IsFiniteMeasure \u03bc\u271d\n  \u22a2 Meas"
+          ],
+          "proof_sha256": "96e8f6e6d6d32781cdd3f9ed391607237e5e9fafc93d3e74218ae859b16d0479",
+          "state": "rejected",
+          "wall_seconds": 2.1169
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "MeasureTheory.isFiniteMeasure_trim",
+      "module": "Mathlib.MeasureTheory.Measure.Trim",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "e87201866010f8c89b70457f611c6f6875826a2dc0e4babb1409e322e1a2a402",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "29507f3fa4ca316274ee39a3176d5e6fadb15edc55b6ec990248caed1c58516a",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | (aesop (config := {maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12}); done)\n  | zr_auto_transport",
+          "wall_seconds": 1.4172
+        },
+        "native": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "e4c759b45088f6956dca6aa5a500deb4404da1a1eac2358ddd39425a16c108cf",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | (aesop (config := {maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12}); done)",
+          "wall_seconds": 1.2392
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "Filter.map\u2082.neBot",
+      "module": "Mathlib.Order.Filter.NAry",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "041ce32c4aec380750132cf599e3d6dcc8fdd1f002d491fc096e3cd74fe91a6e",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "b8a23d81cea13d36f24c85d417ee46098ddbf776b7f6770d38eb86ad689c9017",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | (aesop (config := {maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12}); done)\n  | zr_auto_transport",
+          "wall_seconds": 3.9168
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  R\u271d : Type u_1\n  inst\u271d\u00b3 : Ring R\u271d\n  inst\u271d\u00b2 : PartialOrder R\u271d\n  inst\u271d\u00b9 : IsOrderedRing R\u271d\n  inst\u271d : Archimedean R\u271d\n  \u22a2 Filter.atBot.IsCountablyGen"
+          ],
+          "proof_sha256": "db66a8c46d151a55a291488e3229e72d4b2a3167275fdee039dc23268c97ed62",
+          "state": "rejected",
+          "wall_seconds": 2.1557
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "atBot_isCountablyGenerated_of_archimedean",
+      "module": "Mathlib.Order.Filter.AtTopBot.Archimedean",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "source_sha256": "0ba4137bb8d0837d43b1140379163e3cdf89e88675c26807c51f5e801ad31df3",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "b3cee06f3002f97625d67f6e4633ccd817bb31f85e2cb65783220f130b3cdcc4",
+          "state": "rejected",
+          "wall_seconds": 3.3905
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type ?u.3\n  \u03b9\u271d : Sort ?u.2\n  inst\u271d\u00b9 : DecidableEq \u03b1\u271d\n  f\u271d : \u03b9\u271d \u2192 \u03b1\u271d\n  inst\u271d : Fintype (PLift \u03b9\u271d)\n  \u22a2 Fintype \u2191(Set.range f\u271d)"
+          ],
+          "proof_sha256": "0a2f297ad4b34da2b29cc5e251cccd1e8545a9ad6e50d7d97e85c3678a5a8b82",
+          "state": "rejected",
+          "wall_seconds": 1.9212
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "Set.fintypeRange",
+      "module": "Mathlib.Data.Set.Finite.Range",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "source_sha256": "cbf60bae296b76637033cc19e3ebf7e8c47e1c39e0fc7b4e528abc4f8d199c19",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "62d7543bbdfb32ba0c34bc14e553f9fc166059623d40d8db3c55849b1c74804a",
+          "state": "rejected",
+          "wall_seconds": 2.5621
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  X\u271d : Type u_1\n  inst\u271d\u00b9 : TopologicalSpace X\u271d\n  r\u271d : X\u271d \u2192 X\u271d \u2192 Prop\n  inst\u271d : CompactSpace X\u271d\n  \u22a2 CompactSpace (Quot r\u271d)"
+          ],
+          "proof_sha256": "62189f2ba4a5fdc9bcf59b3fe9f5b1575ca353cb4022bdf30eb6390fe55bf6be",
+          "state": "rejected",
+          "wall_seconds": 1.8884
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "Quot.compactSpace",
+      "module": "Mathlib.Topology.Compactness.Compact",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "source_sha256": "3fc7ffe7db4db0a2de07d6fdf0e65da486b3dced1f3bac4d58ab869a92f4ac64",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "c2b66c2983cfa0aa2b3affe5b268313c40d6e742ab4e2054417bfdc0174a4118",
+          "state": "rejected",
+          "wall_seconds": 4.4924
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type u_1\n  m0\u271d : MeasurableSpace \u03b1\u271d\n  \u03bc\u271d : MeasureTheory.Measure \u03b1\u271d\n  inst\u271d : MeasureTheory.IsProbabilityMeasure \u03bc\u271d\n  \u22a2 MeasureTheory.IsPro"
+          ],
+          "proof_sha256": "229c5cbc8a4bdfaed392ef75798d88b7afc9705635215036767e6a3df9a2d692",
+          "state": "rejected",
+          "wall_seconds": 2.1866
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "MeasureTheory.isProbabilityMeasure_comap_down",
+      "module": "Mathlib.MeasureTheory.Measure.Typeclasses.Probability",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "054a34de6303b06fb714c4f8e583a92a3513a1ae95354e672404830c33ba3632",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "2c614f5d527230551d5cada50e9b908e3c1f3fc5f084e61105812badbbd925a1",
+          "state": "rejected",
+          "wall_seconds": 2.7873
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  X\u271d : Type u_1\n  Y\u271d : Type u_2\n  inst\u271d\u00b3 : TopologicalSpace X\u271d\n  inst\u271d\u00b2 : TopologicalSpace Y\u271d\n  inst\u271d\u00b9 : LocallyCompactSpace X\u271d\n  inst\u271d : LocallyC"
+          ],
+          "proof_sha256": "b9255cfc000a67574a3d192f431d15b9c4e1c8c256daf92986330daf6674016c",
+          "state": "rejected",
+          "wall_seconds": 1.9211
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "Prod.locallyCompactSpace",
+      "module": "Mathlib.Topology.Compactness.LocallyCompact",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "source_sha256": "4b6595bb61a6c53eee398a96f7fb2301cf24f400f82ce9fdfe4ee1d5dd3e64ce",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "bfed0eac4f7c1d079b58de21ed5defa6ad751579047d7a2f6d7ff9c6016684a1",
+          "state": "rejected",
+          "wall_seconds": 3.9266
+        },
+        "native": {
+          "diagnostic": [
+            "unsolved goals\n\u22a2 False"
+          ],
+          "proof_sha256": "354720f00d2cf098f7c2455f9b1929c6617b508944fd75e450728a34b4ad6291",
+          "state": "rejected",
+          "wall_seconds": 1.6484
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "previous-false-graph-edge",
+      "module": "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": null,
+      "stage": "reused_guard"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "6747bc59f1366c491775836740fb3122ed6205f88ca2f6619005341a834812f7",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | (aesop (config := {maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12}); done)\n  | zr_auto_transport",
+          "wall_seconds": 2.3047
+        },
+        "native": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "bbc9a00e68b1327e71dfb7f2931ea5f12e8e5bbc88b4f763c671e266edd57957",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | (aesop (config := {maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12}); done)",
+          "wall_seconds": 2.1155
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "previous-nonclass-graph-intersection",
+      "module": "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": null,
+      "stage": "reused_guard"
+    }
+  ],
+  "runner_sha256": "b6db4955b003bcee3f5ac618267ff474f79a07ded91699bf835f8e07768c1c35",
+  "selection_sha256": "11a1cfe0502be7a5e29e1eff0c6de6ccd75edd023e351bbb71ec36ceed5c29ab",
+  "selector_sha256": "4a31c26913dbf2a52e5f87392f72ef04904b7eb4cb792ed7af2ed83ac29b5ee2",
+  "summary": {
+    "fresh": {
+      "native": {
+        "rejected": 9,
+        "proved": 1
+      },
+      "automatic": {
+        "rejected": 6,
+        "proved": 4
+      }
+    },
+    "reused_guards": {
+      "native": {
+        "rejected": 1,
+        "proved": 1
+      },
+      "automatic": {
+        "rejected": 1,
+        "proved": 1
+      }
+    }
+  },
+  "total_search_wall_seconds": {
+    "native": 19.2798,
+    "automatic": 34.5407
+  },
+  "scorable": 10,
+  "paired_gains": [
+    "Real.isFiniteMeasure_restrict_Ioo",
+    "MeasureTheory.isFiniteMeasure_trim",
+    "atBot_isCountablyGenerated_of_archimedean"
+  ],
+  "paired_losses": []
+}
