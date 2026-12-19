@@ -1,0 +1,418 @@
+{
+  "counts": {
+    "depth": {
+      "proved": 5,
+      "rejected": 8
+    },
+    "width": {
+      "proved": 5,
+      "rejected": 8
+    }
+  },
+  "manifest_sha256": "b6c60ae33178541c6a7832e58a1b5236c5bdfbebb7b74bc4a4135ddb18f45f86",
+  "metrics": {
+    "distinct_child": 8,
+    "no_root_name": 1,
+    "not_elaborated": 1,
+    "scorable": 13,
+    "shared_native_budget": 1,
+    "shared_native_proved": 4
+  },
+  "registered": 14,
+  "rows": [
+    {
+      "arms": {},
+      "case": "proofnet-298",
+      "common": {
+        "elapsed_seconds": 9.636,
+        "state": "rejected"
+      },
+      "elaboration": "elaborated",
+      "root_names": [],
+      "root_stage": "rejected"
+    },
+    {
+      "arms": {
+        "depth": {
+          "child": "bex_def.mp",
+          "exploratory_state": "rejected",
+          "final": {
+            "elapsed_seconds": 2.332,
+            "state": "rejected"
+          }
+        },
+        "width": {
+          "child": null,
+          "exploratory_state": "rejected",
+          "final": {
+            "elapsed_seconds": 2.09,
+            "state": "rejected"
+          }
+        }
+      },
+      "case": "proofnet-127",
+      "common": {
+        "elapsed_seconds": 17.021,
+        "state": "budget"
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "depth",
+        "width"
+      ],
+      "root_names": [
+        "exists_isOpen_iff.mpr",
+        "bex_def.mp",
+        "exists_mem_inter.mp",
+        "inter_nonempty.mp"
+      ],
+      "root_stage": "rejected"
+    },
+    {
+      "arms": {
+        "depth": {
+          "child": "isCompact_univ_iff.mpr",
+          "exploratory_state": "rejected",
+          "final": {
+            "elapsed_seconds": 2.15,
+            "state": "rejected"
+          }
+        },
+        "width": {
+          "child": null,
+          "exploratory_state": "rejected",
+          "final": {
+            "elapsed_seconds": 2.248,
+            "state": "rejected"
+          }
+        }
+      },
+      "case": "proofnet-307",
+      "common": {
+        "elapsed_seconds": 7.534,
+        "state": "rejected"
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "width",
+        "depth"
+      ],
+      "root_names": [
+        "isCompact_univ_iff.mp",
+        "compactSpace_generateFrom_of_compl_mem",
+        "compactSpace_of_finite_subfamily_closed",
+        "compactSpace_iff_seqCompactSpace.mpr"
+      ],
+      "root_stage": "rejected"
+    },
+    {
+      "arms": {},
+      "case": "proofnet-134",
+      "elaboration": {
+        "state": "rejected"
+      }
+    },
+    {
+      "arms": {},
+      "case": "proofnet-301",
+      "common": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certificate_sha256": "cd2332eb966eceba9fa1f7902335f724eb731ac653820b6732d68c8fc70efa8c",
+        "elapsed_seconds": 4.936,
+        "independent_replay": "proved",
+        "state": "proved",
+        "tactic": "first\n  | (intros; simp_all; done)\n  | (intros; grind; done)\n  | (intros; exact? +grind; done)\n  | (intros; solve_by_elim; done)"
+      },
+      "elaboration": "elaborated"
+    },
+    {
+      "arms": {
+        "depth": {
+          "child": "exists_comm.mpr",
+          "exploratory_state": "rejected",
+          "final": {
+            "elapsed_seconds": 2.15,
+            "state": "rejected"
+          }
+        },
+        "width": {
+          "child": null,
+          "exploratory_state": "rejected",
+          "final": {
+            "elapsed_seconds": 2.285,
+            "state": "rejected"
+          }
+        }
+      },
+      "case": "proofnet-168",
+      "common": {
+        "elapsed_seconds": 6.391,
+        "state": "rejected"
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "width",
+        "depth"
+      ],
+      "root_names": [
+        "exists_comm.mp",
+        "exists_comm.mpr",
+        "ExistsUnique.exists\u2082",
+        "exists_exists_eq_and.mp"
+      ],
+      "root_stage": "rejected"
+    },
+    {
+      "arms": {
+        "depth": {
+          "child": "exists_exists_and_eq_and.mpr",
+          "exploratory_state": "rejected",
+          "final": {
+            "elapsed_seconds": 8.229,
+            "state": "rejected"
+          }
+        },
+        "width": {
+          "child": null,
+          "exploratory_state": "rejected",
+          "final": {
+            "elapsed_seconds": 2.897,
+            "state": "rejected"
+          }
+        }
+      },
+      "case": "proofnet-347",
+      "common": {
+        "elapsed_seconds": 7.628,
+        "state": "rejected"
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "width",
+        "depth"
+      ],
+      "root_names": [
+        "exists_exists_and_eq_and.mp",
+        "bex_def.mp",
+        "Set.not_subset.mp",
+        "Set.inter_nonempty.mp"
+      ],
+      "root_stage": "rejected"
+    },
+    {
+      "arms": {
+        "depth": {
+          "child": "ext_cauchy",
+          "exploratory_state": "rejected",
+          "final": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "certificate_sha256": "ae7da09f3ad6e64fca4048d7b06472a8097945b504667cd97220b6bf5498cfd3",
+            "elapsed_seconds": 6.899,
+            "independent_replay": "proved",
+            "state": "proved",
+            "tactic": "intros\nfirst\n  | ((first | assumption | rfl | solve_by_elim | decide); done)\n  | (apply Eq.symm <;> (first | assumption | rfl | solve_by_elim | decide); done)\n  | (apply Eq.symm <;> (first | ((first | assumption | rfl | solve_by_elim | decide); done) | (apply ext_cauchy <;> (first | assumption | rfl | solve_by_elim | decide); done)); done)"
+          }
+        },
+        "width": {
+          "child": null,
+          "exploratory_state": "rejected",
+          "final": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "certificate_sha256": "506f6df415d580d340ff581f99e0973cabc777450615b7d9214ab703b7b979c2",
+            "elapsed_seconds": 9.079,
+            "independent_replay": "proved",
+            "state": "proved",
+            "tactic": "intros\nfirst\n  | ((first | assumption | rfl | solve_by_elim | decide); done)\n  | (apply Eq.symm <;> (first | assumption | rfl | solve_by_elim | decide); done)"
+          }
+        }
+      },
+      "case": "proofnet-150",
+      "common": {
+        "elapsed_seconds": 18.555,
+        "state": "rejected"
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "depth",
+        "width"
+      ],
+      "root_names": [
+        "Eq.symm"
+      ],
+      "root_stage": "rejected"
+    },
+    {
+      "arms": {
+        "depth": {
+          "child": "EReal.tendsto_coe.mp",
+          "exploratory_state": "rejected",
+          "final": {
+            "elapsed_seconds": 6.168,
+            "state": "rejected"
+          }
+        },
+        "width": {
+          "child": null,
+          "exploratory_state": "rejected",
+          "final": {
+            "elapsed_seconds": 2.662,
+            "state": "rejected"
+          }
+        }
+      },
+      "case": "proofnet-342",
+      "common": {
+        "elapsed_seconds": 30.585,
+        "state": "rejected"
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "depth",
+        "width"
+      ],
+      "root_names": [
+        "tendsto_comp_exp_atTop.mp",
+        "EReal.tendsto_coe.mp",
+        "tendsto_ofReal_iff.mp",
+        "TendstoLocallyUniformly.tendsto_comp"
+      ],
+      "root_stage": "rejected"
+    },
+    {
+      "arms": {
+        "depth": {
+          "child": "ExistsUnique.exists\u2082",
+          "exploratory_state": "rejected",
+          "final": {
+            "elapsed_seconds": 2.412,
+            "state": "rejected"
+          }
+        },
+        "width": {
+          "child": null,
+          "exploratory_state": "rejected",
+          "final": {
+            "elapsed_seconds": 3.173,
+            "state": "rejected"
+          }
+        }
+      },
+      "case": "proofnet-166",
+      "common": {
+        "elapsed_seconds": 35.01,
+        "state": "rejected"
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "width",
+        "depth"
+      ],
+      "root_names": [
+        "bex_def.mp",
+        "Set.inter_nonempty.mp",
+        "Set.inter_nonempty_iff_exists_left.mp",
+        "Set.exists_mem_ofPred.mp"
+      ],
+      "root_stage": "rejected"
+    },
+    {
+      "arms": {},
+      "case": "proofnet-333",
+      "common": {
+        "axioms": [
+          "propext"
+        ],
+        "certificate_sha256": "91a28f0194a4150e96654585f68b07938b362c39ca5801ba43209e4c9f8dcde8",
+        "elapsed_seconds": 10.873,
+        "independent_replay": "proved",
+        "state": "proved",
+        "tactic": "first\n  | (intros; simp_all; done)\n  | (intros; grind; done)\n  | (intros; exact? +grind; done)\n  | (intros; solve_by_elim; done)"
+      },
+      "elaboration": "elaborated"
+    },
+    {
+      "arms": {},
+      "case": "proofnet-164",
+      "common": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certificate_sha256": "5b3032b7c01abb21e293a5f1d1d84e2729c443ed87b7719d654a802ddad8f6bd",
+        "elapsed_seconds": 5.565,
+        "independent_replay": "proved",
+        "state": "proved",
+        "tactic": "first\n  | (intros; simp_all; done)\n  | (intros; grind; done)\n  | (intros; exact? +grind; done)\n  | (intros; solve_by_elim; done)"
+      },
+      "elaboration": "elaborated"
+    },
+    {
+      "arms": {},
+      "case": "proofnet-337",
+      "common": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certificate_sha256": "9a340f7283ff781b6df7c8fb7ecd55102711a4722fc675f3af5ba02b0464f2a4",
+        "elapsed_seconds": 2.6,
+        "independent_replay": "proved",
+        "state": "proved",
+        "tactic": "first\n  | (intros; simp_all; done)\n  | (intros; grind; done)\n  | (intros; exact? +grind; done)\n  | (intros; solve_by_elim; done)"
+      },
+      "elaboration": "elaborated"
+    },
+    {
+      "arms": {
+        "depth": {
+          "child": "ExistsUnique.exists\u2082",
+          "exploratory_state": "rejected",
+          "final": {
+            "elapsed_seconds": 2.083,
+            "state": "rejected"
+          }
+        },
+        "width": {
+          "child": null,
+          "exploratory_state": "rejected",
+          "final": {
+            "elapsed_seconds": 2.452,
+            "state": "rejected"
+          }
+        }
+      },
+      "case": "proofnet-354",
+      "common": {
+        "elapsed_seconds": 9.153,
+        "state": "rejected"
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "depth",
+        "width"
+      ],
+      "root_names": [
+        "bex_def.mp",
+        "Set.inter_nonempty.mp",
+        "Set.inter_nonempty_iff_exists_left.mp",
+        "Set.exists_mem_ofPred.mp"
+      ],
+      "root_stage": "rejected"
+    }
+  ],
+  "runner_sha256": "5ae68efb300028ebff06808af790ffab898a1b1a09b037bfac2fef3844c970b7"
+}
