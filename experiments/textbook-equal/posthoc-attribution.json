@@ -1,0 +1,82 @@
+{
+  "archive_sha256": "0c4a71fd3e74f3a178d07104cf85fcae602f4444abd0df0f3a23eba86e552927",
+  "rows": [
+    {
+      "archive_entry_sha256": "06ad682c04fd13890b8f6b6cb77fbe71501237c4da4de46b4bc2aa727cd2e31a",
+      "case": "proofnet-213",
+      "tests": {
+        "archived_reference": {
+          "first_error": [],
+          "script_sha256": "b38c8f07e324e5bbb7f824e3132f29c6a7cd7dc7e301e50c45ca158eabd268a3",
+          "state": "timeout",
+          "wall_seconds": 50.1306
+        },
+        "induction_and_plain_simp": {
+          "axioms": [
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "801ee215af10864c78d9e38eb308d03b9f11a4f34fe0245ce8d1ae6b82141ae7",
+          "state": "proved",
+          "tactic": "induction as <;> simp_all",
+          "wall_seconds": 23.1452
+        },
+        "oracle_names_without_induction": {
+          "first_error": [],
+          "script_sha256": "497f7f9305933314adf8f3a4ae6202578f35f385abb617d0dafbe7ed8a9943fb",
+          "state": "timeout",
+          "tactic": "first\n  | (simp only [List.reverse_cons, List.map_append, List.prod_append, List.prod_cons]; done)\n  | (grind [List.reverse_cons, List.map_append, List.prod_append, List.prod_cons]; done)",
+          "wall_seconds": 50.1218
+        }
+      }
+    },
+    {
+      "archive_entry_sha256": "50687850d0a9dded6a416c798ff68745bf782da64bd1f2d85013430cbdaeb204",
+      "case": "proofnet-234",
+      "tests": {
+        "archived_reference": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "753662f5b2195b7e99f2359122c0b5a88a85708e1b2199ae34d53cd3d53c34c3",
+          "state": "proved",
+          "wall_seconds": 2.0062
+        },
+        "normalize_before_instance": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "script_sha256": "41b6a0dbca3fbdd1687aa623050f06afdbe66c31b43f52231262e63fe478b2f0",
+          "state": "proved",
+          "tactic": "rw [← Subgroup.map_subgroupOf_eq_of_le hHK]\ninfer_instance",
+          "wall_seconds": 2.1906
+        },
+        "oracle_name_without_transport": {
+          "first_error": [
+            "`grind` failed\ncase grind\nG : Type u_1\ninst : Group G\nH K : Subgroup G\nhHK : H ≤ K\nhHK1 : (H.subgroupOf K).Characteristic\nhK : K.Normal\nh : ¬H.Normal\n⊢ False\n[g"
+          ],
+          "script_sha256": "ecfb703056a48c399813e7c69094b6d65b2a4d35c2915b54fe00e563112b1840",
+          "state": "rejected",
+          "tactic": "first\n  | (simp only [Subgroup.map_subgroupOf_eq_of_le]; done)\n  | (grind [Subgroup.map_subgroupOf_eq_of_le]; done)",
+          "wall_seconds": 1.9325
+        },
+        "root_goal_instance": {
+          "first_error": [
+            "failed to synthesize instance of type class\n  H.Normal\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInst"
+          ],
+          "script_sha256": "d7474a282c7bc13a3e6be1ba138b13a74c89d235961657a6cd0a95df79273d10",
+          "state": "rejected",
+          "tactic": "infer_instance",
+          "wall_seconds": 2.1033
+        }
+      }
+    }
+  ],
+  "status": "post-hoc attribution only"
+}
