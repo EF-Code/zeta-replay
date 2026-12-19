@@ -1,0 +1,35 @@
+{
+  "rows": [
+    {
+      "case": "proofnet-158",
+      "family": "Rudin",
+      "name": "Rudin_exercise_3_1a",
+      "src_sha256": "45302866642d431f0e299172e401a65dffab96b1c70da5c70ac74d6483024082"
+    },
+    {
+      "case": "proofnet-338",
+      "family": "Rudin",
+      "name": "Rudin_exercise_2_19a",
+      "src_sha256": "de454d401fcc5d71c3dffcfe1983c2cfa1af0f79309e8ab4e3b87a46ab96cff5"
+    },
+    {
+      "case": "proofnet-351",
+      "family": "Rudin",
+      "name": "Rudin_exercise_4_8a",
+      "src_sha256": "4ce6978a9efeec5e2f11d11d2e377f4ec0698d9130c013706898e43d87cf5d32"
+    },
+    {
+      "case": "proofnet-357",
+      "family": "Rudin",
+      "name": "Rudin_exercise_5_5",
+      "src_sha256": "80b91e4617b5fefbfe2e6d1e6237db6ede4ba1900378917a75d87e4b3303759b"
+    },
+    {
+      "case": "proofnet-85",
+      "family": "Herstein",
+      "name": "Herstein_exercise_4_2_5",
+      "src_sha256": "c982c8109282e5163b4f442382bdd8526789daa3f78d9f61e8b039a02777a160"
+    }
+  ],
+  "source": "57c4e00534b242138713909050dcaf2162e34c4b"
+}
