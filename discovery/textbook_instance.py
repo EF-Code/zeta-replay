@@ -65,8 +65,11 @@ def main():
             if v["state"]=="proved":
                 w=tb.check(a.lean,root,script,True)
                 if w["state"]!="proved" or w["axioms"]!=v["axioms"]:
-                    raise RuntimeError("certificate replay disagrees")
-                v.update(tactic=tactics[k],script_sha256=tb.digest(script.encode()),independent_replay="proved")
+                    v.update(state="verification_disagreed", first_attempt_state="proved",
+                             script_sha256=tb.digest(script.encode()),
+                             independent_replay=w["state"], replay_axioms=w.get("axioms"))
+                else:
+                    v.update(tactic=tactics[k],script_sha256=tb.digest(script.encode()),independent_replay="proved")
             arms[k]=v
         return dict(case=r["case"],elaboration="elaborated",order=order,arms=arms)
     results=dict(manifest_sha256=tb.digest(a.manifest.read_bytes()),rows=[])
