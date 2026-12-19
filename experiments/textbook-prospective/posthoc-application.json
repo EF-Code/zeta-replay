@@ -1,0 +1,37 @@
+{
+  "status": "post-hoc application-only diagnostic; not a new score",
+  "script_template": "intros\\napply {name}\\ntrace_state",
+  "used_alternatives": false,
+  "cases": [
+    {
+      "case": "proofnet-126",
+      "name": "Not.intro",
+      "classification": "applied_left_subgoals"
+    },
+    {
+      "case": "proofnet-123",
+      "name": "IsIrreducible.isConnected",
+      "classification": "applied_left_subgoals"
+    },
+    {
+      "case": "proofnet-294",
+      "name": "IsEmbedding.toIsInducing",
+      "classification": "applied_left_subgoals"
+    },
+    {
+      "case": "proofnet-116",
+      "name": "PNat.tendsto_comp_val_iff.mp",
+      "classification": "applied_left_subgoals"
+    },
+    {
+      "case": "proofnet-304",
+      "name": "connectedSpace_iff_univ.mpr",
+      "classification": "applied_left_subgoals"
+    },
+    {
+      "case": "proofnet-318",
+      "name": "bex_def.mp",
+      "classification": "applied_left_subgoals"
+    }
+  ]
+}
