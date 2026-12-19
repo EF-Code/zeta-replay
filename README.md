@@ -33,3 +33,7 @@ The mathematics and formal proof are upstream work. ZetaReplay contributes extra
 
 [Open the pilot notebook in Colab](https://colab.research.google.com/github/EF-Code/zeta-replay/blob/main/notebooks/ZetaReplay_Colab.ipynb).
 The base is [Qwen2.5-Coder-1.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B), pinned in the trainer. The notebook uses a 4-bit base with a LoRA adapter and requires reviewed RH JSONL as input. It does not train on fixtures or publish automatically. Compare the tuned and untuned checkpoint at the same inference precision and proof-search budget.
+
+## Optional proof-search tooling
+
+[Automatic equality transport](lean/TRANSPORT.md) is a research-only, opt-in Lean tactic with a standalone smoke and fixed-witness replay CLI. Its [source-body-blind matched comparison](experiments/textbook-auto-statement-only) records the scope and resource cost. It does not change the default proof-search path.
