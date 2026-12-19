@@ -1,0 +1,77 @@
+{
+  "benchmark": "fixed statement-only accepted scripts",
+  "fresh_and_guard_witnesses": 7,
+  "receipt_sha256": "e09d49a2735bd51ba6b627fea5743bcc6f8a33f428c388382aa717cd58a04f3e",
+  "replayed": [
+    {
+      "arm": "automatic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "id": "Real.isFiniteMeasure_restrict_Ioo",
+      "proof_sha256": "ba95a34e48e0d985e5ed97b37a3127dd410cf15e59326b83c3732f4660f270cb"
+    },
+    {
+      "arm": "automatic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "id": "MeasureTheory.isFiniteMeasure_trim",
+      "proof_sha256": "40ffe1dcb999ae721707b66ecac59274bb5f11ad529b194a111d94f10378e648"
+    },
+    {
+      "arm": "automatic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "id": "Filter.map₂.neBot",
+      "proof_sha256": "29507f3fa4ca316274ee39a3176d5e6fadb15edc55b6ec990248caed1c58516a"
+    },
+    {
+      "arm": "native",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "id": "Filter.map₂.neBot",
+      "proof_sha256": "e4c759b45088f6956dca6aa5a500deb4404da1a1eac2358ddd39425a16c108cf"
+    },
+    {
+      "arm": "automatic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "id": "atBot_isCountablyGenerated_of_archimedean",
+      "proof_sha256": "b8a23d81cea13d36f24c85d417ee46098ddbf776b7f6770d38eb86ad689c9017"
+    },
+    {
+      "arm": "automatic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "id": "previous-nonclass-graph-intersection",
+      "proof_sha256": "6747bc59f1366c491775836740fb3122ed6205f88ca2f6619005341a834812f7"
+    },
+    {
+      "arm": "native",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "id": "previous-nonclass-graph-intersection",
+      "proof_sha256": "bbc9a00e68b1327e71dfb7f2931ea5f12e8e5bbc88b4f763c671e266edd57957"
+    }
+  ]
+}
