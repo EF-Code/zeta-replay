@@ -1,0 +1,533 @@
+{
+  "manifest_sha256": "9e59dbe70622a6c7256c07e6f32cd284531d275ab9552b0af313559cb57144d2",
+  "rows": [
+    {
+      "arms": {
+        "native": [
+          {
+            "state": "rejected",
+            "wall_seconds": 3.814
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 19.1597
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 3.663
+          }
+        ],
+        "replay": [
+          {
+            "proposals": [
+              "Iff.symm",
+              "Eq.to_iff",
+              "iff_iff_implies_and_implies.mpr",
+              "iff_comm.mp"
+            ],
+            "state": "rejected",
+            "wall_seconds": 19.9119
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 10.0924
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 4.3146
+          }
+        ]
+      },
+      "case": "proofnet-217",
+      "common": {
+        "state": "rejected",
+        "wall_seconds": 16.8356
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "replay",
+        "native"
+      ]
+    },
+    {
+      "arms": {
+        "native": [
+          {
+            "state": "rejected",
+            "wall_seconds": 3.1592
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 10.6618
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 13.2373
+          }
+        ],
+        "replay": [
+          {
+            "proposals": [
+              "characteristic_iff_le_map.mpr",
+              "characteristic_iff_comap_le.mpr",
+              "characteristic_iff_map_le.mpr",
+              "characteristic_iff_le_comap.mpr"
+            ],
+            "state": "rejected",
+            "wall_seconds": 23.5861
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 11.9215
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 3.5281
+          }
+        ]
+      },
+      "case": "proofnet-50",
+      "common": {
+        "state": "rejected",
+        "wall_seconds": 11.374
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "replay",
+        "native"
+      ]
+    },
+    {
+      "arms": {
+        "native": [
+          {
+            "state": "rejected",
+            "wall_seconds": 23.4898
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 32.5844
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 5.9379
+          }
+        ],
+        "replay": [
+          {
+            "proposals": [
+              "forall\u2082_congr",
+              "Iff.symm",
+              "forall_congr'",
+              "Equiv.forall_congr"
+            ],
+            "state": "rejected",
+            "wall_seconds": 12.1648
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 2.7516
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 7.647
+          }
+        ]
+      },
+      "case": "proofnet-36",
+      "common": {
+        "state": "rejected",
+        "wall_seconds": 34.7083
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "native",
+        "replay"
+      ]
+    },
+    {
+      "arms": {
+        "native": [
+          {
+            "state": "rejected",
+            "wall_seconds": 11.8443
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 8.0386
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 2.4978
+          }
+        ],
+        "replay": [
+          {
+            "proposals": [
+              "SemiconjBy.eq",
+              "Eq.symm",
+              "Commute.eq",
+              "mul_right_eq_iff_eq_mul_invOf.mpr"
+            ],
+            "state": "rejected",
+            "wall_seconds": 34.0981
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 27.3633
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 2.2811
+          }
+        ]
+      },
+      "case": "proofnet-60",
+      "common": {
+        "state": "rejected",
+        "wall_seconds": 33.8696
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "replay",
+        "native"
+      ]
+    },
+    {
+      "arms": {
+        "native": [
+          {
+            "state": "rejected",
+            "wall_seconds": 9.9571
+          },
+          {
+            "state": "timeout",
+            "wall_seconds": 50.1153
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 19.1091
+          }
+        ],
+        "replay": [
+          {
+            "proposals": [
+              "bex_def.mp",
+              "exists_mem_inter.mp",
+              "inter_nonempty.mp",
+              "inter_nonempty_iff_exists_left.mp"
+            ],
+            "state": "rejected",
+            "wall_seconds": 13.8756
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 5.1235
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 8.4015
+          }
+        ]
+      },
+      "case": "proofnet-222",
+      "common": {
+        "state": "rejected",
+        "wall_seconds": 10.2446
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "replay",
+        "native"
+      ]
+    },
+    {
+      "arms": {},
+      "case": "proofnet-242",
+      "common": {
+        "axioms": [
+          "propext"
+        ],
+        "independent_replay": "proved",
+        "script_sha256": "13ff489c77a0c53a712b154a5e2e131941c3964146e6766e3fd9adbf8db693e3",
+        "state": "proved",
+        "tactic": "first\n  | (intros; simp_all; done)\n  | (intros; grind; done)\n  | (intros; exact? +grind; done)\n  | (intros; solve_by_elim; done)",
+        "wall_seconds": 10.5283
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "native",
+        "replay"
+      ]
+    },
+    {
+      "arms": {
+        "native": [
+          {
+            "state": "rejected",
+            "wall_seconds": 2.6024
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 10.8871
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 5.4102
+          }
+        ],
+        "replay": [
+          {
+            "proposals": [
+              "Eq.symm",
+              "DivisionMonoid.inv_eq_of_mul",
+              "inv_eq_of_mul_eq_one_right",
+              "inv_eq_of_mul_eq_one_left"
+            ],
+            "state": "rejected",
+            "wall_seconds": 9.364
+          },
+          {
+            "state": "timeout",
+            "wall_seconds": 50.104
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 20.684
+          }
+        ]
+      },
+      "case": "proofnet-213",
+      "common": {
+        "state": "rejected",
+        "wall_seconds": 6.582
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "replay",
+        "native"
+      ]
+    },
+    {
+      "arms": {
+        "native": [
+          {
+            "state": "rejected",
+            "wall_seconds": 3.8891
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 6.9868
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 2.3606
+          }
+        ],
+        "replay": [
+          {
+            "proposals": [
+              "normal_iff_map_conj_eq.mpr",
+              "normalizer_eq_top_iff.mp",
+              "normal_of_le_center",
+              "Normal.of_op"
+            ],
+            "state": "rejected",
+            "wall_seconds": 7.5876
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 5.0331
+          },
+          {
+            "state": "timeout",
+            "wall_seconds": 50.107
+          }
+        ]
+      },
+      "case": "proofnet-234",
+      "common": {
+        "state": "rejected",
+        "wall_seconds": 12.5622
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "native",
+        "replay"
+      ]
+    },
+    {
+      "arms": {},
+      "case": "proofnet-38",
+      "common": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "independent_replay": "proved",
+        "script_sha256": "bedfae0fdde3d2636bc970d081699aba112c7a401b6132f7c3b308de0b808223",
+        "state": "proved",
+        "tactic": "first\n  | (intros; simp_all; done)\n  | (intros; grind; done)\n  | (intros; exact? +grind; done)\n  | (intros; solve_by_elim; done)",
+        "wall_seconds": 6.3399
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "native",
+        "replay"
+      ]
+    },
+    {
+      "arms": {
+        "native": [
+          {
+            "state": "rejected",
+            "wall_seconds": 11.9904
+          },
+          {
+            "state": "timeout",
+            "wall_seconds": 50.1158
+          },
+          {
+            "state": "timeout",
+            "wall_seconds": 50.1175
+          }
+        ],
+        "replay": [
+          {
+            "proposals": [],
+            "state": "timeout",
+            "wall_seconds": 50.1262
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 38.3213
+          },
+          {
+            "state": "rejected",
+            "wall_seconds": 2.7278
+          }
+        ]
+      },
+      "case": "proofnet-246",
+      "common": {
+        "state": "rejected",
+        "wall_seconds": 13.8988
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "replay",
+        "native"
+      ]
+    },
+    {
+      "arms": {},
+      "case": "proofnet-245",
+      "common": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "independent_replay": "proved",
+        "script_sha256": "5d4f7f247342f506ddc959dae9f7e7cb63daea3ab87d61b77254e7fb1642db18",
+        "state": "proved",
+        "tactic": "first\n  | (intros; simp_all; done)\n  | (intros; grind; done)\n  | (intros; exact? +grind; done)\n  | (intros; solve_by_elim; done)",
+        "wall_seconds": 10.2525
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "replay",
+        "native"
+      ]
+    },
+    {
+      "arms": {
+        "native": [
+          {
+            "state": "rejected",
+            "wall_seconds": 2.3231
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "independent_replay": "proved",
+            "script_sha256": "042ecb3998085d539820aa31f61173f72a42203bd08a65ef93e02751e2baa205",
+            "state": "proved",
+            "tactic": "intros\nexact?",
+            "wall_seconds": 6.0081
+          }
+        ],
+        "replay": [
+          {
+            "proposals": [
+              "normal_inf_normal"
+            ],
+            "state": "rejected",
+            "wall_seconds": 45.126
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "independent_replay": "proved",
+            "script_sha256": "39aeb6cedaa6414b293f988a8a51b5a04d9024e47b0b8e7c5c7f573ab77fa27e",
+            "state": "proved",
+            "tactic": "intros\nfirst\n  | ((first | assumption | rfl | solve_by_elim | decide); done)\n  | (apply normal_inf_normal <;> (first | assumption | rfl | solve_by_elim | decide); done)",
+            "wall_seconds": 2.5938
+          }
+        ]
+      },
+      "case": "proofnet-224",
+      "common": {
+        "state": "timeout",
+        "wall_seconds": 50.1443
+      },
+      "elaboration": "elaborated",
+      "order": [
+        "replay",
+        "native"
+      ]
+    }
+  ],
+  "runner_sha256": "cc42531d63d6710e57f9144e21949b1edd2200d6d245982cbc319fd7b38c3979",
+  "registered": 12,
+  "unscorable": [],
+  "proved": {
+    "native": [
+      "proofnet-242",
+      "proofnet-38",
+      "proofnet-245",
+      "proofnet-224"
+    ],
+    "replay": [
+      "proofnet-242",
+      "proofnet-38",
+      "proofnet-245",
+      "proofnet-224"
+    ]
+  },
+  "limit_hits": {
+    "native": {
+      "timeout": 4
+    },
+    "replay": {
+      "timeout": 4
+    }
+  },
+  "measured_search": {
+    "native": {
+      "slots": 38,
+      "wall_seconds": 587.3005
+    },
+    "replay": {
+      "slots": 38,
+      "wall_seconds": 686.176
+    }
+  },
+  "common_proved": [
+    "proofnet-242",
+    "proofnet-38",
+    "proofnet-245"
+  ]
+}
