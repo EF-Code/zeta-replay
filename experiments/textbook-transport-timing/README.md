@@ -10,3 +10,15 @@ With the [same pinned public setup](../textbook-auto-statement-only), run:
 python -m discovery.profile_transport_order --lean "$LEAN" --mathlib "$MATHLIB" \
   --manifest experiments/textbook-transport-timing/manifest.json --out /tmp/transport-order.json
 ```
+
+## Independent follow-up, locked but unscored
+
+[Disjoint six-target lock](independent-manifest.json) uses the same header-only scanner and frozen public module-availability list after excluding the full source modules for both previous statement-only/wide cohorts. Quotas leave six natural goals across measure theory and filters; no padding. The independent runner is ready and uses the same one-slot/equal-wall arm policies and three fixed order repeats:
+
+```sh
+python -m discovery.profile_transport_independent --lean "$LEAN" --mathlib "$MATHLIB" \
+  --manifest experiments/textbook-transport-timing/independent-manifest.json \
+  --out /tmp/transport-order-independent.json
+```
+
+A lock is not evidence that an ordering transfers. The independent run is a follow-up only if the current profile justifies changing route order; keep native-first otherwise.
