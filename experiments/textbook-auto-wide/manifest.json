@@ -1,0 +1,141 @@
+{
+  "mathlib_revision": "5ed2965256430c3649e86755f9576b54eca72435",
+  "salt": "zr-named-transport-wide-v1",
+  "directories": [
+    "Combinatorics",
+    "MeasureTheory",
+    "CategoryTheory",
+    "Topology",
+    "Data/Set",
+    "Order/Filter"
+  ],
+  "exclusions": [
+    "Mathlib/CategoryTheory/Subobject/Lattice.lean",
+    "Mathlib/Combinatorics/SimpleGraph/Basic.lean",
+    "Mathlib/Data/Set/Finite/Basic.lean",
+    "Mathlib/Data/Set/Finite/Monad.lean",
+    "Mathlib/MeasureTheory/Measure/Typeclasses/Finite.lean",
+    "Mathlib/Order/Filter/AtTopBot/CountablyGenerated.lean",
+    "Mathlib/Order/Filter/CountablyGenerated.lean",
+    "Mathlib/Topology/Clopen.lean",
+    "Mathlib/Topology/Compactification/OnePoint/Basic.lean",
+    "Mathlib/Topology/MetricSpace/Infsep.lean",
+    "Mathlib/Topology/OpenPartialHomeomorph/Basic.lean",
+    "Mathlib/Topology/UniformSpace/Basic.lean",
+    "Mathlib/Topology/UniformSpace/Pi.lean"
+  ],
+  "excluded_tag_regex": "Galois|ZMod|FiniteField|Cyclotomic|UniformSpace|Crypt|Modular",
+  "quota_per_directory": 5,
+  "quota_per_class_head": 3,
+  "quota_per_source_module": 1,
+  "max_cases": 18,
+  "eligible_count": 18,
+  "eligible_by_directory": {
+    "MeasureTheory": 5,
+    "CategoryTheory": 10,
+    "Combinatorics": 2,
+    "Topology": 1
+  },
+  "selected": [
+    {
+      "id": "MeasureTheory.Measure.snd.instIsFiniteMeasure",
+      "module": "Mathlib.MeasureTheory.Measure.Prod",
+      "source": "Mathlib/MeasureTheory/Measure/Prod.lean",
+      "source_sha256": "62b4007fc8e0a0ddca557fcdacbe649752764d09c7a97763a5450146cb9d03c9",
+      "family": "MeasureTheory",
+      "class_head": "IsFiniteMeasure",
+      "line": 1188
+    },
+    {
+      "id": "CategoryTheory.NatTrans.IsMonoidal.whiskerRight",
+      "module": "Mathlib.CategoryTheory.Monoidal.NaturalTransformation",
+      "source": "Mathlib/CategoryTheory/Monoidal/NaturalTransformation.lean",
+      "source_sha256": "92036a793c92b050e40debdae3ce81e0055510a865ec51d52fa45f288396d419",
+      "family": "CategoryTheory",
+      "class_head": "IsMonoidal",
+      "line": 69
+    },
+    {
+      "id": "CategoryTheory.TwoSquare.guitartExact_of_isEquivalence_of_isIso'",
+      "module": "Mathlib.CategoryTheory.GuitartExact.Opposite",
+      "source": "Mathlib/CategoryTheory/GuitartExact/Opposite.lean",
+      "source_sha256": "f711711f35d4b81dc52ffb66ff374e46f9cd43cee828e60bb149a80e70b3ac34",
+      "family": "CategoryTheory",
+      "class_head": "GuitartExact",
+      "line": 111
+    },
+    {
+      "id": "CategoryTheory.CommSq.instHasLiftRightAdjoin",
+      "module": "Mathlib.CategoryTheory.LiftingProperties.Adjunction",
+      "source": "Mathlib/CategoryTheory/LiftingProperties/Adjunction.lean",
+      "source_sha256": "d1106ed8486eedbf79f24795884fc984aed28c6966744d49343eb754b24c38e8",
+      "family": "CategoryTheory",
+      "class_head": "HasLift",
+      "line": 84
+    },
+    {
+      "id": "CategoryTheory.MorphismProperty.map_respectsIso",
+      "module": "Mathlib.CategoryTheory.MorphismProperty.Basic",
+      "source": "Mathlib/CategoryTheory/MorphismProperty/Basic.lean",
+      "source_sha256": "942cc1e37ef9bc2aa66aad3a3d284928240308333ae406d5098f1021ebf1bd32",
+      "family": "CategoryTheory",
+      "class_head": "RespectsIso",
+      "line": 583
+    },
+    {
+      "id": "MeasureTheory.Measure.instRegularOfIsHaarMeasureOfCompactSpace",
+      "module": "Mathlib.MeasureTheory.Measure.Haar.Unique",
+      "source": "Mathlib/MeasureTheory/Measure/Haar/Unique.lean",
+      "source_sha256": "d14dc25ce7bfdd9ad66c4d28baf3a6a25f121f4f673d3aca7f678e57b631b663",
+      "family": "MeasureTheory",
+      "class_head": "Regular",
+      "line": 690
+    },
+    {
+      "id": "Matroid.contract_finite",
+      "module": "Mathlib.Combinatorics.Matroid.Minor.Contract",
+      "source": "Mathlib/Combinatorics/Matroid/Minor/Contract.lean",
+      "source_sha256": "96ea174df5faf3fb5d3f2eb7c648f76442077ca537b684bd18309f262c222e35",
+      "family": "Combinatorics",
+      "class_head": "Finite",
+      "line": 342
+    },
+    {
+      "id": "IndepMatroid.ofBddAugment_rankFinite",
+      "module": "Mathlib.Combinatorics.Matroid.IndepAxioms",
+      "source": "Mathlib/Combinatorics/Matroid/IndepAxioms.lean",
+      "source_sha256": "a3ac502ec10934c932fe8120d021442cf32fe74e79e38ce049b0fb87d4e54394",
+      "family": "Combinatorics",
+      "class_head": "RankFinite",
+      "line": 380
+    },
+    {
+      "id": "CategoryTheory.CartesianMonoidalCategory.isIso_prodComparison_of_preservesLimit_pair",
+      "module": "Mathlib.CategoryTheory.Monoidal.Cartesian.Basic",
+      "source": "Mathlib/CategoryTheory/Monoidal/Cartesian/Basic.lean",
+      "source_sha256": "bfa2a22d62b0fb2925c810511bf6f86192cb4bf160c2b2452f43b82e2700d26d",
+      "family": "CategoryTheory",
+      "class_head": "IsIso",
+      "line": 733
+    },
+    {
+      "id": "CompHausLike.isIsoSigmaComparison",
+      "module": "Mathlib.Topology.Category.CompHausLike.SigmaComparison",
+      "source": "Mathlib/Topology/Category/CompHausLike/SigmaComparison.lean",
+      "source_sha256": "8c29347fb51ccd9d14cf7bf67272a2e930e221a258c9cf0deb678c9a4ae17421",
+      "family": "Topology",
+      "class_head": "IsIso",
+      "line": 68
+    },
+    {
+      "id": "MeasureTheory.Measure.probabilitymeasure_of_probabilitymeasures_mconv",
+      "module": "Mathlib.MeasureTheory.Group.Convolution",
+      "source": "Mathlib/MeasureTheory/Group/Convolution.lean",
+      "source_sha256": "ad925748bdd66364668e6a1deed48f4d1ef1ac42299bfca8311a7289c6523d58",
+      "family": "MeasureTheory",
+      "class_head": "IsProbabilityMeasure",
+      "line": 160
+    }
+  ],
+  "controls_note": "Earlier independent false graph and nonclass graph controls remain separate guard canaries and are not fresh targets."
+}
