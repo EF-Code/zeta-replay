@@ -15,3 +15,11 @@ python -m discovery.textbook_transport --lean "$LEAN" --mathlib "$MATHLIB" \
 ```
 
 Compare class and non-class partitions separately. The former ZetaReplay cases and custom Boolean mechanism control are not counted here.
+
+## Supplied-rewrite result
+
+[Immutable receipt](results.json): 8/8 statements elaborated. On four natural class statements, bare synthesis and the same-rewrite native control each proved 0/4; the treatment proved 4/4. On two derived class statements, both normalized arms proved the same one; bare synthesis proved neither. On the two natural non-class hard controls, all arms proved 0/2. Each accepted proof was reproduced with the same allowed axioms. The result isolates a useful finishing operation; it does not measure automatic rewrite discovery or general theorem proving.
+
+## Automatic selector control
+
+[`ZrTransportAuto.lean`](../../lean/ZrTransportAuto.lean) adds a bounded per-goal search over at most eight local rewrite directions and sixteen directions from Lean’s discrimination tree for the imported environment. It tests one rewrite per branch and only discharges rewrite side conditions by assumption. It refuses non-class goals; the wrapper first tries `simp_all` and `grind`. The executable controls verify a local equality, an indexed equality from an imported module, a class with no available proof, and the non-class gate. Twice independently checked, all accepted controls have no axioms. Copy the three Lean files to one directory and run `LEAN_PATH=. lean -o ZrTransportAuto.olean ZrTransportAuto.lean`, `LEAN_PATH=. lean -o ZrTransportFixtures.olean ZrTransportFixtures.lean`, and `LEAN_PATH=. lean ZrTransportControl.lean` twice with Lean 4.34.0. The selected equalities are `h` and `discloseIndex` in these controls. They are fixtures, not an automatic external score.
