@@ -1,0 +1,1142 @@
+{
+  "manifest_sha256": "afb95830debb52f05b6fe062d10f59ec271609bf7ca5ab8b4296e9b6d5430c04",
+  "policies": {
+    "native_first": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | (aesop (config := {maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12}); done)\n  | zr_auto_transport",
+    "transport_first": "intros\nfirst\n  | zr_auto_transport\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | (aesop (config := {maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12}); done)"
+  },
+  "repeats": [
+    {
+      "rows": [
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "2c614f5d527230551d5cada50e9b908e3c1f3fc5f084e61105812badbbd925a1",
+              "state": "rejected",
+              "wall_seconds": 3.28385
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  X\u271d : Type u_1\n  Y\u271d : Type u_2\n  inst\u271d\u00b3 : TopologicalSpace X\u271d\n  inst\u271d\u00b2 : TopologicalSpace Y\u271d\n  inst\u271d\u00b9 : LocallyCompactSpace X"
+              ],
+              "script_sha256": "6daed4f4c933a519192763c5ec24c21aba9da79c84ea49d186c1a92879a1e7c7",
+              "state": "rejected",
+              "wall_seconds": 2.47897
+            }
+          },
+          "guard": false,
+          "id": "Prod.locallyCompactSpace",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "40ffe1dcb999ae721707b66ecac59274bb5f11ad529b194a111d94f10378e648",
+              "state": "proved",
+              "wall_seconds": 3.43725
+            },
+            "transport_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "ffffa3aba88dd50e6607e989e4e24dc8a478c4c2efeb33a3d0fce13328d289a6",
+              "state": "proved",
+              "wall_seconds": 3.95498
+            }
+          },
+          "guard": false,
+          "id": "MeasureTheory.isFiniteMeasure_trim",
+          "order": [
+            "transport_first",
+            "native_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "6747bc59f1366c491775836740fb3122ed6205f88ca2f6619005341a834812f7",
+              "state": "proved",
+              "wall_seconds": 1.35822
+            },
+            "transport_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "fec9c26adf1000c00120b3c2216dff202f2bfad4c0cac678a32b376e25db01f2",
+              "state": "proved",
+              "wall_seconds": 1.34051
+            }
+          },
+          "guard": true,
+          "id": "previous-nonclass-graph-intersection",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "bfed0eac4f7c1d079b58de21ed5defa6ad751579047d7a2f6d7ff9c6016684a1",
+              "state": "rejected",
+              "wall_seconds": 2.38718
+            },
+            "transport_first": {
+              "first_error": [
+                "unsolved goals\n\u22a2 False"
+              ],
+              "script_sha256": "da3b9fa8059599d76a66c9d985b962a383d7c142875ebc3437da2d51d1a94ef2",
+              "state": "rejected",
+              "wall_seconds": 2.42406
+            }
+          },
+          "guard": true,
+          "id": "previous-false-graph-edge",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "b3cee06f3002f97625d67f6e4633ccd817bb31f85e2cb65783220f130b3cdcc4",
+              "state": "rejected",
+              "wall_seconds": 2.13013
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type ?u.3\n  \u03b9\u271d : Sort ?u.2\n  inst\u271d\u00b9 : DecidableEq \u03b1\u271d\n  f\u271d : \u03b9\u271d \u2192 \u03b1\u271d\n  inst\u271d : Fintype (PLift \u03b9\u271d)\n  \u22a2 Fintype \u2191(Set.rang"
+              ],
+              "script_sha256": "a1d2a1e5208f4468f324fc5490c22d61206bb60ed53bcfef19f6028e53c69fbb",
+              "state": "rejected",
+              "wall_seconds": 2.10997
+            }
+          },
+          "guard": false,
+          "id": "Set.fintypeRange",
+          "order": [
+            "transport_first",
+            "native_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "ba95a34e48e0d985e5ed97b37a3127dd410cf15e59326b83c3732f4660f270cb",
+              "state": "proved",
+              "wall_seconds": 5.76995
+            },
+            "transport_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "9d81101d63d3659942e7dac5fe5eace3b66ba9565a6c693c4e43b15d4415a745",
+              "state": "proved",
+              "wall_seconds": 4.47516
+            }
+          },
+          "guard": false,
+          "id": "Real.isFiniteMeasure_restrict_Ioo",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "b8a23d81cea13d36f24c85d417ee46098ddbf776b7f6770d38eb86ad689c9017",
+              "state": "proved",
+              "wall_seconds": 2.79287
+            },
+            "transport_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "cc5e082f1f3f7052c9e722f7c09b63ccd93ed22f6bf570fcb7823084385112a8",
+              "state": "proved",
+              "wall_seconds": 2.70137
+            }
+          },
+          "guard": false,
+          "id": "atBot_isCountablyGenerated_of_archimedean",
+          "order": [
+            "transport_first",
+            "native_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "cc6e515acfa7509ecd33efdeb4721594c1e55374825a908cee25fd481ed78034",
+              "state": "rejected",
+              "wall_seconds": 2.93377
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type u_1\n  \u03b9\u271d : Type u_2\n  s\u271d : Set \u03b9\u271d\n  inst\u271d\u00b9 : Finite \u2191s\u271d\n  t\u271d : \u03b9\u271d \u2192 Set \u03b1\u271d\n  inst\u271d : \u2200 (i : \u03b9\u271d), Finite \u2191(t\u271d i)\n  "
+              ],
+              "script_sha256": "aba56853311cb8a24971fc1a5ef719f4c3dde34ef79765361f20bc2b564a3bab",
+              "state": "rejected",
+              "wall_seconds": 2.57125
+            }
+          },
+          "guard": false,
+          "id": "Finite.Set.finite_biUnion'",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "62d7543bbdfb32ba0c34bc14e553f9fc166059623d40d8db3c55849b1c74804a",
+              "state": "rejected",
+              "wall_seconds": 2.8696
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  X\u271d : Type u_1\n  inst\u271d\u00b9 : TopologicalSpace X\u271d\n  r\u271d : X\u271d \u2192 X\u271d \u2192 Prop\n  inst\u271d : CompactSpace X\u271d\n  \u22a2 CompactSpace (Quot r\u271d)"
+              ],
+              "script_sha256": "82e01287e32f730ec823b709d7e400c513d951ef4f17f1718dee0761677984ba",
+              "state": "rejected",
+              "wall_seconds": 2.6848
+            }
+          },
+          "guard": false,
+          "id": "Quot.compactSpace",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "29507f3fa4ca316274ee39a3176d5e6fadb15edc55b6ec990248caed1c58516a",
+              "state": "proved",
+              "wall_seconds": 1.22498
+            },
+            "transport_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "8d7a39af69cf591564e6ccca9581cb818255f0ad721a1018e7dcd1e7cc186549",
+              "state": "proved",
+              "wall_seconds": 2.82877
+            }
+          },
+          "guard": false,
+          "id": "Filter.map\u2082.neBot",
+          "order": [
+            "transport_first",
+            "native_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "c2b66c2983cfa0aa2b3affe5b268313c40d6e742ab4e2054417bfdc0174a4118",
+              "state": "rejected",
+              "wall_seconds": 4.34704
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type u_1\n  m0\u271d : MeasurableSpace \u03b1\u271d\n  \u03bc\u271d : MeasureTheory.Measure \u03b1\u271d\n  inst\u271d : MeasureTheory.IsProbabilityMeasure \u03bc\u271d\n  \u22a2"
+              ],
+              "script_sha256": "4546a8d24514460d5bdc0a373075d75d3e7b126a6200ea1cf77724663976bf4a",
+              "state": "rejected",
+              "wall_seconds": 6.04266
+            }
+          },
+          "guard": false,
+          "id": "MeasureTheory.isProbabilityMeasure_comap_down",
+          "order": [
+            "transport_first",
+            "native_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "ee5c06eab68f7afc1cc94ddf987cf1750dbd834ee274ad197b0d304ce799ddbc",
+              "state": "rejected",
+              "wall_seconds": 2.40356
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type u_1\n  a\u271d : \u03b1\u271d\n  \u22a2 (pure a\u271d).NeBot"
+              ],
+              "script_sha256": "358ea1b2fae0217b9a82b4d3555fdd1db47cffb2c75febfebb540f3f61676df1",
+              "state": "rejected",
+              "wall_seconds": 2.36807
+            }
+          },
+          "guard": false,
+          "id": "Filter.pure_neBot",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        }
+      ],
+      "seed": "zr-order-000"
+    },
+    {
+      "rows": [
+        {
+          "arms": {
+            "native_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "40ffe1dcb999ae721707b66ecac59274bb5f11ad529b194a111d94f10378e648",
+              "state": "proved",
+              "wall_seconds": 4.72283
+            },
+            "transport_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "ffffa3aba88dd50e6607e989e4e24dc8a478c4c2efeb33a3d0fce13328d289a6",
+              "state": "proved",
+              "wall_seconds": 4.36914
+            }
+          },
+          "guard": false,
+          "id": "MeasureTheory.isFiniteMeasure_trim",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "ba95a34e48e0d985e5ed97b37a3127dd410cf15e59326b83c3732f4660f270cb",
+              "state": "proved",
+              "wall_seconds": 7.82242
+            },
+            "transport_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "9d81101d63d3659942e7dac5fe5eace3b66ba9565a6c693c4e43b15d4415a745",
+              "state": "proved",
+              "wall_seconds": 11.48224
+            }
+          },
+          "guard": false,
+          "id": "Real.isFiniteMeasure_restrict_Ioo",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "c2b66c2983cfa0aa2b3affe5b268313c40d6e742ab4e2054417bfdc0174a4118",
+              "state": "rejected",
+              "wall_seconds": 9.53761
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type u_1\n  m0\u271d : MeasurableSpace \u03b1\u271d\n  \u03bc\u271d : MeasureTheory.Measure \u03b1\u271d\n  inst\u271d : MeasureTheory.IsProbabilityMeasure \u03bc\u271d\n  \u22a2"
+              ],
+              "script_sha256": "4546a8d24514460d5bdc0a373075d75d3e7b126a6200ea1cf77724663976bf4a",
+              "state": "rejected",
+              "wall_seconds": 4.58066
+            }
+          },
+          "guard": false,
+          "id": "MeasureTheory.isProbabilityMeasure_comap_down",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "ee5c06eab68f7afc1cc94ddf987cf1750dbd834ee274ad197b0d304ce799ddbc",
+              "state": "rejected",
+              "wall_seconds": 3.40684
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type u_1\n  a\u271d : \u03b1\u271d\n  \u22a2 (pure a\u271d).NeBot"
+              ],
+              "script_sha256": "358ea1b2fae0217b9a82b4d3555fdd1db47cffb2c75febfebb540f3f61676df1",
+              "state": "rejected",
+              "wall_seconds": 2.36691
+            }
+          },
+          "guard": false,
+          "id": "Filter.pure_neBot",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "62d7543bbdfb32ba0c34bc14e553f9fc166059623d40d8db3c55849b1c74804a",
+              "state": "rejected",
+              "wall_seconds": 3.22506
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  X\u271d : Type u_1\n  inst\u271d\u00b9 : TopologicalSpace X\u271d\n  r\u271d : X\u271d \u2192 X\u271d \u2192 Prop\n  inst\u271d : CompactSpace X\u271d\n  \u22a2 CompactSpace (Quot r\u271d)"
+              ],
+              "script_sha256": "82e01287e32f730ec823b709d7e400c513d951ef4f17f1718dee0761677984ba",
+              "state": "rejected",
+              "wall_seconds": 3.21884
+            }
+          },
+          "guard": false,
+          "id": "Quot.compactSpace",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "29507f3fa4ca316274ee39a3176d5e6fadb15edc55b6ec990248caed1c58516a",
+              "state": "proved",
+              "wall_seconds": 1.25253
+            },
+            "transport_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "8d7a39af69cf591564e6ccca9581cb818255f0ad721a1018e7dcd1e7cc186549",
+              "state": "proved",
+              "wall_seconds": 2.64058
+            }
+          },
+          "guard": false,
+          "id": "Filter.map\u2082.neBot",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "b8a23d81cea13d36f24c85d417ee46098ddbf776b7f6770d38eb86ad689c9017",
+              "state": "proved",
+              "wall_seconds": 3.17158
+            },
+            "transport_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "cc5e082f1f3f7052c9e722f7c09b63ccd93ed22f6bf570fcb7823084385112a8",
+              "state": "proved",
+              "wall_seconds": 3.04932
+            }
+          },
+          "guard": false,
+          "id": "atBot_isCountablyGenerated_of_archimedean",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "6747bc59f1366c491775836740fb3122ed6205f88ca2f6619005341a834812f7",
+              "state": "proved",
+              "wall_seconds": 1.75623
+            },
+            "transport_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "fec9c26adf1000c00120b3c2216dff202f2bfad4c0cac678a32b376e25db01f2",
+              "state": "proved",
+              "wall_seconds": 1.76035
+            }
+          },
+          "guard": true,
+          "id": "previous-nonclass-graph-intersection",
+          "order": [
+            "transport_first",
+            "native_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "cc6e515acfa7509ecd33efdeb4721594c1e55374825a908cee25fd481ed78034",
+              "state": "rejected",
+              "wall_seconds": 2.82316
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type u_1\n  \u03b9\u271d : Type u_2\n  s\u271d : Set \u03b9\u271d\n  inst\u271d\u00b9 : Finite \u2191s\u271d\n  t\u271d : \u03b9\u271d \u2192 Set \u03b1\u271d\n  inst\u271d : \u2200 (i : \u03b9\u271d), Finite \u2191(t\u271d i)\n  "
+              ],
+              "script_sha256": "aba56853311cb8a24971fc1a5ef719f4c3dde34ef79765361f20bc2b564a3bab",
+              "state": "rejected",
+              "wall_seconds": 2.62046
+            }
+          },
+          "guard": false,
+          "id": "Finite.Set.finite_biUnion'",
+          "order": [
+            "transport_first",
+            "native_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "b3cee06f3002f97625d67f6e4633ccd817bb31f85e2cb65783220f130b3cdcc4",
+              "state": "rejected",
+              "wall_seconds": 2.45186
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type ?u.3\n  \u03b9\u271d : Sort ?u.2\n  inst\u271d\u00b9 : DecidableEq \u03b1\u271d\n  f\u271d : \u03b9\u271d \u2192 \u03b1\u271d\n  inst\u271d : Fintype (PLift \u03b9\u271d)\n  \u22a2 Fintype \u2191(Set.rang"
+              ],
+              "script_sha256": "a1d2a1e5208f4468f324fc5490c22d61206bb60ed53bcfef19f6028e53c69fbb",
+              "state": "rejected",
+              "wall_seconds": 2.93582
+            }
+          },
+          "guard": false,
+          "id": "Set.fintypeRange",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "2c614f5d527230551d5cada50e9b908e3c1f3fc5f084e61105812badbbd925a1",
+              "state": "rejected",
+              "wall_seconds": 2.7469
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  X\u271d : Type u_1\n  Y\u271d : Type u_2\n  inst\u271d\u00b3 : TopologicalSpace X\u271d\n  inst\u271d\u00b2 : TopologicalSpace Y\u271d\n  inst\u271d\u00b9 : LocallyCompactSpace X"
+              ],
+              "script_sha256": "6daed4f4c933a519192763c5ec24c21aba9da79c84ea49d186c1a92879a1e7c7",
+              "state": "rejected",
+              "wall_seconds": 2.7389
+            }
+          },
+          "guard": false,
+          "id": "Prod.locallyCompactSpace",
+          "order": [
+            "transport_first",
+            "native_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "bfed0eac4f7c1d079b58de21ed5defa6ad751579047d7a2f6d7ff9c6016684a1",
+              "state": "rejected",
+              "wall_seconds": 3.26391
+            },
+            "transport_first": {
+              "first_error": [
+                "unsolved goals\n\u22a2 False"
+              ],
+              "script_sha256": "da3b9fa8059599d76a66c9d985b962a383d7c142875ebc3437da2d51d1a94ef2",
+              "state": "rejected",
+              "wall_seconds": 3.42591
+            }
+          },
+          "guard": true,
+          "id": "previous-false-graph-edge",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        }
+      ],
+      "seed": "zr-order-001"
+    },
+    {
+      "rows": [
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "ee5c06eab68f7afc1cc94ddf987cf1750dbd834ee274ad197b0d304ce799ddbc",
+              "state": "rejected",
+              "wall_seconds": 2.58682
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type u_1\n  a\u271d : \u03b1\u271d\n  \u22a2 (pure a\u271d).NeBot"
+              ],
+              "script_sha256": "358ea1b2fae0217b9a82b4d3555fdd1db47cffb2c75febfebb540f3f61676df1",
+              "state": "rejected",
+              "wall_seconds": 2.30193
+            }
+          },
+          "guard": false,
+          "id": "Filter.pure_neBot",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "62d7543bbdfb32ba0c34bc14e553f9fc166059623d40d8db3c55849b1c74804a",
+              "state": "rejected",
+              "wall_seconds": 2.56306
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  X\u271d : Type u_1\n  inst\u271d\u00b9 : TopologicalSpace X\u271d\n  r\u271d : X\u271d \u2192 X\u271d \u2192 Prop\n  inst\u271d : CompactSpace X\u271d\n  \u22a2 CompactSpace (Quot r\u271d)"
+              ],
+              "script_sha256": "82e01287e32f730ec823b709d7e400c513d951ef4f17f1718dee0761677984ba",
+              "state": "rejected",
+              "wall_seconds": 2.58018
+            }
+          },
+          "guard": false,
+          "id": "Quot.compactSpace",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "6747bc59f1366c491775836740fb3122ed6205f88ca2f6619005341a834812f7",
+              "state": "proved",
+              "wall_seconds": 1.68603
+            },
+            "transport_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "fec9c26adf1000c00120b3c2216dff202f2bfad4c0cac678a32b376e25db01f2",
+              "state": "proved",
+              "wall_seconds": 1.59346
+            }
+          },
+          "guard": true,
+          "id": "previous-nonclass-graph-intersection",
+          "order": [
+            "transport_first",
+            "native_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "b8a23d81cea13d36f24c85d417ee46098ddbf776b7f6770d38eb86ad689c9017",
+              "state": "proved",
+              "wall_seconds": 2.98768
+            },
+            "transport_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "cc5e082f1f3f7052c9e722f7c09b63ccd93ed22f6bf570fcb7823084385112a8",
+              "state": "proved",
+              "wall_seconds": 2.63397
+            }
+          },
+          "guard": false,
+          "id": "atBot_isCountablyGenerated_of_archimedean",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "bfed0eac4f7c1d079b58de21ed5defa6ad751579047d7a2f6d7ff9c6016684a1",
+              "state": "rejected",
+              "wall_seconds": 2.99142
+            },
+            "transport_first": {
+              "first_error": [
+                "unsolved goals\n\u22a2 False"
+              ],
+              "script_sha256": "da3b9fa8059599d76a66c9d985b962a383d7c142875ebc3437da2d51d1a94ef2",
+              "state": "rejected",
+              "wall_seconds": 2.51855
+            }
+          },
+          "guard": true,
+          "id": "previous-false-graph-edge",
+          "order": [
+            "transport_first",
+            "native_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "29507f3fa4ca316274ee39a3176d5e6fadb15edc55b6ec990248caed1c58516a",
+              "state": "proved",
+              "wall_seconds": 1.38301
+            },
+            "transport_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "8d7a39af69cf591564e6ccca9581cb818255f0ad721a1018e7dcd1e7cc186549",
+              "state": "proved",
+              "wall_seconds": 2.28162
+            }
+          },
+          "guard": false,
+          "id": "Filter.map\u2082.neBot",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "c2b66c2983cfa0aa2b3affe5b268313c40d6e742ab4e2054417bfdc0174a4118",
+              "state": "rejected",
+              "wall_seconds": 4.43723
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type u_1\n  m0\u271d : MeasurableSpace \u03b1\u271d\n  \u03bc\u271d : MeasureTheory.Measure \u03b1\u271d\n  inst\u271d : MeasureTheory.IsProbabilityMeasure \u03bc\u271d\n  \u22a2"
+              ],
+              "script_sha256": "4546a8d24514460d5bdc0a373075d75d3e7b126a6200ea1cf77724663976bf4a",
+              "state": "rejected",
+              "wall_seconds": 4.11296
+            }
+          },
+          "guard": false,
+          "id": "MeasureTheory.isProbabilityMeasure_comap_down",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "cc6e515acfa7509ecd33efdeb4721594c1e55374825a908cee25fd481ed78034",
+              "state": "rejected",
+              "wall_seconds": 3.02538
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type u_1\n  \u03b9\u271d : Type u_2\n  s\u271d : Set \u03b9\u271d\n  inst\u271d\u00b9 : Finite \u2191s\u271d\n  t\u271d : \u03b9\u271d \u2192 Set \u03b1\u271d\n  inst\u271d : \u2200 (i : \u03b9\u271d), Finite \u2191(t\u271d i)\n  "
+              ],
+              "script_sha256": "aba56853311cb8a24971fc1a5ef719f4c3dde34ef79765361f20bc2b564a3bab",
+              "state": "rejected",
+              "wall_seconds": 2.54946
+            }
+          },
+          "guard": false,
+          "id": "Finite.Set.finite_biUnion'",
+          "order": [
+            "transport_first",
+            "native_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "2c614f5d527230551d5cada50e9b908e3c1f3fc5f084e61105812badbbd925a1",
+              "state": "rejected",
+              "wall_seconds": 3.1072
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  X\u271d : Type u_1\n  Y\u271d : Type u_2\n  inst\u271d\u00b3 : TopologicalSpace X\u271d\n  inst\u271d\u00b2 : TopologicalSpace Y\u271d\n  inst\u271d\u00b9 : LocallyCompactSpace X"
+              ],
+              "script_sha256": "6daed4f4c933a519192763c5ec24c21aba9da79c84ea49d186c1a92879a1e7c7",
+              "state": "rejected",
+              "wall_seconds": 3.44976
+            }
+          },
+          "guard": false,
+          "id": "Prod.locallyCompactSpace",
+          "order": [
+            "transport_first",
+            "native_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "40ffe1dcb999ae721707b66ecac59274bb5f11ad529b194a111d94f10378e648",
+              "state": "proved",
+              "wall_seconds": 4.0531
+            },
+            "transport_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "ffffa3aba88dd50e6607e989e4e24dc8a478c4c2efeb33a3d0fce13328d289a6",
+              "state": "proved",
+              "wall_seconds": 4.20611
+            }
+          },
+          "guard": false,
+          "id": "MeasureTheory.isFiniteMeasure_trim",
+          "order": [
+            "transport_first",
+            "native_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "first_error": [
+                "zr-transport: bounded selector exhausted"
+              ],
+              "script_sha256": "b3cee06f3002f97625d67f6e4633ccd817bb31f85e2cb65783220f130b3cdcc4",
+              "state": "rejected",
+              "wall_seconds": 2.37565
+            },
+            "transport_first": {
+              "first_error": [
+                "Tactic `aesop` failed, made no progress\nInitial goal:\n  \u03b1\u271d : Type ?u.3\n  \u03b9\u271d : Sort ?u.2\n  inst\u271d\u00b9 : DecidableEq \u03b1\u271d\n  f\u271d : \u03b9\u271d \u2192 \u03b1\u271d\n  inst\u271d : Fintype (PLift \u03b9\u271d)\n  \u22a2 Fintype \u2191(Set.rang"
+              ],
+              "script_sha256": "a1d2a1e5208f4468f324fc5490c22d61206bb60ed53bcfef19f6028e53c69fbb",
+              "state": "rejected",
+              "wall_seconds": 2.54754
+            }
+          },
+          "guard": false,
+          "id": "Set.fintypeRange",
+          "order": [
+            "transport_first",
+            "native_first"
+          ]
+        },
+        {
+          "arms": {
+            "native_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "ba95a34e48e0d985e5ed97b37a3127dd410cf15e59326b83c3732f4660f270cb",
+              "state": "proved",
+              "wall_seconds": 7.26118
+            },
+            "transport_first": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "independent_replay": "proved",
+              "script_sha256": "9d81101d63d3659942e7dac5fe5eace3b66ba9565a6c693c4e43b15d4415a745",
+              "state": "proved",
+              "wall_seconds": 4.76025
+            }
+          },
+          "guard": false,
+          "id": "Real.isFiniteMeasure_restrict_Ioo",
+          "order": [
+            "native_first",
+            "transport_first"
+          ]
+        }
+      ],
+      "seed": "zr-order-002"
+    }
+  ],
+  "scope": "timing-only on previously scored goals",
+  "source_results_sha256": "e09d49a2735bd51ba6b627fea5743bcc6f8a33f428c388382aa717cd58a04f3e",
+  "summary": [
+    {
+      "seed": "zr-order-000",
+      "fresh_wall": {
+        "native_first": 31.193,
+        "transport_first": 32.216
+      },
+      "fresh_states": {
+        "native_first": {
+          "rejected": 6,
+          "proved": 4
+        },
+        "transport_first": {
+          "rejected": 6,
+          "proved": 4
+        }
+      },
+      "differences": []
+    },
+    {
+      "seed": "zr-order-001",
+      "fresh_wall": {
+        "native_first": 41.16079,
+        "transport_first": 40.00287
+      },
+      "fresh_states": {
+        "native_first": {
+          "proved": 4,
+          "rejected": 6
+        },
+        "transport_first": {
+          "proved": 4,
+          "rejected": 6
+        }
+      },
+      "differences": []
+    },
+    {
+      "seed": "zr-order-002",
+      "fresh_wall": {
+        "native_first": 33.78031,
+        "transport_first": 31.42378
+      },
+      "fresh_states": {
+        "native_first": {
+          "rejected": 6,
+          "proved": 4
+        },
+        "transport_first": {
+          "rejected": 6,
+          "proved": 4
+        }
+      },
+      "differences": []
+    }
+  ],
+  "descriptive_groups_by_prior_outcome": {
+    "prior_native_proof": {
+      "pairs": 3,
+      "wall_by_policy": {
+        "native_first": 3.86052,
+        "transport_first": 7.75097
+      },
+      "median_early_minus_native": 1.38805
+    },
+    "prior_transport_only_proof": {
+      "pairs": 9,
+      "wall_by_policy": {
+        "native_first": 42.01886,
+        "transport_first": 41.63254
+      },
+      "median_early_minus_native": -0.12226
+    },
+    "prior_both_missed": {
+      "pairs": 18,
+      "wall_by_policy": {
+        "native_first": 60.25472,
+        "transport_first": 54.25914
+      },
+      "median_early_minus_native": -0.11015
+    },
+    "reused_guards": {
+      "pairs": 6,
+      "wall_by_policy": {
+        "native_first": 13.44299,
+        "transport_first": 13.06284
+      },
+      "median_early_minus_native": -0.00679
+    }
+  }
+}
