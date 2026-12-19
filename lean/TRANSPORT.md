@@ -38,3 +38,14 @@ python -m discovery.transport_replay --lean "$LEAN" replay \
 ```
 
 This validates the immutable checked-in manifest and algorithm digests, reconstructs accepted scripts from the known policies (it never executes tactic text read from the results), checks the stored script hash, and reruns Lean's proof and axiom audit. It verifies successes from the fixed statement-only comparison, including its historical non-class pass; it does not re-score failures, regenerate search timings, or count them as new benchmark wins.
+
+## Optional diagnostics
+
+```sh
+python -m discovery.transport_replay --lean "$LEAN" diagnose \
+  --mathlib "$MATHLIB" --out /tmp/zr-diagnostics.json
+```
+
+The separate diagnostic module traces fixed seen goals; it does not replace the normal selector or change benchmark verdicts. It distinguishes zero usable changes in the bounded prefix, goal-changing rewrites, class-to-proposition rewrites, and instance search returning none. Raw Lean heartbeats are 1,000 units per user-facing heartbeat. The diagnostic preserves a cooperative 10,000-heartbeat reserve between attempts; its fixed 250,000-heartbeat and 50-second hard caps remain authoritative. [Seen diagnostics](../experiments/textbook-transport-timing/seen-diagnostics.json) and [reserve fixture](../experiments/textbook-transport-timing/ZrDiagSmoke.lean) show exact behavior.
+
+For a separate, exploratory exercise, append `--leaf` to try assumption, reflexivity, simplification, or local proof search only after an actual rewrite removes the class head. This route is not part of `zr_auto_transport`, and is off unless explicitly requested. The [axiom-free class-to-proposition control](../experiments/textbook-transport-timing/ZrLeafControl.lean) rejects the class-only route and independently checks the leaf route.
