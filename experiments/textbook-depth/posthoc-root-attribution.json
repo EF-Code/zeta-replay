@@ -1,0 +1,22 @@
+{
+  "case": "proofnet-150",
+  "controls": {
+    "explicit_root_only": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source_sha256": "34472b0e4513856b16b53dc80fba928d274c3a44ab73059142026bb933f085e4",
+      "state": "proved",
+      "tactic": "intros\napply Eq.symm <;> (first | assumption | rfl | solve_by_elim | decide)"
+    },
+    "leaf_only": {
+      "axioms": null,
+      "source_sha256": "3f647b24240d2d8ed24505b72dcbde46d5fdc30546c8d7c3099095210731bc0d",
+      "state": "rejected",
+      "tactic": "intros\n(first | assumption | rfl | solve_by_elim | decide)"
+    }
+  },
+  "status": "post-hoc attribution only; no score change"
+}
