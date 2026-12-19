@@ -11,3 +11,9 @@ python -m discovery.textbook_auto_statement_only --lean "$LEAN" --mathlib "$MATH
   --manifest experiments/textbook-auto-statement-only/manifest.json \
   --prior-wide experiments/textbook-auto-wide/manifest.json --out /tmp/statement-only.json
 ```
+
+## Result and reusable replay
+
+[Full receipt](results.json). All ten natural targets elaborated. Automatic transport proved **4/10**, compared with **1/10** for the stronger bounded-Aesop native control, with **three paired gains and zero losses**. The extra proofs were for finite restricted interval measure, finite measure after trimming, and countable generation of an atBot filter. Both arms passed the reused non-class control and abstained on the reused false control. No recorded caps or verifier disagreements. Summed measured search-slot wall time was **19.2798 s** native and **34.5407 s** automatic. These are recorded costs for this bounded run, not a hardware-isolated latency comparison.
+
+[Opt-in instructions](../../lean/TRANSPORT.md) and [standalone fixed replay receipt](fixed-replay.json): all seven previously accepted fresh/guard scripts, from both arms, were reconstructed by source hash and independently rechecked. This rerun verifies the acceptance evidence; it adds no solves to the score. This small body-blind study controls one important enrichment bias, but remains conditioned on named class heads in a cached Mathlib slice and does not establish frontier performance.
