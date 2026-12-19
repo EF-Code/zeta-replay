@@ -10,3 +10,9 @@ Use the [pinned setup](../textbook-transport) and the modules listed in this exp
 python -m discovery.textbook_auto_transport --lean "$LEAN" --mathlib "$MATHLIB" \
   --manifest experiments/textbook-auto-transport/manifest.json --out /tmp/textbook-auto-transport.json
 ```
+
+## Result
+
+[Full immutable receipt](results.json). All seven statements elaborated. **Automatic proved 5/7; native proved 0/7** in the same search budget. The three related natural uniformity targets were 3/3 automatic vs 0/3 native, after masking the exact target instances. The two derived class targets were 2/2 vs 0/2. The false-class and non-class controls were 0/2 in both arms. No heartbeat or wall caps triggered, and all accepted proofs independently replayed.
+
+The selected indexed equalities were `Sum.uniformity`, `uniformity_prod_eq_comap_prod` (a valid alternative to the source proof's rewrite), and `Pi.uniformity`. The two derived targets used the local equality in reverse and forward directions respectively. [A separate kernel theorem](empty-negative.lean) certifies the false target; this was not part of the score. Uniformity goals are related and the source slice is intentionally mechanism-enriched. Treat the five wins as evidence that the selector can recover useful prerequisites without a supplied rule, not evidence of broad transfer or a field-frontier prover.
