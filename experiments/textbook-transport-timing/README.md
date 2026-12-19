@@ -22,3 +22,7 @@ python -m discovery.profile_transport_independent --lean "$LEAN" --mathlib "$MAT
 ```
 
 A lock is not evidence that an ordering transfers. The independent run is a follow-up only if the current profile justifies changing route order; keep native-first otherwise.
+
+## Fixed-goal profile result
+
+[Results](results.json): each ordering retained the same four fresh proofs in all three repeats. All 36 pairs, including the guards, had identical outcomes and accepted witnesses rechecked. Fresh native-first versus transport-first summed process wall by seed was 31.193/32.216 s, 41.161/40.003 s, and 33.780/31.424 s. In total transport-first was about 2.35% lower, but direction flipped, most of the difference was on earlier mutual misses, and the shared native success cost roughly twice as much when transport came first (7.751 s vs 3.861 s across repeats). The historical transport-only successes saved only 0.386 s combined. These are seen-case process timings, not an isolated speed measurement or a demonstrated optimization. **Keep native-first**. The independent lock remains unscored.
