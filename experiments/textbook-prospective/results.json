@@ -1,0 +1,256 @@
+{
+  "first_blocking_stage_or_success": {
+    "candidate_replay_did_not_close": 6,
+    "no_supported_name_recovered": 2,
+    "shared_baseline_proved": 3,
+    "statement_import_setup": 1
+  },
+  "manifest_sha256": "3d0dda4206a1c1cdcf508a546aeaa573a0fea002e8f9f46e9d1ce1ce47f92b4f",
+  "registered_count": 12,
+  "scorable_count": 11,
+  "summary": {
+    "control": {
+      "proved": 3,
+      "rejected": 8
+    },
+    "replay": {
+      "proved": 3,
+      "rejected": 8
+    }
+  },
+  "trials": [
+    {
+      "candidates": [
+        "Not.intro"
+      ],
+      "case": "proofnet-126",
+      "common": {
+        "state": "rejected"
+      },
+      "control": {
+        "state": "rejected"
+      },
+      "discovery_state": "audit_rejected",
+      "order": [
+        "control",
+        "replay"
+      ],
+      "replay": {
+        "state": "rejected"
+      },
+      "statement_elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-105",
+      "common": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certificate_sha256": "127849774d71bf248a7605fa14bb552028bece62895dfe00775bccb756a3362c",
+        "state": "proved",
+        "tactic": "first | (intros; simp_all; done) | (intros; grind; done) | (intros; exact? +grind; done)"
+      },
+      "control": null,
+      "replay": null,
+      "statement_elaboration": "elaborated"
+    },
+    {
+      "candidates": [],
+      "case": "proofnet-315",
+      "common": {
+        "state": "rejected"
+      },
+      "control": {
+        "state": "rejected"
+      },
+      "discovery_state": "audit_rejected",
+      "order": [
+        "control",
+        "replay"
+      ],
+      "replay": {
+        "state": "rejected"
+      },
+      "statement_elaboration": "elaborated"
+    },
+    {
+      "candidates": [
+        "IsIrreducible.isConnected"
+      ],
+      "case": "proofnet-123",
+      "common": {
+        "state": "rejected"
+      },
+      "control": {
+        "state": "rejected"
+      },
+      "discovery_state": "audit_rejected",
+      "order": [
+        "replay",
+        "control"
+      ],
+      "replay": {
+        "state": "rejected"
+      },
+      "statement_elaboration": "elaborated"
+    },
+    {
+      "candidates": [
+        "Classical.choice"
+      ],
+      "case": "proofnet-316",
+      "common": {
+        "state": "rejected"
+      },
+      "control": {
+        "state": "rejected"
+      },
+      "discovery_state": "rejected",
+      "order": [
+        "replay",
+        "control"
+      ],
+      "replay": {
+        "state": "rejected"
+      },
+      "statement_elaboration": "unscorable_missing_CompletelyRegularSpace"
+    },
+    {
+      "candidates": [
+        "IsEmbedding.toIsInducing"
+      ],
+      "case": "proofnet-294",
+      "common": {
+        "state": "rejected"
+      },
+      "control": {
+        "state": "rejected"
+      },
+      "discovery_state": "audit_rejected",
+      "order": [
+        "control",
+        "replay"
+      ],
+      "replay": {
+        "state": "rejected"
+      },
+      "statement_elaboration": "elaborated"
+    },
+    {
+      "candidates": [],
+      "case": "proofnet-130",
+      "common": {
+        "state": "rejected"
+      },
+      "control": {
+        "state": "rejected"
+      },
+      "discovery_state": "audit_rejected",
+      "order": [
+        "replay",
+        "control"
+      ],
+      "replay": {
+        "state": "rejected"
+      },
+      "statement_elaboration": "elaborated"
+    },
+    {
+      "candidates": [
+        "PNat.tendsto_comp_val_iff.mp"
+      ],
+      "case": "proofnet-116",
+      "common": {
+        "state": "rejected"
+      },
+      "control": {
+        "state": "rejected"
+      },
+      "discovery_state": "audit_rejected",
+      "order": [
+        "replay",
+        "control"
+      ],
+      "replay": {
+        "state": "rejected"
+      },
+      "statement_elaboration": "elaborated"
+    },
+    {
+      "candidates": [
+        "connectedSpace_iff_univ.mpr"
+      ],
+      "case": "proofnet-304",
+      "common": {
+        "state": "rejected"
+      },
+      "control": {
+        "state": "rejected"
+      },
+      "discovery_state": "audit_rejected",
+      "order": [
+        "replay",
+        "control"
+      ],
+      "replay": {
+        "state": "rejected"
+      },
+      "statement_elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-114",
+      "common": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certificate_sha256": "4032871ef54e199c7f72d175c9636f0e2ed899ad398451c5cebf3ff551a07674",
+        "state": "proved",
+        "tactic": "first | (intros; simp_all; done) | (intros; grind; done) | (intros; exact? +grind; done)"
+      },
+      "control": null,
+      "replay": null,
+      "statement_elaboration": "elaborated"
+    },
+    {
+      "candidates": [
+        "bex_def.mp"
+      ],
+      "case": "proofnet-318",
+      "common": {
+        "state": "rejected"
+      },
+      "control": {
+        "state": "rejected"
+      },
+      "discovery_state": "audit_rejected",
+      "order": [
+        "control",
+        "replay"
+      ],
+      "replay": {
+        "state": "rejected"
+      },
+      "statement_elaboration": "elaborated"
+    },
+    {
+      "case": "proofnet-113",
+      "common": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certificate_sha256": "27279df2010b137241c9e4ffae6b12bb627ce6a7267426fd96d47176879e46a2",
+        "state": "proved",
+        "tactic": "first | (intros; simp_all; done) | (intros; grind; done) | (intros; exact? +grind; done)"
+      },
+      "control": null,
+      "replay": null,
+      "statement_elaboration": "elaborated"
+    }
+  ]
+}
