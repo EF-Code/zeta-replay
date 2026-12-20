@@ -40,15 +40,22 @@ def main():
     parser.add_argument("--mathlib", type=Path, required=True)
     parser.add_argument("--lean")
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--transport-gate", action="store_true")
     args = parser.parse_args()
     configure()
-    manifest_file = DIRECTORY / "manifest.json"
-    exclusion_file = DIRECTORY / "prior-modules.json"
+    directory = DIRECTORY
+    if args.transport_gate:
+        directory = Path("experiments/textbook-transport-gate")
+        scanner.SALT = "zr-local-class-rewrite-gate-v1"
+        scanner.AREAS += ("Topology/Connected", "MeasureTheory/Constructions",
+                          "Data/Set/Countable", "CategoryTheory/Limits", "Combinatorics/Enumerative")
+    manifest_file = directory / "manifest.json"
+    exclusion_file = directory / "prior-modules.json"
     if args.action == "freeze":
         if manifest_file.exists() or exclusion_file.exists():
             parser.error("Do not replace a frozen cohort.")
         earlier = sorted({module for f in Path("experiments").glob("textbook*/*manifest.json")
-                          if f.parent != DIRECTORY
+                          if f.parent != directory
                           for module in modules_in(json.loads(f.read_text()))})
         available = sorted({p.relative_to(args.mathlib).as_posix()[:-5].replace("/", ".")
                             for area in scanner.AREAS
@@ -68,6 +75,8 @@ def main():
     sys.argv = [sys.argv[0], "--mathlib", str(args.mathlib), "--lean", args.lean,
                 "--manifest", str(manifest_file), "--prior-wide", str(exclusion_file),
                 "--out", str(args.out)]
+    if args.transport_gate:
+        sys.argv += ["--gate", "lean/ZrTransportGate.lean"]
     runner.main()
 
 

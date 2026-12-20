@@ -115,7 +115,7 @@ def render(row, proof):
         "  " + line for line in proof.splitlines()) + f"\n#print axioms {ID}\n"
 
 
-def check(lean, root, contents, audited):
+def check(lean, root, contents, audited, *, include_success_messages=False):
     with tempfile.TemporaryDirectory() as work:
         f = Path(work) / "Check.lean"
         f.write_text(contents)
@@ -145,7 +145,7 @@ def check(lean, root, contents, audited):
     if (not deps and f"'{ID}' does not depend on any axioms" not in joined
             or not axioms <= ALLOWED or re.search(r"\bsorry(?:Ax)?\b", joined)):
         return {"state": "audit_rejected", "messages": messages}
-    return {"state": "proved", "axioms": sorted(axioms)}
+    return {"state": "proved", "axioms": sorted(axioms), **({"messages": messages} if include_success_messages else {})}
 
 
 def applications(name=""):

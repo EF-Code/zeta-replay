@@ -1,0 +1,172 @@
+{
+  "selected": [
+    {
+      "source": "Mathlib/CategoryTheory/GuitartExact/Opposite.lean"
+    },
+    {
+      "source": "Mathlib/CategoryTheory/LiftingProperties/Adjunction.lean"
+    },
+    {
+      "source": "Mathlib/CategoryTheory/Monoidal/Cartesian/Basic.lean"
+    },
+    {
+      "source": "Mathlib/CategoryTheory/Monoidal/NaturalTransformation.lean"
+    },
+    {
+      "source": "Mathlib/CategoryTheory/MorphismProperty/Basic.lean"
+    },
+    {
+      "source": "Mathlib/CategoryTheory/Subobject/Lattice.lean"
+    },
+    {
+      "source": "Mathlib/CategoryTheory/Subobject/Limits.lean"
+    },
+    {
+      "source": "Mathlib/Combinatorics/Matroid/IndepAxioms.lean"
+    },
+    {
+      "source": "Mathlib/Combinatorics/Matroid/Minor/Contract.lean"
+    },
+    {
+      "source": "Mathlib/Combinatorics/SimpleGraph/Basic.lean"
+    },
+    {
+      "source": "Mathlib/Combinatorics/SimpleGraph/Dart.lean"
+    },
+    {
+      "source": "Mathlib/Combinatorics/SimpleGraph/Ends/Defs.lean"
+    },
+    {
+      "source": "Mathlib/Combinatorics/SimpleGraph/Ends/Properties.lean"
+    },
+    {
+      "source": "Mathlib/Combinatorics/SimpleGraph/Finite.lean"
+    },
+    {
+      "source": "Mathlib/Combinatorics/SimpleGraph/Subgraph.lean"
+    },
+    {
+      "source": "Mathlib/Combinatorics/SimpleGraph/Walk/Counting.lean"
+    },
+    {
+      "source": "Mathlib/Data/Set/Finite/Basic.lean"
+    },
+    {
+      "source": "Mathlib/Data/Set/Finite/Lattice.lean"
+    },
+    {
+      "source": "Mathlib/Data/Set/Finite/Monad.lean"
+    },
+    {
+      "source": "Mathlib/Data/Set/Finite/Range.lean"
+    },
+    {
+      "source": "Mathlib/MeasureTheory/Group/Convolution.lean"
+    },
+    {
+      "source": "Mathlib/MeasureTheory/Measure/Count.lean"
+    },
+    {
+      "source": "Mathlib/MeasureTheory/Measure/Decomposition/Lebesgue.lean"
+    },
+    {
+      "source": "Mathlib/MeasureTheory/Measure/Dirac/Basic.lean"
+    },
+    {
+      "source": "Mathlib/MeasureTheory/Measure/FiniteMeasure.lean"
+    },
+    {
+      "source": "Mathlib/MeasureTheory/Measure/Haar/Unique.lean"
+    },
+    {
+      "source": "Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean"
+    },
+    {
+      "source": "Mathlib/MeasureTheory/Measure/NullMeasurable.lean"
+    },
+    {
+      "source": "Mathlib/MeasureTheory/Measure/Prod.lean"
+    },
+    {
+      "source": "Mathlib/MeasureTheory/Measure/Sub.lean"
+    },
+    {
+      "source": "Mathlib/MeasureTheory/Measure/Trim.lean"
+    },
+    {
+      "source": "Mathlib/MeasureTheory/Measure/Typeclasses/Finite.lean"
+    },
+    {
+      "source": "Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean"
+    },
+    {
+      "source": "Mathlib/MeasureTheory/Measure/Typeclasses/SFinite.lean"
+    },
+    {
+      "source": "Mathlib/Order/Filter/AtTopBot/Archimedean.lean"
+    },
+    {
+      "source": "Mathlib/Order/Filter/AtTopBot/Basic.lean"
+    },
+    {
+      "source": "Mathlib/Order/Filter/AtTopBot/CountablyGenerated.lean"
+    },
+    {
+      "source": "Mathlib/Order/Filter/Basic.lean"
+    },
+    {
+      "source": "Mathlib/Order/Filter/Cofinite.lean"
+    },
+    {
+      "source": "Mathlib/Order/Filter/CountablyGenerated.lean"
+    },
+    {
+      "source": "Mathlib/Order/Filter/Map.lean"
+    },
+    {
+      "source": "Mathlib/Order/Filter/NAry.lean"
+    },
+    {
+      "source": "Mathlib/Order/Filter/Pi.lean"
+    },
+    {
+      "source": "Mathlib/Order/Filter/Prod.lean"
+    },
+    {
+      "source": "Mathlib/Order/Filter/SmallSets.lean"
+    },
+    {
+      "source": "Mathlib/Order/Filter/Ultrafilter/Cardinality.lean"
+    },
+    {
+      "source": "Mathlib/Order/Filter/Ultrafilter/Defs.lean"
+    },
+    {
+      "source": "Mathlib/Topology/Category/CompHausLike/SigmaComparison.lean"
+    },
+    {
+      "source": "Mathlib/Topology/Clopen.lean"
+    },
+    {
+      "source": "Mathlib/Topology/Compactification/OnePoint/Basic.lean"
+    },
+    {
+      "source": "Mathlib/Topology/Compactness/Compact.lean"
+    },
+    {
+      "source": "Mathlib/Topology/Compactness/LocallyCompact.lean"
+    },
+    {
+      "source": "Mathlib/Topology/MetricSpace/Infsep.lean"
+    },
+    {
+      "source": "Mathlib/Topology/OpenPartialHomeomorph/Basic.lean"
+    },
+    {
+      "source": "Mathlib/Topology/UniformSpace/Basic.lean"
+    },
+    {
+      "source": "Mathlib/Topology/UniformSpace/Pi.lean"
+    }
+  ]
+}
