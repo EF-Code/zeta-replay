@@ -1,0 +1,537 @@
+{
+  "intended": 16,
+  "native_aesop": {
+    "maxGoals": 32,
+    "maxRuleApplicationDepth": 12,
+    "maxRuleApplications": 64
+  },
+  "rows": [
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "bf14ed241e30dae7e3982b10327a293b41549ee50ccc58ff8f6128859a8fc3d0",
+          "state": "rejected",
+          "wall_seconds": 3.0478
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  V✝ : Type ?u.2\n  G✝ : SimpleGraph V✝\n  inst✝¹ : DecidableEq V✝\n  inst✝ : G✝.LocallyFinite\n  u✝ v✝ : V✝\n  n✝ : ℕ\n  ⊢ Fintype { p // p.length = n✝"
+          ],
+          "proof_sha256": "eac3e60efb649dba5a373f52056a44ee1d0993691824c049fa96316e87f09e8c",
+          "state": "rejected",
+          "wall_seconds": 1.9181
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "SimpleGraph.fintypeSubtypeWalkLength",
+      "module": "Mathlib.Combinatorics.SimpleGraph.Walk.Counting",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "a168a9c128d11d50db33631488983469e9ff64eaeb4c4c08d39d0c6ddda1582e",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "2aed4b6b5787c64be2551b46d6bc4b198be833e36d16ffe8c1ef4b4b51c1a9c0",
+          "state": "rejected",
+          "wall_seconds": 2.9236
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  α✝ : Type u_1\n  inst✝ : Nonempty α✝\n  ⊢ ⊤.NeBot"
+          ],
+          "proof_sha256": "badc9f390efb55bf9d34311199045ea4bc9623d1a891d5b35607f130a78f939b",
+          "state": "rejected",
+          "wall_seconds": 1.2926
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "Filter.instNeBotTop",
+      "module": "Mathlib.Order.Filter.Basic",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "source_sha256": "5dac9f84ef61915588e250fbb6e816ecf3d3183a94aa7e31f85e390baeb30afb",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "22f5f5f5d36bd9f2583297a432ad41ba1b8e4810a7d0b326cc63857f87756949",
+          "state": "rejected",
+          "wall_seconds": 3.8
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  C✝ : Type u_1\n  inst✝³ : CategoryTheory.Category.{u_2, u_1} C✝\n  X✝ Y✝ : C✝\n  inst✝² : CategoryTheory.Limits.HasZeroMorphisms C✝\n  f✝ : X✝ ⟶ Y✝\n"
+          ],
+          "proof_sha256": "0cbe5c665c9affd3736027f4212d09bff84831c8b9aad2b6e78da89bba0dd67d",
+          "state": "rejected",
+          "wall_seconds": 1.8503
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "CategoryTheory.Limits.kernelSubobject_comp_mono_isIso",
+      "module": "Mathlib.CategoryTheory.Subobject.Limits",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "184560db05c4290d70b84a59b43954eaecfaf6276bf1c071641f04e2ab5396bf",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "42c2b1372ac43cf0cb81cb129f8e10804284297f33b53921701e986949636f60",
+          "state": "rejected",
+          "wall_seconds": 4.8086
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  α✝ : Type u_1\n  m✝ : MeasurableSpace α✝\n  μ✝ ν✝ : MeasureTheory.Measure α✝\n  inst✝ : MeasureTheory.IsFiniteMeasure μ✝\n  ⊢ MeasureTheory.IsFinite"
+          ],
+          "proof_sha256": "1ec1aa047e0f7e93ea5c1b46feaba48bda1fab698b5310dcda65f5f9bbea9756",
+          "state": "rejected",
+          "wall_seconds": 2.2283
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "MeasureTheory.Measure.singularPart.instIsFiniteMeasure",
+      "module": "Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "1f97b4c782c7ca656e86a5bdbccdf4081356eb5487aca56bb2144f2eb8215b62",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {},
+      "elaboration": "rejected",
+      "elaboration_errors": [
+        "Unknown constant `interPairsFilter_neBot`"
+      ],
+      "id": "interPairsFilter_neBot",
+      "module": "Mathlib.Order.Filter.Ultrafilter.Cardinality",
+      "source_sha256": "199e5385d84714cd25ad02203d551b0aae859d57920733d1d2d2c65738f9d2f4",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "f70a484f943681a9872fa952cc4efe5cc35bd01b402c43772d5eab94c8f8defb",
+          "state": "rejected",
+          "wall_seconds": 3.1085
+        },
+        "native": {
+          "diagnostic": [
+            "unsolved goals\nV : Type ?u.2\nG : SimpleGraph V\nG' : G.Subgraph\nval : V\nproperty : val ∈ G'.verts\ninst : Fintype ↑(G'.neighborSet ↑⟨val, property⟩)\n⊢ Fintype ↑(G'.coe.neighborSet ⟨val, property⟩)"
+          ],
+          "proof_sha256": "0831f37fd202554d576ad0cf4d07c808e6d9ff3e39fae8bbef48e072d0edd10d",
+          "state": "rejected",
+          "wall_seconds": 1.7961
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "SimpleGraph.Subgraph.coeFiniteAt",
+      "module": "Mathlib.Combinatorics.SimpleGraph.Subgraph",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "source_sha256": "b137eb55796eeaedc832cf8a5e30bfdc9576fc442ffc98ebe1e2b2bc642d76b6",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "a76047e73371319f227188f59ced99fe34deac91429e17f5653af19075a73c96",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | (aesop (config := {maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12}); done)\n  | zr_auto_transport",
+          "wall_seconds": 2.2947
+        },
+        "native": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "38145ac890a59163ebed9b5b8c5ee55f0fe7952d51613dd016cb647131255a24",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | (aesop (config := {maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12}); done)",
+          "wall_seconds": 1.7923
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "MeasureTheory.Measure.dirac.instIsFiniteMeasure",
+      "module": "Mathlib.MeasureTheory.Measure.Dirac.Basic",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "db8b8028348ac0d9503c7f657aa06393149ef7ffda1b62e49c67529cf6708b89",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "1a36cb5814c719eaaceb2c80c65109999f69a47dc479e03b9a1f5b19e19cc096",
+          "state": "rejected",
+          "wall_seconds": 2.232
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  α✝ : Type u_1\n  l✝ : Filter α✝\n  ⊢ l✝.smallSets.NeBot"
+          ],
+          "proof_sha256": "4ec22820ee30c1c1dbd9b56f7082f76b27741497e353e570612c44f7a29466e9",
+          "state": "rejected",
+          "wall_seconds": 1.3676
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "Filter.smallSets_neBot",
+      "module": "Mathlib.Order.Filter.SmallSets",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "source_sha256": "7f4ea5349e6f79d129524534ecfc73fb8c8eee05bd24b0f9912a9052ceff710d",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "74f45d9aeb84f09dc2af5ad2d469a49dc2d4adec704764fa768acdb79d8a1180",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | (aesop (config := {maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12}); done)\n  | zr_auto_transport",
+          "wall_seconds": 3.1903
+        },
+        "native": {
+          "diagnostic": [
+            "unsolved goals\nV : Type\nG : SimpleGraph V\ninst : G.LocallyFinite\ninst_1 : Fact G.Preconnected\nK : (Finset V)ᵒᵖ\n⊢ Finite (G.ComponentCompl ↑(Opposite.unop K))"
+          ],
+          "proof_sha256": "729510a525399f077c03e1548d5045d2d04af7f1ab9e729c74d213eeac5238d4",
+          "state": "rejected",
+          "wall_seconds": 1.6371
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "SimpleGraph.componentComplFunctor_finite",
+      "module": "Mathlib.Combinatorics.SimpleGraph.Ends.Properties",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "source_sha256": "541277d691b489704a3ca254328e4cbeabc4cc479d0dbbe71aa8350fb7f7fcc7",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "27be9e0c2c656291dcca901003f74d8984eaece01f7c1d06da1d566790e8b8ec",
+          "state": "rejected",
+          "wall_seconds": 6.3025
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  Ω✝ : Type u_1\n  inst✝ : MeasurableSpace Ω✝\n  μ✝ : MeasureTheory.FiniteMeasure Ω✝\n  ⊢ MeasureTheory.IsFiniteMeasure ↑μ✝"
+          ],
+          "proof_sha256": "15fffb089f2438b6c1a09dc8af72db3cdc1ebd32040cdcc3534f03037fd6831a",
+          "state": "rejected",
+          "wall_seconds": 2.3658
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "MeasureTheory.FiniteMeasure.isFiniteMeasure",
+      "module": "Mathlib.MeasureTheory.Measure.FiniteMeasure",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "source_sha256": "e5e154ed40aee73b9d2ead9d7605d7eb4dd03805456c1d0378541d6732bdf04e",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "563f97582df6b180fff12b5332923669d76fd02e12a2e25d69e29dd4cd6f35ca",
+          "state": "rejected",
+          "wall_seconds": 2.9032
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  V✝ : Type ?u.2\n  G✝ : SimpleGraph V✝\n  inst✝¹ : Fintype V✝\n  inst✝ : DecidableRel G✝.Adj\n  ⊢ Fintype G✝.Dart"
+          ],
+          "proof_sha256": "f93357af2d1019ad26e4942336ec1a6e45c3a3830fddf4c8702fc92a73fc82ed",
+          "state": "rejected",
+          "wall_seconds": 1.8829
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "SimpleGraph.Dart.fintype",
+      "module": "Mathlib.Combinatorics.SimpleGraph.Dart",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "source_sha256": "ab697791a370edecabbe58640e0337f770e232dfbff44c3d97a3b2b4fc4e99d5",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "2a9edce17743ec0ec59389e02f09f94aa5356837ffa24ae21ab5bdd0c743d27e",
+          "state": "rejected",
+          "wall_seconds": 3.0626
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  ι✝ : Type u_1\n  α✝ : ι✝ → Type u_2\n  f✝ : (i : ι✝) → Filter (α✝ i)\n  s✝ : (i : ι✝) → Set (α✝ i)\n  h✝ : ∀ (i : ι✝), (f✝ i ⊓ Filter.principal (s✝ "
+          ],
+          "proof_sha256": "7bdd99e35b9f354b45fae3ff3a1cfd261288fb6c8c1be8a9f950e3afbcc43af1",
+          "state": "rejected",
+          "wall_seconds": 1.7836
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "Filter.PiInfPrincipalPi.neBot",
+      "module": "Mathlib.Order.Filter.Pi",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "9002cf22ea6ea48e6100bb0eec4bf5e5c77f64344ff8d6140021dadc3a3185df",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "b082b9ba23275c8898003dd3b35e845b95b5cc38c9f21061a50f14f3d8794b37",
+          "state": "rejected",
+          "wall_seconds": 3.2275
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  V✝ : Type ?u.2\n  G✝ : SimpleGraph V✝\n  v✝ : V✝\n  inst✝ : Fintype ↑(G✝.neighborSet v✝)\n  ⊢ Fintype ↑(G✝.incidenceSet v✝)"
+          ],
+          "proof_sha256": "883d44599f0332ab5715557d9d3f0a27ca0d51d664343e7595a0f5dfea819513",
+          "state": "rejected",
+          "wall_seconds": 1.5964
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "SimpleGraph.incidenceSetFintype",
+      "module": "Mathlib.Combinatorics.SimpleGraph.Finite",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "source_sha256": "92fbffd4306819f936b33beea6db53a2e3b0e1e8ab7913e354119e411eda9a6f",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "678eca290ba73292099cced412d2fe2c9ae9380e4c9af0d7fe3cd611b0a14b38",
+          "state": "rejected",
+          "wall_seconds": 3.7991
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  V✝ : Type u_1\n  G✝ : SimpleGraph V✝\n  inst✝ : G✝.LocallyFinite\n  Gpc✝ : Fact G✝.Preconnected\n  K✝ : Finset V✝\n  ⊢ Finite (G✝.ComponentCompl ↑K✝)"
+          ],
+          "proof_sha256": "c483646ebde55d8728a51db6b57b542253d3e5d2e890dbf1d0edc9bbfcd203d7",
+          "state": "rejected",
+          "wall_seconds": 1.7121
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "SimpleGraph.componentCompl_finite",
+      "module": "Mathlib.Combinatorics.SimpleGraph.Ends.Defs",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "source_sha256": "dd7d0a0d74de1f2985adcd338e6a88186b4f8bd620fe93eab202f031b0093b84",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "fe608456c60b53688c3a479ab4af4cec387704340b2cb5652e55142be7bbd274",
+          "state": "rejected",
+          "wall_seconds": 4.3713
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  α✝ : Type u_1\n  m✝ : MeasurableSpace α✝\n  μ✝ ν✝ : MeasureTheory.Measure α✝\n  inst✝ : MeasureTheory.IsFiniteMeasure μ✝\n  ⊢ MeasureTheory.IsFinite"
+          ],
+          "proof_sha256": "eec4b65e2a7acc01b252e58f4a7468dfd185a378fdbee66f6e52df2362535d2a",
+          "state": "rejected",
+          "wall_seconds": 2.0215
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "MeasureTheory.Measure.isFiniteMeasure_sub",
+      "module": "Mathlib.MeasureTheory.Measure.Sub",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": "7255179e0ec6689998e84bb02b660d7499d67aeb71ee758a80914fc3142b5172",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "00de5499ee02de642062175efbc8bb1dea51b25f1b3802cf485c6962c6ee8662",
+          "state": "rejected",
+          "wall_seconds": 2.7904
+        },
+        "native": {
+          "diagnostic": [
+            "Tactic `aesop` failed, made no progress\nInitial goal:\n  α✝ : Type u_1\n  f✝ : Ultrafilter α✝\n  ⊢ (↑f✝).NeBot"
+          ],
+          "proof_sha256": "b4d3dbbb3fd7f2a2e3fd14f7e36bf63acc52b8d396f961a125641017f819ff02",
+          "state": "rejected",
+          "wall_seconds": 1.4496
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "Ultrafilter.neBot",
+      "module": "Mathlib.Order.Filter.Ultrafilter.Defs",
+      "order": [
+        "native",
+        "automatic"
+      ],
+      "source_sha256": "7a63210789592792a10dfce7aa199afdbd47413b14a87597e193978134e1a2a3",
+      "stage": "fresh_source"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "diagnostic": [
+            "zr-transport: bounded selector exhausted"
+          ],
+          "proof_sha256": "bfed0eac4f7c1d079b58de21ed5defa6ad751579047d7a2f6d7ff9c6016684a1",
+          "state": "rejected",
+          "wall_seconds": 2.6059
+        },
+        "native": {
+          "diagnostic": [
+            "unsolved goals\n⊢ False"
+          ],
+          "proof_sha256": "354720f00d2cf098f7c2455f9b1929c6617b508944fd75e450728a34b4ad6291",
+          "state": "rejected",
+          "wall_seconds": 1.5459
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "previous-false-graph-edge",
+      "module": "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": null,
+      "stage": "reused_guard"
+    },
+    {
+      "arms": {
+        "automatic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "6747bc59f1366c491775836740fb3122ed6205f88ca2f6619005341a834812f7",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | (aesop (config := {maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12}); done)\n  | zr_auto_transport",
+          "wall_seconds": 1.4863
+        },
+        "native": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "independent_replay": "proved",
+          "proof_sha256": "bbc9a00e68b1327e71dfb7f2931ea5f12e8e5bbc88b4f763c671e266edd57957",
+          "state": "proved",
+          "tactic": "intros\nfirst\n  | (simp_all; done)\n  | (grind; done)\n  | (infer_instance; done)\n  | (solve_by_elim; done)\n  | (aesop (config := {maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12}); done)",
+          "wall_seconds": 1.6861
+        }
+      },
+      "elaboration": "elaborated",
+      "id": "previous-nonclass-graph-intersection",
+      "module": "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "order": [
+        "automatic",
+        "native"
+      ],
+      "source_sha256": null,
+      "stage": "reused_guard"
+    }
+  ],
+  "runner_sha256": "b6db4955b003bcee3f5ac618267ff474f79a07ded91699bf835f8e07768c1c35",
+  "selection_sha256": "4b41581b8b27fa5d0693bf953fd103b9b0b5a33f8a13880b5800f7cb4e994b2f",
+  "selector_sha256": "4a31c26913dbf2a52e5f87392f72ef04904b7eb4cb792ed7af2ed83ac29b5ee2"
+}

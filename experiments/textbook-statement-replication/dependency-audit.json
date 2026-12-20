@@ -1,0 +1,35 @@
+{
+  "canaries": "direct dependency rejected; independent proof accepted",
+  "rows": [
+    {
+      "arm": "automatic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "id": "MeasureTheory.Measure.dirac.instIsFiniteMeasure",
+      "state": "proved"
+    },
+    {
+      "arm": "native",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "id": "MeasureTheory.Measure.dirac.instIsFiniteMeasure",
+      "state": "proved"
+    },
+    {
+      "arm": "automatic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "id": "SimpleGraph.componentComplFunctor_finite",
+      "state": "proved"
+    }
+  ]
+}
