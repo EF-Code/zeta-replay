@@ -34,6 +34,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("lean", "mathlib", "receipt", "out"):
         p.add_argument("--" + key, type=Path, required=True)
+    p.add_argument("--gate", type=Path)
     a = p.parse_args()
     rows = json.loads(a.receipt.read_text())["rows"]
     results = []
@@ -44,6 +45,10 @@ def main():
         subprocess.run([a.lean, "-o", "ZrTransportAuto.olean", "ZrTransportAuto.lean"],
                        cwd=lib, check=True, timeout=tb.SECONDS)
         os.environ["LEAN_PATH"] = str(lib) + os.pathsep + os.environ.get("LEAN_PATH", "")
+        if a.gate:
+            (lib / "ZrTransportGate.lean").write_bytes(a.gate.read_bytes())
+            subprocess.run([a.lean, "-o", "ZrTransportGate.olean", "ZrTransportGate.lean"],
+                           cwd=lib, check=True, timeout=tb.SECONDS)
         for proof, expected in (("exact forbiddenCanary", "rejected"), ("trivial", "proved")):
             code = ("import Lean.Util.FoldConsts\nimport Lean.Elab.Command\ntheorem forbiddenCanary : True := trivial\n"
                     f"theorem {tb.ID} : True := by {proof}\n"
@@ -58,12 +63,13 @@ def main():
             for arm, result in row["arms"].items():
                 if result["state"] != "proved":
                     continue
-                spec = dict(prelude=f'import ZrTransportAuto\nimport Aesop\n'
+                spec = dict(prelude=f'import {"ZrTransportGate" if a.gate else "ZrTransportAuto"}\nimport Aesop\n'
                                     f'import Lean.Util.FoldConsts\nimport Lean.Elab.Command\nimport {row["module"]}\n'
                                     f'attribute [-instance] {key}', statement=f': type_of% @{key}')
                 code = tb.render(spec, result["tactic"]).replace(
                     f"theorem {tb.ID} ", f"noncomputable def {tb.ID} ", 1)
-                check = tb.check(a.lean, a.mathlib, code + AUDIT.replace("TARGET_NAME", key), True)
+                check = tb.check(a.lean, a.mathlib, code + AUDIT.replace("TARGET_NAME", key), True,
+                                 include_success_messages=bool(a.gate))
                 results.append(dict(id=key, arm=arm, **check))
                 print(key, arm, check["state"], flush=True)
     tb.dump(a.out, dict(canaries="direct dependency rejected; independent proof accepted", rows=results))

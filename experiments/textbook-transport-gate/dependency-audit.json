@@ -1,0 +1,365 @@
+{
+  "canaries": "direct dependency rejected; independent proof accepted",
+  "rows": [
+    {
+      "arm": "automatic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "id": "CategoryTheory.Limits.pushout_inl_iso_of_right_iso",
+      "messages": [
+        [
+          "information",
+          "zr-transport selected ← @CategoryTheory.Limits.inr_comp_pushoutSymmetry_inv"
+        ],
+        [
+          "warning",
+          "Definition `zr_textbook_test` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this\ndefinition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`."
+        ],
+        [
+          "warning",
+          "Definition `zr_textbook_test` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `simp_all` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `infer_instance` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "information",
+          "'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      ],
+      "state": "proved"
+    },
+    {
+      "arm": "automatic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "id": "CategoryTheory.Limits.isIso_snd_of_mono",
+      "messages": [
+        [
+          "information",
+          "zr-transport selected ← @CategoryTheory.Limits.fst_eq_snd_of_mono_eq"
+        ],
+        [
+          "warning",
+          "Definition `zr_textbook_test` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this\ndefinition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`."
+        ],
+        [
+          "warning",
+          "Definition `zr_textbook_test` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `simp_all` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `infer_instance` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "information",
+          "'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      ],
+      "state": "proved"
+    },
+    {
+      "arm": "automatic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "id": "CategoryTheory.Limits.reflectsLimitsOfShape_subsingleton",
+      "messages": [
+        [
+          "warning",
+          "Definition `zr_textbook_test` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this\ndefinition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`."
+        ],
+        [
+          "warning",
+          "Definition `zr_textbook_test` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `simp_all` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `(solve_by_elim; done)` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `(aesop  (config := { maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12 });\n  done)` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `zr_auto_transport` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "information",
+          "'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      ],
+      "state": "proved"
+    },
+    {
+      "arm": "gated",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "id": "CategoryTheory.Limits.reflectsLimitsOfShape_subsingleton",
+      "messages": [
+        [
+          "warning",
+          "Definition `zr_textbook_test` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this\ndefinition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`."
+        ],
+        [
+          "warning",
+          "Definition `zr_textbook_test` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `simp_all` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `(solve_by_elim; done)` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `(aesop  (config := { maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12 });\n  done)` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `zr_gated_transport` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "information",
+          "'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      ],
+      "state": "proved"
+    },
+    {
+      "arm": "native",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "id": "CategoryTheory.Limits.reflectsLimitsOfShape_subsingleton",
+      "messages": [
+        [
+          "warning",
+          "Definition `zr_textbook_test` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this\ndefinition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`."
+        ],
+        [
+          "warning",
+          "Definition `zr_textbook_test` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `simp_all` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `done` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `(solve_by_elim; done)` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "warning",
+          "Unused tactic linter: `(aesop  (config := { maxRuleApplications := 64, maxGoals := 32, maxRuleApplicationDepth := 12 });\n  done)` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ],
+        [
+          "information",
+          "'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      ],
+      "state": "proved"
+    }
+  ]
+}
