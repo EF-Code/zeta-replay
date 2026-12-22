@@ -1,0 +1,527 @@
+[
+  {
+    "arms": {
+      "restart": {
+        "axiom_report": "'zr_textbook_test' does not depend on any axioms",
+        "certificate": [
+          "intros",
+          "constructor",
+          "all_goals assumption"
+        ],
+        "proved": true,
+        "replay_seconds": 1.0411667749999651,
+        "seconds": 1.1619138149999344,
+        "state": "compiled",
+        "stats": {
+          "actions": 6,
+          "depth": 3,
+          "failed_prefix_skips": 0,
+          "peak_slots": 0,
+          "plans": 2,
+          "restores": 0,
+          "saves": 0,
+          "skipped_actions": 0,
+          "winner": 1
+        }
+      },
+      "snapshots": {
+        "axiom_report": "'zr_textbook_test' does not depend on any axioms",
+        "certificate": [
+          "intros",
+          "constructor",
+          "all_goals assumption"
+        ],
+        "proved": true,
+        "replay_seconds": 2.165696605999983,
+        "seconds": 1.6838746329999594,
+        "state": "compiled",
+        "stats": {
+          "actions": 4,
+          "depth": 3,
+          "failed_prefix_skips": 0,
+          "peak_slots": 2,
+          "plans": 2,
+          "restores": 1,
+          "saves": 2,
+          "skipped_actions": 2,
+          "winner": 1
+        }
+      },
+      "snapshots_and_failed": {
+        "axiom_report": "'zr_textbook_test' does not depend on any axioms",
+        "certificate": [
+          "intros",
+          "constructor",
+          "all_goals assumption"
+        ],
+        "proved": true,
+        "replay_seconds": 1.3663173049999386,
+        "seconds": 1.997469983999963,
+        "state": "compiled",
+        "stats": {
+          "actions": 4,
+          "depth": 3,
+          "failed_prefix_skips": 0,
+          "peak_slots": 2,
+          "plans": 2,
+          "restores": 1,
+          "saves": 2,
+          "skipped_actions": 2,
+          "winner": 1
+        }
+      }
+    },
+    "cap": 20,
+    "name": "conjunction_shared",
+    "plans": [
+      [
+        "intros",
+        "constructor",
+        "all_goals rfl"
+      ],
+      [
+        "intros",
+        "constructor",
+        "all_goals assumption"
+      ]
+    ],
+    "row": {
+      "prelude": "import Lean",
+      "statement": "(p q : Prop) (hp : p) (hq : q) : p ∧ q"
+    },
+    "truth": true
+  },
+  {
+    "arms": {
+      "restart": {
+        "diagnostic": "ZR_STATS 5 2 0 0 0 0 0 0 0\nZR_GOAL_DIGESTS #[17388140383259141816, 5693596244817539764, 17388140383259141816, 12925120455423392635]\nZetaReplay: no complete proof within the frozen budget\n'zr_textbook_test' depends on axioms: [sorryAx]",
+        "proved": false,
+        "seconds": 1.5184297810001226,
+        "state": "rejected",
+        "stats": {
+          "actions": 5,
+          "depth": 0,
+          "failed_prefix_skips": 0,
+          "peak_slots": 0,
+          "plans": 2,
+          "restores": 0,
+          "saves": 0,
+          "skipped_actions": 0,
+          "winner": 0
+        }
+      },
+      "snapshots": {
+        "axiom_report": "'zr_textbook_test' does not depend on any axioms",
+        "certificate": [
+          "intros",
+          "constructor",
+          "all_goals assumption"
+        ],
+        "proved": true,
+        "replay_seconds": 1.4799589310000556,
+        "seconds": 1.4078459370000473,
+        "state": "compiled",
+        "stats": {
+          "actions": 4,
+          "depth": 3,
+          "failed_prefix_skips": 0,
+          "peak_slots": 2,
+          "plans": 2,
+          "restores": 1,
+          "saves": 2,
+          "skipped_actions": 2,
+          "winner": 1
+        }
+      },
+      "snapshots_and_failed": {
+        "axiom_report": "'zr_textbook_test' does not depend on any axioms",
+        "certificate": [
+          "intros",
+          "constructor",
+          "all_goals assumption"
+        ],
+        "proved": true,
+        "replay_seconds": 2.0552795559999595,
+        "seconds": 3.160998737,
+        "state": "compiled",
+        "stats": {
+          "actions": 4,
+          "depth": 3,
+          "failed_prefix_skips": 0,
+          "peak_slots": 2,
+          "plans": 2,
+          "restores": 1,
+          "saves": 2,
+          "skipped_actions": 2,
+          "winner": 1
+        }
+      }
+    },
+    "cap": 5,
+    "name": "conjunction_tight",
+    "plans": [
+      [
+        "intros",
+        "constructor",
+        "all_goals rfl"
+      ],
+      [
+        "intros",
+        "constructor",
+        "all_goals assumption"
+      ]
+    ],
+    "row": {
+      "prelude": "import Lean",
+      "statement": "(p q : Prop) (hp : p) (hq : q) : p ∧ q"
+    },
+    "truth": true
+  },
+  {
+    "arms": {
+      "restart": {
+        "axiom_report": "'zr_textbook_test' does not depend on any axioms",
+        "certificate": [
+          "intros",
+          "constructor",
+          "all_goals (first | assumption | constructor <;> assumption)"
+        ],
+        "proved": true,
+        "replay_seconds": 1.24082192700007,
+        "seconds": 2.0351740469998276,
+        "state": "compiled",
+        "stats": {
+          "actions": 9,
+          "depth": 3,
+          "failed_prefix_skips": 0,
+          "peak_slots": 0,
+          "plans": 3,
+          "restores": 0,
+          "saves": 0,
+          "skipped_actions": 0,
+          "winner": 2
+        }
+      },
+      "snapshots": {
+        "axiom_report": "'zr_textbook_test' does not depend on any axioms",
+        "certificate": [
+          "intros",
+          "constructor",
+          "all_goals (first | assumption | constructor <;> assumption)"
+        ],
+        "proved": true,
+        "replay_seconds": 1.6091860359999828,
+        "seconds": 1.1778119339999193,
+        "state": "compiled",
+        "stats": {
+          "actions": 5,
+          "depth": 3,
+          "failed_prefix_skips": 0,
+          "peak_slots": 2,
+          "plans": 3,
+          "restores": 2,
+          "saves": 2,
+          "skipped_actions": 4,
+          "winner": 2
+        }
+      },
+      "snapshots_and_failed": {
+        "axiom_report": "'zr_textbook_test' does not depend on any axioms",
+        "certificate": [
+          "intros",
+          "constructor",
+          "all_goals (first | assumption | constructor <;> assumption)"
+        ],
+        "proved": true,
+        "replay_seconds": 1.4455170399999133,
+        "seconds": 1.8572421520000262,
+        "state": "compiled",
+        "stats": {
+          "actions": 5,
+          "depth": 3,
+          "failed_prefix_skips": 0,
+          "peak_slots": 2,
+          "plans": 3,
+          "restores": 2,
+          "saves": 2,
+          "skipped_actions": 4,
+          "winner": 2
+        }
+      }
+    },
+    "cap": 30,
+    "name": "three_branch_conjunction",
+    "plans": [
+      [
+        "intros",
+        "constructor",
+        "all_goals rfl"
+      ],
+      [
+        "intros",
+        "constructor",
+        "all_goals (first | assumption | rfl)"
+      ],
+      [
+        "intros",
+        "constructor",
+        "all_goals (first | assumption | constructor <;> assumption)"
+      ]
+    ],
+    "row": {
+      "prelude": "import Lean",
+      "statement": "(p q r : Prop) (hp : p) (hq : q) (hr : r) : p ∧ q ∧ r"
+    },
+    "truth": true
+  },
+  {
+    "arms": {
+      "restart": {
+        "axiom_report": "'zr_textbook_test' does not depend on any axioms",
+        "certificate": [
+          "intros",
+          "assumption"
+        ],
+        "proved": true,
+        "replay_seconds": 1.090878605999933,
+        "seconds": 1.2892902459998368,
+        "state": "compiled",
+        "stats": {
+          "actions": 6,
+          "depth": 2,
+          "failed_prefix_skips": 0,
+          "peak_slots": 0,
+          "plans": 3,
+          "restores": 0,
+          "saves": 0,
+          "skipped_actions": 0,
+          "winner": 2
+        }
+      },
+      "snapshots": {
+        "axiom_report": "'zr_textbook_test' does not depend on any axioms",
+        "certificate": [
+          "intros",
+          "assumption"
+        ],
+        "proved": true,
+        "replay_seconds": 3.424326213999848,
+        "seconds": 1.2462173750000147,
+        "state": "compiled",
+        "stats": {
+          "actions": 4,
+          "depth": 2,
+          "failed_prefix_skips": 0,
+          "peak_slots": 1,
+          "plans": 3,
+          "restores": 2,
+          "saves": 1,
+          "skipped_actions": 2,
+          "winner": 2
+        }
+      },
+      "snapshots_and_failed": {
+        "axiom_report": "'zr_textbook_test' does not depend on any axioms",
+        "certificate": [
+          "intros",
+          "assumption"
+        ],
+        "proved": true,
+        "replay_seconds": 1.8937541939999392,
+        "seconds": 2.1934314080001514,
+        "state": "compiled",
+        "stats": {
+          "actions": 3,
+          "depth": 2,
+          "failed_prefix_skips": 1,
+          "peak_slots": 1,
+          "plans": 3,
+          "restores": 1,
+          "saves": 1,
+          "skipped_actions": 1,
+          "winner": 2
+        }
+      }
+    },
+    "cap": 20,
+    "name": "failed_prefix",
+    "plans": [
+      [
+        "intros",
+        "rw [Nat.add_comm]",
+        "rfl"
+      ],
+      [
+        "intros",
+        "rw [Nat.add_comm]",
+        "assumption"
+      ],
+      [
+        "intros",
+        "assumption"
+      ]
+    ],
+    "row": {
+      "prelude": "import Lean",
+      "statement": "(p : Prop) (h : p) : p"
+    },
+    "truth": true
+  },
+  {
+    "arms": {
+      "restart": {
+        "axiom_report": "'zr_textbook_test' does not depend on any axioms",
+        "certificate": [
+          "zr_forward zr_local_lemma",
+          "exact zr_fact"
+        ],
+        "proved": true,
+        "replay_seconds": 1.9755355970000892,
+        "seconds": 2.893346814000097,
+        "state": "compiled",
+        "stats": {
+          "actions": 2,
+          "depth": 2,
+          "failed_prefix_skips": 0,
+          "peak_slots": 0,
+          "plans": 1,
+          "restores": 0,
+          "saves": 0,
+          "skipped_actions": 0,
+          "winner": 0
+        }
+      },
+      "snapshots": {
+        "axiom_report": "'zr_textbook_test' does not depend on any axioms",
+        "certificate": [
+          "zr_forward zr_local_lemma",
+          "exact zr_fact"
+        ],
+        "proved": true,
+        "replay_seconds": 1.535426432000122,
+        "seconds": 2.2087229040000693,
+        "state": "compiled",
+        "stats": {
+          "actions": 2,
+          "depth": 2,
+          "failed_prefix_skips": 0,
+          "peak_slots": 0,
+          "plans": 1,
+          "restores": 0,
+          "saves": 0,
+          "skipped_actions": 0,
+          "winner": 0
+        }
+      },
+      "snapshots_and_failed": {
+        "axiom_report": "'zr_textbook_test' does not depend on any axioms",
+        "certificate": [
+          "zr_forward zr_local_lemma",
+          "exact zr_fact"
+        ],
+        "proved": true,
+        "replay_seconds": 1.2647783329998674,
+        "seconds": 1.6805762369999684,
+        "state": "compiled",
+        "stats": {
+          "actions": 2,
+          "depth": 2,
+          "failed_prefix_skips": 0,
+          "peak_slots": 0,
+          "plans": 1,
+          "restores": 0,
+          "saves": 0,
+          "skipped_actions": 0,
+          "winner": 0
+        }
+      }
+    },
+    "cap": 20,
+    "name": "forward_specialization",
+    "plans": [
+      [
+        "zr_forward zr_local_lemma",
+        "exact zr_fact"
+      ]
+    ],
+    "row": {
+      "prelude": "import Lean\ntheorem zr_local_lemma (n : Nat) (_ : n > 0) : ∃ y : Nat, y = n := by exact ⟨n,rfl⟩",
+      "statement": "(n : Nat) (h : n > 0) : ∃ y : Nat, y = n"
+    },
+    "truth": true
+  },
+  {
+    "arms": {
+      "restart": {
+        "diagnostic": "ZR_STATS 3 3 0 0 0 0 0 0 0\nZR_GOAL_DIGESTS #[]\nZetaReplay: no complete proof within the frozen budget\n'zr_textbook_test' depends on axioms: [sorryAx]",
+        "proved": false,
+        "seconds": 1.4480770349998693,
+        "state": "rejected",
+        "stats": {
+          "actions": 3,
+          "depth": 0,
+          "failed_prefix_skips": 0,
+          "peak_slots": 0,
+          "plans": 3,
+          "restores": 0,
+          "saves": 0,
+          "skipped_actions": 0,
+          "winner": 0
+        }
+      },
+      "snapshots": {
+        "diagnostic": "ZR_STATS 3 3 0 0 0 0 0 0 0\nZR_GOAL_DIGESTS #[]\nZetaReplay: no complete proof within the frozen budget\n'zr_textbook_test' depends on axioms: [sorryAx]",
+        "proved": false,
+        "seconds": 1.6224009379998279,
+        "state": "rejected",
+        "stats": {
+          "actions": 3,
+          "depth": 0,
+          "failed_prefix_skips": 0,
+          "peak_slots": 0,
+          "plans": 3,
+          "restores": 0,
+          "saves": 0,
+          "skipped_actions": 0,
+          "winner": 0
+        }
+      },
+      "snapshots_and_failed": {
+        "diagnostic": "ZR_STATS 3 3 0 0 0 0 0 0 0\nZR_GOAL_DIGESTS #[]\nZetaReplay: no complete proof within the frozen budget\n'zr_textbook_test' depends on axioms: [sorryAx]",
+        "proved": false,
+        "seconds": 2.788692931000014,
+        "state": "rejected",
+        "stats": {
+          "actions": 3,
+          "depth": 0,
+          "failed_prefix_skips": 0,
+          "peak_slots": 0,
+          "plans": 3,
+          "restores": 0,
+          "saves": 0,
+          "skipped_actions": 0,
+          "winner": 0
+        }
+      }
+    },
+    "cap": 20,
+    "name": "false_control",
+    "plans": [
+      [
+        "intro",
+        "assumption"
+      ],
+      [
+        "rfl"
+      ],
+      [
+        "trivial"
+      ]
+    ],
+    "row": {
+      "prelude": "import Lean",
+      "statement": ": False"
+    },
+    "truth": false
+  }
+]

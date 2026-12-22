@@ -1,0 +1,234 @@
+{
+  "index_rows": 244983,
+  "index_sha256": "a9e990fcceefca8043bced4a58832910c2ac08fe78f448677506984d80cd6b6f",
+  "ranked": {
+    "proofnet-116": [
+      {
+        "lemma": "NNRat.tendsto_inv_atTop_nhds_zero_nat",
+        "score": 45.92980412
+      },
+      {
+        "lemma": "Real.tendsto_atTop_csSup_of_monotoneOn_bddAbove_nat_Ici",
+        "score": 38.3192151
+      }
+    ],
+    "proofnet-127": [
+      {
+        "lemma": "exists_open_between_and_isCompact_closure",
+        "score": 42.56505009
+      },
+      {
+        "lemma": "exists_isOpen_superset_and_isCompact_closure",
+        "score": 42.56505009
+      }
+    ],
+    "proofnet-164": [
+      {
+        "lemma": "Metric.closure_ball_subset_closedBall",
+        "score": 29.01621998
+      },
+      {
+        "lemma": "closure_of_rat_image_lt",
+        "score": 27.8239636
+      }
+    ],
+    "proofnet-17": [
+      {
+        "lemma": "LinearMap.isBigOTVS_rev_comp",
+        "score": 94.26925758
+      },
+      {
+        "lemma": "HasFDerivWithinAt.lim",
+        "score": 92.74111193
+      }
+    ],
+    "proofnet-184": [
+      {
+        "lemma": "isConj_iff",
+        "score": 65.24591734
+      },
+      {
+        "lemma": "Sylow.conj_eq_normalizer_conj_of_mem_centralizer",
+        "score": 64.12591734
+      }
+    ],
+    "proofnet-200": [
+      {
+        "lemma": "Submodule.mem_carrier",
+        "score": 66.01202687
+      },
+      {
+        "lemma": "Submodule.carrier_eq_coe",
+        "score": 64.07620097
+      }
+    ],
+    "proofnet-202": [
+      {
+        "lemma": "Module.End.map_genEigenrange_le",
+        "score": 72.48744856
+      },
+      {
+        "lemma": "Module.End.map_genEigenspace_le",
+        "score": 58.47988302
+      }
+    ],
+    "proofnet-203": [
+      {
+        "lemma": "Module.End.hasEigenvalue_iff_mem_spectrum",
+        "score": 42.67926295
+      },
+      {
+        "lemma": "Module.End.hasUnifEigenvalue_iff_mem_spectrum",
+        "score": 42.03926295
+      }
+    ],
+    "proofnet-237": [
+      {
+        "lemma": "Sylow.exists_comap_eq_of_ker_isPGroup",
+        "score": 25.92201149
+      },
+      {
+        "lemma": "Sylow.exists_comap_eq_of_injective",
+        "score": 25.92201149
+      }
+    ],
+    "proofnet-245": [
+      {
+        "lemma": "Matrix.center_eq_scalar_image",
+        "score": 44.47769043
+      },
+      {
+        "lemma": "Set.algebraMap_mem_center",
+        "score": 39.38938185
+      }
+    ],
+    "proofnet-258": [
+      {
+        "lemma": "pow_sub",
+        "score": 97.14034151
+      },
+      {
+        "lemma": "inv_pow_sub",
+        "score": 97.14034151
+      }
+    ],
+    "proofnet-30": [
+      {
+        "lemma": "zpow_pow_orderOf",
+        "score": 73.50430655
+      },
+      {
+        "lemma": "isSelfInv_iff_sq_eq_one",
+        "score": 70.67867259
+      }
+    ],
+    "proofnet-308": [
+      {
+        "lemma": "hasFDerivWithinAt_congr_set'",
+        "score": 5.95461898
+      },
+      {
+        "lemma": "differentiableWithinAt_congr_set'",
+        "score": 5.95461898
+      }
+    ],
+    "proofnet-338": [
+      {
+        "lemma": "closure_ordConnected_inter_rat",
+        "score": 32.53014757
+      },
+      {
+        "lemma": "IsLindelof.elim_countable_subfamily_closed",
+        "score": 31.12742485
+      }
+    ],
+    "proofnet-352": [
+      {
+        "lemma": "cauchySeq_of_summable_dist",
+        "score": 24.54776101
+      },
+      {
+        "lemma": "cauchySeq_of_le_geometric_two",
+        "score": 24.54776101
+      }
+    ],
+    "proofnet-354": [
+      {
+        "lemma": "Metric.mem_of_closed'",
+        "score": 64.47639382
+      },
+      {
+        "lemma": "Metric.isUniformEmbedding_iff'",
+        "score": 63.91360143
+      }
+    ],
+    "proofnet-41": [
+      {
+        "lemma": "Subgroup.normal_iInf_normal",
+        "score": 33.47730674
+      },
+      {
+        "lemma": "Subgroup.normalClosure_eq_iInf",
+        "score": 32.35730674
+      }
+    ],
+    "proofnet-5": [
+      {
+        "lemma": "Subgroup.center_eq_top",
+        "score": 33.77960235
+      },
+      {
+        "lemma": "Subgroup.center_eq_top_iff",
+        "score": 32.65960235
+      }
+    ],
+    "proofnet-8": [
+      {
+        "lemma": "Polynomial.degree_quadratic",
+        "score": 59.7006853
+      },
+      {
+        "lemma": "Polynomial.degree_cubic",
+        "score": 59.7006853
+      }
+    ],
+    "proofnet-83": [
+      {
+        "lemma": "Subgroup.Normal.of_map_subtype",
+        "score": 14.50088675
+      },
+      {
+        "lemma": "Subgroup.normal_subgroupOf_of_le_normalizer",
+        "score": 14.34088675
+      }
+    ],
+    "proofnet-9": [
+      {
+        "lemma": "Ideal.quotientMulEquivQuotientProd_snd",
+        "score": 128.86329509
+      },
+      {
+        "lemma": "Ideal.quotientMulEquivQuotientProd_fst",
+        "score": 128.86329509
+      }
+    ]
+  },
+  "regression_hints": {
+    "proofnet-17": {
+      "lemma": "LinearMap.existsUnique_eq_smul_id_of_finrank_eq_one",
+      "reason": "Obtains a scalar identity representation; the target still requires instantiating it on each vector."
+    },
+    "proofnet-184": {
+      "lemma": "mul_inv_cancel_right",
+      "reason": "Cancels the trailing inverse after choosing the conjugating element."
+    },
+    "proofnet-30": {
+      "lemma": "orderOf_dvd_iff_pow_eq_one",
+      "reason": "Changes the power equation into a divisibility statement about the order."
+    },
+    "proofnet-352": {
+      "lemma": "UniformContinuous.comp_cauchySeq",
+      "reason": "Preserves the Cauchy sequence property under uniform continuity."
+    }
+  }
+}

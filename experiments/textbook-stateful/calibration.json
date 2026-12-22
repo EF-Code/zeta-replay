@@ -1,0 +1,112 @@
+{
+  "available": 11,
+  "elaborated": 13,
+  "index_rows": 244983,
+  "methods": [
+    "baseline",
+    "whole_type",
+    "whole_plus_name"
+  ],
+  "nominated": 13,
+  "rows": [
+    {
+      "case": "proofnet-184",
+      "hint": "mul_inv_cancel_right",
+      "ranks": {
+        "baseline": 492,
+        "whole_plus_name": 527,
+        "whole_type": 568
+      }
+    },
+    {
+      "case": "proofnet-7",
+      "hint": "Subgroup.closure_le",
+      "ranks": {
+        "baseline": 4817,
+        "whole_plus_name": 2411,
+        "whole_type": 3366
+      }
+    },
+    {
+      "case": "proofnet-17",
+      "hint": "LinearMap.existsUnique_eq_smul_id_of_finrank_eq_one",
+      "ranks": {
+        "baseline": 1702,
+        "whole_plus_name": 1318,
+        "whole_type": 1587
+      }
+    },
+    {
+      "case": "proofnet-22",
+      "hint": "norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero",
+      "ranks": {
+        "baseline": 1265,
+        "whole_plus_name": 76,
+        "whole_type": 111
+      }
+    },
+    {
+      "case": "proofnet-44",
+      "hint": "CommGroup.is_simple_iff_prime_card",
+      "ranks": {
+        "baseline": 91,
+        "whole_plus_name": 7,
+        "whole_type": 21
+      }
+    },
+    {
+      "case": "proofnet-30",
+      "hint": "orderOf_dvd_iff_pow_eq_one",
+      "ranks": {
+        "baseline": 185,
+        "whole_plus_name": 257,
+        "whole_type": 374
+      }
+    },
+    {
+      "case": "proofnet-74",
+      "hint": "Subgroup.mem_centralizer_iff",
+      "ranks": {
+        "baseline": 715,
+        "whole_plus_name": 752,
+        "whole_type": 710
+      }
+    },
+    {
+      "case": "proofnet-302",
+      "hint": "IsConnected.iUnion_of_reflTransGen",
+      "ranks": {
+        "baseline": 18,
+        "whole_plus_name": 5,
+        "whole_type": 6
+      }
+    },
+    {
+      "case": "proofnet-303",
+      "hint": "IsPreconnected.subset_or_subset",
+      "ranks": {
+        "baseline": 4746,
+        "whole_plus_name": 10809,
+        "whole_type": 8681
+      }
+    },
+    {
+      "case": "proofnet-311",
+      "hint": "dense_pi",
+      "ranks": {
+        "baseline": 14,
+        "whole_plus_name": 6,
+        "whole_type": 8
+      }
+    },
+    {
+      "case": "proofnet-352",
+      "hint": "UniformContinuous.comp_cauchySeq",
+      "ranks": {
+        "baseline": 94,
+        "whole_plus_name": 18,
+        "whole_type": 63
+      }
+    }
+  ]
+}

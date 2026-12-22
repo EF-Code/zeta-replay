@@ -1,0 +1,37 @@
+[
+  {
+    "case": "proofnet-41",
+    "cohort": "fresh",
+    "key": "c3157716edf7aad01fb6f2fa70db41d1bb94101bb017d4551889176ff6dc7bb7",
+    "proved": true,
+    "seconds": 2.7404454219999934
+  },
+  {
+    "case": "proofnet-245",
+    "cohort": "fresh",
+    "key": "382f6009a79d3aaa1be647334168d65cb434804db710f9005bcc7e468dba2027",
+    "proved": true,
+    "seconds": 5.5240913759998875
+  },
+  {
+    "case": "proofnet-164",
+    "cohort": "fresh",
+    "key": "354c574f1eeb2f791e2c013e6d718a23722ddb88e31ac022def116a82d97f95e",
+    "proved": true,
+    "seconds": 5.488726749999842
+  },
+  {
+    "case": "proofnet-17",
+    "cohort": "prior-regression",
+    "key": "b4062cac012434c87e0d840ad0fd92c553b7dfda5a2a0b674c465e3814988fd2",
+    "proved": true,
+    "seconds": 2.490141640000047
+  },
+  {
+    "case": "proofnet-352",
+    "cohort": "prior-regression",
+    "key": "d46e5fd5cbbae725d74447e3e1994f13eb2489acbf2577c02233a49de18bd649",
+    "proved": true,
+    "seconds": 2.3238315979999697
+  }
+]

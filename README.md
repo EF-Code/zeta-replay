@@ -37,3 +37,7 @@ The base is [Qwen2.5-Coder-1.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B)
 ## Verified mechanism transfer
 
 The [mechanism library experiment](experiments/mechanism-library) mines reusable proof skeletons and a checked auxiliary lemma schema from prior ZetaReplay certificates; 20/20 authored true targets were proved with the auxiliary library versus 15/20 with generic induction. A separate recursive proof-operator experiment composes a previously verified two-input digit-set truncation mechanism into 12/12 fresh 3–5-input universal gap proofs. These are CPU-only scoped mechanism tests, not a new LLM checkpoint or a solution to an open problem. See the [frontier research review](experiments/mechanism-library/RESEARCH.md) and independently rechecked certificate bundles.
+
+## Stateful search on external textbook problems
+
+The [stateful textbook experiment](experiments/textbook-stateful) implements bounded live Lean state snapshots, statement-derived premise retrieval, typed forward application and a persistent exact-context verified proof bank. On 17 previously unused elaborating ProofNet-Verified goals, both generic and expanded policies solved 3; snapshot reuse reduced paired expanded tactic executions by 46.0% across 18 instrumented fresh/regression cases. Five stored proofs passed independent process replay. A separate development bridge recovered 3/4 previously studied cases. The results expose retrieval and decomposition, rather than repeated proof-prefix computation, as the next accuracy bottleneck.

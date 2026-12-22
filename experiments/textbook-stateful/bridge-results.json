@@ -1,0 +1,142 @@
+{
+  "motifs": {
+    "association": true,
+    "existential_destruct": true,
+    "local_witness": true,
+    "rewrite": true,
+    "source_sha256": "af0737313ac40f6e4f26a495d31a9665d1053b13bd689ce275d056952f70c433"
+  },
+  "rows": [
+    {
+      "case": "proofnet-17",
+      "cohort": "prior-regression",
+      "family": "Axler",
+      "hint": "LinearMap.existsUnique_eq_smul_id_of_finrank_eq_one",
+      "name": "Axler_exercise_3_1",
+      "prelude": "import ProofBridge\nimport Mathlib.GroupTheory.SpecificGroups.Cyclic\nimport Mathlib.RingTheory.Ideal.Operations\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.Topology.Separation.Basic\nimport Mathlib.Topology.MetricSpace.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Convert\nimport Mathlib.GroupTheory.Sylow\nimport Mathlib.NumberTheory.Zsqrtd.GaussianInt\nimport Mathlib.LinearAlgebra.Eigenspace.Basic\nimport Mathlib.Analysis.InnerProductSpace.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Topology.Connected.Basic\nimport Mathlib.Topology.Order.OrderClosed\nimport Mathlib.Topology.Bases\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Data.Complex.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.RingTheory.Ideal.Basic\n\nopen Fintype Complex Polynomial LinearMap FiniteDimensional Module Module.End\nopen scoped BigOperators",
+      "result": {
+        "axiom_report": "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n\nUnused tactic linter: `intros` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "certificate": [
+          "intros",
+          "zr_forward LinearMap.existsUnique_eq_smul_id_of_finrank_eq_one",
+          "rcases zr_fact with ⟨zr_w, zr_h, zr_unique⟩",
+          "refine ⟨zr_w, ?_⟩",
+          "intro zr_v",
+          "rw [zr_h]",
+          "rfl"
+        ],
+        "proved": true,
+        "replay_seconds": 2.9232731140000396,
+        "seconds": 2.879385812999999,
+        "state": "compiled",
+        "stats": {
+          "actions": 11,
+          "depth": 7,
+          "failed_prefix_skips": 0,
+          "peak_slots": 2,
+          "plans": 5,
+          "restores": 4,
+          "saves": 5,
+          "skipped_actions": 4,
+          "winner": 4
+        }
+      },
+      "sha256": "113541710a754369d35cce8713e49a16f3bbcfbb6fc8e8d79e90b24a4d211446",
+      "statement": "{F V : Type*}\n  [AddCommGroup V] [Field F] [Module F V] [FiniteDimensional F V]\n  (T : V →ₗ[F] V) (hT : finrank F V = 1) :\n  ∃ c : F, ∀ v : V, T v = c • v"
+    },
+    {
+      "case": "proofnet-184",
+      "cohort": "prior-regression",
+      "family": "Artin",
+      "hint": "mul_inv_cancel_right",
+      "name": "Artin_exercise_2_3_2",
+      "prelude": "import ProofBridge\nimport Mathlib.GroupTheory.SpecificGroups.Cyclic\nimport Mathlib.RingTheory.Ideal.Operations\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.Topology.Separation.Basic\nimport Mathlib.Topology.MetricSpace.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Convert\nimport Mathlib.GroupTheory.Sylow\nimport Mathlib.NumberTheory.Zsqrtd.GaussianInt\nimport Mathlib.LinearAlgebra.Eigenspace.Basic\nimport Mathlib.Analysis.InnerProductSpace.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Topology.Connected.Basic\nimport Mathlib.Topology.Order.OrderClosed\nimport Mathlib.Topology.Bases\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Data.Complex.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.RingTheory.Ideal.Basic\n\nopen Function Fintype Subgroup Ideal Polynomial Submodule Zsqrtd\nopen scoped BigOperators",
+      "result": {
+        "axiom_report": "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n\nUnused tactic linter: `intros` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n'zr_textbook_test' depends on axioms: [propext]",
+        "certificate": [
+          "intros",
+          "zr_local_witness 1",
+          "first | rfl | assumption | simp [mul_assoc]"
+        ],
+        "proved": true,
+        "replay_seconds": 2.5863654419999875,
+        "seconds": 2.9028215309999723,
+        "state": "compiled",
+        "stats": {
+          "actions": 5,
+          "depth": 3,
+          "failed_prefix_skips": 0,
+          "peak_slots": 1,
+          "plans": 2,
+          "restores": 1,
+          "saves": 1,
+          "skipped_actions": 1,
+          "winner": 1
+        }
+      },
+      "sha256": "738de14685b4ad2e572c6f93165a1941c9f1a8cd1091f4f8f3246cf3832c07cf",
+      "statement": "{G : Type*} [Group G] (a b : G) :\n  ∃ g : G, b* a = g * a * b * g⁻¹"
+    },
+    {
+      "case": "proofnet-30",
+      "cohort": "prior-regression",
+      "family": "Dummit",
+      "hint": "orderOf_dvd_iff_pow_eq_one",
+      "name": "Dummit_Foote_exercise_1_1_16",
+      "prelude": "import ProofBridge\nimport Mathlib.GroupTheory.SpecificGroups.Cyclic\nimport Mathlib.RingTheory.Ideal.Operations\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.Topology.Separation.Basic\nimport Mathlib.Topology.MetricSpace.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Convert\nimport Mathlib.GroupTheory.Sylow\nimport Mathlib.NumberTheory.Zsqrtd.GaussianInt\nimport Mathlib.LinearAlgebra.Eigenspace.Basic\nimport Mathlib.Analysis.InnerProductSpace.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Topology.Connected.Basic\nimport Mathlib.Topology.Order.OrderClosed\nimport Mathlib.Topology.Bases\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Data.Complex.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.RingTheory.Ideal.Basic\n\nopen Fintype Subgroup Set Polynomial Ideal\nopen scoped BigOperators",
+      "result": {
+        "diagnostic": "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n\nZR_STATS 14 12 1 11 1 11 0 0 0\nZR_GOAL_DIGESTS #[17067526634034059092, 17936982385185287430, 6612020997456761252]\nZetaReplay: no complete proof within the frozen budget\nThis simp argument is unused:\n  orderOf_dvd_iff_pow_eq_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp_all\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'zr_textbook_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+        "proved": false,
+        "seconds": 6.793001417999903,
+        "state": "rejected",
+        "stats": {
+          "actions": 14,
+          "depth": 0,
+          "failed_prefix_skips": 0,
+          "peak_slots": 1,
+          "plans": 12,
+          "restores": 11,
+          "saves": 1,
+          "skipped_actions": 11,
+          "winner": 0
+        }
+      },
+      "sha256": "43f8df440b1cd2b7e920d0e63c1e1946c746bc2ec451edc63ad8af495826f6b2",
+      "statement": "{G : Type*} [Group G]\n  (x : G) : x ^ 2 = 1 ↔ (orderOf x = 1 ∨ orderOf x = 2)"
+    },
+    {
+      "case": "proofnet-352",
+      "cohort": "prior-regression",
+      "family": "Rudin",
+      "hint": "UniformContinuous.comp_cauchySeq",
+      "name": "Rudin_exercise_4_11a",
+      "prelude": "import ProofBridge\nimport Mathlib.GroupTheory.SpecificGroups.Cyclic\nimport Mathlib.RingTheory.Ideal.Operations\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.Topology.Separation.Basic\nimport Mathlib.Topology.MetricSpace.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Convert\nimport Mathlib.GroupTheory.Sylow\nimport Mathlib.NumberTheory.Zsqrtd.GaussianInt\nimport Mathlib.LinearAlgebra.Eigenspace.Basic\nimport Mathlib.Analysis.InnerProductSpace.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Topology.Connected.Basic\nimport Mathlib.Topology.Order.OrderClosed\nimport Mathlib.Topology.Bases\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Data.Complex.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.RingTheory.Ideal.Basic\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators",
+      "result": {
+        "axiom_report": "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n\nUnused tactic linter: `intros` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nUnused tactic linter: `rfl` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nUnused tactic linter: `solve_by_elim` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nthis tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nthis tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "certificate": [
+          "intros",
+          "apply UniformContinuous.comp_cauchySeq",
+          "all_goals (first | assumption | rfl | solve_by_elim)"
+        ],
+        "proved": true,
+        "replay_seconds": 2.1932966150000084,
+        "seconds": 2.305150711000124,
+        "state": "compiled",
+        "stats": {
+          "actions": 12,
+          "depth": 3,
+          "failed_prefix_skips": 0,
+          "peak_slots": 2,
+          "plans": 9,
+          "restores": 8,
+          "saves": 2,
+          "skipped_actions": 9,
+          "winner": 8
+        }
+      },
+      "sha256": "4315a4dcaba18a65179de9b72fd03ae9772a0a3fa2ceed09cd84f922055db9a3",
+      "statement": "{X : Type*} [MetricSpace X]\n  {Y : Type*} [MetricSpace Y]\n  (f : X → Y) (hf : UniformContinuous f)\n  (x : ℕ → X) (hx : CauchySeq x) :\n  CauchySeq (λ n => f (x n))"
+    }
+  ],
+  "study": "development regression only; controls were known before induction"
+}

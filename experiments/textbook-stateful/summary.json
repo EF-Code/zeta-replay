@@ -1,0 +1,514 @@
+[
+  {
+    "case": "proofnet-5",
+    "family": "Artin",
+    "cohort": "fresh",
+    "sha256": "417ccaf65a8f29913b4f2fdb215fa32642af3504c1dc2b32af3d7d5e011aaf80",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": false,
+        "actions": 60,
+        "state": "rejected"
+      },
+      "expanded_snapshots": {
+        "proved": false,
+        "actions": 33,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 21,
+        "state": "rejected"
+      }
+    }
+  },
+  {
+    "case": "proofnet-9",
+    "family": "Artin",
+    "cohort": "fresh",
+    "sha256": "b29041795d245c1de7eeeba7260a211bdc53888e7ea35088c37acaacdb5e3835",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": false,
+        "actions": 58,
+        "state": "rejected"
+      },
+      "expanded_snapshots": {
+        "proved": false,
+        "actions": 30,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 22,
+        "state": "rejected"
+      }
+    }
+  },
+  {
+    "case": "proofnet-8",
+    "family": "Artin",
+    "cohort": "fresh",
+    "sha256": "d6a66bef39e89b77ef48d9ec276a48f777b018e21b2bc4deb670af20bde1f13d",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": false,
+        "actions": 57,
+        "state": "rejected"
+      },
+      "expanded_snapshots": {
+        "proved": false,
+        "actions": 30,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 21,
+        "state": "rejected"
+      }
+    }
+  },
+  {
+    "case": "proofnet-202",
+    "family": "Axler",
+    "cohort": "fresh",
+    "sha256": "f6dae1945d2d1e82dcd39fe9d98e30f0a76a2ec738919885512bfd3e153af4e5",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": false,
+        "actions": null,
+        "state": "rejected"
+      },
+      "expanded_snapshots": {
+        "proved": false,
+        "actions": null,
+        "state": "timeout"
+      },
+      "generic": {
+        "proved": false,
+        "actions": null,
+        "state": "rejected"
+      }
+    }
+  },
+  {
+    "case": "proofnet-203",
+    "family": "Axler",
+    "cohort": "fresh",
+    "sha256": "5e44ab36c5b4ce3cc506adc4b91d6c8febe6f152bd3ba46a83f140c1b77358a8",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": false,
+        "actions": 56,
+        "state": "rejected"
+      },
+      "expanded_snapshots": {
+        "proved": false,
+        "actions": 29,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 20,
+        "state": "rejected"
+      }
+    }
+  },
+  {
+    "case": "proofnet-200",
+    "family": "Axler",
+    "cohort": "fresh",
+    "sha256": "00b182bbc33312daa5510392fee296f637ff445e24114d90f8aaf968efb12000",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": false,
+        "actions": 64,
+        "state": "rejected"
+      },
+      "expanded_snapshots": {
+        "proved": false,
+        "actions": 34,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 22,
+        "state": "rejected"
+      }
+    }
+  },
+  {
+    "case": "proofnet-41",
+    "family": "Dummit",
+    "cohort": "fresh",
+    "sha256": "936cadb317d282661dc6c1d8b4b1ca5e26332841ad9c937ffdaba97c18204aa9",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": true,
+        "actions": 21,
+        "state": "compiled"
+      },
+      "expanded_snapshots": {
+        "proved": true,
+        "actions": 12,
+        "state": "compiled"
+      },
+      "generic": {
+        "proved": true,
+        "actions": 20,
+        "state": "compiled"
+      }
+    }
+  },
+  {
+    "case": "proofnet-245",
+    "family": "Dummit",
+    "cohort": "fresh",
+    "sha256": "99c188d7d07e16d4637143d0762abcc31f471e2ae56639c20aace3fbfb927083",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": true,
+        "actions": 54,
+        "state": "compiled"
+      },
+      "expanded_snapshots": {
+        "proved": true,
+        "actions": 28,
+        "state": "compiled"
+      },
+      "generic": {
+        "proved": true,
+        "actions": 18,
+        "state": "compiled"
+      }
+    }
+  },
+  {
+    "case": "proofnet-237",
+    "family": "Dummit",
+    "cohort": "fresh",
+    "sha256": "94cc408f667f73044919fb1139255a1c4565940f0c6042d921089e874526c515",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": false,
+        "actions": 58,
+        "state": "rejected"
+      },
+      "expanded_snapshots": {
+        "proved": false,
+        "actions": 30,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 22,
+        "state": "rejected"
+      }
+    }
+  },
+  {
+    "case": "proofnet-276",
+    "family": "Herstein",
+    "cohort": "fresh",
+    "sha256": "3a2208b677232626ebb6a2ca237364b8c44a0e5579ca2f2b5b7d62eb702948c9",
+    "elaboration": "rejected",
+    "arms": null
+  },
+  {
+    "case": "proofnet-83",
+    "family": "Herstein",
+    "cohort": "fresh",
+    "sha256": "fecb2840127d7b5ca409de1cc2321457acbaaa1de347e646f0a4a258e28bb7de",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": false,
+        "actions": 58,
+        "state": "rejected"
+      },
+      "expanded_snapshots": {
+        "proved": false,
+        "actions": 30,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 22,
+        "state": "rejected"
+      }
+    }
+  },
+  {
+    "case": "proofnet-258",
+    "family": "Herstein",
+    "cohort": "fresh",
+    "sha256": "31b2fe9d04da6315812a65ec8b03c8b7b4bfbc2f4646d08807fad15efbad312e",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": false,
+        "actions": 64,
+        "state": "rejected"
+      },
+      "expanded_snapshots": {
+        "proved": false,
+        "actions": 31,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 20,
+        "state": "rejected"
+      }
+    }
+  },
+  {
+    "case": "proofnet-308",
+    "family": "Munkres",
+    "cohort": "fresh",
+    "sha256": "9525108a74cd0c427924d50908658c93034cb6081a35a5c1bcfe09b240863332",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": false,
+        "actions": 58,
+        "state": "rejected"
+      },
+      "expanded_snapshots": {
+        "proved": false,
+        "actions": 30,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 22,
+        "state": "rejected"
+      }
+    }
+  },
+  {
+    "case": "proofnet-116",
+    "family": "Munkres",
+    "cohort": "fresh",
+    "sha256": "168351afb0f7cc85ad6026e349a3049deb75d454bbc4903604ad2aae49973479",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": false,
+        "actions": 56,
+        "state": "rejected"
+      },
+      "expanded_snapshots": {
+        "proved": false,
+        "actions": 29,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 20,
+        "state": "rejected"
+      }
+    }
+  },
+  {
+    "case": "proofnet-127",
+    "family": "Munkres",
+    "cohort": "fresh",
+    "sha256": "5ec02170d72ed91f7c6add2410975dedf90840923cf1dfe8d4d20ed3f85617f7",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": false,
+        "actions": null,
+        "state": "timeout"
+      },
+      "expanded_snapshots": {
+        "proved": false,
+        "actions": null,
+        "state": "timeout"
+      },
+      "generic": {
+        "proved": false,
+        "actions": null,
+        "state": "timeout"
+      }
+    }
+  },
+  {
+    "case": "proofnet-164",
+    "family": "Rudin",
+    "cohort": "fresh",
+    "sha256": "3b4f92f68598c3a0a9d7a6c24bed23a3abeff3c545f744bf89738efdf9812222",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": true,
+        "actions": 54,
+        "state": "compiled"
+      },
+      "expanded_snapshots": {
+        "proved": true,
+        "actions": 28,
+        "state": "compiled"
+      },
+      "generic": {
+        "proved": true,
+        "actions": 18,
+        "state": "compiled"
+      }
+    }
+  },
+  {
+    "case": "proofnet-338",
+    "family": "Rudin",
+    "cohort": "fresh",
+    "sha256": "de454d401fcc5d71c3dffcfe1983c2cfa1af0f79309e8ab4e3b87a46ab96cff5",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": false,
+        "actions": 58,
+        "state": "rejected"
+      },
+      "expanded_snapshots": {
+        "proved": false,
+        "actions": 30,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 22,
+        "state": "rejected"
+      }
+    }
+  },
+  {
+    "case": "proofnet-354",
+    "family": "Rudin",
+    "cohort": "fresh",
+    "sha256": "1df8b74abddc709835f492c4ba1861a596c7913d46f1857d9ca9266538a640fb",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": false,
+        "actions": null,
+        "state": "rejected"
+      },
+      "expanded_snapshots": {
+        "proved": false,
+        "actions": null,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 22,
+        "state": "rejected"
+      }
+    }
+  },
+  {
+    "case": "proofnet-17",
+    "family": "Axler",
+    "cohort": "prior-regression",
+    "sha256": "113541710a754369d35cce8713e49a16f3bbcfbb6fc8e8d79e90b24a4d211446",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": true,
+        "actions": 35,
+        "state": "compiled"
+      },
+      "expanded_snapshots": {
+        "proved": true,
+        "actions": 20,
+        "state": "compiled"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 22,
+        "state": "rejected"
+      }
+    }
+  },
+  {
+    "case": "proofnet-184",
+    "family": "Artin",
+    "cohort": "prior-regression",
+    "sha256": "738de14685b4ad2e572c6f93165a1941c9f1a8cd1091f4f8f3246cf3832c07cf",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": false,
+        "actions": 64,
+        "state": "rejected"
+      },
+      "expanded_snapshots": {
+        "proved": false,
+        "actions": 40,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 22,
+        "state": "rejected"
+      }
+    }
+  },
+  {
+    "case": "proofnet-30",
+    "family": "Dummit",
+    "cohort": "prior-regression",
+    "sha256": "43f8df440b1cd2b7e920d0e63c1e1946c746bc2ec451edc63ad8af495826f6b2",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": false,
+        "actions": 64,
+        "state": "rejected"
+      },
+      "expanded_snapshots": {
+        "proved": false,
+        "actions": 42,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 22,
+        "state": "rejected"
+      }
+    }
+  },
+  {
+    "case": "proofnet-352",
+    "family": "Rudin",
+    "cohort": "prior-regression",
+    "sha256": "4315a4dcaba18a65179de9b72fd03ae9772a0a3fa2ceed09cd84f922055db9a3",
+    "elaboration": "elaborated",
+    "arms": {
+      "expanded_restart": {
+        "proved": true,
+        "actions": 21,
+        "state": "compiled"
+      },
+      "expanded_snapshots": {
+        "proved": true,
+        "actions": 12,
+        "state": "compiled"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 22,
+        "state": "rejected"
+      }
+    }
+  }
+]
