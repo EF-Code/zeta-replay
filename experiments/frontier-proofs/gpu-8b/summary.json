@@ -1,0 +1,62 @@
+{
+  "status": "partial",
+  "config": {
+    "accelerate": "1.7.0",
+    "bitsandbytes": "0.49.0",
+    "cases": [
+      "proofnet-196",
+      "proofnet-201",
+      "proofnet-264"
+    ],
+    "checkpoint_schema": 1,
+    "cuda": "13.0",
+    "decoding": "greedy",
+    "dtype": "torch.float16",
+    "excluded": [
+      "proofnet-45",
+      "proofnet-310",
+      "proofnet-154"
+    ],
+    "gpu": "Tesla T4",
+    "gpu_capability": [
+      7,
+      5
+    ],
+    "max_new_tokens": 4096,
+    "model": "Goedel-LM/Goedel-Prover-V2-8B",
+    "proofnet": "57c4e00534b242138713909050dcaf2162e34c4b",
+    "quantization": "NF4 double quantization",
+    "repo": "89c0f0e5083d7c9678ec2ebc035062e78955a507",
+    "revision": "dfd02e6271a58375dfbf3ece0175277cf6b6a89a",
+    "seed": 123,
+    "torch": "2.14.1+cu130",
+    "transformers": "4.52.4"
+  },
+  "completed": 2,
+  "expected": 3,
+  "verified": 0,
+  "rows": [
+    {
+      "case": "proofnet-196",
+      "generated_tokens": 4096,
+      "generation_seconds": 431.811313811,
+      "proof": null,
+      "verification": {
+        "state": "no_safe_complete_proof",
+        "verified": false
+      }
+    },
+    {
+      "case": "proofnet-201",
+      "generated_tokens": 4096,
+      "generation_seconds": 425.640271644,
+      "proof": null,
+      "verification": {
+        "state": "no_safe_complete_proof",
+        "verified": false
+      }
+    }
+  ],
+  "scope": "Frozen development regression cohort; not an independent generalization benchmark.",
+  "notebook": "41ccd635a8eb56862f1f2e61489ebd100d3ad97b"
+}
