@@ -1,0 +1,91 @@
+{
+  "status": "complete",
+  "frozen": 24,
+  "elaborated": 21,
+  "index_rows": 244983,
+  "index_sha256": "a9e990fcceefca8043bced4a58832910c2ac08fe78f448677506984d80cd6b6f",
+  "lock": {
+    "driver": "61d11e807764244a02f59ffef4c3a81c9ae8efc5a6856015443e12391f4e875d",
+    "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+    "mathlib_manifest": "e24d91732d8070319471ba8d4bb8c79b378a48e593c2848f1620ac0a9ab86ad9",
+    "proofnet": "57c4e00534b242138713909050dcaf2162e34c4b",
+    "search": "3ae5fbb95735b363699a29a00ab32c9df453bcf9c406473b411876fa45ca3691"
+  },
+  "retrieval_seconds": 4.558860181,
+  "cap": 64,
+  "search_seconds": 30,
+  "replay_seconds": 30,
+  "scope": "fresh statement selection; not proof-independent pretrained-data claim",
+  "run_id": 51141391475,
+  "run_commit": "1dec4a6cd97e085be024a39fd602ed7fb1956450",
+  "artifact_sha256": "cb3b17f9e806e22f86b302549a5fa45d60b7e9a2a9c09c55a9bbe00b8a4d09c5",
+  "cohort_sha256": "fe1c35f9a1fd03f439c5d42d7dbf75336b598c13214d096a8174eca84fe3f073",
+  "excluded": [
+    {
+      "case": "proofnet-25",
+      "family": "Axler",
+      "state": "rejected"
+    },
+    {
+      "case": "proofnet-207",
+      "family": "Axler",
+      "state": "rejected"
+    },
+    {
+      "case": "proofnet-229",
+      "family": "Dummit",
+      "state": "rejected"
+    }
+  ],
+  "calibration": {
+    "case": "proofnet-264",
+    "verified": false,
+    "state": "rejected",
+    "diagnostic": "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n\nfailed to synthesize instance of type class\n  (Subgroup.map φ N).Normal\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n'zr_textbook_test' depends on axioms: [propext, sorryAx]",
+    "seconds": 1.4307821040000022
+  },
+  "arms": {
+    "generic": {
+      "verified": 2,
+      "attempted": 21,
+      "wins": [
+        "proofnet-191",
+        "proofnet-190"
+      ],
+      "wall_seconds": 117.6618878490001,
+      "outer_actions": 225
+    },
+    "symbolic": {
+      "verified": 2,
+      "attempted": 21,
+      "wins": [
+        "proofnet-191",
+        "proofnet-190"
+      ],
+      "wall_seconds": 129.61852818799974,
+      "outer_actions": 305
+    },
+    "premise_symbolic": {
+      "verified": 3,
+      "attempted": 21,
+      "wins": [
+        "proofnet-191",
+        "proofnet-190",
+        "proofnet-81"
+      ],
+      "wall_seconds": 120.01127030100008,
+      "outer_actions": 507
+    },
+    "typed_hybrid": {
+      "verified": 3,
+      "attempted": 21,
+      "wins": [
+        "proofnet-191",
+        "proofnet-190",
+        "proofnet-81"
+      ],
+      "wall_seconds": 135.00843002699986,
+      "outer_actions": 799
+    }
+  }
+}
