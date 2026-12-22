@@ -54,8 +54,8 @@ def make_prompt(row,feedback=None):
         msg+="\nThe previous attempt was rejected by Lean. Revise the proof without changing the original theorem statement.\nPrevious proof:\n"+feedback["proof"]+"\nLean diagnostic:\n"+feedback["diagnostic"][:1200]
     return "<|im_start|>user\n"+msg+"<|im_end|>\n<|im_start|>assistant\n"
 
-def generate(row,a,feedback=None):
-    prompt=make_prompt(row,feedback)
+def generate(row,a,feedback=None,prompt_override=None):
+    prompt=prompt_override if prompt_override is not None else make_prompt(row,feedback)
     with tempfile.TemporaryDirectory(dir=a.out) as t:
         p=Path(t)/"prompt.txt";p.write_text(prompt)
         cmd=[str(a.llama.resolve()),"-m",str(a.model.resolve()),"-f",str(p),"--no-conversation","--no-display-prompt","--no-warmup","-c","4096","-n",str(a.tokens),"-t",str(a.threads),"-tb",str(a.threads),"-ngl","0","--temp","0","--seed","123"]

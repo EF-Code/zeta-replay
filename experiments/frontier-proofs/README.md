@@ -45,6 +45,16 @@ This demonstrates a verification gate, **not** autonomous blueprint
 generation or a frontier benchmark result. Five proof-extraction and four
 blueprint unit tests passed.
 
+## Preliminary 4B result
+
+Three of six frozen candidates elaborated; the 4B checkpoint produced no
+admission-free complete proof on any of the three, versus one generic
+symbolic reference solve. The first two responses exhausted 640 tokens
+during informal analysis, and the third included only an admitted draft and
+an unfinished revision. The complete raw results are retained in
+[results-4b.json.gz](results-4b.json.gz); these are budget-constrained negative
+results, not claims about the full-precision model or its published benchmark.
+
 ## Reproduction
 
 Use the fixed Lean/Mathlib environment and ProofNet checkout from earlier
