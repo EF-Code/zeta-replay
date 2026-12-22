@@ -1,0 +1,49 @@
+{
+  "scope": "Static audit of archived 8B output; no Lean verifier execution",
+  "source_commit": "c52c89e97807995219f0b27ee470364ffe6bd7dc",
+  "method": "Exact published extraction, regex diagnostics and frozen statement comparison",
+  "rows": [
+    {
+      "case": "proofnet-196",
+      "tokens": 4096,
+      "fenced_blocks": 0,
+      "extract_accepted": false,
+      "blocks": []
+    },
+    {
+      "case": "proofnet-201",
+      "tokens": 4096,
+      "fenced_blocks": 0,
+      "extract_accepted": false,
+      "blocks": []
+    },
+    {
+      "case": "proofnet-264",
+      "tokens": 2930,
+      "fenced_blocks": 2,
+      "extract_accepted": false,
+      "blocks": [
+        {
+          "matching_name": true,
+          "has_by": true,
+          "exact_signature": true,
+          "expected_signature": "theorem zr_textbook_test {G : Type*} [Group G] {G' : Type*} [Group G']\n    (φ : G →* G') (hφ : Function.Surjective φ) (N : Subgroup G) [N.Normal] :\n    (Subgroup.map φ N).Normal",
+          "generated_signature": "theorem zr_textbook_test {G : Type*} [Group G] {G' : Type*} [Group G']\n    (φ : G →* G') (hφ : Function.Surjective φ) (N : Subgroup G) [N.Normal] :\n    (Subgroup.map φ N).Normal",
+          "forbidden_matches": [
+            "sorry"
+          ]
+        },
+        {
+          "matching_name": true,
+          "has_by": true,
+          "exact_signature": true,
+          "expected_signature": "theorem zr_textbook_test {G : Type*} [Group G] {G' : Type*} [Group G']\n    (φ : G →* G') (hφ : Function.Surjective φ) (N : Subgroup G) [N.Normal] :\n    (Subgroup.map φ N).Normal",
+          "generated_signature": "theorem zr_textbook_test {G : Type*} [Group G] {G' : Type*} [Group G']\n    (φ : G →* G') (hφ : Function.Surjective φ) (N : Subgroup G) [N.Normal] :\n    (Subgroup.map φ N).Normal",
+          "forbidden_matches": [
+            "--"
+          ]
+        }
+      ]
+    }
+  ]
+}
