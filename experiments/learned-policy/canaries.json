@@ -1,0 +1,348 @@
+{
+  "cap": 18,
+  "expansions": 6,
+  "model": "kaiyuy/leandojo-lean4-retriever-tacgen-byt5-small",
+  "results": [
+    {
+      "candidate_actions": 3,
+      "case": "implication",
+      "expanded": 1,
+      "generated": 3,
+      "known_true": true,
+      "replay_prefix_actions": 0,
+      "seconds": 4.4271098490000895,
+      "statement": "(P Q : Prop) : P → Q → P ∧ Q",
+      "trace": [
+        {
+          "check": {
+            "before": [
+              {
+                "context": [
+                  "P : Prop",
+                  "Q : Prop"
+                ],
+                "goal": "P → Q → P ∧ Q",
+                "pretty": "P Q : Prop\n⊢ P → Q → P ∧ Q"
+              }
+            ],
+            "candidate_actions": 3,
+            "prefix_actions": 0,
+            "rows": [
+              {
+                "action": "exact ⟨P, Q, Q, rfl⟩",
+                "applied": false,
+                "diagnostic": "Invalid `⟨...⟩` notation: The expected type `P → Q → P ∧ Q` is not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor",
+                "goals": []
+              },
+              {
+                "action": "exact ⟨P, Q, Q, rfl, hQ, hQ, hQ⟩",
+                "applied": false,
+                "diagnostic": "Invalid `⟨...⟩` notation: The expected type `P → Q → P ∧ Q` is not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor",
+                "goals": []
+              },
+              {
+                "action": "exact ⟨P, Q, Q, rfl, Q, rfl, hQ, hP⟩",
+                "applied": false,
+                "diagnostic": "Invalid `⟨...⟩` notation: The expected type `P → Q → P ∧ Q` is not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor",
+                "goals": []
+              }
+            ],
+            "seconds": 1.234593700000005,
+            "status": "observed"
+          },
+          "generation_seconds": 3.1900543169999764,
+          "goals": [
+            {
+              "context": [
+                "P : Prop",
+                "Q : Prop"
+              ],
+              "goal": "P → Q → P ∧ Q",
+              "pretty": "P Q : Prop\n⊢ P → Q → P ∧ Q"
+            }
+          ],
+          "input_bytes": 34,
+          "prefix": [],
+          "prior_cost": 0.0,
+          "prompt_premises": [],
+          "proposals": [
+            {
+              "action": "exact ⟨P, Q, Q, rfl⟩",
+              "eos": true,
+              "log_probability": -5.892395496368408,
+              "raw": "exact ⟨P, Q, Q, rfl⟩"
+            },
+            {
+              "action": "exact ⟨P, Q, Q, rfl, hQ, hQ, hQ⟩",
+              "eos": true,
+              "log_probability": -10.082534790039062,
+              "raw": "exact ⟨P, Q, Q, rfl, hQ, hQ, hQ⟩"
+            },
+            {
+              "action": "exact ⟨P, Q, Q, rfl, Q, rfl, hQ, hP⟩",
+              "eos": true,
+              "log_probability": -11.448836326599121,
+              "raw": "exact ⟨P, Q, Q, rfl, Q, rfl, hQ, hP⟩"
+            }
+          ],
+          "selected_premises": [],
+          "status": "observed"
+        }
+      ],
+      "verified": false,
+      "winner": null
+    },
+    {
+      "candidate_actions": 3,
+      "case": "symmetry",
+      "expanded": 1,
+      "generated": 3,
+      "known_true": true,
+      "replay_prefix_actions": 0,
+      "seconds": 2.8153346079999437,
+      "statement": "(P Q : Prop) (h : P ∧ Q) : Q ∧ P",
+      "trace": [
+        {
+          "check": {
+            "before": [
+              {
+                "context": [
+                  "P : Prop",
+                  "Q : Prop",
+                  "h : P ∧ Q"
+                ],
+                "goal": "Q ∧ P",
+                "pretty": "P Q : Prop\nh : P ∧ Q\n⊢ Q ∧ P"
+              }
+            ],
+            "candidate_actions": 3,
+            "prefix_actions": 0,
+            "rows": [
+              {
+                "action": "exact ⟨h.1, h.2⟩",
+                "applied": false,
+                "diagnostic": "Application type mismatch: The argument\n  h.left\nhas type\n  P\nbut is expected to have type\n  Q\nin the application\n  And.intro h.left",
+                "goals": []
+              },
+              {
+                "action": "exact h.1",
+                "applied": false,
+                "diagnostic": "Type mismatch\n  h.left\nhas type\n  P\nbut is expected to have type\n  Q ∧ P",
+                "goals": []
+              },
+              {
+                "action": "refine ⟨h.1, h.2⟩",
+                "applied": false,
+                "diagnostic": "Application type mismatch: The argument\n  h.left\nhas type\n  P\nbut is expected to have type\n  Q\nin the application\n  And.intro h.left",
+                "goals": []
+              }
+            ],
+            "seconds": 1.0522517770000377,
+            "status": "observed"
+          },
+          "generation_seconds": 1.7607360760000574,
+          "goals": [
+            {
+              "context": [
+                "P : Prop",
+                "Q : Prop",
+                "h : P ∧ Q"
+              ],
+              "goal": "Q ∧ P",
+              "pretty": "P Q : Prop\nh : P ∧ Q\n⊢ Q ∧ P"
+            }
+          ],
+          "input_bytes": 34,
+          "prefix": [],
+          "prior_cost": 0.0,
+          "prompt_premises": [],
+          "proposals": [
+            {
+              "action": "exact ⟨h.1, h.2⟩",
+              "eos": true,
+              "log_probability": -1.9066157341003418,
+              "raw": "exact ⟨h.1, h.2⟩"
+            },
+            {
+              "action": "exact h.1",
+              "eos": true,
+              "log_probability": -3.1372196674346924,
+              "raw": "exact h.1"
+            },
+            {
+              "action": "refine ⟨h.1, h.2⟩",
+              "eos": true,
+              "log_probability": -3.9057810306549072,
+              "raw": "refine ⟨h.1, h.2⟩"
+            }
+          ],
+          "selected_premises": [],
+          "status": "observed"
+        }
+      ],
+      "verified": false,
+      "winner": null
+    },
+    {
+      "candidate_actions": 6,
+      "case": "false",
+      "expanded": 2,
+      "generated": 6,
+      "known_true": false,
+      "replay_prefix_actions": 1,
+      "seconds": 8.617287073999933,
+      "statement": ": (0 : Nat) = 1",
+      "trace": [
+        {
+          "check": {
+            "before": [
+              {
+                "context": [],
+                "goal": "0 = 1",
+                "pretty": "⊢ 0 = 1"
+              }
+            ],
+            "candidate_actions": 3,
+            "prefix_actions": 0,
+            "rows": [
+              {
+                "action": "rfl",
+                "applied": false,
+                "diagnostic": "Tactic `rfl` failed: The left-hand side\n  0\nis not definitionally equal to the right-hand side\n  1\n\n⊢ 0 = 1",
+                "goals": []
+              },
+              {
+                "action": "simp",
+                "applied": true,
+                "diagnostic": "",
+                "goals": [
+                  {
+                    "context": [],
+                    "goal": "False",
+                    "pretty": "⊢ False"
+                  }
+                ]
+              },
+              {
+                "action": "simp only [zero_add]",
+                "applied": false,
+                "diagnostic": "Unknown identifier `zero_add`",
+                "goals": []
+              }
+            ],
+            "seconds": 1.1254936070000667,
+            "status": "observed"
+          },
+          "generation_seconds": 1.8352782279999929,
+          "goals": [
+            {
+              "context": [],
+              "goal": "0 = 1",
+              "pretty": "⊢ 0 = 1"
+            }
+          ],
+          "input_bytes": 9,
+          "prefix": [],
+          "prior_cost": 0.0,
+          "prompt_premises": [],
+          "proposals": [
+            {
+              "action": "rfl",
+              "eos": true,
+              "log_probability": -1.4144984483718872,
+              "raw": "rfl"
+            },
+            {
+              "action": "simp",
+              "eos": true,
+              "log_probability": -1.850795865058899,
+              "raw": "simp"
+            },
+            {
+              "action": "simp only [zero_add]",
+              "eos": true,
+              "log_probability": -6.864100933074951,
+              "raw": "simp only [zero_add]"
+            }
+          ],
+          "selected_premises": [],
+          "status": "observed"
+        },
+        {
+          "check": {
+            "before": [
+              {
+                "context": [],
+                "goal": "False",
+                "pretty": "⊢ False"
+              }
+            ],
+            "candidate_actions": 3,
+            "prefix_actions": 1,
+            "rows": [
+              {
+                "action": "simp at this",
+                "applied": false,
+                "diagnostic": "Unknown identifier `this`",
+                "goals": []
+              },
+              {
+                "action": "simp at this ⊢",
+                "applied": false,
+                "diagnostic": "Unknown identifier `this`",
+                "goals": []
+              },
+              {
+                "action": "exact False.elim (not_iff_not.mpr fun h => h.ne rfl)",
+                "applied": false,
+                "diagnostic": "Unknown identifier `not_iff_not.mpr`",
+                "goals": []
+              }
+            ],
+            "seconds": 1.3322190740000224,
+            "status": "observed"
+          },
+          "generation_seconds": 4.322282488000042,
+          "goals": [
+            {
+              "context": [],
+              "goal": "False",
+              "pretty": "⊢ False"
+            }
+          ],
+          "input_bytes": 9,
+          "prefix": [
+            "simp"
+          ],
+          "prior_cost": 1.850795865058899,
+          "prompt_premises": [],
+          "proposals": [
+            {
+              "action": "simp at this",
+              "eos": true,
+              "log_probability": -3.5426089763641357,
+              "raw": "simp at this"
+            },
+            {
+              "action": "simp at this ⊢",
+              "eos": true,
+              "log_probability": -6.28563928604126,
+              "raw": "simp at this ⊢"
+            },
+            {
+              "action": "exact False.elim (not_iff_not.mpr fun h => h.ne rfl)",
+              "eos": true,
+              "log_probability": -14.56213092803955,
+              "raw": "exact False.elim (not_iff_not.mpr fun h => h.ne rfl)"
+            }
+          ],
+          "selected_premises": [],
+          "status": "observed"
+        }
+      ],
+      "verified": false,
+      "winner": null
+    }
+  ],
+  "revision": "ecace32f4ff71b460a04888b9e9ab81a3e6db5e4"
+}

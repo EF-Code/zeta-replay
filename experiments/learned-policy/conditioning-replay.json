@@ -1,0 +1,74 @@
+[
+  {
+    "audit": {
+      "accepted": true,
+      "report": "'zr_textbook_test' does not depend on any axioms",
+      "seconds": 1.4669396470000038
+    },
+    "case": "implication-prefix",
+    "split": "provided-prefix-canary",
+    "steps": [
+      "intro hP hQ",
+      "exact ⟨hP, hQ⟩"
+    ],
+    "transitions": [
+      {
+        "action": "intro hP hQ",
+        "after": [
+          {
+            "context": [
+              "P : Prop",
+              "Q : Prop",
+              "hP : P",
+              "hQ : Q"
+            ],
+            "goal": "P ∧ Q",
+            "pretty": "P Q : Prop\nhP : P\nhQ : Q\n⊢ P ∧ Q"
+          }
+        ],
+        "before": [
+          {
+            "context": [
+              "P : Prop",
+              "Q : Prop"
+            ],
+            "goal": "P → Q → P ∧ Q",
+            "pretty": "P Q : Prop\n⊢ P → Q → P ∧ Q"
+          }
+        ],
+        "case": "implication-prefix",
+        "index": 0,
+        "prefix": [],
+        "source_sha256": null,
+        "split": "provided-prefix-canary",
+        "terminal": false,
+        "verified": true
+      },
+      {
+        "action": "exact ⟨hP, hQ⟩",
+        "after": [],
+        "before": [
+          {
+            "context": [
+              "P : Prop",
+              "Q : Prop",
+              "hP : P",
+              "hQ : Q"
+            ],
+            "goal": "P ∧ Q",
+            "pretty": "P Q : Prop\nhP : P\nhQ : Q\n⊢ P ∧ Q"
+          }
+        ],
+        "case": "implication-prefix",
+        "index": 1,
+        "prefix": [
+          "intro hP hQ"
+        ],
+        "source_sha256": null,
+        "split": "provided-prefix-canary",
+        "terminal": true,
+        "verified": true
+      }
+    ]
+  }
+]

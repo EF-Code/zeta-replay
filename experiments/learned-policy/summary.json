@@ -1,0 +1,205 @@
+{
+  "arms": {
+    "coarse_context": {
+      "admissible": 40,
+      "aggregate_search_seconds": 277.26294216200006,
+      "applied": 12,
+      "candidate_actions": 40,
+      "cases": [],
+      "changed_premise_sets": 0,
+      "closed_candidates": 0,
+      "expanded": 16,
+      "failure_types": {
+        "other": 16,
+        "type_mismatch": 9,
+        "unknown_identifier": 3
+      },
+      "generated": 48,
+      "generation_seconds": 76.74072023700012,
+      "node_status": {
+        "no_admissible_proposal": 2,
+        "observed": 14
+      },
+      "nonroot_expansions": 6,
+      "observed": 40,
+      "prefix_actions": 5,
+      "terminated": 45,
+      "verified": 0
+    },
+    "neural_context": {
+      "admissible": 39,
+      "aggregate_search_seconds": 260.64601938299995,
+      "applied": 9,
+      "candidate_actions": 39,
+      "cases": [],
+      "changed_premise_sets": 6,
+      "closed_candidates": 0,
+      "expanded": 16,
+      "failure_types": {
+        "other": 12,
+        "type_mismatch": 7,
+        "unknown_identifier": 11
+      },
+      "generated": 48,
+      "generation_seconds": 81.4562608290006,
+      "node_status": {
+        "no_admissible_proposal": 1,
+        "observed": 15
+      },
+      "nonroot_expansions": 6,
+      "observed": 39,
+      "prefix_actions": 6,
+      "terminated": 47,
+      "verified": 0
+    },
+    "state_only": {
+      "admissible": 37,
+      "aggregate_search_seconds": 234.94167954600005,
+      "applied": 7,
+      "candidate_actions": 37,
+      "cases": [],
+      "changed_premise_sets": 0,
+      "closed_candidates": 0,
+      "expanded": 16,
+      "failure_types": {
+        "other": 15,
+        "type_mismatch": 9,
+        "unknown_identifier": 6
+      },
+      "generated": 48,
+      "generation_seconds": 61.96144533200015,
+      "node_status": {
+        "no_admissible_proposal": 2,
+        "observed": 14
+      },
+      "nonroot_expansions": 6,
+      "observed": 37,
+      "prefix_actions": 7,
+      "terminated": 39,
+      "verified": 0
+    }
+  },
+  "baseline64": {
+    "cases": [
+      "proofnet-186"
+    ],
+    "proved": 1
+  },
+  "canaries": [
+    {
+      "case": "implication",
+      "known_true": true,
+      "verified": false
+    },
+    {
+      "case": "symmetry",
+      "known_true": true,
+      "verified": false
+    },
+    {
+      "case": "false",
+      "known_true": false,
+      "verified": false
+    }
+  ],
+  "conditioning": [
+    {
+      "arm": "state_only",
+      "case": "add_zero",
+      "steps": [
+        "rfl"
+      ],
+      "verified": true
+    },
+    {
+      "arm": "coarse_context",
+      "case": "add_zero",
+      "steps": [
+        "rfl"
+      ],
+      "verified": true
+    },
+    {
+      "arm": "state_only",
+      "case": "zero_add",
+      "steps": [
+        "simp"
+      ],
+      "verified": true
+    },
+    {
+      "arm": "coarse_context",
+      "case": "zero_add",
+      "steps": [
+        "simp"
+      ],
+      "verified": true
+    },
+    {
+      "arm": "state_only",
+      "case": "and_comm",
+      "steps": null,
+      "verified": false
+    },
+    {
+      "arm": "coarse_context",
+      "case": "and_comm",
+      "steps": null,
+      "verified": false
+    },
+    {
+      "arm": "provided-prefix",
+      "case": "implication-prefix",
+      "steps": [
+        "intro hP hQ",
+        "exact ⟨hP, hQ⟩"
+      ],
+      "verified": true
+    }
+  ],
+  "config": {
+    "beams": 3,
+    "candidate_embeddings": 656,
+    "cap": 9,
+    "cohort_sha256": "d7008c1c2fce975d78853aba4501194d3257af06dbab947c8a3cf5322ae12cd6",
+    "embedding_seconds": 34.93267659800006,
+    "expansions": 3,
+    "input_bytes": 1152,
+    "lanes": 32,
+    "max_new": 96,
+    "model": "kaiyuy/leandojo-lean4-retriever-tacgen-byt5-small",
+    "model_sha256": "e7c471f38a37b27730fb665cdb1ebbf83a37572913e4186d02a85bf1924db944",
+    "parameters": 299637760,
+    "reprover": "fd6d99c01e8bd8fd8f3fd1de4cd0bc4a7f158eaa",
+    "retriever": "ruc-ai4math/LeanStateSearch2025.3",
+    "retriever_revision": "b3507394baec2f1cedcc41e320d956b366ece35b",
+    "revision": "ecace32f4ff71b460a04888b9e9ab81a3e6db5e4",
+    "toolchain": {
+      "driver": "61d11e807764244a02f59ffef4c3a81c9ae8efc5a6856015443e12391f4e875d",
+      "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+      "mathlib_manifest": "e24d91732d8070319471ba8d4bb8c79b378a48e593c2848f1620ac0a9ab86ad9",
+      "proofnet": "57c4e00534b242138713909050dcaf2162e34c4b",
+      "search": "3ae5fbb95735b363699a29a00ab32c9df453bcf9c406473b411876fa45ca3691"
+    },
+    "width": 4
+  },
+  "elaborated": 10,
+  "excluded": [
+    {
+      "case": "proofnet-209",
+      "elaboration": "rejected"
+    },
+    {
+      "case": "proofnet-250",
+      "elaboration": "rejected"
+    }
+  ],
+  "frozen": 12,
+  "replay": {
+    "conditioning_transitions": 2,
+    "prior_proofs": 2,
+    "prior_transitions": 2,
+    "quarantined_proofs": 0,
+    "quarantined_transitions": 0
+  }
+}

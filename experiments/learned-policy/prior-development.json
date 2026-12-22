@@ -1,0 +1,80 @@
+[
+  {
+    "audit": {
+      "accepted": true,
+      "report": "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n\n'zr_textbook_test' depends on axioms: [propext]",
+      "seconds": 2.710060704000057
+    },
+    "case": "proofnet-224",
+    "split": "prior-development",
+    "steps": [
+      "exact normal_inf_normal H K"
+    ],
+    "transitions": [
+      {
+        "action": "exact normal_inf_normal H K",
+        "after": [],
+        "before": [
+          {
+            "context": [
+              "G : Type u_1",
+              "inst._@._stdin.2021293395._hygCtx._hyg.3 : Group G",
+              "H : Subgroup G",
+              "K : Subgroup G",
+              "inst._@._stdin.2021293395._hygCtx._hyg.10 : H.Normal",
+              "inst._@._stdin.2021293395._hygCtx._hyg.13 : K.Normal"
+            ],
+            "goal": "(H ⊓ K).Normal",
+            "pretty": "G : Type u_1\ninst✝² : Group G\nH K : Subgroup G\ninst✝¹ : H.Normal\ninst✝ : K.Normal\n⊢ (H ⊓ K).Normal"
+          }
+        ],
+        "case": "proofnet-224",
+        "index": 0,
+        "prefix": [],
+        "source_sha256": "b560821315ba669b09022687e919f1147fd7e8468b2f55cc0ff95828c762e0b3",
+        "split": "prior-development",
+        "terminal": true,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "audit": {
+      "accepted": true,
+      "report": "\n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n\n'zr_textbook_test' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "seconds": 2.893759730000056
+    },
+    "case": "proofnet-122",
+    "split": "prior-development",
+    "steps": [
+      "exact (IsOpen.isConnected_iff_isPathConnected hU).mp hcU"
+    ],
+    "transitions": [
+      {
+        "action": "exact (IsOpen.isConnected_iff_isPathConnected hU).mp hcU",
+        "after": [],
+        "before": [
+          {
+            "context": [
+              "X : Type u_1",
+              "inst._@._stdin.2021293395._hygCtx._hyg.3 : TopologicalSpace X",
+              "inst._@._stdin.2021293395._hygCtx._hyg.6 : LocallyPathConnectedSpace X",
+              "U : Set X",
+              "hU : IsOpen[inst✝¹] U",
+              "hcU : IsConnected U"
+            ],
+            "goal": "IsPathConnected U",
+            "pretty": "X : Type u_1\ninst✝¹ : TopologicalSpace X\ninst✝ : LocallyPathConnectedSpace X\nU : Set X\nhU : IsOpen[inst✝¹] U\nhcU : IsConnected U\n⊢ IsPathConnected U"
+          }
+        ],
+        "case": "proofnet-122",
+        "index": 0,
+        "prefix": [],
+        "source_sha256": "2849846d5a4e24e6d65916dbd13ae7bac7ad74ee3ed18afedf2819b806f2cc1b",
+        "split": "prior-development",
+        "terminal": true,
+        "verified": true
+      }
+    ]
+  }
+]

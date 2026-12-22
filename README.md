@@ -50,3 +50,8 @@ The [typed textbook experiment](experiments/typed-textbook) adds live type-direc
 ## Learned premise retrieval and dense indexing
 
 The [neural textbook experiment](experiments/neural-textbook) adds a pinned 67M-parameter LeanStateSearch model and resumable exact dense-index shards. On the previous hint calibration suite, learned reranking moved four nominated premises into the top four versus zero for the symbolic pool ordering. On 16 newly selected elaborating ProofNet-Verified goals, all five matched policies still solved the same two targets; stronger retrieval did not improve proof transfer. A separate real 512-theorem dense-index canary validated exact sharded retrieval, restart behavior and partial-index refusal. The next gate is full-catalog and subgoal retrieval paired with a learned proof-generation policy.
+
+
+## Learned tactic generation and verification
+
+The [learned-policy experiment](experiments/learned-policy) integrates the frozen 300M ReProver next-tactic model with actual Lean-state observations, bounded best-first search, live-subgoal neural premise reranking, and independent final verification. It tested 116 admissible candidate actions on ten new elaborating textbook targets; 28 applied but none completed a proof, versus one generic reference proof. A supplied-prefix canary and arithmetic checks verified, and the replay extractor audited prior proof transitions without admitting evaluation data to training. This negative result narrows the next gate to stronger contemporary proof-generation models and typed blueprint refinement. See the [component research map](experiments/learned-policy/RESEARCH.md) and [research protocol](docs/RESEARCH_PROTOCOL.md).

@@ -1,0 +1,781 @@
+[
+  {
+    "arm": "state_only",
+    "candidate_actions": 3,
+    "case": "add_zero",
+    "expanded": 1,
+    "generated": 3,
+    "premise": {
+      "context": [
+        "n : Nat"
+      ],
+      "goal": "n + 0 = n",
+      "name": "Nat.add_zero"
+    },
+    "replay_prefix_actions": 0,
+    "seconds": 4.369014391000064,
+    "statement": "(n : Nat) : n + 0 = n",
+    "trace": [
+      {
+        "check": {
+          "before": [
+            {
+              "context": [
+                "n : Nat"
+              ],
+              "goal": "n + 0 = n",
+              "pretty": "n : Nat\n⊢ n + 0 = n"
+            }
+          ],
+          "candidate_actions": 3,
+          "prefix_actions": 0,
+          "rows": [
+            {
+              "action": "rfl",
+              "applied": true,
+              "diagnostic": "",
+              "goals": [],
+              "verification": {
+                "accepted": true,
+                "report": "'zr_textbook_test' does not depend on any axioms",
+                "seconds": 1.2927332599999772
+              }
+            },
+            {
+              "action": "simp",
+              "applied": true,
+              "diagnostic": "",
+              "goals": []
+            },
+            {
+              "action": "rw [add_zero]",
+              "applied": false,
+              "diagnostic": "Unknown identifier `add_zero`",
+              "goals": []
+            }
+          ],
+          "seconds": 1.7396401589999186,
+          "status": "observed"
+        },
+        "generation_seconds": 1.3340392500000462,
+        "goals": [
+          {
+            "context": [
+              "n : Nat"
+            ],
+            "goal": "n + 0 = n",
+            "pretty": "n : Nat\n⊢ n + 0 = n"
+          }
+        ],
+        "input_bytes": 21,
+        "prefix": [],
+        "prior_cost": 0.0,
+        "prompt_premises": [],
+        "proposals": [
+          {
+            "action": "rfl",
+            "eos": true,
+            "log_probability": -1.380750060081482,
+            "raw": "rfl"
+          },
+          {
+            "action": "simp",
+            "eos": true,
+            "log_probability": -1.80718994140625,
+            "raw": "simp"
+          },
+          {
+            "action": "rw [add_zero]",
+            "eos": true,
+            "log_probability": -2.5838043689727783,
+            "raw": "rw [add_zero]"
+          }
+        ],
+        "selected_premises": [],
+        "status": "observed"
+      }
+    ],
+    "verified": true,
+    "winner": {
+      "steps": [
+        "rfl"
+      ],
+      "verification": {
+        "accepted": true,
+        "report": "'zr_textbook_test' does not depend on any axioms",
+        "seconds": 1.2927332599999772
+      }
+    }
+  },
+  {
+    "arm": "coarse_context",
+    "candidate_actions": 3,
+    "case": "add_zero",
+    "expanded": 1,
+    "generated": 3,
+    "premise": {
+      "context": [
+        "n : Nat"
+      ],
+      "goal": "n + 0 = n",
+      "name": "Nat.add_zero"
+    },
+    "replay_prefix_actions": 0,
+    "seconds": 4.064451285000018,
+    "statement": "(n : Nat) : n + 0 = n",
+    "trace": [
+      {
+        "check": {
+          "before": [
+            {
+              "context": [
+                "n : Nat"
+              ],
+              "goal": "n + 0 = n",
+              "pretty": "n : Nat\n⊢ n + 0 = n"
+            }
+          ],
+          "candidate_actions": 3,
+          "prefix_actions": 0,
+          "rows": [
+            {
+              "action": "rfl",
+              "applied": true,
+              "diagnostic": "",
+              "goals": [],
+              "verification": {
+                "accepted": true,
+                "report": "'zr_textbook_test' does not depend on any axioms",
+                "seconds": 1.4441487400000597
+              }
+            },
+            {
+              "action": "simp",
+              "applied": true,
+              "diagnostic": "",
+              "goals": []
+            },
+            {
+              "action": "cases n",
+              "applied": true,
+              "diagnostic": "",
+              "goals": [
+                {
+                  "context": [],
+                  "goal": "0 + 0 = 0",
+                  "pretty": "case zero\n⊢ 0 + 0 = 0"
+                },
+                {
+                  "context": [
+                    "n._@._stdin.2021293395._hygCtx._hyg.25 : Nat"
+                  ],
+                  "goal": "n✝ + 1 + 0 = n✝ + 1",
+                  "pretty": "case succ\nn✝ : Nat\n⊢ n✝ + 1 + 0 = n✝ + 1"
+                }
+              ]
+            }
+          ],
+          "seconds": 1.4279962409999598,
+          "status": "observed"
+        },
+        "generation_seconds": 1.1902449440000282,
+        "goals": [
+          {
+            "context": [
+              "n : Nat"
+            ],
+            "goal": "n + 0 = n",
+            "pretty": "n : Nat\n⊢ n + 0 = n"
+          }
+        ],
+        "input_bytes": 72,
+        "prefix": [],
+        "prior_cost": 0.0,
+        "prompt_premises": [
+          "Nat.add_zero"
+        ],
+        "proposals": [
+          {
+            "action": "rfl",
+            "eos": true,
+            "log_probability": -1.6193431615829468,
+            "raw": "rfl"
+          },
+          {
+            "action": "simp",
+            "eos": true,
+            "log_probability": -2.2554330825805664,
+            "raw": "simp"
+          },
+          {
+            "action": "cases n",
+            "eos": true,
+            "log_probability": -2.32663631439209,
+            "raw": "cases n"
+          }
+        ],
+        "selected_premises": [
+          "Nat.add_zero"
+        ],
+        "status": "observed"
+      }
+    ],
+    "verified": true,
+    "winner": {
+      "steps": [
+        "rfl"
+      ],
+      "verification": {
+        "accepted": true,
+        "report": "'zr_textbook_test' does not depend on any axioms",
+        "seconds": 1.4441487400000597
+      }
+    }
+  },
+  {
+    "arm": "state_only",
+    "candidate_actions": 3,
+    "case": "zero_add",
+    "expanded": 1,
+    "generated": 3,
+    "premise": {
+      "context": [
+        "n : Nat"
+      ],
+      "goal": "0 + n = n",
+      "name": "Nat.zero_add"
+    },
+    "replay_prefix_actions": 0,
+    "seconds": 4.466351250999992,
+    "statement": "(n : Nat) : 0 + n = n",
+    "trace": [
+      {
+        "check": {
+          "before": [
+            {
+              "context": [
+                "n : Nat"
+              ],
+              "goal": "0 + n = n",
+              "pretty": "n : Nat\n⊢ 0 + n = n"
+            }
+          ],
+          "candidate_actions": 3,
+          "prefix_actions": 0,
+          "rows": [
+            {
+              "action": "rfl",
+              "applied": false,
+              "diagnostic": "Tactic `rfl` failed: The left-hand side\n  0 + n\nis not definitionally equal to the right-hand side\n  n\n\nn : Nat\n⊢ 0 + n = n",
+              "goals": []
+            },
+            {
+              "action": "simp",
+              "applied": true,
+              "diagnostic": "",
+              "goals": [],
+              "verification": {
+                "accepted": true,
+                "report": "'zr_textbook_test' depends on axioms: [propext]",
+                "seconds": 1.4020823439999504
+              }
+            },
+            {
+              "action": "rw [zero_add]",
+              "applied": false,
+              "diagnostic": "Unknown identifier `zero_add`",
+              "goals": []
+            }
+          ],
+          "seconds": 1.4537229179999258,
+          "status": "observed"
+        },
+        "generation_seconds": 1.6072351929999513,
+        "goals": [
+          {
+            "context": [
+              "n : Nat"
+            ],
+            "goal": "0 + n = n",
+            "pretty": "n : Nat\n⊢ 0 + n = n"
+          }
+        ],
+        "input_bytes": 21,
+        "prefix": [],
+        "prior_cost": 0.0,
+        "prompt_premises": [],
+        "proposals": [
+          {
+            "action": "rfl",
+            "eos": true,
+            "log_probability": -1.6241130828857422,
+            "raw": "rfl"
+          },
+          {
+            "action": "simp",
+            "eos": true,
+            "log_probability": -2.371891736984253,
+            "raw": "simp"
+          },
+          {
+            "action": "rw [zero_add]",
+            "eos": true,
+            "log_probability": -2.9277443885803223,
+            "raw": "rw [zero_add]"
+          }
+        ],
+        "selected_premises": [],
+        "status": "observed"
+      }
+    ],
+    "verified": true,
+    "winner": {
+      "steps": [
+        "simp"
+      ],
+      "verification": {
+        "accepted": true,
+        "report": "'zr_textbook_test' depends on axioms: [propext]",
+        "seconds": 1.4020823439999504
+      }
+    }
+  },
+  {
+    "arm": "coarse_context",
+    "candidate_actions": 3,
+    "case": "zero_add",
+    "expanded": 1,
+    "generated": 3,
+    "premise": {
+      "context": [
+        "n : Nat"
+      ],
+      "goal": "0 + n = n",
+      "name": "Nat.zero_add"
+    },
+    "replay_prefix_actions": 0,
+    "seconds": 4.703291130000025,
+    "statement": "(n : Nat) : 0 + n = n",
+    "trace": [
+      {
+        "check": {
+          "before": [
+            {
+              "context": [
+                "n : Nat"
+              ],
+              "goal": "0 + n = n",
+              "pretty": "n : Nat\n⊢ 0 + n = n"
+            }
+          ],
+          "candidate_actions": 3,
+          "prefix_actions": 0,
+          "rows": [
+            {
+              "action": "rw [zero_add]",
+              "applied": false,
+              "diagnostic": "Unknown identifier `zero_add`",
+              "goals": []
+            },
+            {
+              "action": "simp",
+              "applied": true,
+              "diagnostic": "",
+              "goals": [],
+              "verification": {
+                "accepted": true,
+                "report": "'zr_textbook_test' depends on axioms: [propext]",
+                "seconds": 1.5393537109999897
+              }
+            },
+            {
+              "action": "cases n",
+              "applied": true,
+              "diagnostic": "",
+              "goals": [
+                {
+                  "context": [],
+                  "goal": "0 + 0 = 0",
+                  "pretty": "case zero\n⊢ 0 + 0 = 0"
+                },
+                {
+                  "context": [
+                    "n._@._stdin.2021293395._hygCtx._hyg.25 : Nat"
+                  ],
+                  "goal": "0 + (n✝ + 1) = n✝ + 1",
+                  "pretty": "case succ\nn✝ : Nat\n⊢ 0 + (n✝ + 1) = n✝ + 1"
+                }
+              ]
+            }
+          ],
+          "seconds": 1.501496207999935,
+          "status": "observed"
+        },
+        "generation_seconds": 1.6601870519999693,
+        "goals": [
+          {
+            "context": [
+              "n : Nat"
+            ],
+            "goal": "0 + n = n",
+            "pretty": "n : Nat\n⊢ 0 + n = n"
+          }
+        ],
+        "input_bytes": 72,
+        "prefix": [],
+        "prior_cost": 0.0,
+        "prompt_premises": [
+          "Nat.zero_add"
+        ],
+        "proposals": [
+          {
+            "action": "rw [zero_add]",
+            "eos": true,
+            "log_probability": -2.2995479106903076,
+            "raw": "rw [zero_add]"
+          },
+          {
+            "action": "simp",
+            "eos": true,
+            "log_probability": -2.435260772705078,
+            "raw": "simp"
+          },
+          {
+            "action": "cases n",
+            "eos": true,
+            "log_probability": -2.668081760406494,
+            "raw": "cases n"
+          }
+        ],
+        "selected_premises": [
+          "Nat.zero_add"
+        ],
+        "status": "observed"
+      }
+    ],
+    "verified": true,
+    "winner": {
+      "steps": [
+        "simp"
+      ],
+      "verification": {
+        "accepted": true,
+        "report": "'zr_textbook_test' depends on axioms: [propext]",
+        "seconds": 1.5393537109999897
+      }
+    }
+  },
+  {
+    "arm": "state_only",
+    "candidate_actions": 3,
+    "case": "and_comm",
+    "expanded": 1,
+    "generated": 3,
+    "premise": {
+      "context": [
+        "P Q : Prop"
+      ],
+      "goal": "P ∧ Q ↔ Q ∧ P",
+      "name": "And.comm"
+    },
+    "replay_prefix_actions": 0,
+    "seconds": 3.6294814260000976,
+    "statement": "(P Q : Prop) (h : P ∧ Q) : Q ∧ P",
+    "trace": [
+      {
+        "check": {
+          "before": [
+            {
+              "context": [
+                "P : Prop",
+                "Q : Prop",
+                "h : P ∧ Q"
+              ],
+              "goal": "Q ∧ P",
+              "pretty": "P Q : Prop\nh : P ∧ Q\n⊢ Q ∧ P"
+            }
+          ],
+          "candidate_actions": 3,
+          "prefix_actions": 0,
+          "rows": [
+            {
+              "action": "exact ⟨h.1, h.2⟩",
+              "applied": false,
+              "diagnostic": "Application type mismatch: The argument\n  h.left\nhas type\n  P\nbut is expected to have type\n  Q\nin the application\n  And.intro h.left",
+              "goals": []
+            },
+            {
+              "action": "exact h.1",
+              "applied": false,
+              "diagnostic": "Type mismatch\n  h.left\nhas type\n  P\nbut is expected to have type\n  Q ∧ P",
+              "goals": []
+            },
+            {
+              "action": "refine ⟨h.1, h.2⟩",
+              "applied": false,
+              "diagnostic": "Application type mismatch: The argument\n  h.left\nhas type\n  P\nbut is expected to have type\n  Q\nin the application\n  And.intro h.left",
+              "goals": []
+            }
+          ],
+          "seconds": 1.479948236000041,
+          "status": "observed"
+        },
+        "generation_seconds": 2.1479168199999776,
+        "goals": [
+          {
+            "context": [
+              "P : Prop",
+              "Q : Prop",
+              "h : P ∧ Q"
+            ],
+            "goal": "Q ∧ P",
+            "pretty": "P Q : Prop\nh : P ∧ Q\n⊢ Q ∧ P"
+          }
+        ],
+        "input_bytes": 34,
+        "prefix": [],
+        "prior_cost": 0.0,
+        "prompt_premises": [],
+        "proposals": [
+          {
+            "action": "exact ⟨h.1, h.2⟩",
+            "eos": true,
+            "log_probability": -1.9066157341003418,
+            "raw": "exact ⟨h.1, h.2⟩"
+          },
+          {
+            "action": "exact h.1",
+            "eos": true,
+            "log_probability": -3.1372196674346924,
+            "raw": "exact h.1"
+          },
+          {
+            "action": "refine ⟨h.1, h.2⟩",
+            "eos": true,
+            "log_probability": -3.9057810306549072,
+            "raw": "refine ⟨h.1, h.2⟩"
+          }
+        ],
+        "selected_premises": [],
+        "status": "observed"
+      }
+    ],
+    "verified": false,
+    "winner": null
+  },
+  {
+    "arm": "coarse_context",
+    "candidate_actions": 3,
+    "case": "and_comm",
+    "expanded": 1,
+    "generated": 3,
+    "premise": {
+      "context": [
+        "P Q : Prop"
+      ],
+      "goal": "P ∧ Q ↔ Q ∧ P",
+      "name": "And.comm"
+    },
+    "replay_prefix_actions": 0,
+    "seconds": 4.014574562000007,
+    "statement": "(P Q : Prop) (h : P ∧ Q) : Q ∧ P",
+    "trace": [
+      {
+        "check": {
+          "before": [
+            {
+              "context": [
+                "P : Prop",
+                "Q : Prop",
+                "h : P ∧ Q"
+              ],
+              "goal": "Q ∧ P",
+              "pretty": "P Q : Prop\nh : P ∧ Q\n⊢ Q ∧ P"
+            }
+          ],
+          "candidate_actions": 3,
+          "prefix_actions": 0,
+          "rows": [
+            {
+              "action": "exact ⟨h.1, h.2⟩",
+              "applied": false,
+              "diagnostic": "Application type mismatch: The argument\n  h.left\nhas type\n  P\nbut is expected to have type\n  Q\nin the application\n  And.intro h.left",
+              "goals": []
+            },
+            {
+              "action": "exact h.1",
+              "applied": false,
+              "diagnostic": "Type mismatch\n  h.left\nhas type\n  P\nbut is expected to have type\n  Q ∧ P",
+              "goals": []
+            },
+            {
+              "action": "exact ⟨h.1, h.2.1⟩",
+              "applied": false,
+              "diagnostic": "Application type mismatch: The argument\n  h.left\nhas type\n  P\nbut is expected to have type\n  Q\nin the application\n  And.intro h.left",
+              "goals": []
+            }
+          ],
+          "seconds": 1.4604816989999563,
+          "status": "observed"
+        },
+        "generation_seconds": 2.552754117000063,
+        "goals": [
+          {
+            "context": [
+              "P : Prop",
+              "Q : Prop",
+              "h : P ∧ Q"
+            ],
+            "goal": "Q ∧ P",
+            "pretty": "P Q : Prop\nh : P ∧ Q\n⊢ Q ∧ P"
+          }
+        ],
+        "input_bytes": 94,
+        "prefix": [],
+        "prior_cost": 0.0,
+        "prompt_premises": [
+          "And.comm"
+        ],
+        "proposals": [
+          {
+            "action": "exact ⟨h.1, h.2⟩",
+            "eos": true,
+            "log_probability": -1.864463210105896,
+            "raw": "exact ⟨h.1, h.2⟩"
+          },
+          {
+            "action": "exact h.1",
+            "eos": true,
+            "log_probability": -2.962376832962036,
+            "raw": "exact h.1"
+          },
+          {
+            "action": "exact ⟨h.1, h.2.1⟩",
+            "eos": true,
+            "log_probability": -4.119925022125244,
+            "raw": "exact ⟨h.1, h.2.1⟩"
+          }
+        ],
+        "selected_premises": [
+          "And.comm"
+        ],
+        "status": "observed"
+      }
+    ],
+    "verified": false,
+    "winner": null
+  },
+  {
+    "arm": "provided-prefix",
+    "candidate_actions": 3,
+    "case": "implication-prefix",
+    "expanded": 1,
+    "generated": 3,
+    "replay_prefix_actions": 1,
+    "seconds": 6.298649351999984,
+    "statement": "(P Q : Prop) : P → Q → P ∧ Q",
+    "supplied_prefix": [
+      "intro hP hQ"
+    ],
+    "trace": [
+      {
+        "check": {
+          "before": [
+            {
+              "context": [
+                "P : Prop",
+                "Q : Prop",
+                "hP : P",
+                "hQ : Q"
+              ],
+              "goal": "P ∧ Q",
+              "pretty": "P Q : Prop\nhP : P\nhQ : Q\n⊢ P ∧ Q"
+            }
+          ],
+          "candidate_actions": 3,
+          "prefix_actions": 1,
+          "rows": [
+            {
+              "action": "exact ⟨hP, hQ⟩",
+              "applied": true,
+              "diagnostic": "",
+              "goals": [],
+              "verification": {
+                "accepted": true,
+                "report": "'zr_textbook_test' does not depend on any axioms",
+                "seconds": 1.409993477999933
+              }
+            },
+            {
+              "action": "exact ⟨⟨hP, hQ⟩, hQ⟩",
+              "applied": false,
+              "diagnostic": "Invalid `⟨...⟩` notation: The expected type `P` is not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor",
+              "goals": []
+            },
+            {
+              "action": "refine ⟨hP, hQ⟩",
+              "applied": true,
+              "diagnostic": "",
+              "goals": []
+            }
+          ],
+          "seconds": 1.549528013999975,
+          "status": "observed"
+        },
+        "generation_seconds": 3.3360050320000028,
+        "goals": [
+          {
+            "context": [
+              "P : Prop",
+              "Q : Prop",
+              "hP : P",
+              "hQ : Q"
+            ],
+            "goal": "P ∧ Q",
+            "pretty": "P Q : Prop\nhP : P\nhQ : Q\n⊢ P ∧ Q"
+          }
+        ],
+        "input_bytes": 36,
+        "prefix": [
+          "intro hP hQ"
+        ],
+        "prior_cost": 0.0,
+        "prompt_premises": [],
+        "proposals": [
+          {
+            "action": "exact ⟨hP, hQ⟩",
+            "eos": true,
+            "log_probability": -2.026355266571045,
+            "raw": "exact ⟨hP, hQ⟩"
+          },
+          {
+            "action": "exact ⟨⟨hP, hQ⟩, hQ⟩",
+            "eos": true,
+            "log_probability": -2.2096097469329834,
+            "raw": "exact ⟨⟨hP, hQ⟩, hQ⟩"
+          },
+          {
+            "action": "refine ⟨hP, hQ⟩",
+            "eos": true,
+            "log_probability": -3.472078800201416,
+            "raw": "refine ⟨hP, hQ⟩"
+          }
+        ],
+        "selected_premises": [],
+        "status": "observed"
+      }
+    ],
+    "verified": true,
+    "winner": {
+      "steps": [
+        "intro hP hQ",
+        "exact ⟨hP, hQ⟩"
+      ],
+      "verification": {
+        "accepted": true,
+        "report": "'zr_textbook_test' does not depend on any axioms",
+        "seconds": 1.409993477999933
+      }
+    }
+  }
+]

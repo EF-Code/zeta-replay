@@ -1,0 +1,206 @@
+{
+  "after": [
+    {
+      "context": [
+        "P : Prop",
+        "Q : Prop",
+        "hP : P",
+        "hQ : Q"
+      ],
+      "goal": "P ∧ Q",
+      "pretty": "P Q : Prop\nhP : P\nhQ : Q\n⊢ P ∧ Q"
+    }
+  ],
+  "case": "dynamic-prefix",
+  "learned_continuation": {
+    "candidate_actions": 3,
+    "expanded": 1,
+    "generated": 3,
+    "replay_prefix_actions": 1,
+    "seconds": 7.05279199000006,
+    "trace": [
+      {
+        "check": {
+          "before": [
+            {
+              "context": [
+                "P : Prop",
+                "Q : Prop",
+                "hP : P",
+                "hQ : Q"
+              ],
+              "goal": "P ∧ Q",
+              "pretty": "P Q : Prop\nhP : P\nhQ : Q\n⊢ P ∧ Q"
+            }
+          ],
+          "candidate_actions": 3,
+          "prefix_actions": 1,
+          "rows": [
+            {
+              "action": "exact ⟨hP, hQ⟩",
+              "applied": true,
+              "diagnostic": "",
+              "goals": [],
+              "verification": {
+                "accepted": true,
+                "report": "'zr_textbook_test' does not depend on any axioms",
+                "seconds": 1.483963175000099
+              }
+            },
+            {
+              "action": "exact ⟨⟨hP, hQ⟩, hQ⟩",
+              "applied": false,
+              "diagnostic": "Invalid `⟨...⟩` notation: The expected type `P` is not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor",
+              "goals": []
+            },
+            {
+              "action": "refine ⟨hP, hQ⟩",
+              "applied": true,
+              "diagnostic": "",
+              "goals": []
+            }
+          ],
+          "seconds": 1.4295879990000913,
+          "status": "observed"
+        },
+        "generation_seconds": 4.093684148000079,
+        "goals": [
+          {
+            "context": [
+              "P : Prop",
+              "Q : Prop",
+              "hP : P",
+              "hQ : Q"
+            ],
+            "goal": "P ∧ Q",
+            "pretty": "P Q : Prop\nhP : P\nhQ : Q\n⊢ P ∧ Q"
+          }
+        ],
+        "input_bytes": 323,
+        "prefix": [
+          "intro hP hQ"
+        ],
+        "prior_cost": 0.0,
+        "prompt_premises": [
+          "And.intro",
+          "And.right",
+          "And.left",
+          "And.comm"
+        ],
+        "proposals": [
+          {
+            "action": "exact ⟨hP, hQ⟩",
+            "eos": true,
+            "log_probability": -1.0575588941574097,
+            "raw": "exact ⟨hP, hQ⟩"
+          },
+          {
+            "action": "exact ⟨⟨hP, hQ⟩, hQ⟩",
+            "eos": true,
+            "log_probability": -2.095890998840332,
+            "raw": "exact ⟨⟨hP, hQ⟩, hQ⟩"
+          },
+          {
+            "action": "refine ⟨hP, hQ⟩",
+            "eos": true,
+            "log_probability": -2.5591461658477783,
+            "raw": "refine ⟨hP, hQ⟩"
+          }
+        ],
+        "selected_premises": [
+          "And.intro",
+          "And.right",
+          "And.left",
+          "And.comm"
+        ],
+        "status": "observed"
+      }
+    ],
+    "verified": true,
+    "winner": {
+      "steps": [
+        "intro hP hQ",
+        "exact ⟨hP, hQ⟩"
+      ],
+      "verification": {
+        "accepted": true,
+        "report": "'zr_textbook_test' does not depend on any axioms",
+        "seconds": 1.483963175000099
+      }
+    }
+  },
+  "pool": [
+    "Nat.add_zero",
+    "And.left",
+    "And.right",
+    "And.intro",
+    "Or.inl",
+    "And.comm"
+  ],
+  "ranked_after": [
+    {
+      "name": "And.intro",
+      "score": 0.5299431085586548
+    },
+    {
+      "name": "And.right",
+      "score": 0.4954788088798523
+    },
+    {
+      "name": "And.left",
+      "score": 0.4782111644744873
+    },
+    {
+      "name": "And.comm",
+      "score": 0.4538308382034302
+    },
+    {
+      "name": "Or.inl",
+      "score": 0.4210825264453888
+    },
+    {
+      "name": "Nat.add_zero",
+      "score": 0.22356101870536804
+    }
+  ],
+  "ranked_root": [
+    {
+      "name": "And.intro",
+      "score": 0.36312392354011536
+    },
+    {
+      "name": "And.right",
+      "score": 0.3554370701313019
+    },
+    {
+      "name": "And.left",
+      "score": 0.3510919213294983
+    },
+    {
+      "name": "And.comm",
+      "score": 0.3401750326156616
+    },
+    {
+      "name": "Or.inl",
+      "score": 0.26069432497024536
+    },
+    {
+      "name": "Nat.add_zero",
+      "score": 0.12804162502288818
+    }
+  ],
+  "root": [
+    {
+      "context": [
+        "P : Prop",
+        "Q : Prop"
+      ],
+      "goal": "P → Q → P ∧ Q",
+      "pretty": "P Q : Prop\n⊢ P → Q → P ∧ Q"
+    }
+  ],
+  "statement": "(P Q : Prop) : P → Q → P ∧ Q",
+  "supplied_prefix": [
+    "intro hP hQ"
+  ]
+}
