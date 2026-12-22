@@ -45,3 +45,8 @@ The [stateful textbook experiment](experiments/textbook-stateful) implements bou
 ## Typed probes and recursive local proof experience
 
 The [typed textbook experiment](experiments/typed-textbook) adds live type-directed premise checks, recursive proof-tree search, bounded local subgoal reuse, and independent kernel checks of subproofs recovered from failed attempts. On a newly frozen external cohort, the generic, coarse, typed, and recursive policies all proved 2/9 elaborating targets. The failed-branch reuse canary passed and one harvested lemma was exported and independently replayed from an unsuccessful textbook search. These results motivate a learned semantic retriever and utility-based lemma selection, rather than further expanding hand-coded tactic variants.
+
+
+## Learned premise retrieval and dense indexing
+
+The [neural textbook experiment](experiments/neural-textbook) adds a pinned 67M-parameter LeanStateSearch model and resumable exact dense-index shards. On the previous hint calibration suite, learned reranking moved four nominated premises into the top four versus zero for the symbolic pool ordering. On 16 newly selected elaborating ProofNet-Verified goals, all five matched policies still solved the same two targets; stronger retrieval did not improve proof transfer. A separate real 512-theorem dense-index canary validated exact sharded retrieval, restart behavior and partial-index refusal. The next gate is full-catalog and subgoal retrieval paired with a learned proof-generation policy.

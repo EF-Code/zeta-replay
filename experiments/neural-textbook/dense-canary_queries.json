@@ -1,0 +1,59 @@
+[
+  {
+    "context": [
+      "G : Type u",
+      "inst._@.Mathlib.GroupTheory.Abelianization.Defs.1543015281._hygCtx._hyg.3 : Group G",
+      "A : Type v",
+      "inst._@.Mathlib.GroupTheory.Abelianization.Defs.1543015281._hygCtx._hyg.7 : Group A",
+      "inst._@.Mathlib.GroupTheory.Abelianization.Defs.1543015281._hygCtx._hyg.10 : IsMulCommutative A",
+      "f : G →* A"
+    ],
+    "goal": "commutator G ≤ f.ker",
+    "name": "Abelianization.commutator_subset_ker"
+  },
+  {
+    "context": [
+      "R : Type u_4",
+      "inst._@.Mathlib.Algebra.Order.AbsoluteValue.Basic.3648606617._hygCtx._hyg.6 : Semiring R",
+      "S : Type u_5",
+      "inst._@.Mathlib.Algebra.Order.AbsoluteValue.Basic.3648606617._hygCtx._hyg.10 : Semiring S",
+      "inst._@.Mathlib.Algebra.Order.AbsoluteValue.Basic.3648606617._hygCtx._hyg.13 : PartialOrder S",
+      "v : AbsoluteValue R S",
+      "hv : ¬v.IsNontrivial",
+      "x : R",
+      "hx : x ≠ 0"
+    ],
+    "goal": "v x = 1",
+    "name": "AbsoluteValue.not_isNontrivial_apply"
+  },
+  {
+    "context": [
+      "α : Type uα",
+      "inst._@.Mathlib.Topology.UniformSpace.AbstractCompletion.2181120657._hygCtx._hyg.3 : UniformSpace α",
+      "pkg : AbstractCompletion.{vα, uα} α",
+      "β : Type uβ",
+      "inst._@.Mathlib.Topology.UniformSpace.AbstractCompletion.2181120657._hygCtx._hyg.9 : UniformSpace β",
+      "f : α → β",
+      "hf : UniformContinuous f",
+      "x : α"
+    ],
+    "goal": "Inseparable (pkg.extend f (pkg.coe x)) (f x)",
+    "name": "AbstractCompletion.inseparable_extend_coe"
+  },
+  {
+    "context": [
+      "G : Type u",
+      "X : Type v",
+      "inst._@.Mathlib.GroupTheory.GroupAction.Quotient.2988154318._hygCtx._hyg.4 : AddGroup G",
+      "H : AddSubgroup G",
+      "inst._@.Mathlib.GroupTheory.GroupAction.Quotient.2988154318._hygCtx._hyg.9 : H.Normal",
+      "inst._@.Mathlib.GroupTheory.GroupAction.Quotient.2988154318._hygCtx._hyg.11 : VAdd G X",
+      "inst._@.Mathlib.GroupTheory.GroupAction.Quotient.2988154318._hygCtx._hyg.15 : AddAction (G ⧸ H) X",
+      "inst._@.Mathlib.GroupTheory.GroupAction.Quotient.2988154318._hygCtx._hyg.25 : VAddAssocClass G (G ⧸ H) X",
+      "g : G",
+      "x : X"
+    ],
+    "goal": "↑g +ᵥ x = g +ᵥ x",
+    "name": "AddAction.coe_quotient_vadd"
+  }
+]

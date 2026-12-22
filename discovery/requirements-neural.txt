@@ -1,0 +1,6 @@
+# Install a platform-appropriate torch==2.7.1 wheel first (CPU or CUDA).
+transformers==4.52.4
+huggingface-hub==0.32.4
+tokenizers==0.21.4
+safetensors==0.8.0
+numpy==2.5.5

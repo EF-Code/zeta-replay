@@ -1,0 +1,176 @@
+{
+  "budget": {
+    "cap": 64,
+    "lanes": 64,
+    "width": 4
+  },
+  "calibration": {
+    "exportable": 12,
+    "in_natural_pool": 7,
+    "metrics": {
+      "coarse_rank": {
+        "median_rank": 10,
+        "ranked": 7,
+        "top10": 4,
+        "top4": 0
+      },
+      "forced_rank": {
+        "median_rank": 8.5,
+        "ranked": 12,
+        "top10": 7,
+        "top4": 4
+      },
+      "neural_rank": {
+        "median_rank": 4,
+        "ranked": 7,
+        "top10": 6,
+        "top4": 4
+      }
+    },
+    "nominated": 13
+  },
+  "cohort": {
+    "elaborated": 16,
+    "excluded": [
+      {
+        "case": "proofnet-210",
+        "status": "rejected"
+      },
+      {
+        "case": "proofnet-121",
+        "status": "rejected"
+      }
+    ],
+    "frozen": 18
+  },
+  "dense_index": {
+    "canaries": [
+      {
+        "name": "Abelianization.commutator_subset_ker",
+        "rank": 1
+      },
+      {
+        "name": "AbsoluteValue.not_isNontrivial_apply",
+        "rank": 1
+      },
+      {
+        "name": "AbstractCompletion.inseparable_extend_coe",
+        "rank": 1
+      },
+      {
+        "name": "AddAction.coe_quotient_vadd",
+        "rank": 1
+      }
+    ],
+    "complete": false,
+    "dimension": 768,
+    "eligible_catalog": 152128,
+    "exact_bruteforce_match": true,
+    "indexed": 512,
+    "missing": 0,
+    "partial_refusal": "index incomplete",
+    "search_seconds": 0.04324105200021222,
+    "shard_seconds": [
+      49.00509226600025,
+      50.78745206599979
+    ],
+    "shards_built": 2,
+    "shards_total": 595
+  },
+  "fresh_top_four_changed": 16,
+  "proofs": {
+    "coarse": {
+      "actions": 465,
+      "instrumented": 16,
+      "replay_seconds": 5.091304554000089,
+      "search_seconds": 152.14063355799908,
+      "solved_cases": [
+        "proofnet-224",
+        "proofnet-122"
+      ],
+      "states": {
+        "compiled": 2,
+        "rejected": 14
+      },
+      "verified": 2
+    },
+    "generic": {
+      "actions": 168,
+      "instrumented": 16,
+      "replay_seconds": 14.190087504000076,
+      "search_seconds": 147.9799487189989,
+      "solved_cases": [
+        "proofnet-224",
+        "proofnet-122"
+      ],
+      "states": {
+        "compiled": 2,
+        "rejected": 14
+      },
+      "verified": 2
+    },
+    "neural": {
+      "actions": 482,
+      "instrumented": 15,
+      "replay_seconds": 15.83099483299975,
+      "search_seconds": 164.203148608,
+      "solved_cases": [
+        "proofnet-224",
+        "proofnet-122"
+      ],
+      "states": {
+        "compiled": 2,
+        "rejected": 14
+      },
+      "verified": 2
+    },
+    "recursive_coarse": {
+      "actions": 869,
+      "instrumented": 16,
+      "replay_seconds": 15.853291151000121,
+      "search_seconds": 150.95222007999837,
+      "solved_cases": [
+        "proofnet-224",
+        "proofnet-122"
+      ],
+      "states": {
+        "compiled": 2,
+        "rejected": 14
+      },
+      "verified": 2
+    },
+    "recursive_neural": {
+      "actions": 842,
+      "instrumented": 15,
+      "replay_seconds": 14.182941326000218,
+      "search_seconds": 153.5714749520007,
+      "solved_cases": [
+        "proofnet-224",
+        "proofnet-122"
+      ],
+      "states": {
+        "compiled": 2,
+        "rejected": 14
+      },
+      "verified": 2
+    }
+  },
+  "retriever": {
+    "candidate_embeddings": 2695,
+    "embedding_seconds": 140.39147592699965,
+    "model": "ruc-ai4math/LeanStateSearch2025.3",
+    "parameters": 66954240,
+    "revision": "b3507394baec2f1cedcc41e320d956b366ece35b",
+    "torch": "2.7.1+cpu",
+    "transformers": "4.52.4",
+    "upstream": "a622f3f44fc940f7b97277fa2499111f785f9440",
+    "weights_sha256": "b71aee0d75d9f6066c8f54e4dccc4f38670bbc691c43dffe2c80c0d806a0ce14"
+  },
+  "toolchain": {
+    "driver": "61d11e807764244a02f59ffef4c3a81c9ae8efc5a6856015443e12391f4e875d",
+    "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+    "mathlib_manifest": "e24d91732d8070319471ba8d4bb8c79b378a48e593c2848f1620ac0a9ab86ad9",
+    "proofnet": "57c4e00534b242138713909050dcaf2162e34c4b",
+    "search": "3ae5fbb95735b363699a29a00ab32c9df453bcf9c406473b411876fa45ca3691"
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "canaries": [
+    {
+      "name": "Abelianization.commutator_subset_ker",
+      "rank": 1
+    },
+    {
+      "name": "AbsoluteValue.not_isNontrivial_apply",
+      "rank": 1
+    },
+    {
+      "name": "AbstractCompletion.inseparable_extend_coe",
+      "rank": 1
+    },
+    {
+      "name": "AddAction.coe_quotient_vadd",
+      "rank": 1
+    }
+  ],
+  "complete": false,
+  "exact_bruteforce_match": true,
+  "hits": [
+    [
+      {
+        "name": "Abelianization.commutator_subset_ker",
+        "score": 0.6042872667312622
+      },
+      {
+        "name": "Abelianization.lift.congr_simp",
+        "score": 0.45945948362350464
+      },
+      {
+        "name": "Abelianization.lift_unique",
+        "score": 0.4485037326812744
+      },
+      {
+        "name": "Abelianization.ker_of",
+        "score": 0.4316509962081909
+      },
+      {
+        "name": "Abelianization.coe_lift_symm",
+        "score": 0.40138179063796997
+      },
+      {
+        "name": "AddAction.equivAddSubgroupOrbitsQuotientAddGroup.eq_1",
+        "score": 0.39740368723869324
+      },
+      {
+        "name": "Abelianization.mk_eq_of",
+        "score": 0.39656203985214233
+      },
+      {
+        "name": "AddAction.instDecidablePredMemAddSubmonoidStabilizerAddSubmonoidOfDecidableEq.eq_1",
+        "score": 0.39454978704452515
+      },
+      {
+        "name": "Abelianization.lift_symm_apply",
+        "score": 0.38562116026878357
+      },
+      {
+        "name": "Abelianization.hom_ext_iff",
+        "score": 0.38368460536003113
+      }
+    ],
+    [
+      {
+        "name": "AbsoluteValue.not_isNontrivial_apply",
+        "score": 0.567172110080719
+      },
+      {
+        "name": "AbsoluteValue.not_isNontrivial_iff",
+        "score": 0.4350215196609497
+      },
+      {
+        "name": "AbsoluteValue.IsNontrivial.exists_abv_lt_one",
+        "score": 0.40924492478370667
+      },
+      {
+        "name": "AbsoluteValue.isNontrivial_iff_ne_trivial",
+        "score": 0.38779181241989136
+      },
+      {
+        "name": "AbsoluteValue.eq_zero'",
+        "score": 0.37769556045532227
+      },
+      {
+        "name": "AbsoluteValue.IsNontrivial.eq_1",
+        "score": 0.3725076913833618
+      },
+      {
+        "name": "AbsoluteValue.nonneg'",
+        "score": 0.32901591062545776
+      },
+      {
+        "name": "AbsoluteValue.trivial_apply",
+        "score": 0.3283628225326538
+      },
+      {
+        "name": "AbsoluteValue.IsNontrivial.exists_abv_gt_one",
+        "score": 0.3172752857208252
+      },
+      {
+        "name": "AbsoluteValue.trivial.congr_simp",
+        "score": 0.2907907962799072
+      }
+    ],
+    [
+      {
+        "name": "AbstractCompletion.inseparable_extend_coe",
+        "score": 0.588313102722168
+      },
+      {
+        "name": "AbstractCompletion.continuous_extend",
+        "score": 0.524742066860199
+      },
+      {
+        "name": "AbstractCompletion.uniformContinuous_extend",
+        "score": 0.499178409576416
+      },
+      {
+        "name": "AbstractCompletion.extend_def",
+        "score": 0.4976691007614136
+      },
+      {
+        "name": "AbstractCompletion.extend_coe",
+        "score": 0.48979222774505615
+      },
+      {
+        "name": "AbstractCompletion.compare_comp_eq_compare",
+        "score": 0.47402000427246094
+      },
+      {
+        "name": "AbstractCompletion.extend_unique",
+        "score": 0.472018837928772
+      },
+      {
+        "name": "AbstractCompletion.extend_map",
+        "score": 0.4441414773464203
+      },
+      {
+        "name": "AbstractCompletion.extend_comp_coe",
+        "score": 0.43489742279052734
+      },
+      {
+        "name": "AbstractCompletion.map_coe",
+        "score": 0.4232516884803772
+      }
+    ],
+    [
+      {
+        "name": "AddAction.coe_quotient_vadd",
+        "score": 0.46283215284347534
+      },
+      {
+        "name": "AddAction.instDecidablePredMemSetFixedByAddOfDecidableEq.eq_1",
+        "score": 0.39664503931999207
+      },
+      {
+        "name": "AddAction.instDecidablePredMemAddSubmonoidStabilizerAddSubmonoidOfDecidableEq.eq_1",
+        "score": 0.39571937918663025
+      },
+      {
+        "name": "AddAction.stabilizerEquivStabilizer.eq_1",
+        "score": 0.3943784236907959
+      },
+      {
+        "name": "Abelianization.mk_eq_of",
+        "score": 0.39228555560112
+      },
+      {
+        "name": "AddAction.stabilizerEquivStabilizer_apply",
+        "score": 0.38786253333091736
+      },
+      {
+        "name": "AddAction.Quotient.vadd_mk",
+        "score": 0.38708460330963135
+      },
+      {
+        "name": "AddAction.mem_orbit_vadd",
+        "score": 0.3853968381881714
+      },
+      {
+        "name": "AddAction.stabilizerEquivStabilizer_neg",
+        "score": 0.38181787729263306
+      },
+      {
+        "name": "AddAction.stabilizer_vadd_eq_right",
+        "score": 0.3748384118080139
+      }
+    ]
+  ],
+  "indexed": 512,
+  "manifest": {
+    "count": 152128,
+    "dimension": 768,
+    "lock": {
+      "catalog_sha256": "4d02b32638fe399a257af553cde4ed2a930c5fec2e73fbfd96f59a4bcd5ce528",
+      "encoding": "l2-mean, l2-mean, arithmetic-average, f32",
+      "exporter": "094a9844203daa4682a6f80e61b86b12bf2f7bc5a39ec01f3428c52935e83479",
+      "imports": "8645e001e3fd947574e3a2cbeee49fb299a3dc5f313a8fc6919cf4c10fbf45ae",
+      "index_sha256": "a9e990fcceefca8043bced4a58832910c2ac08fe78f448677506984d80cd6b6f",
+      "model": "ruc-ai4math/LeanStateSearch2025.3",
+      "model_files": {
+        "1_Pooling/config.json": "1c8bc7bd750c5c20d8707f1c5c578f5d69bb3d1d5ebcf4b2fde5128de154ec1c",
+        "added_tokens.json": "742eafbae478a1d09a88577bacb5c33d7dc50327312808a55f903734522707aa",
+        "config.json": "de0d5fe6d772c36cc10d5bb3d59c559dad1fcf5e04d3e4bc4612a5cd3c10e93e",
+        "config_sentence_transformers.json": "01da5696cb57a833671a144b29e65484afbb198de4237184f4084b98a3e42d4b",
+        "model.safetensors": "b71aee0d75d9f6066c8f54e4dccc4f38670bbc691c43dffe2c80c0d806a0ce14",
+        "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+        "special_tokens_map.json": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+        "tokenizer.json": "81243ce3fbd0511321d049e89f36a1369b13e3d69af5fc9e38ca80bf8b6b630e",
+        "tokenizer_config.json": "f6ccf1a395302556364aa307175cb1110ee55d2f44561d2a90bd797bec5c450e",
+        "vocab.txt": "3258b05021c1edcfaa94f7ba39e4fe9ad1d18973b0933aed24f215b175a0fd7e"
+      },
+      "revision": "b3507394baec2f1cedcc41e320d956b366ece35b",
+      "shard_size": 256
+    },
+    "shards": 595
+  },
+  "missing": 0,
+  "partial_refusal": "index incomplete",
+  "search_seconds": 0.04324105200021222,
+  "shard_seconds": [
+    49.00509226600025,
+    50.78745206599979
+  ],
+  "shards_built": 2,
+  "shards_total": 595
+}
