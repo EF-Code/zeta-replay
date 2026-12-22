@@ -1,0 +1,258 @@
+{
+  "budget": 1200,
+  "scope": "Finite deterministic proof-obligation simulation; no Lean verification",
+  "summary": {
+    "early_branch": {
+      "cost_graph": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 156.5,
+        "median_work_solved": 156.5,
+        "median_replay_all": 126.5
+      },
+      "greedy": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 123,
+        "median_work_solved": 123,
+        "median_replay_all": 93.5
+      },
+      "levin": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 120.5,
+        "median_work_solved": 120.5,
+        "median_replay_all": 89.5
+      },
+      "segments_0": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 211.5,
+        "median_work_solved": 211.5,
+        "median_replay_all": 150.5
+      },
+      "segments_1": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 209,
+        "median_work_solved": 209,
+        "median_replay_all": 101
+      },
+      "segments_2": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 156,
+        "median_work_solved": 156,
+        "median_replay_all": 59
+      }
+    },
+    "late_branch": {
+      "cost_graph": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 581,
+        "median_work_solved": 581,
+        "median_replay_all": 509.5
+      },
+      "greedy": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 459,
+        "median_work_solved": 459,
+        "median_replay_all": 387
+      },
+      "levin": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 414.5,
+        "median_work_solved": 414.5,
+        "median_replay_all": 343
+      },
+      "segments_0": {
+        "solved": 15,
+        "total": 16,
+        "median_work_all": 654,
+        "median_work_solved": 637,
+        "median_replay_all": 492.5
+      },
+      "segments_1": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 381.5,
+        "median_work_solved": 381.5,
+        "median_replay_all": 226.5
+      },
+      "segments_2": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 389.5,
+        "median_work_solved": 389.5,
+        "median_replay_all": 223
+      }
+    },
+    "misleading_prior": {
+      "cost_graph": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 156.5,
+        "median_work_solved": 156.5,
+        "median_replay_all": 126.5
+      },
+      "greedy": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 123,
+        "median_work_solved": 123,
+        "median_replay_all": 93.5
+      },
+      "levin": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 156.5,
+        "median_work_solved": 156.5,
+        "median_replay_all": 126.5
+      },
+      "segments_0": {
+        "solved": 7,
+        "total": 16,
+        "median_work_all": 1198,
+        "median_work_solved": 964,
+        "median_replay_all": 923.5
+      },
+      "segments_1": {
+        "solved": 8,
+        "total": 16,
+        "median_work_all": 1169,
+        "median_work_solved": 857.5,
+        "median_replay_all": 830
+      },
+      "segments_2": {
+        "solved": 8,
+        "total": 16,
+        "median_work_all": 1183.5,
+        "median_work_solved": 797,
+        "median_replay_all": 822.5
+      }
+    },
+    "split": {
+      "cost_graph": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 267.5,
+        "median_work_solved": 267.5,
+        "median_replay_all": 225.5
+      },
+      "greedy": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 250,
+        "median_work_solved": 250,
+        "median_replay_all": 208.5
+      },
+      "levin": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 224,
+        "median_work_solved": 224,
+        "median_replay_all": 182
+      },
+      "segments_0": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 419.5,
+        "median_work_solved": 419.5,
+        "median_replay_all": 325
+      },
+      "segments_1": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 350,
+        "median_work_solved": 350,
+        "median_replay_all": 198.5
+      },
+      "segments_2": {
+        "solved": 16,
+        "total": 16,
+        "median_work_all": 274.5,
+        "median_work_solved": 274.5,
+        "median_replay_all": 129.5
+      }
+    },
+    "all": {
+      "cost_graph": {
+        "solved": 64,
+        "total": 64,
+        "median_work_all": 245,
+        "median_work_solved": 245,
+        "median_replay_all": 204
+      },
+      "greedy": {
+        "solved": 64,
+        "total": 64,
+        "median_work_all": 210,
+        "median_work_solved": 210,
+        "median_replay_all": 168.5
+      },
+      "levin": {
+        "solved": 64,
+        "total": 64,
+        "median_work_all": 216,
+        "median_work_solved": 216,
+        "median_replay_all": 173.5
+      },
+      "segments_0": {
+        "solved": 54,
+        "total": 64,
+        "median_work_all": 630.5,
+        "median_work_solved": 563.5,
+        "median_replay_all": 462
+      },
+      "segments_1": {
+        "solved": 56,
+        "total": 64,
+        "median_work_all": 371,
+        "median_work_solved": 347,
+        "median_replay_all": 215.5
+      },
+      "segments_2": {
+        "solved": 56,
+        "total": 64,
+        "median_work_all": 389.5,
+        "median_work_solved": 282.5,
+        "median_replay_all": 220
+      }
+    }
+  },
+  "paired": {
+    "segments_0": {
+      "both": 54,
+      "wins": 0,
+      "ties": 54,
+      "losses": 0
+    },
+    "segments_1": {
+      "both": 54,
+      "wins": 49,
+      "ties": 1,
+      "losses": 4
+    },
+    "segments_2": {
+      "both": 54,
+      "wins": 50,
+      "ties": 0,
+      "losses": 4
+    },
+    "levin": {
+      "both": 54,
+      "wins": 54,
+      "ties": 0,
+      "losses": 0
+    },
+    "cost_graph": {
+      "both": 54,
+      "wins": 54,
+      "ties": 0,
+      "losses": 0
+    }
+  }
+}
