@@ -1,0 +1,100 @@
+{
+  "4B": {
+    "accepted_cases": [],
+    "base": "Pythagoras-LM/Pythagoras-Prover-4B",
+    "complete_safe_proposals": 0,
+    "generation_seconds": 219.254396597,
+    "generation_states": {
+      "generated": 3
+    },
+    "model": "tinyopsec/Pythagoras-Prover-4B-GGUF",
+    "proofs_verified": 0,
+    "reported_tokens_per_second": [
+      8.53,
+      11.42,
+      13.47
+    ],
+    "revision": "530e0007e1f8e925eedaf5eab236c6bd3134d989",
+    "sha256": "2e2ef65b9c91528ed60cd629c03e70217b5c9c41785b7e3c17f2693866a16023",
+    "verification_states": {
+      "no_safe_complete_proof": 3
+    }
+  },
+  "8B": {
+    "accepted_cases": [],
+    "base": "Goedel-LM/Goedel-Prover-V2-8B",
+    "complete_safe_proposals": 0,
+    "generation_seconds": 311.1454937829999,
+    "generation_states": {
+      "generated": 1,
+      "timeout": 2
+    },
+    "model": "mradermacher/Goedel-Prover-V2-8B-GGUF",
+    "proofs_verified": 0,
+    "reported_tokens_per_second": [
+      8.96
+    ],
+    "revision": "43fab68ec71738a75b0a84738e18b222d2d4e249",
+    "sha256": "919203ed088d6260fbbe124688ca04cb3e213cf63a9ed35346c69e4bec914c02",
+    "verification_states": {
+      "no_safe_complete_proof": 3
+    }
+  },
+  "cohort_sha256": "e58537936390ddaaeb5957f03948872f4518b0269c294e042409ed8320e61baf",
+  "config": {
+    "seed": 123,
+    "temperature": 0,
+    "threads": 8,
+    "timeout": 110,
+    "tokens": 640
+  },
+  "direct_development": [
+    {
+      "label": "4B",
+      "seconds": 17.767110553000066,
+      "state": "no_safe_complete_proof",
+      "verified": false
+    },
+    {
+      "label": "8B",
+      "seconds": 35.22131157399997,
+      "state": "no_safe_complete_proof",
+      "verified": false
+    }
+  ],
+  "elaborated": 3,
+  "excluded": [
+    "proofnet-45",
+    "proofnet-310",
+    "proofnet-154"
+  ],
+  "frozen": 6,
+  "generic64": 1,
+  "paired": [
+    {
+      "4B": false,
+      "8B": false,
+      "case": "proofnet-196",
+      "generic64": false
+    },
+    {
+      "4B": false,
+      "8B": false,
+      "case": "proofnet-201",
+      "generic64": false
+    },
+    {
+      "4B": false,
+      "8B": false,
+      "case": "proofnet-264",
+      "generic64": true
+    }
+  ],
+  "toolchain": {
+    "driver": "61d11e807764244a02f59ffef4c3a81c9ae8efc5a6856015443e12391f4e875d",
+    "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+    "mathlib_manifest": "e24d91732d8070319471ba8d4bb8c79b378a48e593c2848f1620ac0a9ab86ad9",
+    "proofnet": "57c4e00534b242138713909050dcaf2162e34c4b",
+    "search": "3ae5fbb95735b363699a29a00ab32c9df453bcf9c406473b411876fa45ca3691"
+  }
+}

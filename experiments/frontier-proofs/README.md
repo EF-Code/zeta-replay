@@ -45,15 +45,49 @@ This demonstrates a verification gate, **not** autonomous blueprint
 generation or a frontier benchmark result. Five proof-extraction and four
 blueprint unit tests passed.
 
-## Preliminary 4B result
+## Matched CPU comparison
 
-Three of six frozen candidates elaborated; the 4B checkpoint produced no
-admission-free complete proof on any of the three, versus one generic
-symbolic reference solve. The first two responses exhausted 640 tokens
-during informal analysis, and the third included only an admitted draft and
-an unfinished revision. The complete raw results are retained in
-[results-4b.json.gz](results-4b.json.gz); these are budget-constrained negative
-results, not claims about the full-precision model or its published benchmark.
+| Policy | Fresh Lean-verified proofs | Complete admissible proposals | Generation time (aggregate) |
+|---|---:|---:|---:|
+| Pythagoras-Prover-4B Q4_K_M | 0/3 | 0 | 219.3 s |
+| Goedel-Prover-V2-8B Q4_K_M | 0/3 | 0 | 311.1 s |
+| Generic symbolic (64-action reference) | 1/3 | — | — |
+
+Three of six frozen candidates elaborated. The 4B checkpoint completed the
+640-token generation budget for all three; the first two responses remained
+in informal analysis, and the third included an admitted draft followed by
+an unfinished revision. The 8B checkpoint consumed the token budget on
+one and timed out at the 110-second generation cap on the other two.
+No complete eligible model proof reached Lean. The symbolic reference
+verified ProofNet 264 using a Mathlib normal-subgroup map theorem; its explicit
+certificate independently checked. The raw outputs record model reasoning
+errors and incomplete output, not merely failed final proofs.
+
+The 4B reported decoding rates were 8.53, 11.42, and 13.47 tokens/s.
+The 8B completed generation reported 8.96 tokens/s; timed-out processes did
+not report a full timing summary. These are individual CPU timings, not
+stable throughput benchmarks.
+
+This is a budget-constrained **negative** result on a very small cohort.
+It neither establishes that the 8B model is less capable than 4B, nor tests
+the full-precision checkpoints at their published much larger budgets.
+The plan-first format consumes the scarce generation budget, and parameter
+count alone does not solve that interface problem.
+
+A separate development diagnostic used proof-first prefix conditioning on
+previously studied ProofNet 186, with a 128-token cap and 60-second timeout.
+Both models again produced incomplete, unverified code (17.8 and 35.2 seconds).
+The 4B output also incorrectly described an arbitrary field homomorphism as
+the identity. This diagnostic is not an independent target or evidence that
+a sufficiently provisioned proof-first policy would fail.
+
+The next experiment should combine targeted state-specific premise retrieval
+and compiler feedback with a larger inference budget, then use typed blueprint
+nodes with restricted dependencies. Avoid scaling parameter count without
+also supplying the reasoning and verification budget necessary to finish.
+
+[4B raw results](results-4b.json.gz) · [8B raw results](results-8b.json.gz) ·
+[proof-first development diagnostic](direct-development.json) · [summary](summary.json).
 
 ## Reproduction
 

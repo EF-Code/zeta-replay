@@ -55,3 +55,8 @@ The [neural textbook experiment](experiments/neural-textbook) adds a pinned 67M-
 ## Learned tactic generation and verification
 
 The [learned-policy experiment](experiments/learned-policy) integrates the frozen 300M ReProver next-tactic model with actual Lean-state observations, bounded best-first search, live-subgoal neural premise reranking, and independent final verification. It tested 116 admissible candidate actions on ten new elaborating textbook targets; 28 applied but none completed a proof, versus one generic reference proof. A supplied-prefix canary and arithmetic checks verified, and the replay extractor audited prior proof transitions without admitting evaluation data to training. This negative result narrows the next gate to stronger contemporary proof-generation models and typed blueprint refinement. See the [component research map](experiments/learned-policy/RESEARCH.md) and [research protocol](docs/RESEARCH_PROTOCOL.md).
+
+
+## Larger formal proof models
+
+The [frontier proof experiment](experiments/frontier-proofs) implements a whole-proof adapter and typed blueprint verification gate. On three new elaborating textbook targets, the pinned CPU-quantized Pythagoras-Prover-4B and Goedel-Prover-V2-8B each produced zero complete admissible proofs within 640 tokens and 110 seconds per attempt, versus one verified generic Lean proof. The 4B independently verified an arithmetic canary, including a manually lifted auxiliary-lemma graph; a false intermediate theorem was rejected. This budget-constrained pilot identifies long informal plans and incomplete or inaccurate Lean code as bottlenecks, not a general comparison of the full-precision models. See the [research map](experiments/frontier-proofs/RESEARCH.md).

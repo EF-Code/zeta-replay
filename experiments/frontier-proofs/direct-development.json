@@ -1,0 +1,51 @@
+{
+  "config": {
+    "prompt": "direct prefill",
+    "timeout": 60,
+    "tokens": 128
+  },
+  "rows": [
+    {
+      "case": "proofnet-186",
+      "generation": {
+        "prompt_sha256": "29c5d54b38485ebc5dae1ae296d76c35725f9b0e58c00040fae3bae086053147",
+        "raw": " have h : Function.Injective φ := by\n     -- Use the fact that the identity map is injective to prove that φ is injective.\n     -- Since φ is the identity map, it is trivially injective.\n     exact by\n       -- Use the fact that the identity map is injective.\n       -- This is a placeholder for the actual proof, which would involve showing that if φ(a) = φ(b), then a = b.\n       -- However, since φ is the identity map, this is straightforward.\n       -- In Lean, we can use the fact that the identity function is injective to conclude that φ\n\n",
+        "seconds": 17.767110553000066,
+        "status": "generated",
+        "timings": [
+          "0.17.612.464 I common_perf_print: prompt eval time =    5218.80 ms /   422 tokens (   12.37 ms per token,    80.86 tokens per second)",
+          "0.17.612.472 I common_perf_print:        eval time =    8080.71 ms /   127 runs   (   63.63 ms per token,    15.72 tokens per second)"
+        ],
+        "tokens_cap": 128
+      },
+      "label": "4B",
+      "proof": null,
+      "verification": {
+        "state": "no_safe_complete_proof",
+        "verified": false
+      }
+    },
+    {
+      "case": "proofnet-186",
+      "generation": {
+        "prompt_sha256": "29c5d54b38485ebc5dae1ae296d76c35725f9b0e58c00040fae3bae086053147",
+        "raw": " -- Use the fact that the kernel of a field homomorphism is either trivial or the entire field.\n   have h : φ = 0 ∨ φ ≠ 0 := by by_cases h : φ = 0 <;> [exact Or.inl h; exact Or.inr h]\n   cases h with\n   | inl h =>\n     -- If φ = 0, then φ is not injective unless F is trivial, but F is a field and hence non-trivial.\n     exfalso\n     have h₁ : F ≠ 0 := by\n       exact inferInstance\n     have h₂\n\n",
+        "seconds": 35.22131157399997,
+        "status": "generated",
+        "timings": [
+          "0.35.018.658 I common_perf_print: prompt eval time =   10094.45 ms /   422 tokens (   23.92 ms per token,    41.81 tokens per second)",
+          "0.35.018.678 I common_perf_print:        eval time =   16728.22 ms /   127 runs   (  131.72 ms per token,     7.59 tokens per second)"
+        ],
+        "tokens_cap": 128
+      },
+      "label": "8B",
+      "proof": null,
+      "verification": {
+        "state": "no_safe_complete_proof",
+        "verified": false
+      }
+    }
+  ],
+  "signature": "theorem zr_textbook_test {F : Type*} [Field F] {G : Type*} [Field G]\n  (φ : F →+* G) : Injective φ",
+  "split": "prior-development; previously solved baseline; not fresh transfer"
+}
