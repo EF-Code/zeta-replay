@@ -1,0 +1,257 @@
+[
+  {
+    "bases": [
+      5,
+      7,
+      11
+    ],
+    "depths": [
+      3,
+      2,
+      2
+    ],
+    "id": "arity3-0-gap",
+    "present": false,
+    "shape": "left",
+    "target": 29,
+    "tree": [
+      [
+        0,
+        1
+      ],
+      2
+    ]
+  },
+  {
+    "bases": [
+      5,
+      7,
+      11
+    ],
+    "depths": [
+      3,
+      2,
+      2
+    ],
+    "id": "arity3-0-present",
+    "present": true,
+    "shape": "left",
+    "target": 26,
+    "tree": [
+      [
+        0,
+        1
+      ],
+      2
+    ]
+  },
+  {
+    "bases": [
+      5,
+      8,
+      13
+    ],
+    "depths": [
+      3,
+      2,
+      2
+    ],
+    "id": "arity3-1-gap",
+    "present": false,
+    "shape": "right",
+    "target": 37,
+    "tree": [
+      0,
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "bases": [
+      6,
+      9,
+      11
+    ],
+    "depths": [
+      2,
+      2,
+      2
+    ],
+    "id": "arity3-2-gap",
+    "present": false,
+    "shape": "balanced",
+    "target": 34,
+    "tree": [
+      0,
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "bases": [
+      7,
+      10,
+      13
+    ],
+    "depths": [
+      2,
+      2,
+      2
+    ],
+    "id": "arity3-3-gap",
+    "present": false,
+    "shape": "left",
+    "target": 43,
+    "tree": [
+      [
+        0,
+        1
+      ],
+      2
+    ]
+  },
+  {
+    "bases": [
+      7,
+      10,
+      13
+    ],
+    "depths": [
+      2,
+      2,
+      2
+    ],
+    "id": "arity3-3-present",
+    "present": true,
+    "shape": "left",
+    "target": 20,
+    "tree": [
+      [
+        0,
+        1
+      ],
+      2
+    ]
+  },
+  {
+    "bases": [
+      7,
+      9,
+      11,
+      13
+    ],
+    "depths": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "id": "arity4-4-gap",
+    "present": false,
+    "shape": "balanced",
+    "target": 38,
+    "tree": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  {
+    "bases": [
+      7,
+      10,
+      13,
+      16
+    ],
+    "depths": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "id": "arity4-5-gap",
+    "present": false,
+    "shape": "left",
+    "target": 44,
+    "tree": [
+      [
+        [
+          0,
+          1
+        ],
+        2
+      ],
+      3
+    ]
+  },
+  {
+    "bases": [
+      8,
+      11,
+      14,
+      17
+    ],
+    "depths": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "id": "arity4-6-present",
+    "present": true,
+    "shape": "right",
+    "target": 43,
+    "tree": [
+      0,
+      [
+        1,
+        [
+          2,
+          3
+        ]
+      ]
+    ]
+  },
+  {
+    "bases": [
+      10,
+      13,
+      16,
+      19,
+      22
+    ],
+    "depths": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "id": "arity5-9-present",
+    "present": true,
+    "shape": "left",
+    "target": 39,
+    "tree": [
+      [
+        [
+          [
+            0,
+            1
+          ],
+          2
+        ],
+        3
+      ],
+      4
+    ]
+  }
+]

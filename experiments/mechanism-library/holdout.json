@@ -1,0 +1,150 @@
+{
+  "families": {
+    "recurrences": {
+      "prelude": "def zrMeter : Nat → Nat\n  | 0 => 0\n  | n+1 => zrMeter n + 7\ndef zrTriangle : Nat → Nat\n  | 0 => 0\n  | n+1 => zrTriangle n + n\ndef zrRamp : Nat → Nat\n  | 0 => 0\n  | n+1 => zrRamp n + (3*n+4)\ndef zrAfter : Nat → Nat\n  | 0 => 0\n  | n+1 => zrAfter n + (n+1)",
+      "cases": [
+        [
+          "meter",
+          "(n : Nat) : zrMeter n = 7*n",
+          true
+        ],
+        [
+          "ramp",
+          "(n : Nat) : zrRamp n = 3*zrTriangle n + 4*n",
+          true
+        ],
+        [
+          "after",
+          "(n : Nat) : zrAfter n = zrTriangle n+n",
+          true
+        ],
+        [
+          "meter_double",
+          "(n : Nat) : zrMeter n + zrMeter n = 14*n",
+          true
+        ],
+        [
+          "ramp_offset",
+          "(n : Nat) : zrRamp (n+1) = zrRamp n+3*n+4",
+          true
+        ],
+        [
+          "false_meter",
+          "(n : Nat) : zrMeter n = 6*n",
+          false
+        ]
+      ]
+    },
+    "instruction_lists": {
+      "prelude": "inductive ZrInstr where\n  | read\n  | write\n  | idle\nopen ZrInstr\ndef zrCharge : List ZrInstr → Nat\n  | [] => 0\n  | ZrInstr.read :: xs => zrCharge xs + 2\n  | ZrInstr.write :: xs => zrCharge xs + 5\n  | ZrInstr.idle :: xs => zrCharge xs\ndef zrStrip : List ZrInstr → List ZrInstr\n  | [] => []\n  | ZrInstr.idle :: xs => zrStrip xs\n  | ZrInstr.read :: xs => ZrInstr.read :: zrStrip xs\n  | ZrInstr.write :: xs => ZrInstr.write :: zrStrip xs\ndef zrDuplicate : List ZrInstr → List ZrInstr\n  | [] => []\n  | x :: xs => x :: x :: zrDuplicate xs\ndef zrFlip : List ZrInstr → List ZrInstr\n  | [] => []\n  | ZrInstr.read :: xs => ZrInstr.write :: zrFlip xs\n  | ZrInstr.write :: xs => ZrInstr.read :: zrFlip xs\n  | ZrInstr.idle :: xs => idle :: zrFlip xs\ndef zrActive : List ZrInstr → Nat\n  | [] => 0\n  | ZrInstr.idle :: xs => zrActive xs\n  | ZrInstr.read :: xs => zrActive xs + 1\n  | ZrInstr.write :: xs => zrActive xs + 1",
+      "cases": [
+        [
+          "strip_charge",
+          "(xs : List ZrInstr) : zrCharge (zrStrip xs) = zrCharge xs",
+          true
+        ],
+        [
+          "dup_charge",
+          "(xs : List ZrInstr) : zrCharge (zrDuplicate xs) = 2*zrCharge xs",
+          true
+        ],
+        [
+          "flip_twice",
+          "(xs : List ZrInstr) : zrFlip (zrFlip xs) = xs",
+          true
+        ],
+        [
+          "flip_sum",
+          "(xs : List ZrInstr) : zrCharge (zrFlip xs)+zrCharge xs = 7*zrActive xs",
+          true
+        ],
+        [
+          "strip_active",
+          "(xs : List ZrInstr) : zrActive (zrStrip xs) = zrActive xs",
+          true
+        ],
+        [
+          "false_flip",
+          "(xs : List ZrInstr) : zrCharge (zrFlip xs) = zrCharge xs",
+          false
+        ]
+      ]
+    },
+    "branching_trees": {
+      "prelude": "inductive ZrTree where\n  | leaf (n : Nat)\n  | fork (l r : ZrTree)\nopen ZrTree\ndef zrWeight : ZrTree → Nat\n  | leaf n => n\n  | fork l r => zrWeight l + zrWeight r\ndef zrLeaves : ZrTree → Nat\n  | leaf _ => 1\n  | fork l r => zrLeaves l + zrLeaves r\ndef zrNodes : ZrTree → Nat\n  | leaf _ => 1\n  | fork l r => zrNodes l + zrNodes r + 1\ndef zrMirror : ZrTree → ZrTree\n  | leaf n => leaf n\n  | fork l r => fork (zrMirror r) (zrMirror l)\ndef zrBump : ZrTree → ZrTree\n  | leaf n => leaf (n+1)\n  | fork l r => fork (zrBump l) (zrBump r)",
+      "cases": [
+        [
+          "mirror_weight",
+          "(t : ZrTree) : zrWeight (zrMirror t) = zrWeight t",
+          true
+        ],
+        [
+          "nodes_leaves",
+          "(t : ZrTree) : zrNodes t + 1 = 2*zrLeaves t",
+          true
+        ],
+        [
+          "mirror_involution",
+          "(t : ZrTree) : zrMirror (zrMirror t) = t",
+          true
+        ],
+        [
+          "bump_weight",
+          "(t : ZrTree) : zrWeight (zrBump t) = zrWeight t+zrLeaves t",
+          true
+        ],
+        [
+          "bump_leaves",
+          "(t : ZrTree) : zrLeaves (zrBump t) = zrLeaves t",
+          true
+        ],
+        [
+          "false_nodes",
+          "(t : ZrTree) : zrNodes t = zrLeaves t",
+          false
+        ]
+      ]
+    },
+    "composition": {
+      "prelude": "inductive ZrToken where\n  | low\n  | high\n  | skip\nopen ZrToken\ndef zrFee : List ZrToken → Nat\n  | [] => 0\n  | low :: xs => zrFee xs + 3\n  | high :: xs => zrFee xs + 8\n  | skip :: xs => zrFee xs\ndef zrNonzero : List ZrToken → Nat\n  | [] => 0\n  | low :: xs => zrNonzero xs + 1\n  | high :: xs => zrNonzero xs + 1\n  | skip :: xs => zrNonzero xs\ndef zrJoin (xs ys : List ZrToken) : List ZrToken := xs ++ ys\ndef zrTrip (xs : List ZrToken) := zrJoin (zrJoin xs xs) xs\ndef zrSandwich (xs ys : List ZrToken) := zrJoin (zrJoin xs ys) xs",
+      "cases": [
+        [
+          "fee_trip",
+          "(xs : List ZrToken) : zrFee (zrTrip xs) = 3*zrFee xs",
+          true
+        ],
+        [
+          "fee_sandwich",
+          "(xs ys : List ZrToken) : zrFee (zrSandwich xs ys) = 2*zrFee xs+zrFee ys",
+          true
+        ],
+        [
+          "nonzero_trip",
+          "(xs : List ZrToken) : zrNonzero (zrTrip xs) = 3*zrNonzero xs",
+          true
+        ],
+        [
+          "nonzero_sandwich",
+          "(xs ys : List ZrToken) : zrNonzero (zrSandwich xs ys) = 2*zrNonzero xs+zrNonzero ys",
+          true
+        ],
+        [
+          "join_swap",
+          "(xs ys : List ZrToken) : zrFee (zrJoin xs ys) = zrFee (zrJoin ys xs)",
+          true
+        ],
+        [
+          "false_trip",
+          "(xs : List ZrToken) : zrFee (zrTrip xs) = 2*zrFee xs",
+          false
+        ]
+      ]
+    }
+  },
+  "refutations": {
+    "recurrences": "¬ (zrMeter 1 = 6*1)",
+    "instruction_lists": "¬ (zrCharge (zrFlip [ZrInstr.read]) = zrCharge [ZrInstr.read])",
+    "branching_trees": "¬ (zrNodes (ZrTree.fork (ZrTree.leaf 0) (ZrTree.leaf 1)) = zrLeaves (ZrTree.fork (ZrTree.leaf 0) (ZrTree.leaf 1)))",
+    "composition": "¬ (zrFee (zrTrip [ZrToken.low]) = 2*zrFee [ZrToken.low])"
+  }
+}

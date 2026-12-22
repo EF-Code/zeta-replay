@@ -1,0 +1,7 @@
+{
+  "leaf_operator": "zrTruncate",
+  "sha256": "e6e722bd7abf524f2d4ea7902eca310ce70d574ddd36b9f421292c41cbc13b21",
+  "source": "experiments/erdos-composition/Certificates.lean",
+  "split_rewrite": "zrSums, List.mem_flatMap, List.mem_map",
+  "witness_pattern": "⟨x, hx, y, hy, he⟩"
+}

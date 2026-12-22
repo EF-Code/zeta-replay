@@ -1,0 +1,331 @@
+{
+  "additive_schema": [
+    {
+      "name": "qRightsAppend",
+      "operator": "rights"
+    },
+    {
+      "name": "qDownsAppend",
+      "operator": "downs"
+    }
+  ],
+  "core_lemmas": [
+    "List.cons_append",
+    "List.length_replicate",
+    "Nat.add_mul",
+    "Nat.mul_add",
+    "Nat.mul_succ",
+    "Nat.succ_mul",
+    "Nat.zero_add",
+    "Nat.zero_mul"
+  ],
+  "counts": {
+    "induct": 7,
+    "induct_cases": 15,
+    "simplify": 4
+  },
+  "sources": [
+    {
+      "path": "experiments/complement-discovery/Verified.lean",
+      "seconds": 1.0311314870000103,
+      "sha256": "047a75f1e4e833cb718144555f42327bd73528492ab04af863bc2dabe5668297"
+    },
+    {
+      "path": "experiments/program-cost-transfer/Certificates.lean",
+      "seconds": 0.9452557440000078,
+      "sha256": "fecef6dd7e812d4ef0b0cc52b184eedf0a67d01443cb16b8e55962530dcd3a3c"
+    },
+    {
+      "path": "experiments/counterexample-revision/Certificates.lean",
+      "seconds": 1.0156660540000075,
+      "sha256": "346f6297977945044765e6636a919501b4cc45fb0d16dee296f6a2cd20a7a455"
+    }
+  ],
+  "traces": [
+    {
+      "body": "induction xs with\n  | nil => decide\n  | cons s xs ih => cases s <;> simp only [swapSteps, rights, downs, area, Nat.succ_mul, Nat.mul_succ] at ih ⊢ <;> omega",
+      "core": [
+        "Nat.mul_succ",
+        "Nat.succ_mul"
+      ],
+      "name": "law_flip_rights_eq_downs",
+      "skeleton": "induct_cases",
+      "source": "experiments/complement-discovery/Verified.lean",
+      "statement": "(xs : List Step) : rights (swapSteps xs) = downs xs"
+    },
+    {
+      "body": "induction xs with\n  | nil => decide\n  | cons s xs ih => cases s <;> simp only [swapSteps, rights, downs, area, Nat.succ_mul, Nat.mul_succ, law_flip_rights_eq_downs] at ih ⊢ <;> omega",
+      "core": [
+        "Nat.mul_succ",
+        "Nat.succ_mul"
+      ],
+      "name": "law_flip_downs_eq_rights",
+      "skeleton": "induct_cases",
+      "source": "experiments/complement-discovery/Verified.lean",
+      "statement": "(xs : List Step) : downs (swapSteps xs) = rights xs"
+    },
+    {
+      "body": "induction xs with\n  | nil => decide\n  | cons s xs ih => cases s <;> simp only [swapSteps, rights, downs, area, Nat.succ_mul, Nat.mul_succ, law_flip_rights_eq_downs, law_flip_downs_eq_rights] at ih ⊢ <;> omega",
+      "core": [
+        "Nat.mul_succ",
+        "Nat.succ_mul"
+      ],
+      "name": "law_area_pair_eq_capacity",
+      "skeleton": "induct_cases",
+      "source": "experiments/complement-discovery/Verified.lean",
+      "statement": "(xs : List Step) : area (swapSteps xs) + area xs = rights xs * downs xs"
+    },
+    {
+      "body": "induction n with\n  | zero => decide\n  | succ n ih => simp only [constantWork, oddWork, strideWork, rectangleWork, squareWork, delayedWork, costPairs, List.length_replicate, Nat.succ_mul, Nat.mul_succ, Nat.add_mul, Nat.mul_add] at ih ⊢ <;> omega",
+      "core": [
+        "List.length_replicate",
+        "Nat.add_mul",
+        "Nat.mul_add",
+        "Nat.mul_succ",
+        "Nat.succ_mul"
+      ],
+      "name": "constantWork_candidate",
+      "skeleton": "induct",
+      "source": "experiments/program-cost-transfer/Certificates.lean",
+      "statement": "(n : Nat) : constantWork n = 5 * n"
+    },
+    {
+      "body": "induction n with\n  | zero => decide\n  | succ n ih => simp only [constantWork, oddWork, strideWork, rectangleWork, squareWork, delayedWork, costPairs, List.length_replicate, Nat.succ_mul, Nat.mul_succ, Nat.add_mul, Nat.mul_add] at ih ⊢ <;> omega",
+      "core": [
+        "List.length_replicate",
+        "Nat.add_mul",
+        "Nat.mul_add",
+        "Nat.mul_succ",
+        "Nat.succ_mul"
+      ],
+      "name": "oddWork_candidate",
+      "skeleton": "induct",
+      "source": "experiments/program-cost-transfer/Certificates.lean",
+      "statement": "(n : Nat) : oddWork n = n + 2 * (costPairs n)"
+    },
+    {
+      "body": "induction n with\n  | zero => decide\n  | succ n ih => simp only [constantWork, oddWork, strideWork, rectangleWork, squareWork, delayedWork, costPairs, List.length_replicate, Nat.succ_mul, Nat.mul_succ, Nat.add_mul, Nat.mul_add] at ih ⊢ <;> omega",
+      "core": [
+        "List.length_replicate",
+        "Nat.add_mul",
+        "Nat.mul_add",
+        "Nat.mul_succ",
+        "Nat.succ_mul"
+      ],
+      "name": "strideWork_candidate",
+      "skeleton": "induct",
+      "source": "experiments/program-cost-transfer/Certificates.lean",
+      "statement": "(n : Nat) : strideWork n = 3 * n + 3 * (costPairs n)"
+    },
+    {
+      "body": "induction m with\n  | zero => simp\n  | succ m ih => simp only [List.replicate_succ, List.sum_cons, ih, Nat.succ_mul] <;> omega",
+      "core": [
+        "List.replicate_succ",
+        "List.sum_cons",
+        "Nat.succ_mul"
+      ],
+      "name": "reference_replicate_sum",
+      "skeleton": "induct",
+      "source": "experiments/program-cost-transfer/Certificates.lean",
+      "statement": "(m v : Nat) : (List.replicate m v).sum = m * v"
+    },
+    {
+      "body": "rw [rectangleWork, reference_replicate_sum]\n  induction n with\n  | zero => decide\n  | succ n ih => simp only [costPairs, Nat.succ_mul, Nat.mul_succ, Nat.add_mul, Nat.mul_add] at ih ⊢ <;> omega",
+      "core": [
+        "Nat.add_mul",
+        "Nat.mul_add",
+        "Nat.mul_succ",
+        "Nat.succ_mul"
+      ],
+      "name": "rectangle_reference",
+      "skeleton": "induct",
+      "source": "experiments/program-cost-transfer/Certificates.lean",
+      "statement": "(n : Nat) : rectangleWork n = 3 * n + 2 * (costPairs n)"
+    },
+    {
+      "body": "induction xs with\n  | nil => cases s <;> decide\n  | cons x xs ih =>\n      cases x <;> simp only [List.cons_append, rights, ih] <;> omega",
+      "core": [
+        "List.cons_append"
+      ],
+      "name": "rights_append_step",
+      "skeleton": "induct_cases",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(xs : List Step) (s : Step) :\n    rights (xs ++ [s]) = rights xs + (match s with | right => 1 | down => 0)"
+    },
+    {
+      "body": "induction xs with\n  | nil => cases s <;> decide\n  | cons x xs ih =>\n      cases x <;> simp only [List.cons_append, downs, ih] <;> omega",
+      "core": [
+        "List.cons_append"
+      ],
+      "name": "downs_append_step",
+      "skeleton": "induct_cases",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(xs : List Step) (s : Step) :\n    downs (xs ++ [s]) = downs xs + (match s with | down => 1 | right => 0)"
+    },
+    {
+      "body": "induction xs with\n  | nil => cases s <;> decide\n  | cons x xs ih =>\n      cases x <;> cases s <;> simp only [List.cons_append, area, rights, ih, downs_append_step] <;> omega",
+      "core": [
+        "List.cons_append"
+      ],
+      "name": "area_append_step",
+      "skeleton": "induct_cases",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(xs : List Step) (s : Step) :\n    area (xs ++ [s]) = area xs + (match s with | down => rights xs | right => 0)"
+    },
+    {
+      "body": "induction xs with\n  | nil => simp [rights]\n  | cons s xs ih => cases s <;> simp only [List.cons_append, rights, ih] <;> omega",
+      "core": [
+        "List.cons_append"
+      ],
+      "name": "qRightsAppend",
+      "skeleton": "induct_cases",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(xs ys : List Step) :\n    rights (xs ++ ys) = rights xs + rights ys"
+    },
+    {
+      "body": "induction xs with\n  | nil => simp [downs]\n  | cons s xs ih => cases s <;> simp only [List.cons_append, downs, ih] <;> omega",
+      "core": [
+        "List.cons_append"
+      ],
+      "name": "qDownsAppend",
+      "skeleton": "induct_cases",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(xs ys : List Step) :\n    downs (xs ++ ys) = downs xs + downs ys"
+    },
+    {
+      "body": "induction xs with\n  | nil => simp [area, rights]\n  | cons s xs ih =>\n    cases s <;> simp only [List.cons_append, area, rights, qDownsAppend, ih, Nat.succ_mul] <;> omega",
+      "core": [
+        "List.cons_append",
+        "Nat.succ_mul"
+      ],
+      "name": "qAreaAppend",
+      "skeleton": "induct_cases",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(xs ys : List Step) :\n    area (xs ++ ys) = area xs + area ys + rights xs * downs ys"
+    },
+    {
+      "body": "induction xs with\n  | nil => decide\n  | cons s xs ih =>\n    cases s <;> simp only [reversePath, rights, rights_append_step, ih] <;> omega",
+      "core": [],
+      "name": "qReverseRights",
+      "skeleton": "induct_cases",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(xs : List Step) : rights (reversePath xs) = rights xs"
+    },
+    {
+      "body": "induction xs with\n  | nil => decide\n  | cons s xs ih =>\n    cases s <;> simp only [reversePath, downs, downs_append_step, ih] <;> omega",
+      "core": [],
+      "name": "qReverseDowns",
+      "skeleton": "induct_cases",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(xs : List Step) : downs (reversePath xs) = downs xs"
+    },
+    {
+      "body": "induction xs with\n  | nil => decide\n  | cons s xs ih =>\n    cases s <;>\n      simp only [reversePath, area, rights, downs, area_append_step, qReverseRights,\n                 Nat.succ_mul, Nat.mul_succ] at ih ⊢ <;> omega",
+      "core": [
+        "Nat.mul_succ",
+        "Nat.succ_mul"
+      ],
+      "name": "qReverseArea",
+      "skeleton": "induct_cases",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(xs : List Step) :\n    area (reversePath xs) + area xs = rights xs * downs xs"
+    },
+    {
+      "body": "induction xs with\n  | nil => decide\n  | cons s xs ih => cases s <;> simp only [swapSteps, rights, downs, ih]",
+      "core": [],
+      "name": "qSwapRights",
+      "skeleton": "induct_cases",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(xs : List Step) : rights (swapSteps xs) = downs xs"
+    },
+    {
+      "body": "induction xs with\n  | nil => decide\n  | cons s xs ih => cases s <;> simp only [swapSteps, rights, downs, ih]",
+      "core": [],
+      "name": "qSwapDowns",
+      "skeleton": "induct_cases",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(xs : List Step) : downs (swapSteps xs) = rights xs"
+    },
+    {
+      "body": "induction xs with\n  | nil => decide\n  | cons s xs ih =>\n    cases s <;> simp only [swapSteps, rights, downs, area, qSwapDowns,\n                          Nat.succ_mul, Nat.mul_succ] at ih ⊢ <;> omega",
+      "core": [
+        "Nat.mul_succ",
+        "Nat.succ_mul"
+      ],
+      "name": "qSwapArea",
+      "skeleton": "induct_cases",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(xs : List Step) :\n    area (swapSteps xs) + area xs = rights xs * downs xs"
+    },
+    {
+      "body": "simp only [qSignal, Nat.mul_zero, Nat.mul_one, Nat.zero_mul,\n             Nat.add_zero, Nat.zero_add] at *\n  omega",
+      "core": [
+        "Nat.add_zero",
+        "Nat.mul_one",
+        "Nat.mul_zero",
+        "Nat.zero_add",
+        "Nat.zero_mul"
+      ],
+      "name": "qBasisIdentifies",
+      "skeleton": "simplify",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(k rr rd dd a b c k' rr' rd' dd' a' b' c' : Nat)\n    (h0 : qSignal k rr rd dd a b c 0 0 0 = qSignal k' rr' rd' dd' a' b' c' 0 0 0)\n    (hD : qSignal k rr rd dd a b c 0 1 0 = qSignal k' rr' rd' dd' a' b' c' 0 1 0)\n    (hR : qSignal k rr rd dd a b c 1 0 0 = qSignal k' rr' rd' dd' a' b' c' 1 0 0)\n    (hDD : qSignal k rr rd dd a b c 0 2 0 = qSignal k' rr' rd' dd' a' b' c' 0 2 0)\n    (hRR : qSignal k rr rd dd a b c 2 0 0 = qSignal k' rr' rd' dd' a' b' c' 2 0 0)\n    (hDR : qSignal k rr rd dd a b c 1 1 0 = qSignal k' rr' rd' dd' a' b' c' 1 1 0)\n    (hRD : qSignal k rr rd dd a b c 1 1 1 = qSignal k' rr' rd' dd' a' b' c' 1 1 1) :\n    k=k' ∧ rr=rr' ∧ rd=rd' ∧ dd=dd' ∧ a=a' ∧ b=b' ∧ c=c'"
+    },
+    {
+      "body": "simp only [qTriple, qAreaAppend, qRightsAppend, Nat.add_mul] <;> omega",
+      "core": [
+        "Nat.add_mul"
+      ],
+      "name": "qTripleOutsideGrammar",
+      "skeleton": "simplify",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(xs : List Step) :\n    area (qTriple xs) = 3 * area xs + 3 * (rights xs * downs xs)"
+    },
+    {
+      "body": "induction n with\n  | zero => simp [repeatWhole, rights]\n  | succ n ih =>\n    simp only [repeatWhole, qRightsAppend, ih, Nat.succ_mul]",
+      "core": [
+        "Nat.succ_mul"
+      ],
+      "name": "repeatRights",
+      "skeleton": "induct",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(n : Nat) (xs : List Step) :\n    rights (repeatWhole n xs) = n * rights xs"
+    },
+    {
+      "body": "induction n with\n  | zero => simp [repeatWhole, area, copyPairs]\n  | succ n ih =>\n    simp only [repeatWhole, qAreaAppend, repeatRights, ih, copyPairs,\n               Nat.succ_mul, Nat.add_mul, Nat.mul_assoc] <;> omega",
+      "core": [
+        "Nat.add_mul",
+        "Nat.mul_assoc",
+        "Nat.succ_mul"
+      ],
+      "name": "revised_all_counts",
+      "skeleton": "induct",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(n : Nat) (xs : List Step) : area (repeatWhole n xs) = (n) * area xs + (copyPairs n) * (rights xs * downs xs)"
+    },
+    {
+      "body": "simp only [repeatWhole, area, rights, qAreaAppend, qRightsAppend, Nat.zero_mul, Nat.zero_add, Nat.add_mul] <;> omega",
+      "core": [
+        "Nat.add_mul",
+        "Nat.zero_add",
+        "Nat.zero_mul"
+      ],
+      "name": "fixed_3",
+      "skeleton": "simplify",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(xs : List Step) : area (repeatWhole 3 xs) = 3 * area xs + 3 * (rights xs * downs xs)"
+    },
+    {
+      "body": "simp only [repeatWhole, area, rights, qAreaAppend, qRightsAppend, Nat.zero_mul, Nat.zero_add, Nat.add_mul] <;> omega",
+      "core": [
+        "Nat.add_mul",
+        "Nat.zero_add",
+        "Nat.zero_mul"
+      ],
+      "name": "fixed_4",
+      "skeleton": "simplify",
+      "source": "experiments/counterexample-revision/Certificates.lean",
+      "statement": "(xs : List Step) : area (repeatWhole 4 xs) = 4 * area xs + 6 * (rights xs * downs xs)"
+    }
+  ]
+}

@@ -33,3 +33,7 @@ The mathematics and formal proof are upstream work. ZetaReplay contributes extra
 
 [Open the pilot notebook in Colab](https://colab.research.google.com/github/EF-Code/zeta-replay/blob/main/notebooks/ZetaReplay_Colab.ipynb).
 The base is [Qwen2.5-Coder-1.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B), pinned in the trainer. The notebook uses a 4-bit base with a LoRA adapter and requires reviewed RH JSONL as input. It does not train on fixtures or publish automatically. Compare the tuned and untuned checkpoint at the same inference precision and proof-search budget.
+
+## Verified mechanism transfer
+
+The [mechanism library experiment](experiments/mechanism-library) mines reusable proof skeletons and a checked auxiliary lemma schema from prior ZetaReplay certificates; 20/20 authored true targets were proved with the auxiliary library versus 15/20 with generic induction. A separate recursive proof-operator experiment composes a previously verified two-input digit-set truncation mechanism into 12/12 fresh 3–5-input universal gap proofs. These are CPU-only scoped mechanism tests, not a new LLM checkpoint or a solution to an open problem. See the [frontier research review](experiments/mechanism-library/RESEARCH.md) and independently rechecked certificate bundles.
