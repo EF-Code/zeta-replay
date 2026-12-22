@@ -1,0 +1,43 @@
+{
+  "scope": "static extraction; no Lean verifier execution",
+  "controls": {
+    "plain": true,
+    "comments": true,
+    "admission": false,
+    "altered_statement": false,
+    "inline_comment": false,
+    "string": false,
+    "block_comment": false,
+    "command": false,
+    "empty": false
+  },
+  "rows": [
+    {
+      "case": "proofnet-196",
+      "fenced_blocks": 0,
+      "old_eligible": false,
+      "new_eligible": false,
+      "changed": false,
+      "verified": false,
+      "verification_state": "not_run"
+    },
+    {
+      "case": "proofnet-201",
+      "fenced_blocks": 0,
+      "old_eligible": false,
+      "new_eligible": false,
+      "changed": false,
+      "verified": false,
+      "verification_state": "not_run"
+    },
+    {
+      "case": "proofnet-264",
+      "fenced_blocks": 2,
+      "old_eligible": false,
+      "new_eligible": true,
+      "changed": true,
+      "verified": false,
+      "verification_state": "not_run"
+    }
+  ]
+}
