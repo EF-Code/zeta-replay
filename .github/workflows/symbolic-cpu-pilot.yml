@@ -1,0 +1,44 @@
+name: Symbolic proof portfolio pilot
+on:
+  push:
+    branches: [research/symbolic-cpu-run]
+    paths: [.github/workflows/symbolic-cpu-pilot.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      LEAN_NUM_THREADS: "2"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Set up pinned Lean and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/run_symbolic_cpu_pilot.sh setup "$RUNNER_TEMP/zetareplay"
+      - name: Replay the recovered development candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/run_symbolic_cpu_pilot.sh calibration "$RUNNER_TEMP/zetareplay"
+      - name: Run the frozen CPU portfolio
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 2100 bash scripts/run_symbolic_cpu_pilot.sh portfolio "$RUNNER_TEMP/zetareplay"
+      - name: Archive bounded results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: symbolic-cpu-pilot-results
+          path: ${{ runner.temp }}/zetareplay/results/
+          retention-days: 3
+          if-no-files-found: warn
