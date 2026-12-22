@@ -41,3 +41,7 @@ The [mechanism library experiment](experiments/mechanism-library) mines reusable
 ## Stateful search on external textbook problems
 
 The [stateful textbook experiment](experiments/textbook-stateful) implements bounded live Lean state snapshots, statement-derived premise retrieval, typed forward application and a persistent exact-context verified proof bank. On 17 previously unused elaborating ProofNet-Verified goals, both generic and expanded policies solved 3; snapshot reuse reduced paired expanded tactic executions by 46.0% across 18 instrumented fresh/regression cases. Five stored proofs passed independent process replay. A separate development bridge recovered 3/4 previously studied cases. The results expose retrieval and decomposition, rather than repeated proof-prefix computation, as the next accuracy bottleneck.
+
+## Typed probes and recursive local proof experience
+
+The [typed textbook experiment](experiments/typed-textbook) adds live type-directed premise checks, recursive proof-tree search, bounded local subgoal reuse, and independent kernel checks of subproofs recovered from failed attempts. On a newly frozen external cohort, the generic, coarse, typed, and recursive policies all proved 2/9 elaborating targets. The failed-branch reuse canary passed and one harvested lemma was exported and independently replayed from an unsuccessful textbook search. These results motivate a learned semantic retriever and utility-based lemma selection, rather than further expanding hand-coded tactic variants.

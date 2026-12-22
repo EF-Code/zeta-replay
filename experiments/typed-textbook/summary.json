@@ -1,0 +1,506 @@
+[
+  {
+    "case": "proofnet-6",
+    "family": "Artin",
+    "coarse": [
+      "Equiv.Perm.VectorsProdEqOne.card",
+      "IsPGroup.commutative_of_card_eq_prime_sq",
+      "Fintype.card_set",
+      "Fintype.card_finset"
+    ],
+    "typed": [
+      "Nat.prime_zero_false",
+      "Nat.Prime.not_prime_pow",
+      "Nat.Prime.not_prime_pow'",
+      "Equiv.Perm.VectorsProdEqOne.card"
+    ],
+    "applicable_root_probes": 9,
+    "root_probe_seconds": 2.773250896999798,
+    "split_probe_seconds": 0,
+    "arms": {
+      "coarse": {
+        "proved": false,
+        "actions": 32,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 10,
+        "state": "rejected"
+      },
+      "typed": {
+        "proved": false,
+        "actions": 35,
+        "state": "rejected"
+      },
+      "hindsight_bank": {
+        "proved": false,
+        "actions": 64,
+        "harvests": 1,
+        "hits": 0,
+        "state": "rejected"
+      },
+      "recursive": {
+        "proved": false,
+        "actions": 64,
+        "harvests": 0,
+        "hits": 0,
+        "state": "rejected"
+      }
+    },
+    "adaptive_development": {
+      "proved": false,
+      "actions": 64,
+      "harvests": 0,
+      "hits": 0
+    }
+  },
+  {
+    "case": "proofnet-197",
+    "family": "Artin",
+    "coarse": [
+      "Int.negOnePow_def",
+      "UnitsInt.univ",
+      "Equiv.Perm.sign_of_cycleType'",
+      "Equiv.Perm.ofSign_disjUnion"
+    ],
+    "typed": [
+      "UnitsInt.univ",
+      "Int.negOnePow_one",
+      "Int.negOnePow_def",
+      "Equiv.Perm.sign_of_cycleType'"
+    ],
+    "applicable_root_probes": 2,
+    "root_probe_seconds": 2.7857204659999297,
+    "split_probe_seconds": 0,
+    "arms": {
+      "coarse": {
+        "proved": false,
+        "actions": 33,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 11,
+        "state": "rejected"
+      },
+      "typed": {
+        "proved": false,
+        "actions": 34,
+        "state": "rejected"
+      },
+      "hindsight_bank": {
+        "proved": false,
+        "actions": 64,
+        "harvests": 0,
+        "hits": 0,
+        "state": "rejected"
+      },
+      "recursive": {
+        "proved": false,
+        "actions": 64,
+        "harvests": 0,
+        "hits": 0,
+        "state": "rejected"
+      }
+    },
+    "adaptive_development": {
+      "proved": false,
+      "actions": 64,
+      "harvests": 0,
+      "hits": 0
+    }
+  },
+  {
+    "case": "proofnet-199",
+    "family": "Axler",
+    "coarse": [
+      "exists_pos_right_iff_sameRay_and_ne_zero",
+      "exists_pos_left_iff_sameRay_and_ne_zero",
+      "FiniteDimensional.exists_relation_sum_zero_pos_coefficient_of_finrank_succ_lt_card",
+      "sameRay_neg_smul_right_iff"
+    ],
+    "typed": [
+      "exists_pos_right_iff_sameRay_and_ne_zero",
+      "exists_pos_left_iff_sameRay_and_ne_zero",
+      "FiniteDimensional.exists_relation_sum_zero_pos_coefficient_of_finrank_succ_lt_card",
+      "sameRay_neg_smul_right_iff"
+    ],
+    "applicable_root_probes": 0,
+    "root_probe_seconds": 2.8622578800000156,
+    "split_probe_seconds": 0,
+    "arms": {
+      "coarse": {
+        "proved": true,
+        "actions": 4,
+        "state": "compiled"
+      },
+      "generic": {
+        "proved": true,
+        "actions": 4,
+        "state": "compiled"
+      },
+      "typed": {
+        "proved": true,
+        "actions": 4,
+        "state": "compiled"
+      },
+      "hindsight_bank": {
+        "proved": true,
+        "actions": 4,
+        "harvests": 1,
+        "hits": 0,
+        "state": "compiled"
+      },
+      "recursive": {
+        "proved": true,
+        "actions": 4,
+        "harvests": 0,
+        "hits": 0,
+        "state": "compiled"
+      }
+    },
+    "adaptive_development": {
+      "proved": true,
+      "actions": 4,
+      "harvests": 1,
+      "hits": 0
+    }
+  },
+  {
+    "case": "proofnet-214",
+    "family": "Dummit",
+    "coarse": [
+      "inv_pow_sub",
+      "pow_sub",
+      "pow_inv_comm",
+      "isSelfInv_iff_sq_eq_one"
+    ],
+    "typed": [
+      "inv_pow_sub",
+      "pow_sub",
+      "pow_inv_comm",
+      "isSelfInv_iff_sq_eq_one"
+    ],
+    "applicable_root_probes": 0,
+    "root_probe_seconds": 2.7958117749999474,
+    "split_probe_seconds": 0,
+    "arms": {
+      "coarse": {
+        "proved": false,
+        "actions": 32,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 10,
+        "state": "rejected"
+      },
+      "typed": {
+        "proved": false,
+        "actions": 32,
+        "state": "rejected"
+      },
+      "hindsight_bank": {
+        "proved": false,
+        "actions": 64,
+        "harvests": 0,
+        "hits": 0,
+        "state": "rejected"
+      },
+      "recursive": {
+        "proved": false,
+        "actions": 64,
+        "harvests": 0,
+        "hits": 0,
+        "state": "rejected"
+      }
+    },
+    "adaptive_development": {
+      "proved": false,
+      "actions": 64,
+      "harvests": 5,
+      "hits": 0
+    }
+  },
+  {
+    "case": "proofnet-272",
+    "family": "Herstein",
+    "coarse": [
+      "ZMod.natCast_pow_eq_zero_of_le",
+      "ZMod.prime_natCast_not_isUnit_pow",
+      "prod_indicator_const_apply",
+      "Fintype.card_filter_piFinset_const"
+    ],
+    "typed": [
+      "Nat.ordCompl_pow_mul_eq_self_iff",
+      "Nat.ordCompl_eq_self_iff_zero_or_not_dvd",
+      "Nat.pow_sub_one_mod_pow_sub_one",
+      "ZMod.natCast_pow_eq_zero_of_le"
+    ],
+    "applicable_root_probes": 3,
+    "root_probe_seconds": 3.59888059900004,
+    "split_probe_seconds": 3.5539941869997165,
+    "arms": {
+      "coarse": {
+        "proved": false,
+        "actions": 32,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 11,
+        "state": "rejected"
+      },
+      "typed": {
+        "proved": false,
+        "actions": 35,
+        "state": "rejected"
+      },
+      "hindsight_bank": {
+        "proved": false,
+        "actions": 64,
+        "harvests": 1,
+        "hits": 0,
+        "state": "rejected"
+      },
+      "recursive": {
+        "proved": false,
+        "actions": 64,
+        "harvests": 0,
+        "hits": 0,
+        "state": "rejected"
+      }
+    },
+    "adaptive_development": {
+      "proved": false,
+      "actions": 64,
+      "harvests": 1,
+      "hits": 0
+    }
+  },
+  {
+    "case": "proofnet-73",
+    "family": "Herstein",
+    "coarse": [
+      "IsPGroup.commutative_of_card_eq_prime_sq",
+      "pow_inv_comm",
+      "Set.subgroupClosure_mul_pow",
+      "conj_pow"
+    ],
+    "typed": [
+      "IsPGroup.commutative_of_card_eq_prime_sq",
+      "pow_inv_comm",
+      "Set.subgroupClosure_mul_pow",
+      "conj_pow"
+    ],
+    "applicable_root_probes": 0,
+    "root_probe_seconds": 2.7453019220001806,
+    "split_probe_seconds": 0,
+    "arms": {
+      "coarse": {
+        "proved": false,
+        "actions": 31,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 10,
+        "state": "rejected"
+      },
+      "typed": {
+        "proved": false,
+        "actions": 31,
+        "state": "rejected"
+      },
+      "hindsight_bank": {
+        "proved": false,
+        "actions": 64,
+        "harvests": 0,
+        "hits": 0,
+        "state": "rejected"
+      },
+      "recursive": {
+        "proved": false,
+        "actions": 64,
+        "harvests": 0,
+        "hits": 0,
+        "state": "rejected"
+      }
+    },
+    "adaptive_development": {
+      "proved": false,
+      "actions": 64,
+      "harvests": 0,
+      "hits": 0
+    }
+  },
+  {
+    "case": "proofnet-115",
+    "family": "Munkres",
+    "coarse": [
+      "tendsto_pow_atTop_nhds_zero_of_abs_lt_one",
+      "tendsto_factorial_div_pow_self_atTop",
+      "Monotone.tendsto_alternating_series_of_tendsto_zero",
+      "Antitone.tendsto_alternating_series_of_tendsto_zero"
+    ],
+    "typed": [
+      "tendsto_pow_atTop_nhds_zero_of_abs_lt_one",
+      "tendsto_factorial_div_pow_self_atTop",
+      "Monotone.tendsto_alternating_series_of_tendsto_zero",
+      "Antitone.tendsto_alternating_series_of_tendsto_zero"
+    ],
+    "applicable_root_probes": 0,
+    "root_probe_seconds": 3.2328718750000007,
+    "split_probe_seconds": 0,
+    "arms": {
+      "coarse": {
+        "proved": false,
+        "actions": 32,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 11,
+        "state": "rejected"
+      },
+      "typed": {
+        "proved": false,
+        "actions": 32,
+        "state": "rejected"
+      },
+      "hindsight_bank": {
+        "proved": false,
+        "actions": null,
+        "harvests": null,
+        "hits": null,
+        "state": "rejected"
+      },
+      "recursive": {
+        "proved": false,
+        "actions": null,
+        "harvests": null,
+        "hits": null,
+        "state": "rejected"
+      }
+    },
+    "adaptive_development": {
+      "proved": false,
+      "actions": null,
+      "harvests": null,
+      "hits": null
+    }
+  },
+  {
+    "case": "proofnet-175",
+    "family": "Rudin",
+    "coarse": [
+      "Real.cos_bound",
+      "Real.cosh_two_mul",
+      "Real.cos_two_mul'",
+      "tsum_geometric_inv_two_ge"
+    ],
+    "typed": [
+      "Real.cosh_two_mul",
+      "Real.cos_two_mul'",
+      "Real.cos_two_mul",
+      "norm_add_pow_two_real"
+    ],
+    "applicable_root_probes": 12,
+    "root_probe_seconds": 3.2804321090002304,
+    "split_probe_seconds": 0,
+    "arms": {
+      "coarse": {
+        "proved": false,
+        "actions": 33,
+        "state": "rejected"
+      },
+      "generic": {
+        "proved": false,
+        "actions": 10,
+        "state": "rejected"
+      },
+      "typed": {
+        "proved": false,
+        "actions": 35,
+        "state": "rejected"
+      },
+      "hindsight_bank": {
+        "proved": false,
+        "actions": 64,
+        "harvests": 0,
+        "hits": 0,
+        "state": "rejected"
+      },
+      "recursive": {
+        "proved": false,
+        "actions": 64,
+        "harvests": 0,
+        "hits": 0,
+        "state": "rejected"
+      }
+    },
+    "adaptive_development": {
+      "proved": false,
+      "actions": 64,
+      "harvests": 0,
+      "hits": 0
+    }
+  },
+  {
+    "case": "proofnet-150",
+    "family": "Rudin",
+    "coarse": [
+      "Real.sSup_neg",
+      "Real.sInf_neg",
+      "Real.sInf_le_sSup",
+      "Real.sInf_def"
+    ],
+    "typed": [
+      "Real.sSup_neg",
+      "Real.sInf_neg",
+      "Real.sInf_def",
+      "Real.isGLB_sInf"
+    ],
+    "applicable_root_probes": 4,
+    "root_probe_seconds": 4.069572509000409,
+    "split_probe_seconds": 0,
+    "arms": {
+      "coarse": {
+        "proved": true,
+        "actions": 17,
+        "state": "compiled"
+      },
+      "generic": {
+        "proved": true,
+        "actions": 9,
+        "state": "compiled"
+      },
+      "typed": {
+        "proved": true,
+        "actions": 17,
+        "state": "compiled"
+      },
+      "hindsight_bank": {
+        "proved": true,
+        "actions": 6,
+        "harvests": 2,
+        "hits": 0,
+        "state": "compiled"
+      },
+      "recursive": {
+        "proved": true,
+        "actions": 6,
+        "harvests": 0,
+        "hits": 0,
+        "state": "compiled"
+      }
+    },
+    "adaptive_development": {
+      "proved": true,
+      "actions": 6,
+      "harvests": 2,
+      "hits": 0
+    }
+  }
+]

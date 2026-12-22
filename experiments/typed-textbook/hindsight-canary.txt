@@ -1,0 +1,7 @@
+ZR_HINDSIGHT 0 14 10 0 0
+ZR_SCRIPT ["constructor", "· assumption", "· assumption"]
+ZR_HINDSIGHT 8 11 8 3 1
+ZR_SCRIPT ["constructor", "· assumption", "· assumption"]
+'zr_without_bank' does not depend on any axioms
+'zr_with_bank' does not depend on any axioms
+'zr_plain_replay' does not depend on any axioms
