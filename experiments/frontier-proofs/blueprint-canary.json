@@ -1,0 +1,51 @@
+{
+  "false_control": {
+    "nodes": [
+      {
+        "accepted": false,
+        "ancestors": [],
+        "name": "zr_aux",
+        "report": "Tactic `rfl` failed: The left-hand side\n  n + 0\nis not definitionally equal to the right-hand side\n  n + 1\n\nn : Nat\n⊢ n + 0 = n + 1\n'zr_textbook_test' depends on axioms: [sorryAx]"
+      }
+    ],
+    "verified": false
+  },
+  "nodes": [
+    {
+      "name": "zr_aux",
+      "parents": [],
+      "proof": "rfl",
+      "statement": "(n : Nat) : n + 0 = n"
+    },
+    {
+      "name": "zr_final",
+      "parents": [
+        "zr_aux"
+      ],
+      "proof": "exact zr_aux n",
+      "statement": "(n : Nat) : n + 0 = n"
+    }
+  ],
+  "provenance": "manual lifting of a 4B generated verified canary; not autonomous blueprint generation",
+  "verified": {
+    "nodes": [
+      {
+        "accepted": true,
+        "ancestors": [],
+        "name": "zr_aux",
+        "report": "'zr_textbook_test' does not depend on any axioms"
+      },
+      {
+        "accepted": true,
+        "ancestors": [
+          "zr_aux"
+        ],
+        "name": "zr_final",
+        "report": "'zr_textbook_test' does not depend on any axioms"
+      }
+    ],
+    "report": "'zr_textbook_test' does not depend on any axioms",
+    "source": "import Lean\nset_option maxHeartbeats 200000\nset_option maxRecDepth 4096\ntheorem zr_aux (n : Nat) : n + 0 = n := by\n  rfl\ntheorem zr_textbook_test (n : Nat) : n + 0 = n := by\n  exact zr_aux n\n#print axioms zr_textbook_test\n",
+    "verified": true
+  }
+}

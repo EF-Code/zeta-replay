@@ -1,0 +1,15 @@
+{
+  "raw": "### Detailed Proof and Analysis\n\n**Problem Analysis:**\nThe theorem to prove is `n + 0 = n`, which is a fundamental property of addition in the natural numbers. This is essentially the definition of addition when adding zero to any natural number `n`. \n\n**Key Observations:**\n1. In Lean 4, `n : Nat` is a natural number.\n2. The `+` operator is addition on natural numbers.\n3. The theorem is straightforward because adding zero to any natural number does not change its value. This is a basic property of addition in arithmetic.\n\n**Proof Sketch:**\n1. Recall that addition by zero is the identity operation in the natural numbers. That is, for any `n : Nat`, `n + 0 = n`.\n2. This can be directly derived from the definition of addition in Lean 4, where `n + 0` is defined to be `n`.\n3. No further steps are needed because this is a basic property that Lean's simplifier or `rfl` tactic can handle automatically.\n\n**Formal Proof Approach:**\nIn Lean 4, the proof can be completed using the `rfl` tactic, which checks that both sides of the equation are definitionally equal. Here, `n + 0` is definitionally equal to `n`, so `rfl` will work. Alternatively, we could use the `simp` tactic to simplify the expression, but `rfl` is more direct in this case.\n\n### Step-by-Step Abstract Plan\n\n1. **Understand the Goal**: Prove that `n + 0 = n` for any natural number `n`.\n2. **Recall Definitions**: In Lean, `n + 0` is defined to be `n`.\n3. **Use Reflexivity**: Since `n + 0` is definitionally equal to `n`, the proof can be completed by reflexivity (`rfl`).\n\n### Lean 4 Proof with `have` Statements\n\n```lean4\ntheorem zr_textbook_test (n : Nat) : n + 0 = n := by\n  have h : n + 0 = n := by sorry\n  sorry\n```\n\n### Complete Lean 4 Proof\n\n```lean4\ntheorem zr_textbook_test (n : Nat) : n + 0 = n := by\n  have h : n + 0 = n := by\n    rfl\n  exact h\n``` [end of text]\n\n\n",
+  "proof": "have h : n + 0 = n := by\n  rfl\nexact h",
+  "verification": {
+    "verified": true,
+    "state": "verified",
+    "diagnostic": "'zr_textbook_test' does not depend on any axioms",
+    "seconds": 1.8349666049999769,
+    "source": "import Lean\nset_option maxHeartbeats 200000\nset_option maxRecDepth 4096\ntheorem zr_textbook_test (n : Nat) : n + 0 = n := by\n  have h : n + 0 = n := by\n    rfl\n  exact h\n#print axioms zr_textbook_test\n"
+  },
+  "timings": [
+    "0.47.888.794 I common_perf_print: prompt eval time =    1776.49 ms /   101 tokens (   17.59 ms per token,    56.85 tokens per second)",
+    "0.47.888.795 I common_perf_print:        eval time =   39655.62 ms /   505 runs   (   78.53 ms per token,    12.73 tokens per second)"
+  ]
+}
