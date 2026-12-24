@@ -1,0 +1,22 @@
+{
+  "label": "Austin pairs: finite implication but false for unrestricted magmas according to upstream blueprint; no independently checked infinite countermodels in this experiment",
+  "tested": 48,
+  "known_false_finite_witness_controls": 10,
+  "unrestricted_proofs_accepted": {
+    "generic": 0,
+    "wide": 0,
+    "popularity": 0,
+    "structural": 0,
+    "learned": 0,
+    "conditional": 0
+  },
+  "vampire_austin_status": {
+    "Unknown": 18,
+    "CounterSatisfiable": 30
+  },
+  "vampire_binary_controls": {
+    "Unknown": 4,
+    "CounterSatisfiable": 6
+  },
+  "warning": "Original runner erroneously named Austin cases positive; corrected here and excluded from positive performance measurement."
+}

@@ -1,0 +1,1964 @@
+{
+  "summary": {
+    "generic": {
+      "solved": 12,
+      "positive_attempts": 264,
+      "false_accepts": 0
+    },
+    "wide": {
+      "solved": 12,
+      "positive_attempts": 48,
+      "false_accepts": 0
+    },
+    "popularity": {
+      "solved": 14,
+      "positive_attempts": 256,
+      "false_accepts": 0
+    },
+    "structural": {
+      "solved": 12,
+      "positive_attempts": 264,
+      "false_accepts": 0
+    },
+    "learned": {
+      "solved": 13,
+      "positive_attempts": 264,
+      "false_accepts": 0
+    },
+    "conditional": {
+      "solved": 13,
+      "positive_attempts": 264,
+      "false_accepts": 0
+    },
+    "vampire": {
+      "positive_status": {
+        "Theorem": 48
+      },
+      "negative_status": {
+        "Unknown": 10
+      }
+    }
+  },
+  "trace_reconstruction": {
+    "verified": 43,
+    "combined_with_popularity": 47,
+    "all_axiom_free": true,
+    "source": "Vampire TPTP traces, not independent discovery"
+  },
+  "rows": [
+    {
+      "src": 1068,
+      "dst": 1263,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1068,
+      "dst": 1264,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1068,
+      "dst": 1265,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1374,
+      "dst": 4200,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1374,
+      "dst": 1340,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1374,
+      "dst": 4677,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1636,
+      "dst": 1839,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1636,
+      "dst": 3460,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": true,
+          "attempts": 3
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": true,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": true,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1636,
+      "dst": 308,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": false,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": true,
+          "attempts": 3
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1043,
+      "dst": 442,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1043,
+      "dst": 433,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1043,
+      "dst": 1053,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1705,
+      "dst": 2053,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": true,
+          "attempts": 1
+        },
+        "wide": {
+          "solved": true,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": true,
+          "attempts": 1
+        },
+        "structural": {
+          "solved": true,
+          "attempts": 1
+        },
+        "learned": {
+          "solved": true,
+          "attempts": 1
+        },
+        "conditional": {
+          "solved": true,
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "src": 1705,
+      "dst": 2169,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1705,
+      "dst": 2127,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": true,
+          "attempts": 1
+        },
+        "wide": {
+          "solved": true,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": true,
+          "attempts": 1
+        },
+        "structural": {
+          "solved": true,
+          "attempts": 1
+        },
+        "learned": {
+          "solved": true,
+          "attempts": 1
+        },
+        "conditional": {
+          "solved": true,
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "src": 170,
+      "dst": 47,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": false,
+      "policies": {
+        "generic": {
+          "solved": true,
+          "attempts": 1
+        },
+        "wide": {
+          "solved": true,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": true,
+          "attempts": 1
+        },
+        "structural": {
+          "solved": true,
+          "attempts": 1
+        },
+        "learned": {
+          "solved": true,
+          "attempts": 1
+        },
+        "conditional": {
+          "solved": true,
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "src": 170,
+      "dst": 177,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": false,
+      "policies": {
+        "generic": {
+          "solved": true,
+          "attempts": 1
+        },
+        "wide": {
+          "solved": true,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": true,
+          "attempts": 1
+        },
+        "structural": {
+          "solved": true,
+          "attempts": 1
+        },
+        "learned": {
+          "solved": true,
+          "attempts": 1
+        },
+        "conditional": {
+          "solved": true,
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "src": 170,
+      "dst": 66,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": false,
+      "policies": {
+        "generic": {
+          "solved": true,
+          "attempts": 1
+        },
+        "wide": {
+          "solved": true,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": true,
+          "attempts": 1
+        },
+        "structural": {
+          "solved": true,
+          "attempts": 1
+        },
+        "learned": {
+          "solved": true,
+          "attempts": 1
+        },
+        "conditional": {
+          "solved": true,
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "src": 1133,
+      "dst": 1979,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1133,
+      "dst": 1780,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1133,
+      "dst": 3935,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1119,
+      "dst": 1629,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": true,
+          "attempts": 1
+        },
+        "wide": {
+          "solved": true,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": true,
+          "attempts": 1
+        },
+        "structural": {
+          "solved": true,
+          "attempts": 1
+        },
+        "learned": {
+          "solved": true,
+          "attempts": 1
+        },
+        "conditional": {
+          "solved": true,
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "src": 1119,
+      "dst": 99,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": true,
+          "attempts": 1
+        },
+        "wide": {
+          "solved": true,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": true,
+          "attempts": 1
+        },
+        "structural": {
+          "solved": true,
+          "attempts": 1
+        },
+        "learned": {
+          "solved": true,
+          "attempts": 1
+        },
+        "conditional": {
+          "solved": true,
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "src": 1119,
+      "dst": 359,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": true,
+          "attempts": 1
+        },
+        "wide": {
+          "solved": true,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": true,
+          "attempts": 1
+        },
+        "structural": {
+          "solved": true,
+          "attempts": 1
+        },
+        "learned": {
+          "solved": true,
+          "attempts": 1
+        },
+        "conditional": {
+          "solved": true,
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "src": 1849,
+      "dst": 1635,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1849,
+      "dst": 309,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1849,
+      "dst": 1430,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1869,
+      "dst": 1868,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1869,
+      "dst": 1867,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1869,
+      "dst": 3459,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1101,
+      "dst": 2710,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1101,
+      "dst": 2697,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1101,
+      "dst": 2725,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1334,
+      "dst": 2308,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1334,
+      "dst": 2789,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1334,
+      "dst": 1368,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": true,
+          "attempts": 1
+        },
+        "wide": {
+          "solved": true,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": true,
+          "attempts": 1
+        },
+        "structural": {
+          "solved": true,
+          "attempts": 1
+        },
+        "learned": {
+          "solved": true,
+          "attempts": 1
+        },
+        "conditional": {
+          "solved": true,
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "src": 1868,
+      "dst": 1446,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1868,
+      "dst": 1427,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1868,
+      "dst": 4127,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1594,
+      "dst": 882,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1594,
+      "dst": 619,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1594,
+      "dst": 727,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1687,
+      "dst": 1031,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1687,
+      "dst": 3316,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": false,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1687,
+      "dst": 1228,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1289,
+      "dst": 2847,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": true,
+          "attempts": 1
+        },
+        "wide": {
+          "solved": true,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": true,
+          "attempts": 1
+        },
+        "structural": {
+          "solved": true,
+          "attempts": 1
+        },
+        "learned": {
+          "solved": true,
+          "attempts": 1
+        },
+        "conditional": {
+          "solved": true,
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "src": 1289,
+      "dst": 411,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": true,
+          "attempts": 1
+        },
+        "wide": {
+          "solved": true,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": true,
+          "attempts": 1
+        },
+        "structural": {
+          "solved": true,
+          "attempts": 1
+        },
+        "learned": {
+          "solved": true,
+          "attempts": 1
+        },
+        "conditional": {
+          "solved": true,
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "src": 1289,
+      "dst": 614,
+      "negative": false,
+      "vampire": "Theorem",
+      "certified_replay": true,
+      "policies": {
+        "generic": {
+          "solved": true,
+          "attempts": 1
+        },
+        "wide": {
+          "solved": true,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": true,
+          "attempts": 1
+        },
+        "structural": {
+          "solved": true,
+          "attempts": 1
+        },
+        "learned": {
+          "solved": true,
+          "attempts": 1
+        },
+        "conditional": {
+          "solved": true,
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "src": 1068,
+      "dst": 4081,
+      "negative": true,
+      "vampire": "Unknown",
+      "certified_replay": false,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1374,
+      "dst": 969,
+      "negative": true,
+      "vampire": "Unknown",
+      "certified_replay": false,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1636,
+      "dst": 3924,
+      "negative": true,
+      "vampire": "Unknown",
+      "certified_replay": false,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1043,
+      "dst": 2071,
+      "negative": true,
+      "vampire": "Unknown",
+      "certified_replay": false,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1705,
+      "dst": 2779,
+      "negative": true,
+      "vampire": "Unknown",
+      "certified_replay": false,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1133,
+      "dst": 741,
+      "negative": true,
+      "vampire": "Unknown",
+      "certified_replay": false,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1119,
+      "dst": 3151,
+      "negative": true,
+      "vampire": "Unknown",
+      "certified_replay": false,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1849,
+      "dst": 4160,
+      "negative": true,
+      "vampire": "Unknown",
+      "certified_replay": false,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1869,
+      "dst": 3412,
+      "negative": true,
+      "vampire": "Unknown",
+      "certified_replay": false,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    },
+    {
+      "src": 1101,
+      "dst": 1453,
+      "negative": true,
+      "vampire": "Unknown",
+      "certified_replay": false,
+      "policies": {
+        "generic": {
+          "solved": false,
+          "attempts": 7
+        },
+        "wide": {
+          "solved": false,
+          "attempts": 1
+        },
+        "popularity": {
+          "solved": false,
+          "attempts": 7
+        },
+        "structural": {
+          "solved": false,
+          "attempts": 7
+        },
+        "learned": {
+          "solved": false,
+          "attempts": 7
+        },
+        "conditional": {
+          "solved": false,
+          "attempts": 7
+        }
+      }
+    }
+  ]
+}
