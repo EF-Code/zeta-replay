@@ -1,0 +1,50 @@
+[
+  {
+    "case": "c-eq",
+    "family": "symmetry",
+    "statement": "(a b : Bool) (h : a = b) : b = a",
+    "candidate": "exact h",
+    "initial": {
+      "accepted": false,
+      "code": 1,
+      "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  a = b\nbut is expected to have type\n  b = a\n'zr_case' depends on axioms: [sorryAx]\n",
+      "seconds": 0.917086
+    }
+  },
+  {
+    "case": "c-proj",
+    "family": "projection",
+    "statement": "(P Q R : Prop) (h : P ∧ (Q ∧ R)) : P",
+    "candidate": "exact h",
+    "initial": {
+      "accepted": false,
+      "code": 1,
+      "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  P ∧ Q ∧ R\nbut is expected to have type\n  P\n'zr_case' depends on axioms: [sorryAx]\n",
+      "seconds": 0.770467
+    }
+  },
+  {
+    "case": "c-imp",
+    "family": "application",
+    "statement": "(P Q R : Prop) (h : P → Q ∧ R) (hp : P) : Q ∧ R",
+    "candidate": "exact h",
+    "initial": {
+      "accepted": false,
+      "code": 1,
+      "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  P → Q ∧ R\nbut is expected to have type\n  Q ∧ R\n'zr_case' depends on axioms: [sorryAx]\n",
+      "seconds": 0.697584
+    }
+  },
+  {
+    "case": "c-rw",
+    "family": "rewrite",
+    "statement": "(P : Bool → Prop) (a b : Bool) (h : a = b) (hp : P a) : P b",
+    "candidate": "rw [h]; assumption",
+    "initial": {
+      "accepted": false,
+      "code": 1,
+      "diagnostic": "<case>:4:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  a\nin the target expression\n  P b\n\nP : Bool → Prop\na b : Bool\nh : a = b\nhp : P a\n⊢ P b\n'zr_case' depends on axioms: [sorryAx]\n",
+      "seconds": 0.740141
+    }
+  }
+]

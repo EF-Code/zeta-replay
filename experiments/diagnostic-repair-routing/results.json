@@ -1,0 +1,2496 @@
+{
+  "held_sha256": "1c72cbdcdee0fd82977bf748f027c9038c3fae1e0a3ea691788e2ce0c93b5a91",
+  "rank_sha256": "b8b5f6964dab156c41721dbe2710647f1ab3bdd13ae0e554b982290d5862686e",
+  "budget": [
+    1,
+    2,
+    3
+  ],
+  "generic_tactic": "first | assumption | rfl | solve_by_elim | simp_all | omega | grind",
+  "repair_tactics": {
+    "symmetry": "exact h.symm",
+    "left": "exact h.1",
+    "right": "exact h.2",
+    "apply": "apply h <;> assumption",
+    "rewrite_reverse": "rw [← h]; assumption",
+    "rewrite_forward": "rw [h]; assumption"
+  },
+  "scopes": {
+    "true": "authored core Lean logic/equality/application/rewrite goals",
+    "false": "authored invalid hypotheses to verify nonacceptance"
+  },
+  "true": {
+    "count": 16,
+    "generic": 16,
+    "any_repair": 16,
+    "diag": {
+      "1": 16,
+      "2": 16,
+      "3": 16
+    },
+    "syntax": {
+      "1": 8,
+      "2": 12,
+      "3": 14
+    },
+    "blind_expected": {
+      "1": 2.8,
+      "2": 5.6,
+      "3": 8.4
+    },
+    "routed": {
+      "application": 4,
+      "projection": 4,
+      "rewrite": 4,
+      "symmetry": 4
+    },
+    "replay_accepts": 32,
+    "replay_disagreements": 0,
+    "timeouts": 0
+  },
+  "false": {
+    "count": 8,
+    "generic": 0,
+    "any_repair": 0,
+    "diag": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "syntax": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "blind_expected": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0
+    },
+    "routed": {
+      "application": 2,
+      "projection": 0,
+      "rewrite": 2,
+      "symmetry": 0
+    },
+    "replay_accepts": 0,
+    "replay_disagreements": 0,
+    "timeouts": 0
+  },
+  "rows": [
+    {
+      "case": "eq-01",
+      "family": "symmetry",
+      "statement": "(α : Type) (x y : α) (h : x = y) : y = x",
+      "true": true,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  x = y\nbut is expected to have type\n  y = x\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 1.018452
+      },
+      "diagnostic_route": "symmetry",
+      "diagnostic_order": [
+        "symmetry",
+        "apply",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": 1,
+      "syntax_first_rank": 2,
+      "blind_expected": {
+        "1": 0.16666666666666663,
+        "2": 0.33333333333333337,
+        "3": 0.5
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.825295,
+          "replay": {
+            "accepted": true,
+            "code": 0,
+            "diagnostic": "'zr_case' does not depend on any axioms\n",
+            "seconds": 0.786965
+          },
+          "verified": true,
+          "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (x y : α) (h : x = y) : y = x := by\n  exact h.symm\n#print axioms zr_case\n"
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `x = y` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.934469,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `x = y` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.778031,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  x = y\nwith the goal\n  y = x\n\nα : Type\nx y : α\nh : x = y\n⊢ y = x\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.83297,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:12: error: No goals to be solved\n'zr_case' does not depend on any axioms\n",
+          "seconds": 0.77381,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:10: error: No goals to be solved\n'zr_case' does not depend on any axioms\n",
+          "seconds": 0.807212,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.913323,
+        "replay": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.775159
+        },
+        "verified": true,
+        "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (x y : α) (h : x = y) : y = x := by\n  first | assumption | rfl | solve_by_elim | simp_all | omega | grind\n#print axioms zr_case\n"
+      }
+    },
+    {
+      "case": "eq-02",
+      "family": "symmetry",
+      "statement": "(a b : Nat) (h : a + 1 = b + 1) : b + 1 = a + 1",
+      "true": true,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  a + 1 = b + 1\nbut is expected to have type\n  b + 1 = a + 1\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.967657
+      },
+      "diagnostic_route": "symmetry",
+      "diagnostic_order": [
+        "symmetry",
+        "apply",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": 1,
+      "syntax_first_rank": 2,
+      "blind_expected": {
+        "1": 0.16666666666666663,
+        "2": 0.33333333333333337,
+        "3": 0.5
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.715297,
+          "replay": {
+            "accepted": true,
+            "code": 0,
+            "diagnostic": "'zr_case' does not depend on any axioms\n",
+            "seconds": 0.786686
+          },
+          "verified": true,
+          "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (a b : Nat) (h : a + 1 = b + 1) : b + 1 = a + 1 := by\n  exact h.symm\n#print axioms zr_case\n"
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `a + 1 = b + 1` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.858883,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `a + 1 = b + 1` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.673493,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  a + 1 = b + 1\nwith the goal\n  b + 1 = a + 1\n\na b : Nat\nh : a + 1 = b + 1\n⊢ b + 1 = a + 1\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.756409,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:12: error: No goals to be solved\n'zr_case' does not depend on any axioms\n",
+          "seconds": 0.830462,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:10: error: No goals to be solved\n'zr_case' does not depend on any axioms\n",
+          "seconds": 0.751319,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.852744,
+        "replay": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.726447
+        },
+        "verified": true,
+        "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (a b : Nat) (h : a + 1 = b + 1) : b + 1 = a + 1 := by\n  first | assumption | rfl | solve_by_elim | simp_all | omega | grind\n#print axioms zr_case\n"
+      }
+    },
+    {
+      "case": "eq-03",
+      "family": "symmetry",
+      "statement": "(α : Type) (xs ys : List α) (h : xs ++ ys = ys ++ xs) : ys ++ xs = xs ++ ys",
+      "true": true,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  xs ++ ys = ys ++ xs\nbut is expected to have type\n  ys ++ xs = xs ++ ys\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.936596
+      },
+      "diagnostic_route": "symmetry",
+      "diagnostic_order": [
+        "symmetry",
+        "apply",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": 1,
+      "syntax_first_rank": 2,
+      "blind_expected": {
+        "1": 0.16666666666666663,
+        "2": 0.33333333333333337,
+        "3": 0.5
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.751039,
+          "replay": {
+            "accepted": true,
+            "code": 0,
+            "diagnostic": "'zr_case' does not depend on any axioms\n",
+            "seconds": 0.836407
+          },
+          "verified": true,
+          "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (xs ys : List α) (h : xs ++ ys = ys ++ xs) : ys ++ xs = xs ++ ys := by\n  exact h.symm\n#print axioms zr_case\n"
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `xs ++ ys = ys ++ xs` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.796228,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `xs ++ ys = ys ++ xs` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.757154,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  xs ++ ys = ys ++ xs\nwith the goal\n  ys ++ xs = xs ++ ys\n\nα : Type\nxs ys : List α\nh : xs ++ ys = ys ++ xs\n⊢ ys ++ xs = xs ++ ys\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.701293,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:12: error: No goals to be solved\n'zr_case' does not depend on any axioms\n",
+          "seconds": 0.808542,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:10: error: No goals to be solved\n'zr_case' does not depend on any axioms\n",
+          "seconds": 0.772161,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.756586,
+        "replay": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.855203
+        },
+        "verified": true,
+        "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (xs ys : List α) (h : xs ++ ys = ys ++ xs) : ys ++ xs = xs ++ ys := by\n  first | assumption | rfl | solve_by_elim | simp_all | omega | grind\n#print axioms zr_case\n"
+      }
+    },
+    {
+      "case": "eq-04",
+      "family": "symmetry",
+      "statement": "(α β : Type) (f : α → β) (x y : α) (h : f x = f y) : f y = f x",
+      "true": true,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  f x = f y\nbut is expected to have type\n  f y = f x\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.806485
+      },
+      "diagnostic_route": "symmetry",
+      "diagnostic_order": [
+        "symmetry",
+        "apply",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": 1,
+      "syntax_first_rank": 2,
+      "blind_expected": {
+        "1": 0.16666666666666663,
+        "2": 0.33333333333333337,
+        "3": 0.5
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.91918,
+          "replay": {
+            "accepted": true,
+            "code": 0,
+            "diagnostic": "'zr_case' does not depend on any axioms\n",
+            "seconds": 0.804358
+          },
+          "verified": true,
+          "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α β : Type) (f : α → β) (x y : α) (h : f x = f y) : f y = f x := by\n  exact h.symm\n#print axioms zr_case\n"
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `f x = f y` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.937571,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `f x = f y` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.89483,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  f x = f y\nwith the goal\n  f y = f x\n\nα β : Type\nf : α → β\nx y : α\nh : f x = f y\n⊢ f y = f x\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.766269,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:12: error: No goals to be solved\n'zr_case' does not depend on any axioms\n",
+          "seconds": 0.854312,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:10: error: No goals to be solved\n'zr_case' does not depend on any axioms\n",
+          "seconds": 0.862644,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.889103,
+        "replay": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.715804
+        },
+        "verified": true,
+        "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α β : Type) (f : α → β) (x y : α) (h : f x = f y) : f y = f x := by\n  first | assumption | rfl | solve_by_elim | simp_all | omega | grind\n#print axioms zr_case\n"
+      }
+    },
+    {
+      "case": "proj-01",
+      "family": "projection",
+      "statement": "(P Q : Prop) (h : P ∧ Q) : P",
+      "true": true,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  P ∧ Q\nbut is expected to have type\n  P\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.783886
+      },
+      "diagnostic_route": "left",
+      "diagnostic_order": [
+        "left",
+        "apply",
+        "symmetry",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": 1,
+      "syntax_first_rank": 3,
+      "blind_expected": {
+        "1": 0.16666666666666663,
+        "2": 0.33333333333333337,
+        "3": 0.5
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  And.symm h\nhas type\n  Q ∧ P\nbut is expected to have type\n  P\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.939858,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.751188,
+          "replay": {
+            "accepted": true,
+            "code": 0,
+            "diagnostic": "'zr_case' does not depend on any axioms\n",
+            "seconds": 0.956543
+          },
+          "verified": true,
+          "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P Q : Prop) (h : P ∧ Q) : P := by\n  exact h.1\n#print axioms zr_case\n"
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  h.right\nhas type\n  Q\nbut is expected to have type\n  P\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.879049,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  P ∧ Q\nwith the goal\n  P\n\nP Q : Prop\nh : P ∧ Q\n⊢ P\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.777435,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h` is a proof of\n  P ∧ Q\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.78685,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h` is a proof of\n  P ∧ Q\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.840201,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.822219,
+        "replay": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.773169
+        },
+        "verified": true,
+        "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P Q : Prop) (h : P ∧ Q) : P := by\n  first | assumption | rfl | solve_by_elim | simp_all | omega | grind\n#print axioms zr_case\n"
+      }
+    },
+    {
+      "case": "proj-02",
+      "family": "projection",
+      "statement": "(a b : Nat) (h : a ≤ b ∧ a ≠ b) : a ≠ b",
+      "true": true,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  a ≤ b ∧ a ≠ b\nbut is expected to have type\n  a ≠ b\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.892438
+      },
+      "diagnostic_route": "right",
+      "diagnostic_order": [
+        "right",
+        "apply",
+        "symmetry",
+        "left",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": 1,
+      "syntax_first_rank": 4,
+      "blind_expected": {
+        "1": 0.16666666666666663,
+        "2": 0.33333333333333337,
+        "3": 0.5
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  And.symm h\nhas type\n  a ≠ b ∧ a ≤ b\nbut is expected to have type\n  a ≠ b\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.864536,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  h.left\nhas type\n  a ≤ b\nbut is expected to have type\n  a ≠ b\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.882547,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.948132,
+          "replay": {
+            "accepted": true,
+            "code": 0,
+            "diagnostic": "'zr_case' does not depend on any axioms\n",
+            "seconds": 0.73964
+          },
+          "verified": true,
+          "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (a b : Nat) (h : a ≤ b ∧ a ≠ b) : a ≠ b := by\n  exact h.2\n#print axioms zr_case\n"
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  a ≤ b ∧ a ≠ b\nwith the goal\n  a ≠ b\n\na b : Nat\nh : a ≤ b ∧ a ≠ b\n⊢ a ≠ b\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.833598,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h` is a proof of\n  a ≤ b ∧ a ≠ b\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.798283,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h` is a proof of\n  a ≤ b ∧ a ≠ b\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.813904,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' depends on axioms: [propext]\n",
+        "seconds": 0.854451,
+        "replay": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' depends on axioms: [propext]\n",
+          "seconds": 0.823257
+        },
+        "verified": true,
+        "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (a b : Nat) (h : a ≤ b ∧ a ≠ b) : a ≠ b := by\n  first | assumption | rfl | solve_by_elim | simp_all | omega | grind\n#print axioms zr_case\n"
+      }
+    },
+    {
+      "case": "proj-03",
+      "family": "projection",
+      "statement": "(P Q R : Prop) (h : (P ∧ Q) ∧ R) : P ∧ Q",
+      "true": true,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  (P ∧ Q) ∧ R\nbut is expected to have type\n  P ∧ Q\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.845287
+      },
+      "diagnostic_route": "left",
+      "diagnostic_order": [
+        "left",
+        "apply",
+        "symmetry",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": 1,
+      "syntax_first_rank": 3,
+      "blind_expected": {
+        "1": 0.16666666666666663,
+        "2": 0.33333333333333337,
+        "3": 0.5
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  And.symm h\nhas type\n  R ∧ P ∧ Q\nbut is expected to have type\n  P ∧ Q\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.781059,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.817676,
+          "replay": {
+            "accepted": true,
+            "code": 0,
+            "diagnostic": "'zr_case' does not depend on any axioms\n",
+            "seconds": 0.756417
+          },
+          "verified": true,
+          "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P Q R : Prop) (h : (P ∧ Q) ∧ R) : P ∧ Q := by\n  exact h.1\n#print axioms zr_case\n"
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  h.right\nhas type\n  R\nbut is expected to have type\n  P ∧ Q\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.726567,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  (P ∧ Q) ∧ R\nwith the goal\n  P ∧ Q\n\nP Q R : Prop\nh : (P ∧ Q) ∧ R\n⊢ P ∧ Q\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.664484,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h` is a proof of\n  (P ∧ Q) ∧ R\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.711562,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h` is a proof of\n  (P ∧ Q) ∧ R\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.776777,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' depends on axioms: [propext]\n",
+        "seconds": 0.794334,
+        "replay": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' depends on axioms: [propext]\n",
+          "seconds": 0.801677
+        },
+        "verified": true,
+        "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P Q R : Prop) (h : (P ∧ Q) ∧ R) : P ∧ Q := by\n  first | assumption | rfl | solve_by_elim | simp_all | omega | grind\n#print axioms zr_case\n"
+      }
+    },
+    {
+      "case": "proj-04",
+      "family": "projection",
+      "statement": "(α : Type) (xs ys : List α) (h : xs = ys ∧ xs.reverse = ys.reverse) : xs.reverse = ys.reverse",
+      "true": true,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  xs = ys ∧ xs.reverse = ys.reverse\nbut is expected to have type\n  xs.reverse = ys.reverse\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.847884
+      },
+      "diagnostic_route": "right",
+      "diagnostic_order": [
+        "right",
+        "apply",
+        "symmetry",
+        "left",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": 1,
+      "syntax_first_rank": 4,
+      "blind_expected": {
+        "1": 0.16666666666666663,
+        "2": 0.33333333333333337,
+        "3": 0.5
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  And.symm h\nhas type\n  xs.reverse = ys.reverse ∧ xs = ys\nbut is expected to have type\n  xs.reverse = ys.reverse\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.840201,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  h.left\nhas type\n  xs = ys\nbut is expected to have type\n  xs.reverse = ys.reverse\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.854792,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.821355,
+          "replay": {
+            "accepted": true,
+            "code": 0,
+            "diagnostic": "'zr_case' does not depend on any axioms\n",
+            "seconds": 0.715417
+          },
+          "verified": true,
+          "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (xs ys : List α) (h : xs = ys ∧ xs.reverse = ys.reverse) : xs.reverse = ys.reverse := by\n  exact h.2\n#print axioms zr_case\n"
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  xs = ys ∧ xs.reverse = ys.reverse\nwith the goal\n  xs.reverse = ys.reverse\n\nα : Type\nxs ys : List α\nh : xs = ys ∧ xs.reverse = ys.reverse\n⊢ xs.reverse = ys.reverse\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.727565,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h` is a proof of\n  xs = ys ∧ xs.reverse = ys.reverse\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.775942,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h` is a proof of\n  xs = ys ∧ xs.reverse = ys.reverse\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.811106,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' depends on axioms: [propext]\n",
+        "seconds": 0.732939,
+        "replay": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' depends on axioms: [propext]\n",
+          "seconds": 0.819701
+        },
+        "verified": true,
+        "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (xs ys : List α) (h : xs = ys ∧ xs.reverse = ys.reverse) : xs.reverse = ys.reverse := by\n  first | assumption | rfl | solve_by_elim | simp_all | omega | grind\n#print axioms zr_case\n"
+      }
+    },
+    {
+      "case": "apply-01",
+      "family": "application",
+      "statement": "(P Q : Prop) (h : P → Q) (hp : P) : Q",
+      "true": true,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  P → Q\nbut is expected to have type\n  Q\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.769382
+      },
+      "diagnostic_route": "apply",
+      "diagnostic_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": 1,
+      "syntax_first_rank": 1,
+      "blind_expected": {
+        "1": 0.16666666666666663,
+        "2": 0.33333333333333337,
+        "3": 0.5
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:10: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression\n  h\nof type `P → Q`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.789996,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections cannot be used on functions, and\n  h\nhas function type `P → Q`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.832133,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections cannot be used on functions, and\n  h\nhas function type `P → Q`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.776685,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.762993,
+          "replay": {
+            "accepted": true,
+            "code": 0,
+            "diagnostic": "'zr_case' does not depend on any axioms\n",
+            "seconds": 0.79995
+          },
+          "verified": true,
+          "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P Q : Prop) (h : P → Q) (hp : P) : Q := by\n  apply h <;> assumption\n#print axioms zr_case\n"
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h ?a✝` is a proof of\n  Q\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.843133,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h ?a✝` is a proof of\n  Q\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.684806,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.801874,
+        "replay": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.777604
+        },
+        "verified": true,
+        "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P Q : Prop) (h : P → Q) (hp : P) : Q := by\n  first | assumption | rfl | solve_by_elim | simp_all | omega | grind\n#print axioms zr_case\n"
+      }
+    },
+    {
+      "case": "apply-02",
+      "family": "application",
+      "statement": "(P Q R : Prop) (h : P → Q → R) (hp : P) (hq : Q) : R",
+      "true": true,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  P → Q → R\nbut is expected to have type\n  R\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.725528
+      },
+      "diagnostic_route": "apply",
+      "diagnostic_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": 1,
+      "syntax_first_rank": 1,
+      "blind_expected": {
+        "1": 0.16666666666666663,
+        "2": 0.33333333333333337,
+        "3": 0.5
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:10: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression\n  h\nof type `P → Q → R`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.72595,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections cannot be used on functions, and\n  h\nhas function type `P → Q → R`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.82954,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections cannot be used on functions, and\n  h\nhas function type `P → Q → R`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.763386,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.691627,
+          "replay": {
+            "accepted": true,
+            "code": 0,
+            "diagnostic": "'zr_case' does not depend on any axioms\n",
+            "seconds": 0.73449
+          },
+          "verified": true,
+          "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P Q R : Prop) (h : P → Q → R) (hp : P) (hq : Q) : R := by\n  apply h <;> assumption\n#print axioms zr_case\n"
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h ?a✝ ?a✝¹` is a proof of\n  R\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.787985,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h ?a✝ ?a✝¹` is a proof of\n  R\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.723234,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.728148,
+        "replay": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.699879
+        },
+        "verified": true,
+        "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P Q R : Prop) (h : P → Q → R) (hp : P) (hq : Q) : R := by\n  first | assumption | rfl | solve_by_elim | simp_all | omega | grind\n#print axioms zr_case\n"
+      }
+    },
+    {
+      "case": "apply-03",
+      "family": "application",
+      "statement": "(P Q : Nat → Prop) (h : ∀ n, P n → Q n) (n : Nat) (hp : P n) : Q n",
+      "true": true,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  ∀ (n : Nat), P n → Q n\nbut is expected to have type\n  Q n\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.781168
+      },
+      "diagnostic_route": "apply",
+      "diagnostic_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": 1,
+      "syntax_first_rank": 1,
+      "blind_expected": {
+        "1": 0.16666666666666663,
+        "2": 0.33333333333333337,
+        "3": 0.5
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:10: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression\n  h\nof type `∀ (n : Nat), P n → Q n`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.775029,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections cannot be used on functions, and\n  h\nhas function type `∀ (n : Nat), P n → Q n`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.719262,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections cannot be used on functions, and\n  h\nhas function type `∀ (n : Nat), P n → Q n`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.833885,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.77385,
+          "replay": {
+            "accepted": true,
+            "code": 0,
+            "diagnostic": "'zr_case' does not depend on any axioms\n",
+            "seconds": 0.711757
+          },
+          "verified": true,
+          "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P Q : Nat → Prop) (h : ∀ n, P n → Q n) (n : Nat) (hp : P n) : Q n := by\n  apply h <;> assumption\n#print axioms zr_case\n"
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h ?n ?a✝` is a proof of\n  Q ?n\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.79993,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h ?n ?a✝` is a proof of\n  Q ?n\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.739129,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.788719,
+        "replay": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.841549
+        },
+        "verified": true,
+        "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P Q : Nat → Prop) (h : ∀ n, P n → Q n) (n : Nat) (hp : P n) : Q n := by\n  first | assumption | rfl | solve_by_elim | simp_all | omega | grind\n#print axioms zr_case\n"
+      }
+    },
+    {
+      "case": "apply-04",
+      "family": "application",
+      "statement": "(α : Type) (P Q : α → Prop) (h : ∀ x, P x → Q x) (x : α) (hp : P x) : Q x",
+      "true": true,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  ∀ (x : α), P x → Q x\nbut is expected to have type\n  Q x\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.759873
+      },
+      "diagnostic_route": "apply",
+      "diagnostic_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": 1,
+      "syntax_first_rank": 1,
+      "blind_expected": {
+        "1": 0.16666666666666663,
+        "2": 0.33333333333333337,
+        "3": 0.5
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:10: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression\n  h\nof type `∀ (x : α), P x → Q x`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.748025,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections cannot be used on functions, and\n  h\nhas function type `∀ (x : α), P x → Q x`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.755392,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections cannot be used on functions, and\n  h\nhas function type `∀ (x : α), P x → Q x`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.698028,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.738099,
+          "replay": {
+            "accepted": true,
+            "code": 0,
+            "diagnostic": "'zr_case' does not depend on any axioms\n",
+            "seconds": 0.795842
+          },
+          "verified": true,
+          "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (P Q : α → Prop) (h : ∀ x, P x → Q x) (x : α) (hp : P x) : Q x := by\n  apply h <;> assumption\n#print axioms zr_case\n"
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h ?x ?a✝` is a proof of\n  Q ?x\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.731062,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h ?x ?a✝` is a proof of\n  Q ?x\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.684886,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.733622,
+        "replay": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.837771
+        },
+        "verified": true,
+        "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (P Q : α → Prop) (h : ∀ x, P x → Q x) (x : α) (hp : P x) : Q x := by\n  first | assumption | rfl | solve_by_elim | simp_all | omega | grind\n#print axioms zr_case\n"
+      }
+    },
+    {
+      "case": "rw-01",
+      "family": "rewrite",
+      "statement": "(α : Type) (P : α → Prop) (x y : α) (h : x = y) (hp : P x) : P y",
+      "true": true,
+      "initial_tactic": "rw [h]; assumption",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  x\nin the target expression\n  P y\n\nα : Type\nP : α → Prop\nx y : α\nh : x = y\nhp : P x\n⊢ P y\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.912384
+      },
+      "diagnostic_route": "rewrite_reverse",
+      "diagnostic_order": [
+        "rewrite_reverse",
+        "symmetry",
+        "left",
+        "right",
+        "apply"
+      ],
+      "syntax_order": [
+        "rewrite_reverse",
+        "symmetry",
+        "left",
+        "right",
+        "apply"
+      ],
+      "diagnostic_first_rank": 1,
+      "syntax_first_rank": 1,
+      "blind_expected": {
+        "1": 0.19999999999999996,
+        "2": 0.4,
+        "3": 0.6
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  Eq.symm h\nhas type\n  y = x\nbut is expected to have type\n  P y\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.874722,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `x = y` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.83694,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `x = y` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.835466,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  x = y\nwith the goal\n  P y\n\nα : Type\nP : α → Prop\nx y : α\nh : x = y\nhp : P x\n⊢ P y\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.776747,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.79528,
+          "replay": {
+            "accepted": true,
+            "code": 0,
+            "diagnostic": "'zr_case' does not depend on any axioms\n",
+            "seconds": 0.71199
+          },
+          "verified": true,
+          "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (P : α → Prop) (x y : α) (h : x = y) (hp : P x) : P y := by\n  rw [← h]; assumption\n#print axioms zr_case\n"
+        }
+      },
+      "generic": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.76959,
+        "replay": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.729907
+        },
+        "verified": true,
+        "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (P : α → Prop) (x y : α) (h : x = y) (hp : P x) : P y := by\n  first | assumption | rfl | solve_by_elim | simp_all | omega | grind\n#print axioms zr_case\n"
+      }
+    },
+    {
+      "case": "rw-02",
+      "family": "rewrite",
+      "statement": "(P : Nat → Prop) (a b : Nat) (h : a + 1 = b + 1) (hp : P (a + 1)) : P (b + 1)",
+      "true": true,
+      "initial_tactic": "rw [h]; assumption",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  a + 1\nin the target expression\n  P (b + 1)\n\nP : Nat → Prop\na b : Nat\nh : a + 1 = b + 1\nhp : P (a + 1)\n⊢ P (b + 1)\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.83685
+      },
+      "diagnostic_route": "rewrite_reverse",
+      "diagnostic_order": [
+        "rewrite_reverse",
+        "symmetry",
+        "left",
+        "right",
+        "apply"
+      ],
+      "syntax_order": [
+        "rewrite_reverse",
+        "symmetry",
+        "left",
+        "right",
+        "apply"
+      ],
+      "diagnostic_first_rank": 1,
+      "syntax_first_rank": 1,
+      "blind_expected": {
+        "1": 0.19999999999999996,
+        "2": 0.4,
+        "3": 0.6
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  Eq.symm h\nhas type\n  b + 1 = a + 1\nbut is expected to have type\n  P (b + 1)\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.744072,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `a + 1 = b + 1` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.942944,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `a + 1 = b + 1` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.898338,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  a + 1 = b + 1\nwith the goal\n  P (b + 1)\n\nP : Nat → Prop\na b : Nat\nh : a + 1 = b + 1\nhp : P (a + 1)\n⊢ P (b + 1)\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.851894,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.736108,
+          "replay": {
+            "accepted": true,
+            "code": 0,
+            "diagnostic": "'zr_case' does not depend on any axioms\n",
+            "seconds": 0.72209
+          },
+          "verified": true,
+          "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P : Nat → Prop) (a b : Nat) (h : a + 1 = b + 1) (hp : P (a + 1)) : P (b + 1) := by\n  rw [← h]; assumption\n#print axioms zr_case\n"
+        }
+      },
+      "generic": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' depends on axioms: [propext]\n",
+        "seconds": 0.760718,
+        "replay": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' depends on axioms: [propext]\n",
+          "seconds": 0.861819
+        },
+        "verified": true,
+        "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P : Nat → Prop) (a b : Nat) (h : a + 1 = b + 1) (hp : P (a + 1)) : P (b + 1) := by\n  first | assumption | rfl | solve_by_elim | simp_all | omega | grind\n#print axioms zr_case\n"
+      }
+    },
+    {
+      "case": "rw-03",
+      "family": "rewrite",
+      "statement": "(α : Type) (P : List α → Prop) (xs ys : List α) (h : xs = ys) (hp : P xs.reverse) : P ys.reverse",
+      "true": true,
+      "initial_tactic": "rw [h]; assumption",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  xs\nin the target expression\n  P ys.reverse\n\nα : Type\nP : List α → Prop\nxs ys : List α\nh : xs = ys\nhp : P xs.reverse\n⊢ P ys.reverse\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.852044
+      },
+      "diagnostic_route": "rewrite_reverse",
+      "diagnostic_order": [
+        "rewrite_reverse",
+        "symmetry",
+        "left",
+        "right",
+        "apply"
+      ],
+      "syntax_order": [
+        "rewrite_reverse",
+        "symmetry",
+        "left",
+        "right",
+        "apply"
+      ],
+      "diagnostic_first_rank": 1,
+      "syntax_first_rank": 1,
+      "blind_expected": {
+        "1": 0.19999999999999996,
+        "2": 0.4,
+        "3": 0.6
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  Eq.symm h\nhas type\n  ys = xs\nbut is expected to have type\n  P ys.reverse\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.769212,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `xs = ys` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.8779,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `xs = ys` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.887911,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  xs = ys\nwith the goal\n  P ys.reverse\n\nα : Type\nP : List α → Prop\nxs ys : List α\nh : xs = ys\nhp : P xs.reverse\n⊢ P ys.reverse\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.817766,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.73485,
+          "replay": {
+            "accepted": true,
+            "code": 0,
+            "diagnostic": "'zr_case' does not depend on any axioms\n",
+            "seconds": 0.728238
+          },
+          "verified": true,
+          "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (P : List α → Prop) (xs ys : List α) (h : xs = ys) (hp : P xs.reverse) : P ys.reverse := by\n  rw [← h]; assumption\n#print axioms zr_case\n"
+        }
+      },
+      "generic": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.798587,
+        "replay": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.82014
+        },
+        "verified": true,
+        "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (P : List α → Prop) (xs ys : List α) (h : xs = ys) (hp : P xs.reverse) : P ys.reverse := by\n  first | assumption | rfl | solve_by_elim | simp_all | omega | grind\n#print axioms zr_case\n"
+      }
+    },
+    {
+      "case": "rw-04",
+      "family": "rewrite",
+      "statement": "(α β : Type) (f : α → β) (P : β → Prop) (x y : α) (h : x = y) (hp : P (f x)) : P (f y)",
+      "true": true,
+      "initial_tactic": "rw [h]; assumption",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  x\nin the target expression\n  P (f y)\n\nα β : Type\nf : α → β\nP : β → Prop\nx y : α\nh : x = y\nhp : P (f x)\n⊢ P (f y)\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.824194
+      },
+      "diagnostic_route": "rewrite_reverse",
+      "diagnostic_order": [
+        "rewrite_reverse",
+        "symmetry",
+        "left",
+        "right",
+        "apply"
+      ],
+      "syntax_order": [
+        "rewrite_reverse",
+        "symmetry",
+        "left",
+        "right",
+        "apply"
+      ],
+      "diagnostic_first_rank": 1,
+      "syntax_first_rank": 1,
+      "blind_expected": {
+        "1": 0.19999999999999996,
+        "2": 0.4,
+        "3": 0.6
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  Eq.symm h\nhas type\n  y = x\nbut is expected to have type\n  P (f y)\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.748934,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `x = y` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.734197,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `x = y` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.761769,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  x = y\nwith the goal\n  P (f y)\n\nα β : Type\nf : α → β\nP : β → Prop\nx y : α\nh : x = y\nhp : P (f x)\n⊢ P (f y)\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.827145,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.772428,
+          "replay": {
+            "accepted": true,
+            "code": 0,
+            "diagnostic": "'zr_case' does not depend on any axioms\n",
+            "seconds": 0.870412
+          },
+          "verified": true,
+          "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α β : Type) (f : α → β) (P : β → Prop) (x y : α) (h : x = y) (hp : P (f x)) : P (f y) := by\n  rw [← h]; assumption\n#print axioms zr_case\n"
+        }
+      },
+      "generic": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.907775,
+        "replay": {
+          "accepted": true,
+          "code": 0,
+          "diagnostic": "'zr_case' does not depend on any axioms\n",
+          "seconds": 0.879919
+        },
+        "verified": true,
+        "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α β : Type) (f : α → β) (P : β → Prop) (x y : α) (h : x = y) (hp : P (f x)) : P (f y) := by\n  first | assumption | rfl | solve_by_elim | simp_all | omega | grind\n#print axioms zr_case\n"
+      }
+    },
+    {
+      "case": "neg-01",
+      "family": "symmetry",
+      "statement": "(α : Type) (x y z : α) (h : x = y) : z = x",
+      "true": false,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  x = y\nbut is expected to have type\n  z = x\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.777953
+      },
+      "diagnostic_route": null,
+      "diagnostic_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": null,
+      "syntax_first_rank": null,
+      "blind_expected": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  Eq.symm h\nhas type\n  y = x\nbut is expected to have type\n  z = x\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.848244,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `x = y` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.793768,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `x = y` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.829593,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  x = y\nwith the goal\n  z = x\n\nα : Type\nx y z : α\nh : x = y\n⊢ z = x\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.985423,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  y\nin the target expression\n  z = x\n\nα : Type\nx y z : α\nh : x = y\n⊢ z = x\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.890284,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:10: error: Tactic `assumption` failed\n\nα : Type\nx y z : α\nh : x = y\n⊢ z = y\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.90971,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:3:62: error: unsolved goals\nα : Type\nx y z : α\nh : x = y\n⊢ z = y\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.798075,
+        "replay": null,
+        "verified": false
+      }
+    },
+    {
+      "case": "neg-02",
+      "family": "symmetry",
+      "statement": "(a b c : Nat) (h : a = b) : c = b",
+      "true": false,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  a = b\nbut is expected to have type\n  c = b\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.767701
+      },
+      "diagnostic_route": null,
+      "diagnostic_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": null,
+      "syntax_first_rank": null,
+      "blind_expected": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  Eq.symm h\nhas type\n  b = a\nbut is expected to have type\n  c = b\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.827122,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `a = b` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.734198,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `a = b` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.758936,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  a = b\nwith the goal\n  c = b\n\na b c : Nat\nh : a = b\n⊢ c = b\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.872168,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:12: error: Tactic `assumption` failed\n\na b c : Nat\nh : a = b\n⊢ c = a\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.843611,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  a\nin the target expression\n  c = b\n\na b c : Nat\nh : a = b\n⊢ c = b\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.97186,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:64: error: `grind` failed\ncase grind\na b c : Nat\nh : a = b\nh_1 : ¬c = b\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] a = b\n    [prop] ¬c = b\n  [eqc] False propositions\n    [prop] c = b\n  [eqc] Equivalence classes\n    [eqc] {a, b}\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.867887,
+        "replay": null,
+        "verified": false
+      }
+    },
+    {
+      "case": "neg-03",
+      "family": "projection",
+      "statement": "(P Q R : Prop) (h : P ∧ Q) : R",
+      "true": false,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  P ∧ Q\nbut is expected to have type\n  R\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.859079
+      },
+      "diagnostic_route": null,
+      "diagnostic_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": null,
+      "syntax_first_rank": null,
+      "blind_expected": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  And.symm h\nhas type\n  Q ∧ P\nbut is expected to have type\n  R\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.804892,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  h.left\nhas type\n  P\nbut is expected to have type\n  R\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.913382,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  h.right\nhas type\n  Q\nbut is expected to have type\n  R\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.918375,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  P ∧ Q\nwith the goal\n  R\n\nP Q R : Prop\nh : P ∧ Q\n⊢ R\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.777993,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h` is a proof of\n  P ∧ Q\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.931476,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h` is a proof of\n  P ∧ Q\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.864336,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:64: error: `grind` failed\ncase grind\nP Q R : Prop\nh : P ∧ Q\nh_1 : ¬R\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] P ∧ Q\n    [prop] ¬R\n  [eqc] True propositions\n    [prop] P\n    [prop] Q\n    [prop] P ∧ Q\n  [eqc] False propositions\n    [prop] R\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.851944,
+        "replay": null,
+        "verified": false
+      }
+    },
+    {
+      "case": "neg-04",
+      "family": "projection",
+      "statement": "(P Q : Prop) (h : P ∧ Q) : False",
+      "true": false,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  P ∧ Q\nbut is expected to have type\n  False\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.847846
+      },
+      "diagnostic_route": null,
+      "diagnostic_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": null,
+      "syntax_first_rank": null,
+      "blind_expected": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  And.symm h\nhas type\n  Q ∧ P\nbut is expected to have type\n  False\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.88382,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  h.left\nhas type\n  P\nbut is expected to have type\n  False\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.976171,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  h.right\nhas type\n  Q\nbut is expected to have type\n  False\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.891633,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  P ∧ Q\nwith the goal\n  False\n\nP Q : Prop\nh : P ∧ Q\n⊢ False\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.849678,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h` is a proof of\n  P ∧ Q\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.806369,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h` is a proof of\n  P ∧ Q\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.819521,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:64: error: `grind` failed\ncase grind\nP Q : Prop\nh : P ∧ Q\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] P ∧ Q\n  [eqc] True propositions\n    [prop] P\n    [prop] Q\n    [prop] P ∧ Q\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.906516,
+        "replay": null,
+        "verified": false
+      }
+    },
+    {
+      "case": "neg-05",
+      "family": "application",
+      "statement": "(P Q : Prop) (h : P → Q) : Q",
+      "true": false,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  P → Q\nbut is expected to have type\n  Q\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.903739
+      },
+      "diagnostic_route": "apply",
+      "diagnostic_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": null,
+      "syntax_first_rank": null,
+      "blind_expected": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:10: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression\n  h\nof type `P → Q`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.780017,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections cannot be used on functions, and\n  h\nhas function type `P → Q`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.864451,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections cannot be used on functions, and\n  h\nhas function type `P → Q`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.824174,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:14: error: Tactic `assumption` failed\n\nP Q : Prop\nh : P → Q\n⊢ P\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.742778,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h ?a✝` is a proof of\n  Q\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.8271,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h ?a✝` is a proof of\n  Q\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.848932,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:64: error: `grind` failed\ncase grind\nP Q : Prop\nh : P → Q\nh_1 : ¬Q\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] P → Q\n    [prop] ¬Q\n  [eqc] True propositions\n    [prop] P → Q\n  [eqc] False propositions\n    [prop] P\n    [prop] Q\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.899624,
+        "replay": null,
+        "verified": false
+      }
+    },
+    {
+      "case": "neg-06",
+      "family": "application",
+      "statement": "(P Q R : Prop) (h : P → Q → R) (hp : P) : R",
+      "true": false,
+      "initial_tactic": "exact h",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:2: error: Type mismatch\n  h\nhas type\n  P → Q → R\nbut is expected to have type\n  R\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.856606
+      },
+      "diagnostic_route": "apply",
+      "diagnostic_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "syntax_order": [
+        "apply",
+        "symmetry",
+        "left",
+        "right",
+        "rewrite_reverse",
+        "rewrite_forward"
+      ],
+      "diagnostic_first_rank": null,
+      "syntax_first_rank": null,
+      "blind_expected": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:10: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression\n  h\nof type `P → Q → R`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.932568,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections cannot be used on functions, and\n  h\nhas function type `P → Q → R`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 1.042684,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections cannot be used on functions, and\n  h\nhas function type `P → Q → R`\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.843119,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:14: error: Tactic `assumption` failed\n\ncase a\nP Q R : Prop\nh : P → Q → R\nhp : P\n⊢ Q\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.872242,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h ?a✝ ?a✝¹` is a proof of\n  R\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.756706,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_forward": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h ?a✝ ?a✝¹` is a proof of\n  R\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.848937,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:3:63: error: unsolved goals\nP Q R : Prop\nh : Q → R\nhp : P\n⊢ R\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.890885,
+        "replay": null,
+        "verified": false
+      }
+    },
+    {
+      "case": "neg-07",
+      "family": "rewrite",
+      "statement": "(α : Type) (P : α → Prop) (x y z : α) (h : x = y) (hp : P x) : P z",
+      "true": false,
+      "initial_tactic": "rw [h]; assumption",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  x\nin the target expression\n  P z\n\nα : Type\nP : α → Prop\nx y z : α\nh : x = y\nhp : P x\n⊢ P z\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.824356
+      },
+      "diagnostic_route": "rewrite_reverse",
+      "diagnostic_order": [
+        "rewrite_reverse",
+        "symmetry",
+        "left",
+        "right",
+        "apply"
+      ],
+      "syntax_order": [
+        "rewrite_reverse",
+        "symmetry",
+        "left",
+        "right",
+        "apply"
+      ],
+      "diagnostic_first_rank": null,
+      "syntax_first_rank": null,
+      "blind_expected": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  Eq.symm h\nhas type\n  y = x\nbut is expected to have type\n  P z\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.939552,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `x = y` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 1.023747,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `x = y` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.843819,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  x = y\nwith the goal\n  P z\n\nα : Type\nP : α → Prop\nx y z : α\nh : x = y\nhp : P x\n⊢ P z\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.763876,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  y\nin the target expression\n  P z\n\nα : Type\nP : α → Prop\nx y z : α\nh : x = y\nhp : P x\n⊢ P z\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.767203,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:3:86: error: unsolved goals\nα : Type\nP : α → Prop\nx y z : α\nh : x = y\nhp : P y\n⊢ P z\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.740599,
+        "replay": null,
+        "verified": false
+      }
+    },
+    {
+      "case": "neg-08",
+      "family": "rewrite",
+      "statement": "(P : Nat → Prop) (a b : Nat) (h : a = b) (hp : P a) : P (b + 1)",
+      "true": false,
+      "initial_tactic": "rw [h]; assumption",
+      "initial": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  a\nin the target expression\n  P (b + 1)\n\nP : Nat → Prop\na b : Nat\nh : a = b\nhp : P a\n⊢ P (b + 1)\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.906479
+      },
+      "diagnostic_route": "rewrite_reverse",
+      "diagnostic_order": [
+        "rewrite_reverse",
+        "symmetry",
+        "left",
+        "right",
+        "apply"
+      ],
+      "syntax_order": [
+        "rewrite_reverse",
+        "symmetry",
+        "left",
+        "right",
+        "apply"
+      ],
+      "diagnostic_first_rank": null,
+      "syntax_first_rank": null,
+      "blind_expected": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "repairs": {
+        "symmetry": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Type mismatch\n  Eq.symm h\nhas type\n  b = a\nbut is expected to have type\n  P (b + 1)\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.938702,
+          "replay": null,
+          "verified": false
+        },
+        "left": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `a = b` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.976573,
+          "replay": null,
+          "verified": false
+        },
+        "right": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h\nhas type `a = b` which has no fields.\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.84258,
+          "replay": null,
+          "verified": false
+        },
+        "apply": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:2: error: Tactic `apply` failed: could not unify the type of `h`\n  a = b\nwith the goal\n  P (b + 1)\n\nP : Nat → Prop\na b : Nat\nh : a = b\nhp : P a\n⊢ P (b + 1)\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.844355,
+          "replay": null,
+          "verified": false
+        },
+        "rewrite_reverse": {
+          "accepted": false,
+          "code": 1,
+          "diagnostic": "<case>:4:12: error: Tactic `assumption` failed\n\nP : Nat → Prop\na b : Nat\nh : a = b\nhp : P a\n⊢ P (a + 1)\n'zr_case' depends on axioms: [sorryAx]\n",
+          "seconds": 0.819926,
+          "replay": null,
+          "verified": false
+        }
+      },
+      "generic": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:3:83: error: unsolved goals\nP : Nat → Prop\na b : Nat\nh : a = b\nhp : P b\n⊢ P (b + 1)\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 1.018276,
+        "replay": null,
+        "verified": false
+      }
+    }
+  ],
+  "wall_seconds": 59.921304,
+  "lean_version": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)"
+}

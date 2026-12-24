@@ -1,0 +1,423 @@
+{
+  "tactic": "first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)",
+  "true_verified": 16,
+  "false_verified": 0,
+  "rows": [
+    {
+      "case": "eq-01",
+      "true": true,
+      "family": "symmetry",
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.944836
+      },
+      "replay": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.784911
+      },
+      "verified": true,
+      "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (x y : α) (h : x = y) : y = x := by\n  first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)\n#print axioms zr_case\n"
+    },
+    {
+      "case": "eq-02",
+      "true": true,
+      "family": "symmetry",
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.950574
+      },
+      "replay": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.812196
+      },
+      "verified": true,
+      "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (a b : Nat) (h : a + 1 = b + 1) : b + 1 = a + 1 := by\n  first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)\n#print axioms zr_case\n"
+    },
+    {
+      "case": "eq-03",
+      "true": true,
+      "family": "symmetry",
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.837762
+      },
+      "replay": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.794867
+      },
+      "verified": true,
+      "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (xs ys : List α) (h : xs ++ ys = ys ++ xs) : ys ++ xs = xs ++ ys := by\n  first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)\n#print axioms zr_case\n"
+    },
+    {
+      "case": "eq-04",
+      "true": true,
+      "family": "symmetry",
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.875328
+      },
+      "replay": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.820015
+      },
+      "verified": true,
+      "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α β : Type) (f : α → β) (x y : α) (h : f x = f y) : f y = f x := by\n  first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)\n#print axioms zr_case\n"
+    },
+    {
+      "case": "proj-01",
+      "true": true,
+      "family": "projection",
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.871801
+      },
+      "replay": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.93529
+      },
+      "verified": true,
+      "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P Q : Prop) (h : P ∧ Q) : P := by\n  first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)\n#print axioms zr_case\n"
+    },
+    {
+      "case": "proj-02",
+      "true": true,
+      "family": "projection",
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' depends on axioms: [propext]\n",
+        "seconds": 0.920586
+      },
+      "replay": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' depends on axioms: [propext]\n",
+        "seconds": 0.975179
+      },
+      "verified": true,
+      "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (a b : Nat) (h : a ≤ b ∧ a ≠ b) : a ≠ b := by\n  first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)\n#print axioms zr_case\n"
+    },
+    {
+      "case": "proj-03",
+      "true": true,
+      "family": "projection",
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' depends on axioms: [propext]\n",
+        "seconds": 0.848608
+      },
+      "replay": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' depends on axioms: [propext]\n",
+        "seconds": 0.872245
+      },
+      "verified": true,
+      "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P Q R : Prop) (h : (P ∧ Q) ∧ R) : P ∧ Q := by\n  first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)\n#print axioms zr_case\n"
+    },
+    {
+      "case": "proj-04",
+      "true": true,
+      "family": "projection",
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' depends on axioms: [propext]\n",
+        "seconds": 0.871163
+      },
+      "replay": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' depends on axioms: [propext]\n",
+        "seconds": 0.916768
+      },
+      "verified": true,
+      "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (xs ys : List α) (h : xs = ys ∧ xs.reverse = ys.reverse) : xs.reverse = ys.reverse := by\n  first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)\n#print axioms zr_case\n"
+    },
+    {
+      "case": "apply-01",
+      "true": true,
+      "family": "application",
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.84347
+      },
+      "replay": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.910381
+      },
+      "verified": true,
+      "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P Q : Prop) (h : P → Q) (hp : P) : Q := by\n  first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)\n#print axioms zr_case\n"
+    },
+    {
+      "case": "apply-02",
+      "true": true,
+      "family": "application",
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.840379
+      },
+      "replay": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.87124
+      },
+      "verified": true,
+      "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P Q R : Prop) (h : P → Q → R) (hp : P) (hq : Q) : R := by\n  first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)\n#print axioms zr_case\n"
+    },
+    {
+      "case": "apply-03",
+      "true": true,
+      "family": "application",
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.828875
+      },
+      "replay": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.913367
+      },
+      "verified": true,
+      "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P Q : Nat → Prop) (h : ∀ n, P n → Q n) (n : Nat) (hp : P n) : Q n := by\n  first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)\n#print axioms zr_case\n"
+    },
+    {
+      "case": "apply-04",
+      "true": true,
+      "family": "application",
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.78319
+      },
+      "replay": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.849911
+      },
+      "verified": true,
+      "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (P Q : α → Prop) (h : ∀ x, P x → Q x) (x : α) (hp : P x) : Q x := by\n  first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)\n#print axioms zr_case\n"
+    },
+    {
+      "case": "rw-01",
+      "true": true,
+      "family": "rewrite",
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.93026
+      },
+      "replay": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.967814
+      },
+      "verified": true,
+      "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (P : α → Prop) (x y : α) (h : x = y) (hp : P x) : P y := by\n  first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)\n#print axioms zr_case\n"
+    },
+    {
+      "case": "rw-02",
+      "true": true,
+      "family": "rewrite",
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' depends on axioms: [propext]\n",
+        "seconds": 0.950493
+      },
+      "replay": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' depends on axioms: [propext]\n",
+        "seconds": 0.99123
+      },
+      "verified": true,
+      "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (P : Nat → Prop) (a b : Nat) (h : a + 1 = b + 1) (hp : P (a + 1)) : P (b + 1) := by\n  first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)\n#print axioms zr_case\n"
+    },
+    {
+      "case": "rw-03",
+      "true": true,
+      "family": "rewrite",
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.794471
+      },
+      "replay": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.845286
+      },
+      "verified": true,
+      "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α : Type) (P : List α → Prop) (xs ys : List α) (h : xs = ys) (hp : P xs.reverse) : P ys.reverse := by\n  first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)\n#print axioms zr_case\n"
+    },
+    {
+      "case": "rw-04",
+      "true": true,
+      "family": "rewrite",
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.883782
+      },
+      "replay": {
+        "accepted": true,
+        "code": 0,
+        "diagnostic": "'zr_case' does not depend on any axioms\n",
+        "seconds": 0.844078
+      },
+      "verified": true,
+      "certificate": "import Lean\nset_option maxHeartbeats 50000\ntheorem zr_case (α β : Type) (f : α → β) (P : β → Prop) (x y : α) (h : x = y) (hp : P (f x)) : P (f y) := by\n  first | (assumption; done) | (rfl; done) | (solve_by_elim; done) | (simp_all; done) | (omega; done) | (grind; done)\n#print axioms zr_case\n"
+    },
+    {
+      "case": "neg-01",
+      "true": false,
+      "family": "symmetry",
+      "result": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:105: error: `grind` failed\ncase grind\nα : Type\nx y z : α\nh : x = y\nh_1 : ¬z = x\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] x = y\n    [prop] ¬z = x\n  [eqc] False propositions\n    [prop] z = x\n  [eqc] Equivalence classes\n    [eqc] {x, y}\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.76789
+      },
+      "replay": null,
+      "verified": false,
+      "certificate": null
+    },
+    {
+      "case": "neg-02",
+      "true": false,
+      "family": "symmetry",
+      "result": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:105: error: `grind` failed\ncase grind\na b c : Nat\nh : a = b\nh_1 : ¬c = b\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] a = b\n    [prop] ¬c = b\n  [eqc] False propositions\n    [prop] c = b\n  [eqc] Equivalence classes\n    [eqc] {a, b}\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.843755
+      },
+      "replay": null,
+      "verified": false,
+      "certificate": null
+    },
+    {
+      "case": "neg-03",
+      "true": false,
+      "family": "projection",
+      "result": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:105: error: `grind` failed\ncase grind\nP Q R : Prop\nh : P ∧ Q\nh_1 : ¬R\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] P ∧ Q\n    [prop] ¬R\n  [eqc] True propositions\n    [prop] P\n    [prop] Q\n    [prop] P ∧ Q\n  [eqc] False propositions\n    [prop] R\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.951779
+      },
+      "replay": null,
+      "verified": false,
+      "certificate": null
+    },
+    {
+      "case": "neg-04",
+      "true": false,
+      "family": "projection",
+      "result": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:105: error: `grind` failed\ncase grind\nP Q : Prop\nh : P ∧ Q\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] P ∧ Q\n  [eqc] True propositions\n    [prop] P\n    [prop] Q\n    [prop] P ∧ Q\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.869032
+      },
+      "replay": null,
+      "verified": false,
+      "certificate": null
+    },
+    {
+      "case": "neg-05",
+      "true": false,
+      "family": "application",
+      "result": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:105: error: `grind` failed\ncase grind\nP Q : Prop\nh : P → Q\nh_1 : ¬Q\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] P → Q\n    [prop] ¬Q\n  [eqc] True propositions\n    [prop] P → Q\n  [eqc] False propositions\n    [prop] P\n    [prop] Q\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.772175
+      },
+      "replay": null,
+      "verified": false,
+      "certificate": null
+    },
+    {
+      "case": "neg-06",
+      "true": false,
+      "family": "application",
+      "result": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:105: error: `grind` failed\ncase grind\nP Q R : Prop\nh : P → Q → R\nhp : P\nh_1 : ¬R\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] P → Q → R\n    [prop] P\n    [prop] ¬R\n  [eqc] True propositions\n    [prop] P\n    [prop] P → Q → R\n    [prop] Q → R\n  [eqc] False propositions\n    [prop] Q\n    [prop] R\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.763332
+      },
+      "replay": null,
+      "verified": false,
+      "certificate": null
+    },
+    {
+      "case": "neg-07",
+      "true": false,
+      "family": "rewrite",
+      "result": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:105: error: `grind` failed\ncase grind\nα : Type\nP : α → Prop\nx y z : α\nh : x = y\nhp : P x\nh_1 : ¬P z\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] x = y\n    [prop] P x\n    [prop] ¬P z\n  [eqc] True propositions\n    [prop] P x\n  [eqc] False propositions\n    [prop] P z\n  [eqc] Equivalence classes\n    [eqc] {x, y}\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.718974
+      },
+      "replay": null,
+      "verified": false,
+      "certificate": null
+    },
+    {
+      "case": "neg-08",
+      "true": false,
+      "family": "rewrite",
+      "result": {
+        "accepted": false,
+        "code": 1,
+        "diagnostic": "<case>:4:105: error: `grind` failed\ncase grind\nP : Nat → Prop\na b : Nat\nh : a = b\nhp : P a\nh_1 : ¬P (b + 1)\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] a = b\n    [prop] P a\n    [prop] ¬P (b + 1)\n  [eqc] True propositions\n    [prop] P a\n  [eqc] False propositions\n    [prop] P (b + 1)\n  [eqc] Equivalence classes\n    [eqc] {a, b}\n  [cutsat] Assignment satisfying linear constraints\n    [assign] a := 0\n    [assign] b := 0\n'zr_case' depends on axioms: [sorryAx]\n",
+        "seconds": 0.808664
+      },
+      "replay": null,
+      "verified": false,
+      "certificate": null
+    }
+  ]
+}
