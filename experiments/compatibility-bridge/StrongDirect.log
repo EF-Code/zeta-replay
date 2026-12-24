@@ -1,0 +1,121 @@
+'bridge_2_5' does not depend on any axioms
+'bridge_2_6' does not depend on any axioms
+'bridge_2_8' does not depend on any axioms
+'bridge_2_40' does not depend on any axioms
+'bridge_2_41' does not depend on any axioms
+'bridge_2_168' does not depend on any axioms
+'bridge_2_3722' does not depend on any axioms
+'bridge_2_4512' does not depend on any axioms
+'bridge_2_4513' does not depend on any axioms
+'bridge_3_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_4_3' does not depend on any axioms
+'bridge_4_8' does not depend on any axioms
+'bridge_4_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_4_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_4_3722' does not depend on any axioms
+'bridge_4_3744' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_4_4522' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_5_23' does not depend on any axioms
+'bridge_5_3744' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_5_4512' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_5_4564' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_5_4579' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_6_3' does not depend on any axioms
+'bridge_7_41' does not depend on any axioms
+'bridge_14_8' does not depend on any axioms
+'bridge_14_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_29_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_38_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_39_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_41_3722' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_46_41' does not depend on any axioms
+'bridge_46_42' does not depend on any axioms
+'bridge_46_3722' does not depend on any axioms
+'bridge_46_3744' does not depend on any axioms
+'bridge_46_4582' does not depend on any axioms
+'bridge_1571_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_1571_4512' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_3744_3722' does not depend on any axioms
+'bridge_4513_4512' does not depend on any axioms
+'bridge_4522_4513' does not depend on any axioms
+'bridge_4579_4512' does not depend on any axioms
+'bridge_4582_4564' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_4582_4579' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongDirect.lean:388:130: error: `grind` failed
+case grind
+G : Type
+op : G → G → G
+h : ∀ (x y z : G), op x x = op y z
+x y z : G
+h_1 : ¬op x y = op (op x z) y
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ∀ (x y z : G), op x x = op y z
+    [prop] ¬op x y = op (op x z) y
+  [eqc] True propositions
+    [prop] ∀ (x y z : G), op x x = op y z
+  [eqc] False propositions
+    [prop] op x y = op (op x z) y
+  [ematch] E-matching patterns
+    [thm] h: [op #2 #2, op #1 #0]
+'direct60_29' depends on axioms: [sorryAx]
+StrongDirect.lean:396:130: error: `grind` failed
+case grind
+G : Type
+op : G → G → G
+h : ∀ (x y z : G), x = op y (op (op z x) (op z z))
+x y : G
+h_1 : ¬x = y
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ∀ (x y z : G), x = op y (op (op z x) (op z z))
+    [prop] ¬x = y
+  [eqc] True propositions
+    [prop] ∀ (x y z : G), x = op y (op (op z x) (op z z))
+  [eqc] False propositions
+    [prop] x = y
+  [ematch] E-matching patterns
+    [thm] h: [op #1 (op (op #0 #2) (op #0 #0))]
+'direct60_38' depends on axioms: [sorryAx]
+StrongDirect.lean:404:130: error: `grind` failed
+case grind
+G : Type
+op : G → G → G
+h : ∀ (w x y z : G), op x y = op (op x z) (op w y)
+x y z : G
+h_1 : ¬op x y = op (op x z) y
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ∀ (w x y z : G), op x y = op (op x z) (op w y)
+    [prop] ¬op x y = op (op x z) y
+  [eqc] True propositions
+    [prop] ∀ (w x y z : G), op x y = op (op x z) (op w y)
+  [eqc] False propositions
+    [prop] op x y = op (op x z) y
+  [ematch] E-matching patterns
+    [thm] h: [op (op #2 #0) (op #3 #1)]
+    [thm] h: [op #2 #1, op (op #2 #0) (op #3 #1)]
+'direct60_42' depends on axioms: [sorryAx]
+StrongDirect.lean:412:130: error: `grind` failed
+case grind
+G : Type
+op : G → G → G
+h : ∀ (w x y z : G), op x y = op (op x z) (op w y)
+x y z : G
+h_1 : ¬op x (op y z) = op (op x y) z
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ∀ (w x y z : G), op x y = op (op x z) (op w y)
+    [prop] ¬op x (op y z) = op (op x y) z
+  [eqc] True propositions
+    [prop] ∀ (w x y z : G), op x y = op (op x z) (op w y)
+  [eqc] False propositions
+    [prop] op x (op y z) = op (op x y) z
+  [ematch] E-matching patterns
+    [thm] h: [op (op #2 #0) (op #3 #1)]
+    [thm] h: [op #2 #1, op (op #2 #0) (op #3 #1)]
+'direct60_43' depends on axioms: [sorryAx]

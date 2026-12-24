@@ -1,0 +1,91 @@
+split: 50 Counter({'edge-held': 31, 'family-held': 16, 'negative': 10}) [39, 381, 43]
+train_attempts elapsed 2.18 rc 1 accepted 32
+BridgeBank elapsed 1.25 rc 0 accepted 32
+eval_0 elapsed 1.54 rc 1 accepted 32
+eval_1 elapsed 1.74 rc 1 accepted 32
+eval_2 elapsed 1.52 rc 1 accepted 64
+eval_3 elapsed 1.66 rc 1 accepted 57
+eval_4 elapsed 1.41 rc 1 accepted 56
+eval_5 elapsed 1.54 rc 1 accepted 60
+eval_6 elapsed 1.65 rc 1 accepted 54
+eval_7 elapsed 1.37 rc 1 accepted 42
+eval_8 elapsed 1.28 rc 1 accepted 32
+Certificates elapsed 1.36 rc 0 accepted 61
+Countermodels elapsed 1.21 rc 0 accepted 10
+{
+  "edge-held:generic": {
+    "n": 31,
+    "solved": 15,
+    "attempts": 63
+  },
+  "edge-held:unfiltered": {
+    "n": 31,
+    "solved": 15,
+    "attempts": 63
+  },
+  "edge-held:compatible": {
+    "n": 31,
+    "solved": 16,
+    "attempts": 32
+  },
+  "edge-held:graph_all": {
+    "n": 31,
+    "solved": 16,
+    "attempts": 62
+  },
+  "edge-held:fusion": {
+    "n": 31,
+    "solved": 16,
+    "attempts": 62
+  },
+  "family-held:generic": {
+    "n": 16,
+    "solved": 11,
+    "attempts": 26
+  },
+  "family-held:unfiltered": {
+    "n": 16,
+    "solved": 11,
+    "attempts": 26
+  },
+  "family-held:compatible": {
+    "n": 16,
+    "solved": 13,
+    "attempts": 18
+  },
+  "family-held:graph_all": {
+    "n": 16,
+    "solved": 13,
+    "attempts": 24
+  },
+  "family-held:fusion": {
+    "n": 16,
+    "solved": 13,
+    "attempts": 24
+  },
+  "negative:generic": {
+    "n": 10,
+    "solved": 0,
+    "attempts": 30
+  },
+  "negative:unfiltered": {
+    "n": 10,
+    "solved": 0,
+    "attempts": 30
+  },
+  "negative:compatible": {
+    "n": 10,
+    "solved": 0,
+    "attempts": 15
+  },
+  "negative:graph_all": {
+    "n": 10,
+    "solved": 0,
+    "attempts": 30
+  },
+  "negative:fusion": {
+    "n": 10,
+    "solved": 0,
+    "attempts": 30
+  }
+}

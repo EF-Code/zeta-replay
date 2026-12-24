@@ -1,0 +1,2823 @@
+{
+  "train_attempts": 50,
+  "verified_bank": [
+    [
+      3,
+      23
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      4,
+      23
+    ],
+    [
+      4,
+      42
+    ],
+    [
+      4,
+      3722
+    ],
+    [
+      4,
+      3744
+    ],
+    [
+      4,
+      4522
+    ],
+    [
+      5,
+      23
+    ],
+    [
+      5,
+      3744
+    ],
+    [
+      5,
+      4512
+    ],
+    [
+      5,
+      4564
+    ],
+    [
+      5,
+      4579
+    ],
+    [
+      14,
+      8
+    ],
+    [
+      14,
+      23
+    ],
+    [
+      29,
+      14
+    ],
+    [
+      38,
+      42
+    ],
+    [
+      39,
+      45
+    ],
+    [
+      41,
+      3722
+    ],
+    [
+      46,
+      41
+    ],
+    [
+      46,
+      42
+    ],
+    [
+      46,
+      3722
+    ],
+    [
+      46,
+      3744
+    ],
+    [
+      46,
+      4582
+    ],
+    [
+      1571,
+      23
+    ],
+    [
+      1571,
+      4512
+    ],
+    [
+      3744,
+      3722
+    ],
+    [
+      4513,
+      4512
+    ],
+    [
+      4522,
+      4513
+    ],
+    [
+      4579,
+      4512
+    ],
+    [
+      4582,
+      4564
+    ],
+    [
+      4582,
+      4579
+    ]
+  ],
+  "unique_eval_attempts": 353,
+  "certificates": 29,
+  "rows": [
+    {
+      "src": 2,
+      "dst": 3,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_0_0",
+            "test_0_1",
+            "test_0_2"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_0_0",
+            "test_0_3",
+            "test_0_4"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_0_0"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_0_0",
+            "test_0_0",
+            "test_0_2"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_0_0",
+            "test_0_0",
+            "test_0_0"
+          ]
+        }
+      }
+    },
+    {
+      "src": 2,
+      "dst": 4,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_1_5",
+            "test_1_6",
+            "test_1_7"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_1_5",
+            "test_1_8",
+            "test_1_9"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_1_5"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_1_5",
+            "test_1_5",
+            "test_1_7"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_1_5",
+            "test_1_5",
+            "test_1_5"
+          ]
+        }
+      }
+    },
+    {
+      "src": 2,
+      "dst": 7,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_2_10",
+            "test_2_11",
+            "test_2_12"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_2_10",
+            "test_2_13",
+            "test_2_14"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_2_10"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_2_10",
+            "test_2_10",
+            "test_2_12"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_2_10",
+            "test_2_10",
+            "test_2_10"
+          ]
+        }
+      }
+    },
+    {
+      "src": 2,
+      "dst": 14,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_3_15",
+            "test_3_16",
+            "test_3_17"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_3_15",
+            "test_3_18",
+            "test_3_19"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_3_15"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_3_15",
+            "test_3_15",
+            "test_3_17"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_3_15",
+            "test_3_15",
+            "test_3_15"
+          ]
+        }
+      }
+    },
+    {
+      "src": 2,
+      "dst": 23,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_4_20",
+            "test_4_21",
+            "test_4_22"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_4_20",
+            "test_4_23",
+            "test_4_24"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_4_20"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_4_20",
+            "test_4_20",
+            "test_4_22"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_4_20",
+            "test_4_20",
+            "test_4_20"
+          ]
+        }
+      }
+    },
+    {
+      "src": 2,
+      "dst": 38,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_5_25",
+            "test_5_26",
+            "test_5_27"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_5_25",
+            "test_5_28",
+            "test_5_29"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_5_25"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_5_25",
+            "test_5_25",
+            "test_5_27"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_5_25",
+            "test_5_25",
+            "test_5_25"
+          ]
+        }
+      }
+    },
+    {
+      "src": 2,
+      "dst": 39,
+      "cohort": "family-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_6_30",
+            "test_6_31",
+            "test_6_32"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_6_30",
+            "test_6_33",
+            "test_6_34"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_6_30"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_6_30",
+            "test_6_30",
+            "test_6_32"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_6_30",
+            "test_6_30",
+            "test_6_30"
+          ]
+        }
+      }
+    },
+    {
+      "src": 2,
+      "dst": 42,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_7_35",
+            "test_7_36",
+            "test_7_37"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_7_35",
+            "test_7_38",
+            "test_7_39"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_7_35"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_7_35",
+            "test_7_35",
+            "test_7_37"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_7_35",
+            "test_7_35",
+            "test_7_35"
+          ]
+        }
+      }
+    },
+    {
+      "src": 2,
+      "dst": 43,
+      "cohort": "family-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_8_40",
+            "test_8_41",
+            "test_8_42"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_8_40",
+            "test_8_43",
+            "test_8_44"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_8_40"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_8_40",
+            "test_8_40",
+            "test_8_42"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_8_40",
+            "test_8_40",
+            "test_8_40"
+          ]
+        }
+      }
+    },
+    {
+      "src": 2,
+      "dst": 46,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_9_45",
+            "test_9_46",
+            "test_9_47"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_9_45",
+            "test_9_48",
+            "test_9_49"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_9_45"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_9_45",
+            "test_9_45",
+            "test_9_47"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_9_45",
+            "test_9_45",
+            "test_9_45"
+          ]
+        }
+      }
+    },
+    {
+      "src": 2,
+      "dst": 381,
+      "cohort": "family-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_10_50",
+            "test_10_51",
+            "test_10_52"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_10_50",
+            "test_10_53",
+            "test_10_54"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_10_50"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_10_50",
+            "test_10_50",
+            "test_10_52"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_10_50",
+            "test_10_50",
+            "test_10_50"
+          ]
+        }
+      }
+    },
+    {
+      "src": 2,
+      "dst": 387,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_11_55",
+            "test_11_56",
+            "test_11_57"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_11_55",
+            "test_11_58",
+            "test_11_59"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_11_55"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_11_55",
+            "test_11_55",
+            "test_11_57"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_11_55",
+            "test_11_55",
+            "test_11_55"
+          ]
+        }
+      }
+    },
+    {
+      "src": 2,
+      "dst": 1689,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_12_60",
+            "test_12_61",
+            "test_12_62"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_12_60",
+            "test_12_63",
+            "test_12_64"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_12_60"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_12_60",
+            "test_12_60",
+            "test_12_62"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_12_60",
+            "test_12_60",
+            "test_12_60"
+          ]
+        }
+      }
+    },
+    {
+      "src": 2,
+      "dst": 3744,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_13_65",
+            "test_13_66",
+            "test_13_67"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_13_65",
+            "test_13_68",
+            "test_13_69"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_13_65"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_13_65",
+            "test_13_65",
+            "test_13_67"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_13_65",
+            "test_13_65",
+            "test_13_65"
+          ]
+        }
+      }
+    },
+    {
+      "src": 2,
+      "dst": 4522,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_14_70",
+            "test_14_71",
+            "test_14_72"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_14_70",
+            "test_14_73",
+            "test_14_74"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_14_70"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_14_70",
+            "test_14_70",
+            "test_14_72"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_14_70",
+            "test_14_70",
+            "test_14_70"
+          ]
+        }
+      }
+    },
+    {
+      "src": 2,
+      "dst": 4582,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_15_75",
+            "test_15_76",
+            "test_15_77"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_15_75",
+            "test_15_78",
+            "test_15_79"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_15_75"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_15_75",
+            "test_15_75",
+            "test_15_77"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_15_75",
+            "test_15_75",
+            "test_15_75"
+          ]
+        }
+      }
+    },
+    {
+      "src": 3,
+      "dst": 8,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_16_80",
+            "test_16_81",
+            "test_16_82"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_16_80",
+            "test_16_83",
+            "test_16_84"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_16_80",
+            "test_16_85"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_16_80",
+            "test_16_85",
+            "test_16_82"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_16_80",
+            "test_16_85",
+            "test_16_85"
+          ]
+        }
+      }
+    },
+    {
+      "src": 3,
+      "dst": 3722,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_17_86",
+            "test_17_87",
+            "test_17_88"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_17_86",
+            "test_17_89",
+            "test_17_90"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_17_86",
+            "test_17_91"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_17_86",
+            "test_17_91",
+            "test_17_88"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_17_86",
+            "test_17_91",
+            "test_17_91"
+          ]
+        }
+      }
+    },
+    {
+      "src": 4,
+      "dst": 381,
+      "cohort": "family-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_18_92",
+            "test_18_93",
+            "test_18_94"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_18_92",
+            "test_18_95",
+            "test_18_96"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_18_92",
+            "test_18_95",
+            "test_18_96"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_18_92",
+            "test_18_97",
+            "test_18_94"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_18_92",
+            "test_18_95",
+            "test_18_98"
+          ]
+        }
+      }
+    },
+    {
+      "src": 5,
+      "dst": 3,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_19_99",
+            "test_19_100",
+            "test_19_101"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_19_99",
+            "test_19_102",
+            "test_19_103"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_19_99",
+            "test_19_104",
+            "test_19_105"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_19_99",
+            "test_19_106",
+            "test_19_101"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_19_99",
+            "test_19_104",
+            "test_19_107"
+          ]
+        }
+      }
+    },
+    {
+      "src": 5,
+      "dst": 8,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_20_108",
+            "test_20_109",
+            "test_20_110"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_20_108",
+            "test_20_111",
+            "test_20_112"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_20_108",
+            "test_20_113",
+            "test_20_114"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_20_108",
+            "test_20_115",
+            "test_20_110"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_20_108",
+            "test_20_113",
+            "test_20_116"
+          ]
+        }
+      }
+    },
+    {
+      "src": 5,
+      "dst": 39,
+      "cohort": "family-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_21_117",
+            "test_21_118",
+            "test_21_119"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_21_117",
+            "test_21_120",
+            "test_21_121"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_21_117",
+            "test_21_122",
+            "test_21_123"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_21_117",
+            "test_21_124",
+            "test_21_119"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_21_117",
+            "test_21_122",
+            "test_21_125"
+          ]
+        }
+      }
+    },
+    {
+      "src": 5,
+      "dst": 381,
+      "cohort": "family-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_22_126",
+            "test_22_127",
+            "test_22_128"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_22_126",
+            "test_22_129",
+            "test_22_130"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_22_126",
+            "test_22_131",
+            "test_22_132"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_22_126",
+            "test_22_133",
+            "test_22_128"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_22_126",
+            "test_22_131",
+            "test_22_134"
+          ]
+        }
+      }
+    },
+    {
+      "src": 5,
+      "dst": 3722,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_23_135",
+            "test_23_136",
+            "test_23_137"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_23_135",
+            "test_23_138",
+            "test_23_139"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_23_135",
+            "test_23_140",
+            "test_23_141"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_23_135",
+            "test_23_140",
+            "test_23_137"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_23_135",
+            "test_23_140",
+            "test_23_140"
+          ]
+        }
+      }
+    },
+    {
+      "src": 7,
+      "dst": 3,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_24_142",
+            "test_24_143",
+            "test_24_144"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_24_142",
+            "test_24_145",
+            "test_24_146"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_24_142"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_24_142",
+            "test_24_142",
+            "test_24_144"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_24_142",
+            "test_24_142",
+            "test_24_142"
+          ]
+        }
+      }
+    },
+    {
+      "src": 14,
+      "dst": 29,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_25_147",
+            "test_25_148",
+            "test_25_149"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_25_147",
+            "test_25_150",
+            "test_25_151"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_25_147",
+            "test_25_152",
+            "test_25_153"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_25_147",
+            "test_25_154",
+            "test_25_149"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_25_147",
+            "test_25_152",
+            "test_25_154"
+          ]
+        }
+      }
+    },
+    {
+      "src": 39,
+      "dst": 381,
+      "cohort": "family-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_26_155",
+            "test_26_156",
+            "test_26_157"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_26_155",
+            "test_26_158",
+            "test_26_159"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_26_155",
+            "test_26_160"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_26_155",
+            "test_26_160",
+            "test_26_157"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_26_155",
+            "test_26_160",
+            "test_26_160"
+          ]
+        }
+      }
+    },
+    {
+      "src": 41,
+      "dst": 39,
+      "cohort": "family-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_27_161",
+            "test_27_162",
+            "test_27_163"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_27_161",
+            "test_27_164",
+            "test_27_165"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_27_161",
+            "test_27_166"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_27_161",
+            "test_27_166",
+            "test_27_163"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_27_161",
+            "test_27_166",
+            "test_27_166"
+          ]
+        }
+      }
+    },
+    {
+      "src": 41,
+      "dst": 40,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_28_167",
+            "test_28_168",
+            "test_28_169"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_28_167",
+            "test_28_170",
+            "test_28_171"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_28_167",
+            "test_28_172"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_28_167",
+            "test_28_172",
+            "test_28_169"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_28_167",
+            "test_28_172",
+            "test_28_172"
+          ]
+        }
+      }
+    },
+    {
+      "src": 41,
+      "dst": 381,
+      "cohort": "family-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_29_173",
+            "test_29_174",
+            "test_29_175"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_29_173",
+            "test_29_176",
+            "test_29_177"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 2,
+          "attempts": [
+            "test_29_173",
+            "test_29_178"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 2,
+          "attempts": [
+            "test_29_173",
+            "test_29_178",
+            "test_29_175"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 2,
+          "attempts": [
+            "test_29_173",
+            "test_29_178",
+            "test_29_178"
+          ]
+        }
+      }
+    },
+    {
+      "src": 42,
+      "dst": 38,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_30_179",
+            "test_30_180",
+            "test_30_181"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_30_179",
+            "test_30_182",
+            "test_30_183"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_30_179"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_30_179",
+            "test_30_179",
+            "test_30_181"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_30_179",
+            "test_30_179",
+            "test_30_179"
+          ]
+        }
+      }
+    },
+    {
+      "src": 45,
+      "dst": 39,
+      "cohort": "family-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_31_184",
+            "test_31_185",
+            "test_31_186"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_31_184",
+            "test_31_187",
+            "test_31_188"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_31_184"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_31_184",
+            "test_31_184",
+            "test_31_186"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_31_184",
+            "test_31_184",
+            "test_31_184"
+          ]
+        }
+      }
+    },
+    {
+      "src": 45,
+      "dst": 381,
+      "cohort": "family-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_32_189",
+            "test_32_190",
+            "test_32_191"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_32_189",
+            "test_32_192",
+            "test_32_193"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_32_189"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_32_189",
+            "test_32_189",
+            "test_32_191"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_32_189",
+            "test_32_189",
+            "test_32_189"
+          ]
+        }
+      }
+    },
+    {
+      "src": 46,
+      "dst": 39,
+      "cohort": "family-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_33_194",
+            "test_33_195",
+            "test_33_196"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_33_194",
+            "test_33_197",
+            "test_33_198"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_33_194",
+            "test_33_197",
+            "test_33_199"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_33_194",
+            "test_33_200",
+            "test_33_196"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_33_194",
+            "test_33_197",
+            "test_33_201"
+          ]
+        }
+      }
+    },
+    {
+      "src": 46,
+      "dst": 40,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_34_202",
+            "test_34_203",
+            "test_34_204"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_34_202",
+            "test_34_205",
+            "test_34_206"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_34_202",
+            "test_34_205",
+            "test_34_207"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_34_202",
+            "test_34_208",
+            "test_34_204"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_34_202",
+            "test_34_205",
+            "test_34_209"
+          ]
+        }
+      }
+    },
+    {
+      "src": 46,
+      "dst": 381,
+      "cohort": "family-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_35_210",
+            "test_35_211",
+            "test_35_212"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_35_210",
+            "test_35_213",
+            "test_35_214"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_35_210",
+            "test_35_215",
+            "test_35_216"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_35_210",
+            "test_35_217",
+            "test_35_212"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_35_210",
+            "test_35_215",
+            "test_35_218"
+          ]
+        }
+      }
+    },
+    {
+      "src": 46,
+      "dst": 387,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_36_219",
+            "test_36_220",
+            "test_36_221"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_36_219",
+            "test_36_222",
+            "test_36_223"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_36_219",
+            "test_36_224",
+            "test_36_225"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_36_219",
+            "test_36_226",
+            "test_36_221"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_36_219",
+            "test_36_224",
+            "test_36_227"
+          ]
+        }
+      }
+    },
+    {
+      "src": 387,
+      "dst": 43,
+      "cohort": "family-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_37_228",
+            "test_37_229",
+            "test_37_230"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_37_228",
+            "test_37_231",
+            "test_37_232"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_37_228"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_37_228",
+            "test_37_228",
+            "test_37_230"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_37_228",
+            "test_37_228",
+            "test_37_228"
+          ]
+        }
+      }
+    },
+    {
+      "src": 953,
+      "dst": 2,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_38_233",
+            "test_38_234",
+            "test_38_235"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_38_233",
+            "test_38_236",
+            "test_38_237"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_38_233"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_38_233",
+            "test_38_233",
+            "test_38_235"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_38_233",
+            "test_38_233",
+            "test_38_233"
+          ]
+        }
+      }
+    },
+    {
+      "src": 1571,
+      "dst": 8,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_39_238",
+            "test_39_239",
+            "test_39_240"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_39_238",
+            "test_39_241",
+            "test_39_242"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_39_238",
+            "test_39_243",
+            "test_39_244"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_39_238",
+            "test_39_245",
+            "test_39_240"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_39_238",
+            "test_39_243",
+            "test_39_245"
+          ]
+        }
+      }
+    },
+    {
+      "src": 1571,
+      "dst": 43,
+      "cohort": "family-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_40_246",
+            "test_40_247",
+            "test_40_248"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_40_246",
+            "test_40_249",
+            "test_40_250"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_40_246",
+            "test_40_251",
+            "test_40_252"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_40_246",
+            "test_40_253",
+            "test_40_248"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_40_246",
+            "test_40_251",
+            "test_40_253"
+          ]
+        }
+      }
+    },
+    {
+      "src": 1571,
+      "dst": 2662,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_41_254",
+            "test_41_255",
+            "test_41_256"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_41_254",
+            "test_41_257",
+            "test_41_258"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_41_254",
+            "test_41_259",
+            "test_41_260"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_41_254",
+            "test_41_261",
+            "test_41_256"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_41_254",
+            "test_41_259",
+            "test_41_261"
+          ]
+        }
+      }
+    },
+    {
+      "src": 3744,
+      "dst": 381,
+      "cohort": "family-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_42_262",
+            "test_42_263",
+            "test_42_264"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_42_262",
+            "test_42_265",
+            "test_42_266"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 2,
+          "attempts": [
+            "test_42_262",
+            "test_42_267"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 2,
+          "attempts": [
+            "test_42_262",
+            "test_42_267",
+            "test_42_264"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 2,
+          "attempts": [
+            "test_42_262",
+            "test_42_267",
+            "test_42_267"
+          ]
+        }
+      }
+    },
+    {
+      "src": 3744,
+      "dst": 4512,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_43_268",
+            "test_43_269",
+            "test_43_270"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_43_268",
+            "test_43_271",
+            "test_43_272"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 2,
+          "attempts": [
+            "test_43_268",
+            "test_43_273"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 2,
+          "attempts": [
+            "test_43_268",
+            "test_43_273",
+            "test_43_270"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 2,
+          "attempts": [
+            "test_43_268",
+            "test_43_273",
+            "test_43_273"
+          ]
+        }
+      }
+    },
+    {
+      "src": 4564,
+      "dst": 4512,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_44_274",
+            "test_44_275",
+            "test_44_276"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_44_274",
+            "test_44_277",
+            "test_44_278"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_44_274"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_44_274",
+            "test_44_274",
+            "test_44_276"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_44_274",
+            "test_44_274",
+            "test_44_274"
+          ]
+        }
+      }
+    },
+    {
+      "src": 4579,
+      "dst": 4564,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_45_279",
+            "test_45_280",
+            "test_45_281"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_45_279",
+            "test_45_282",
+            "test_45_283"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_45_279",
+            "test_45_284"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_45_279",
+            "test_45_284",
+            "test_45_281"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_45_279",
+            "test_45_284",
+            "test_45_284"
+          ]
+        }
+      }
+    },
+    {
+      "src": 4582,
+      "dst": 4522,
+      "cohort": "edge-held",
+      "results": {
+        "generic": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_46_285",
+            "test_46_286",
+            "test_46_287"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_46_285",
+            "test_46_288",
+            "test_46_289"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_46_285",
+            "test_46_290",
+            "test_46_291"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_46_285",
+            "test_46_292",
+            "test_46_287"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": 1,
+          "attempts": [
+            "test_46_285",
+            "test_46_290",
+            "test_46_293"
+          ]
+        }
+      }
+    },
+    {
+      "src": 23,
+      "dst": 39,
+      "cohort": "negative",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_47_294",
+            "test_47_295",
+            "test_47_296"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_47_294",
+            "test_47_297",
+            "test_47_298"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_47_294"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_47_294",
+            "test_47_294",
+            "test_47_296"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_47_294",
+            "test_47_294",
+            "test_47_294"
+          ]
+        }
+      }
+    },
+    {
+      "src": 46,
+      "dst": 3,
+      "cohort": "negative",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_48_299",
+            "test_48_300",
+            "test_48_301"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_48_299",
+            "test_48_302",
+            "test_48_303"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_48_299",
+            "test_48_304",
+            "test_48_305"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_48_299",
+            "test_48_306",
+            "test_48_301"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_48_299",
+            "test_48_304",
+            "test_48_307"
+          ]
+        }
+      }
+    },
+    {
+      "src": 43,
+      "dst": 4512,
+      "cohort": "negative",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_49_308",
+            "test_49_309",
+            "test_49_310"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_49_308",
+            "test_49_311",
+            "test_49_312"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_49_308"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_49_308",
+            "test_49_308",
+            "test_49_310"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_49_308",
+            "test_49_308",
+            "test_49_308"
+          ]
+        }
+      }
+    },
+    {
+      "src": 23,
+      "dst": 14,
+      "cohort": "negative",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_50_313",
+            "test_50_314",
+            "test_50_315"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_50_313",
+            "test_50_316",
+            "test_50_317"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_50_313"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_50_313",
+            "test_50_313",
+            "test_50_315"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_50_313",
+            "test_50_313",
+            "test_50_313"
+          ]
+        }
+      }
+    },
+    {
+      "src": 4582,
+      "dst": 40,
+      "cohort": "negative",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_51_318",
+            "test_51_319",
+            "test_51_320"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_51_318",
+            "test_51_321",
+            "test_51_322"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_51_318",
+            "test_51_323",
+            "test_51_324"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_51_318",
+            "test_51_325",
+            "test_51_320"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_51_318",
+            "test_51_323",
+            "test_51_326"
+          ]
+        }
+      }
+    },
+    {
+      "src": 43,
+      "dst": 42,
+      "cohort": "negative",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_52_327",
+            "test_52_328",
+            "test_52_329"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_52_327",
+            "test_52_330",
+            "test_52_331"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_52_327"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_52_327",
+            "test_52_327",
+            "test_52_329"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_52_327",
+            "test_52_327",
+            "test_52_327"
+          ]
+        }
+      }
+    },
+    {
+      "src": 387,
+      "dst": 39,
+      "cohort": "negative",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_53_332",
+            "test_53_333",
+            "test_53_334"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_53_332",
+            "test_53_335",
+            "test_53_336"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_53_332"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_53_332",
+            "test_53_332",
+            "test_53_334"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_53_332",
+            "test_53_332",
+            "test_53_332"
+          ]
+        }
+      }
+    },
+    {
+      "src": 8,
+      "dst": 3,
+      "cohort": "negative",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_54_337",
+            "test_54_338",
+            "test_54_339"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_54_337",
+            "test_54_340",
+            "test_54_341"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_54_337"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_54_337",
+            "test_54_337",
+            "test_54_339"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_54_337",
+            "test_54_337",
+            "test_54_337"
+          ]
+        }
+      }
+    },
+    {
+      "src": 43,
+      "dst": 39,
+      "cohort": "negative",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_55_342",
+            "test_55_343",
+            "test_55_344"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_55_342",
+            "test_55_345",
+            "test_55_346"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_55_342"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_55_342",
+            "test_55_342",
+            "test_55_344"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_55_342",
+            "test_55_342",
+            "test_55_342"
+          ]
+        }
+      }
+    },
+    {
+      "src": 39,
+      "dst": 4512,
+      "cohort": "negative",
+      "results": {
+        "generic": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_56_347",
+            "test_56_348",
+            "test_56_349"
+          ]
+        },
+        "unfiltered": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_56_347",
+            "test_56_350",
+            "test_56_351"
+          ]
+        },
+        "compatible": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_56_347",
+            "test_56_352"
+          ]
+        },
+        "graph_all": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_56_347",
+            "test_56_352",
+            "test_56_349"
+          ]
+        },
+        "fusion": {
+          "first_success_slot": null,
+          "attempts": [
+            "test_56_347",
+            "test_56_352",
+            "test_56_352"
+          ]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "edge-held:generic": {
+      "n": 31,
+      "solved": 15,
+      "attempts": 63
+    },
+    "edge-held:unfiltered": {
+      "n": 31,
+      "solved": 15,
+      "attempts": 63
+    },
+    "edge-held:compatible": {
+      "n": 31,
+      "solved": 16,
+      "attempts": 32
+    },
+    "edge-held:graph_all": {
+      "n": 31,
+      "solved": 16,
+      "attempts": 62
+    },
+    "edge-held:fusion": {
+      "n": 31,
+      "solved": 16,
+      "attempts": 62
+    },
+    "family-held:generic": {
+      "n": 16,
+      "solved": 11,
+      "attempts": 26
+    },
+    "family-held:unfiltered": {
+      "n": 16,
+      "solved": 11,
+      "attempts": 26
+    },
+    "family-held:compatible": {
+      "n": 16,
+      "solved": 13,
+      "attempts": 18
+    },
+    "family-held:graph_all": {
+      "n": 16,
+      "solved": 13,
+      "attempts": 24
+    },
+    "family-held:fusion": {
+      "n": 16,
+      "solved": 13,
+      "attempts": 24
+    },
+    "negative:generic": {
+      "n": 10,
+      "solved": 0,
+      "attempts": 30
+    },
+    "negative:unfiltered": {
+      "n": 10,
+      "solved": 0,
+      "attempts": 30
+    },
+    "negative:compatible": {
+      "n": 10,
+      "solved": 0,
+      "attempts": 15
+    },
+    "negative:graph_all": {
+      "n": 10,
+      "solved": 0,
+      "attempts": 30
+    },
+    "negative:fusion": {
+      "n": 10,
+      "solved": 0,
+      "attempts": 30
+    }
+  }
+}
