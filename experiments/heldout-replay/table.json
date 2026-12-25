@@ -1,0 +1,1826 @@
+{
+  "schema": "zeta-heldout-finite-v1",
+  "scope": "authored held-out diagnostic; not proof generation, no training on these tasks",
+  "episodes": [
+    {
+      "name": "imp_chain",
+      "group": "heldout-logic",
+      "statement": "(P Q R S : Prop) (h : P → Q) (g : Q → R) (k : R → S) (p : P) : S",
+      "states": [
+        {
+          "goals": [
+            "P Q R S : Prop\nh : P → Q\ng : Q → R\nk : R → S\np : P\n⊢ S"
+          ],
+          "options": [
+            {
+              "action": "have q : Q := h p",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "have q : Q := g p",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "have q : Q := h g",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "have q : Q := k p",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "P Q R S : Prop\nh : P → Q\ng : Q → R\nk : R → S\np : P\nq : Q\n⊢ S"
+          ],
+          "options": [
+            {
+              "action": "have r : R := g q",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "have r : R := h q",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "have r : R := k q",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "have r : R := g p",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "P Q R S : Prop\nh : P → Q\ng : Q → R\nk : R → S\np : P\nq : Q\nr : R\n⊢ S"
+          ],
+          "options": [
+            {
+              "action": "exact k r",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "exact g r",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact k q",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact h r",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "contrapose_chain",
+      "group": "heldout-logic",
+      "statement": "(P Q R : Prop) (h : P → Q) (g : Q → R) (nr : ¬ R) : ¬ P",
+      "states": [
+        {
+          "goals": [
+            "P Q R : Prop\nh : P → Q\ng : Q → R\nnr : ¬R\n⊢ ¬P"
+          ],
+          "options": [
+            {
+              "action": "intro p",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "intro q r",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "constructor",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "symm",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "P Q R : Prop\nh : P → Q\ng : Q → R\nnr : ¬R\np : P\n⊢ False"
+          ],
+          "options": [
+            {
+              "action": "have q : Q := h p",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "have q : Q := g p",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "have q : Q := h nr",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "have q : Q := g nr",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "P Q R : Prop\nh : P → Q\ng : Q → R\nnr : ¬R\np : P\nq : Q\n⊢ False"
+          ],
+          "options": [
+            {
+              "action": "exact nr (g q)",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "exact nr (h q)",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact nr q",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact nr (g p)",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "conj_reorder",
+      "group": "heldout-logic",
+      "statement": "(P Q R : Prop) (h : P ∧ Q ∧ R) : R ∧ P",
+      "states": [
+        {
+          "goals": [
+            "P Q R : Prop\nh : P ∧ Q ∧ R\n⊢ R ∧ P"
+          ],
+          "options": [
+            {
+              "action": "constructor",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "symm",
+              "edge": "uncovered",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "rfl",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact h",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "case left\nP Q R : Prop\nh : P ∧ Q ∧ R\n⊢ R\ncase right\nP Q R : Prop\nh : P ∧ Q ∧ R\n⊢ P"
+          ],
+          "options": [
+            {
+              "action": "exact h.2.2",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "exact h.1",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact h.2",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact h.2.1",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "case right\nP Q R : Prop\nh : P ∧ Q ∧ R\n⊢ P"
+          ],
+          "options": [
+            {
+              "action": "exact h.1",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "exact h.2.2",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact h.2",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact h.2.1",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "disj_map",
+      "group": "heldout-logic",
+      "statement": "(P Q R : Prop) (h : P ∨ Q) (g : P → R) : R ∨ Q",
+      "states": [
+        {
+          "goals": [
+            "P Q R : Prop\nh : P ∨ Q\ng : P → R\n⊢ R ∨ Q"
+          ],
+          "options": [
+            {
+              "action": "obtain hp | hq := h",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "obtain ⟨hp, hq⟩ := h",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact g h",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "constructor",
+              "edge": "uncovered",
+              "status": "open",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "case inl\nP Q R : Prop\ng : P → R\nhp : P\n⊢ R ∨ Q\ncase inr\nP Q R : Prop\ng : P → R\nhq : Q\n⊢ R ∨ Q"
+          ],
+          "options": [
+            {
+              "action": "exact Or.inl (g hp)",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "exact Or.inr (g hp)",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact Or.inl hp",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact Or.inr hp",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "case inr\nP Q R : Prop\ng : P → R\nhq : Q\n⊢ R ∨ Q"
+          ],
+          "options": [
+            {
+              "action": "exact Or.inr hq",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "exact Or.inl hq",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact Or.inl (g hq)",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact Or.inr (g hq)",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "exists_lift",
+      "group": "heldout-logic",
+      "statement": "(A : Type) (P Q : A → Prop) (h : ∃ x, P x) (g : ∀ x, P x → Q x) : ∃ x, Q x",
+      "states": [
+        {
+          "goals": [
+            "A : Type\nP Q : A → Prop\nh : ∃ x, P x\ng : ∀ (x : A), P x → Q x\n⊢ ∃ x, Q x"
+          ],
+          "options": [
+            {
+              "action": "obtain ⟨x, hx⟩ := h",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "obtain ⟨x, hx⟩ := g",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact h",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "constructor",
+              "edge": "uncovered",
+              "status": "open",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "A : Type\nP Q : A → Prop\ng : ∀ (x : A), P x → Q x\nx : A\nhx : P x\n⊢ ∃ x, Q x"
+          ],
+          "options": [
+            {
+              "action": "exact ⟨x, g x hx⟩",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "exact ⟨x, hx⟩",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact ⟨x, g hx x⟩",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact ⟨x, g x⟩",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "iff_compose",
+      "group": "heldout-logic",
+      "statement": "(P Q R : Prop) (a : P ↔ Q) (b : Q ↔ R) : P ↔ R",
+      "states": [
+        {
+          "goals": [
+            "P Q R : Prop\na : P ↔ Q\nb : Q ↔ R\n⊢ P ↔ R"
+          ],
+          "options": [
+            {
+              "action": "constructor",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "exact a",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact b",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "symm",
+              "edge": "uncovered",
+              "status": "open",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "case mp\nP Q R : Prop\na : P ↔ Q\nb : Q ↔ R\n⊢ P → R\ncase mpr\nP Q R : Prop\na : P ↔ Q\nb : Q ↔ R\n⊢ R → P"
+          ],
+          "options": [
+            {
+              "action": "intro p",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "exact b.mp",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact a.mp",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "constructor",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "case mp\nP Q R : Prop\na : P ↔ Q\nb : Q ↔ R\np : P\n⊢ R\ncase mpr\nP Q R : Prop\na : P ↔ Q\nb : Q ↔ R\n⊢ R → P"
+          ],
+          "options": [
+            {
+              "action": "exact b.mp (a.mp p)",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "exact b.mpr (a.mp p)",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact a.mpr (b.mp p)",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact a.mp p",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "case mpr\nP Q R : Prop\na : P ↔ Q\nb : Q ↔ R\n⊢ R → P"
+          ],
+          "options": [
+            {
+              "action": "intro r",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "exact b.mpr",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact a.mpr",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "constructor",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "case mpr\nP Q R : Prop\na : P ↔ Q\nb : Q ↔ R\nr : R\n⊢ P"
+          ],
+          "options": [
+            {
+              "action": "exact a.mpr (b.mpr r)",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "exact a.mp (b.mpr r)",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact b.mpr r",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact b.mp (a.mp r)",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "subset_chain",
+      "group": "heldout-sets",
+      "statement": "(A : Type) (s t u : Set A) (h : s ⊆ t) (g : t ⊆ u) : s ⊆ u",
+      "states": [
+        {
+          "goals": [
+            "A : Type\ns t u : Set A\nh : s ⊆ t\ng : t ⊆ u\n⊢ s ⊆ u"
+          ],
+          "options": [
+            {
+              "action": "intro x hx",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "intro x",
+              "edge": "uncovered",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "exact h",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact g",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "A : Type\ns t u : Set A\nh : s ⊆ t\ng : t ⊆ u\nx : A\nhx : x ∈ s\n⊢ x ∈ u"
+          ],
+          "options": [
+            {
+              "action": "have ht : x ∈ t := h hx",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "have ht : x ∈ u := h hx",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "have ht : x ∈ t := g hx",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "have ht : x ∈ s := h hx",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "A : Type\ns t u : Set A\nh : s ⊆ t\ng : t ⊆ u\nx : A\nhx : x ∈ s\nht : x ∈ t\n⊢ x ∈ u"
+          ],
+          "options": [
+            {
+              "action": "exact g ht",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "exact h ht",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact g hx",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact ht",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inter_intro",
+      "group": "heldout-sets",
+      "statement": "(A : Type) (s t u : Set A) (h : s ⊆ t) (g : s ⊆ u) : s ⊆ t ∩ u",
+      "states": [
+        {
+          "goals": [
+            "A : Type\ns t u : Set A\nh : s ⊆ t\ng : s ⊆ u\n⊢ s ⊆ t ∩ u"
+          ],
+          "options": [
+            {
+              "action": "intro x hx",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "exact h",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact g",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "symm",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "A : Type\ns t u : Set A\nh : s ⊆ t\ng : s ⊆ u\nx : A\nhx : x ∈ s\n⊢ x ∈ t ∩ u"
+          ],
+          "options": [
+            {
+              "action": "exact ⟨h hx, g hx⟩",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "exact ⟨g hx, h hx⟩",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact ⟨hx, g hx⟩",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact ⟨h hx, hx⟩",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "union_subset",
+      "group": "heldout-sets",
+      "statement": "(A : Type) (s t u : Set A) (h : s ⊆ u) (g : t ⊆ u) : s ∪ t ⊆ u",
+      "states": [
+        {
+          "goals": [
+            "A : Type\ns t u : Set A\nh : s ⊆ u\ng : t ⊆ u\n⊢ s ∪ t ⊆ u"
+          ],
+          "options": [
+            {
+              "action": "intro x hx",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "exact h",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact g",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "symm",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "A : Type\ns t u : Set A\nh : s ⊆ u\ng : t ⊆ u\nx : A\nhx : x ∈ s ∪ t\n⊢ x ∈ u"
+          ],
+          "options": [
+            {
+              "action": "obtain hs | ht := hx",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "obtain ⟨hs, ht⟩ := hx",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact h hx",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact g hx",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "case inl\nA : Type\ns t u : Set A\nh : s ⊆ u\ng : t ⊆ u\nx : A\nhs : x ∈ s\n⊢ x ∈ u\ncase inr\nA : Type\ns t u : Set A\nh : s ⊆ u\ng : t ⊆ u\nx : A\nht : x ∈ t\n⊢ x ∈ u"
+          ],
+          "options": [
+            {
+              "action": "exact h hs",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "exact g hs",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact h ht",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact hs",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "case inr\nA : Type\ns t u : Set A\nh : s ⊆ u\ng : t ⊆ u\nx : A\nht : x ∈ t\n⊢ x ∈ u"
+          ],
+          "options": [
+            {
+              "action": "exact g ht",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "exact h ht",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact g hs",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact ht",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "diff_subset",
+      "group": "heldout-sets",
+      "statement": "(A : Type) (s t u : Set A) (h : s ⊆ u) : s \\ t ⊆ u",
+      "states": [
+        {
+          "goals": [
+            "A : Type\ns t u : Set A\nh : s ⊆ u\n⊢ s \\ t ⊆ u"
+          ],
+          "options": [
+            {
+              "action": "intro x hx",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "exact h",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact hx",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "symm",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "A : Type\ns t u : Set A\nh : s ⊆ u\nx : A\nhx : x ∈ s \\ t\n⊢ x ∈ u"
+          ],
+          "options": [
+            {
+              "action": "exact h hx.1",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "exact h hx.2",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact hx.1",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact hx.2",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inter_monotone",
+      "group": "heldout-sets",
+      "statement": "(A : Type) (s t u v : Set A) (h : s ⊆ u) (g : t ⊆ v) : s ∩ t ⊆ u ∩ v",
+      "states": [
+        {
+          "goals": [
+            "A : Type\ns t u v : Set A\nh : s ⊆ u\ng : t ⊆ v\n⊢ s ∩ t ⊆ u ∩ v"
+          ],
+          "options": [
+            {
+              "action": "intro x hx",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "exact h",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact g",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "symm",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "A : Type\ns t u v : Set A\nh : s ⊆ u\ng : t ⊆ v\nx : A\nhx : x ∈ s ∩ t\n⊢ x ∈ u ∩ v"
+          ],
+          "options": [
+            {
+              "action": "have hu : x ∈ u := h hx.1",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "have hu : x ∈ u := h hx.2",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "have hu : x ∈ u := g hx.1",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "have hu : x ∈ v := h hx.1",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "A : Type\ns t u v : Set A\nh : s ⊆ u\ng : t ⊆ v\nx : A\nhx : x ∈ s ∩ t\nhu : x ∈ u\n⊢ x ∈ u ∩ v"
+          ],
+          "options": [
+            {
+              "action": "exact ⟨hu, g hx.2⟩",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "exact ⟨g hx.2, hu⟩",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact ⟨hu, g hx.1⟩",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact ⟨hu, h hx.2⟩",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "singleton_inclusion",
+      "group": "heldout-sets",
+      "statement": "(A : Type) (s : Set A) (a b : A) (h : a = b) (hb : b ∈ s) : a ∈ s",
+      "states": [
+        {
+          "goals": [
+            "A : Type\ns : Set A\na b : A\nh : a = b\nhb : b ∈ s\n⊢ a ∈ s"
+          ],
+          "options": [
+            {
+              "action": "rw [h]",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "rw [← h]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact hb",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact h",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "A : Type\ns : Set A\na b : A\nh : a = b\nhb : b ∈ s\n⊢ b ∈ s"
+          ],
+          "options": [
+            {
+              "action": "exact hb",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "exact h",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact h.symm",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact hb.symm",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "append_middle",
+      "group": "heldout-lists",
+      "statement": "(A : Type) (a b c : List A) : (a ++ b) ++ c = a ++ (b ++ c)",
+      "states": [
+        {
+          "goals": [
+            "A : Type\na b c : List A\n⊢ a ++ b ++ c = a ++ (b ++ c)"
+          ],
+          "options": [
+            {
+              "action": "rw [List.append_assoc]",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "rw [List.append_nil]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [List.nil_append]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [List.reverse_reverse]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reverse_append_twice",
+      "group": "heldout-lists",
+      "statement": "(A : Type) (a b : List A) : (a ++ b).reverse.reverse = a ++ b",
+      "states": [
+        {
+          "goals": [
+            "A : Type\na b : List A\n⊢ (a ++ b).reverse.reverse = a ++ b"
+          ],
+          "options": [
+            {
+              "action": "rw [List.reverse_reverse]",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "rw [List.append_assoc]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [List.append_nil]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [List.nil_append]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "length_append_extra",
+      "group": "heldout-lists",
+      "statement": "(A : Type) (a b : List A) (x : A) : (a ++ x :: b).length = a.length + (b.length + 1)",
+      "states": [
+        {
+          "goals": [
+            "A : Type\na b : List A\nx : A\n⊢ (a ++ x :: b).length = a.length + (b.length + 1)"
+          ],
+          "options": [
+            {
+              "action": "rw [List.length_append]",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "rw [List.length_reverse]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [List.length_nil]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [List.length_cons]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "A : Type\na b : List A\nx : A\n⊢ a.length + (x :: b).length = a.length + (b.length + 1)"
+          ],
+          "options": [
+            {
+              "action": "rw [List.length_cons]",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "rw [List.length_reverse]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [List.length_nil]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [List.length_append]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reverse_flip",
+      "group": "heldout-lists",
+      "statement": "(A : Type) (a b : List A) : (a ++ b).reverse = b.reverse ++ a.reverse",
+      "states": [
+        {
+          "goals": [
+            "A : Type\na b : List A\n⊢ (a ++ b).reverse = b.reverse ++ a.reverse"
+          ],
+          "options": [
+            {
+              "action": "rw [List.reverse_append]",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "rw [List.reverse_reverse]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [List.append_assoc]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [List.append_nil]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cons_append_length",
+      "group": "heldout-lists",
+      "statement": "(A : Type) (x : A) (a b : List A) : ((x :: a) ++ b).length = ((x :: a).length + b.length)",
+      "states": [
+        {
+          "goals": [
+            "A : Type\nx : A\na b : List A\n⊢ (x :: a ++ b).length = (x :: a).length + b.length"
+          ],
+          "options": [
+            {
+              "action": "rw [List.length_append]",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "rw [List.length_reverse]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [List.length_nil]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [List.reverse_reverse]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "map_id_append",
+      "group": "heldout-lists",
+      "statement": "(A : Type) (a b : List A) : (a ++ b).map id = a ++ b",
+      "states": [
+        {
+          "goals": [
+            "A : Type\na b : List A\n⊢ List.map id (a ++ b) = a ++ b"
+          ],
+          "options": [
+            {
+              "action": "rw [List.map_id]",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "rw [List.length_append]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [List.reverse_reverse]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [List.append_nil]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mul_unit_chain",
+      "group": "heldout-group",
+      "statement": "(G : Type) [Group G] (a b : G) : (a * 1) * (1 * b) = a * b",
+      "states": [
+        {
+          "goals": [
+            "G : Type\ninst✝ : Group G\na b : G\n⊢ a * 1 * (1 * b) = a * b"
+          ],
+          "options": [
+            {
+              "action": "rw [mul_one]",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "rw [mul_assoc]",
+              "edge": "uncovered",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "rw [mul_inv_cancel]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [inv_mul_cancel]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "G : Type\ninst✝ : Group G\na b : G\n⊢ a * (1 * b) = a * b"
+          ],
+          "options": [
+            {
+              "action": "rw [one_mul]",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "rw [mul_one]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [mul_assoc]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [inv_mul_cancel]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inverse_left_chain",
+      "group": "heldout-group",
+      "statement": "(G : Type) [Group G] (a b : G) : a⁻¹ * (a * b) = b",
+      "states": [
+        {
+          "goals": [
+            "G : Type\ninst✝ : Group G\na b : G\n⊢ a⁻¹ * (a * b) = b"
+          ],
+          "options": [
+            {
+              "action": "rw [← mul_assoc]",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "rw [mul_assoc]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [mul_one]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [one_mul]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "G : Type\ninst✝ : Group G\na b : G\n⊢ a⁻¹ * a * b = b"
+          ],
+          "options": [
+            {
+              "action": "rw [inv_mul_cancel]",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "rw [mul_inv_cancel]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [mul_assoc]",
+              "edge": "uncovered",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "rw [mul_one]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "G : Type\ninst✝ : Group G\na b : G\n⊢ 1 * b = b"
+          ],
+          "options": [
+            {
+              "action": "rw [one_mul]",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "rw [mul_one]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [mul_inv_cancel]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [inv_mul_cancel]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inverse_right_chain",
+      "group": "heldout-group",
+      "statement": "(G : Type) [Group G] (a b : G) : (a * b) * b⁻¹ = a",
+      "states": [
+        {
+          "goals": [
+            "G : Type\ninst✝ : Group G\na b : G\n⊢ a * b * b⁻¹ = a"
+          ],
+          "options": [
+            {
+              "action": "rw [mul_assoc]",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "rw [← mul_assoc]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [mul_one]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [one_mul]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "G : Type\ninst✝ : Group G\na b : G\n⊢ a * (b * b⁻¹) = a"
+          ],
+          "options": [
+            {
+              "action": "rw [mul_inv_cancel]",
+              "edge": "next",
+              "status": "open",
+              "reward": 0
+            },
+            {
+              "action": "rw [inv_mul_cancel]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [mul_assoc]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [one_mul]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        },
+        {
+          "goals": [
+            "G : Type\ninst✝ : Group G\na b : G\n⊢ a * 1 = a"
+          ],
+          "options": [
+            {
+              "action": "rw [mul_one]",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "rw [one_mul]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [mul_inv_cancel]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [inv_mul_cancel]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two_inverse_product",
+      "group": "heldout-group",
+      "statement": "(G : Type) [Group G] (a b : G) : (a * b)⁻¹ = b⁻¹ * a⁻¹",
+      "states": [
+        {
+          "goals": [
+            "G : Type\ninst✝ : Group G\na b : G\n⊢ (a * b)⁻¹ = b⁻¹ * a⁻¹"
+          ],
+          "options": [
+            {
+              "action": "rw [mul_inv_rev]",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "rw [inv_mul_cancel]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [mul_inv_cancel]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [inv_inv]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inverse_involutive",
+      "group": "heldout-group",
+      "statement": "(G : Type) [Group G] (a : G) : a⁻¹⁻¹ = a",
+      "states": [
+        {
+          "goals": [
+            "G : Type\ninst✝ : Group G\na : G\n⊢ a⁻¹⁻¹ = a"
+          ],
+          "options": [
+            {
+              "action": "rw [inv_inv]",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "rw [mul_inv_cancel]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [inv_mul_cancel]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "rw [one_mul]",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cancel_equal",
+      "group": "heldout-group",
+      "statement": "(G : Type) [Group G] (a b c : G) (h : a * b = a * c) : b = c",
+      "states": [
+        {
+          "goals": [
+            "G : Type\ninst✝ : Group G\na b c : G\nh : a * b = a * c\n⊢ b = c"
+          ],
+          "options": [
+            {
+              "action": "exact mul_left_cancel h",
+              "edge": "solved",
+              "status": "solved",
+              "reward": 1
+            },
+            {
+              "action": "exact mul_right_cancel h",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact h",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            },
+            {
+              "action": "exact h.symm",
+              "edge": "rejected",
+              "status": "invalid_proof",
+              "reward": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "next": 29,
+    "rejected": 152,
+    "solved": 24,
+    "uncovered": 7
+  },
+  "spec_sha256": "b62602d589cf9833dcc2d0c5bbfb2e0120c633790992e0264fd70bbbbb05cb5c",
+  "mathlib_rev": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "lean_version": "Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)"
+}

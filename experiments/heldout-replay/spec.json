@@ -1,0 +1,488 @@
+[
+  {
+    "family": "logic",
+    "name": "imp_chain",
+    "statement": "(P Q R S : Prop) (h : P → Q) (g : Q → R) (k : R → S) (p : P) : S",
+    "menus": [
+      [
+        "have q : Q := h p",
+        "have q : Q := g p",
+        "have q : Q := h g",
+        "have q : Q := k p"
+      ],
+      [
+        "have r : R := g q",
+        "have r : R := h q",
+        "have r : R := k q",
+        "have r : R := g p"
+      ],
+      [
+        "exact k r",
+        "exact g r",
+        "exact k q",
+        "exact h r"
+      ]
+    ]
+  },
+  {
+    "family": "logic",
+    "name": "contrapose_chain",
+    "statement": "(P Q R : Prop) (h : P → Q) (g : Q → R) (nr : ¬ R) : ¬ P",
+    "menus": [
+      [
+        "intro p",
+        "intro q r",
+        "constructor",
+        "symm"
+      ],
+      [
+        "have q : Q := h p",
+        "have q : Q := g p",
+        "have q : Q := h nr",
+        "have q : Q := g nr"
+      ],
+      [
+        "exact nr (g q)",
+        "exact nr (h q)",
+        "exact nr q",
+        "exact nr (g p)"
+      ]
+    ]
+  },
+  {
+    "family": "logic",
+    "name": "conj_reorder",
+    "statement": "(P Q R : Prop) (h : P ∧ Q ∧ R) : R ∧ P",
+    "menus": [
+      [
+        "constructor",
+        "symm",
+        "rfl",
+        "exact h"
+      ],
+      [
+        "exact h.2.2",
+        "exact h.1",
+        "exact h.2",
+        "exact h.2.1"
+      ],
+      [
+        "exact h.1",
+        "exact h.2.2",
+        "exact h.2",
+        "exact h.2.1"
+      ]
+    ]
+  },
+  {
+    "family": "logic",
+    "name": "disj_map",
+    "statement": "(P Q R : Prop) (h : P ∨ Q) (g : P → R) : R ∨ Q",
+    "menus": [
+      [
+        "obtain hp | hq := h",
+        "obtain ⟨hp, hq⟩ := h",
+        "exact g h",
+        "constructor"
+      ],
+      [
+        "exact Or.inl (g hp)",
+        "exact Or.inr (g hp)",
+        "exact Or.inl hp",
+        "exact Or.inr hp"
+      ],
+      [
+        "exact Or.inr hq",
+        "exact Or.inl hq",
+        "exact Or.inl (g hq)",
+        "exact Or.inr (g hq)"
+      ]
+    ]
+  },
+  {
+    "family": "logic",
+    "name": "exists_lift",
+    "statement": "(A : Type) (P Q : A → Prop) (h : ∃ x, P x) (g : ∀ x, P x → Q x) : ∃ x, Q x",
+    "menus": [
+      [
+        "obtain ⟨x, hx⟩ := h",
+        "obtain ⟨x, hx⟩ := g",
+        "exact h",
+        "constructor"
+      ],
+      [
+        "exact ⟨x, g x hx⟩",
+        "exact ⟨x, hx⟩",
+        "exact ⟨x, g hx x⟩",
+        "exact ⟨x, g x⟩"
+      ]
+    ]
+  },
+  {
+    "family": "logic",
+    "name": "iff_compose",
+    "statement": "(P Q R : Prop) (a : P ↔ Q) (b : Q ↔ R) : P ↔ R",
+    "menus": [
+      [
+        "constructor",
+        "exact a",
+        "exact b",
+        "symm"
+      ],
+      [
+        "intro p",
+        "exact b.mp",
+        "exact a.mp",
+        "constructor"
+      ],
+      [
+        "exact b.mp (a.mp p)",
+        "exact b.mpr (a.mp p)",
+        "exact a.mpr (b.mp p)",
+        "exact a.mp p"
+      ],
+      [
+        "intro r",
+        "exact b.mpr",
+        "exact a.mpr",
+        "constructor"
+      ],
+      [
+        "exact a.mpr (b.mpr r)",
+        "exact a.mp (b.mpr r)",
+        "exact b.mpr r",
+        "exact b.mp (a.mp r)"
+      ]
+    ]
+  },
+  {
+    "family": "sets",
+    "name": "subset_chain",
+    "statement": "(A : Type) (s t u : Set A) (h : s ⊆ t) (g : t ⊆ u) : s ⊆ u",
+    "menus": [
+      [
+        "intro x hx",
+        "intro x",
+        "exact h",
+        "exact g"
+      ],
+      [
+        "have ht : x ∈ t := h hx",
+        "have ht : x ∈ u := h hx",
+        "have ht : x ∈ t := g hx",
+        "have ht : x ∈ s := h hx"
+      ],
+      [
+        "exact g ht",
+        "exact h ht",
+        "exact g hx",
+        "exact ht"
+      ]
+    ]
+  },
+  {
+    "family": "sets",
+    "name": "inter_intro",
+    "statement": "(A : Type) (s t u : Set A) (h : s ⊆ t) (g : s ⊆ u) : s ⊆ t ∩ u",
+    "menus": [
+      [
+        "intro x hx",
+        "exact h",
+        "exact g",
+        "symm"
+      ],
+      [
+        "exact ⟨h hx, g hx⟩",
+        "exact ⟨g hx, h hx⟩",
+        "exact ⟨hx, g hx⟩",
+        "exact ⟨h hx, hx⟩"
+      ]
+    ]
+  },
+  {
+    "family": "sets",
+    "name": "union_subset",
+    "statement": "(A : Type) (s t u : Set A) (h : s ⊆ u) (g : t ⊆ u) : s ∪ t ⊆ u",
+    "menus": [
+      [
+        "intro x hx",
+        "exact h",
+        "exact g",
+        "symm"
+      ],
+      [
+        "obtain hs | ht := hx",
+        "obtain ⟨hs, ht⟩ := hx",
+        "exact h hx",
+        "exact g hx"
+      ],
+      [
+        "exact h hs",
+        "exact g hs",
+        "exact h ht",
+        "exact hs"
+      ],
+      [
+        "exact g ht",
+        "exact h ht",
+        "exact g hs",
+        "exact ht"
+      ]
+    ]
+  },
+  {
+    "family": "sets",
+    "name": "diff_subset",
+    "statement": "(A : Type) (s t u : Set A) (h : s ⊆ u) : s \\ t ⊆ u",
+    "menus": [
+      [
+        "intro x hx",
+        "exact h",
+        "exact hx",
+        "symm"
+      ],
+      [
+        "exact h hx.1",
+        "exact h hx.2",
+        "exact hx.1",
+        "exact hx.2"
+      ]
+    ]
+  },
+  {
+    "family": "sets",
+    "name": "inter_monotone",
+    "statement": "(A : Type) (s t u v : Set A) (h : s ⊆ u) (g : t ⊆ v) : s ∩ t ⊆ u ∩ v",
+    "menus": [
+      [
+        "intro x hx",
+        "exact h",
+        "exact g",
+        "symm"
+      ],
+      [
+        "have hu : x ∈ u := h hx.1",
+        "have hu : x ∈ u := h hx.2",
+        "have hu : x ∈ u := g hx.1",
+        "have hu : x ∈ v := h hx.1"
+      ],
+      [
+        "exact ⟨hu, g hx.2⟩",
+        "exact ⟨g hx.2, hu⟩",
+        "exact ⟨hu, g hx.1⟩",
+        "exact ⟨hu, h hx.2⟩"
+      ]
+    ]
+  },
+  {
+    "family": "sets",
+    "name": "singleton_inclusion",
+    "statement": "(A : Type) (s : Set A) (a b : A) (h : a = b) (hb : b ∈ s) : a ∈ s",
+    "menus": [
+      [
+        "rw [h]",
+        "rw [← h]",
+        "exact hb",
+        "exact h"
+      ],
+      [
+        "exact hb",
+        "exact h",
+        "exact h.symm",
+        "exact hb.symm"
+      ]
+    ]
+  },
+  {
+    "family": "lists",
+    "name": "append_middle",
+    "statement": "(A : Type) (a b c : List A) : (a ++ b) ++ c = a ++ (b ++ c)",
+    "menus": [
+      [
+        "rw [List.append_assoc]",
+        "rw [List.append_nil]",
+        "rw [List.nil_append]",
+        "rw [List.reverse_reverse]"
+      ]
+    ]
+  },
+  {
+    "family": "lists",
+    "name": "reverse_append_twice",
+    "statement": "(A : Type) (a b : List A) : (a ++ b).reverse.reverse = a ++ b",
+    "menus": [
+      [
+        "rw [List.reverse_reverse]",
+        "rw [List.append_assoc]",
+        "rw [List.append_nil]",
+        "rw [List.nil_append]"
+      ]
+    ]
+  },
+  {
+    "family": "lists",
+    "name": "length_append_extra",
+    "statement": "(A : Type) (a b : List A) (x : A) : (a ++ x :: b).length = a.length + (b.length + 1)",
+    "menus": [
+      [
+        "rw [List.length_append]",
+        "rw [List.length_reverse]",
+        "rw [List.length_nil]",
+        "rw [List.length_cons]"
+      ],
+      [
+        "rw [List.length_cons]",
+        "rw [List.length_reverse]",
+        "rw [List.length_nil]",
+        "rw [List.length_append]"
+      ]
+    ]
+  },
+  {
+    "family": "lists",
+    "name": "reverse_flip",
+    "statement": "(A : Type) (a b : List A) : (a ++ b).reverse = b.reverse ++ a.reverse",
+    "menus": [
+      [
+        "rw [List.reverse_append]",
+        "rw [List.reverse_reverse]",
+        "rw [List.append_assoc]",
+        "rw [List.append_nil]"
+      ]
+    ]
+  },
+  {
+    "family": "lists",
+    "name": "cons_append_length",
+    "statement": "(A : Type) (x : A) (a b : List A) : ((x :: a) ++ b).length = ((x :: a).length + b.length)",
+    "menus": [
+      [
+        "rw [List.length_append]",
+        "rw [List.length_reverse]",
+        "rw [List.length_nil]",
+        "rw [List.reverse_reverse]"
+      ]
+    ]
+  },
+  {
+    "family": "lists",
+    "name": "map_id_append",
+    "statement": "(A : Type) (a b : List A) : (a ++ b).map id = a ++ b",
+    "menus": [
+      [
+        "rw [List.map_id]",
+        "rw [List.length_append]",
+        "rw [List.reverse_reverse]",
+        "rw [List.append_nil]"
+      ]
+    ]
+  },
+  {
+    "family": "group",
+    "name": "mul_unit_chain",
+    "statement": "(G : Type) [Group G] (a b : G) : (a * 1) * (1 * b) = a * b",
+    "menus": [
+      [
+        "rw [mul_one]",
+        "rw [mul_assoc]",
+        "rw [mul_inv_cancel]",
+        "rw [inv_mul_cancel]"
+      ],
+      [
+        "rw [one_mul]",
+        "rw [mul_one]",
+        "rw [mul_assoc]",
+        "rw [inv_mul_cancel]"
+      ]
+    ]
+  },
+  {
+    "family": "group",
+    "name": "inverse_left_chain",
+    "statement": "(G : Type) [Group G] (a b : G) : a⁻¹ * (a * b) = b",
+    "menus": [
+      [
+        "rw [← mul_assoc]",
+        "rw [mul_assoc]",
+        "rw [mul_one]",
+        "rw [one_mul]"
+      ],
+      [
+        "rw [inv_mul_cancel]",
+        "rw [mul_inv_cancel]",
+        "rw [mul_assoc]",
+        "rw [mul_one]"
+      ],
+      [
+        "rw [one_mul]",
+        "rw [mul_one]",
+        "rw [mul_inv_cancel]",
+        "rw [inv_mul_cancel]"
+      ]
+    ]
+  },
+  {
+    "family": "group",
+    "name": "inverse_right_chain",
+    "statement": "(G : Type) [Group G] (a b : G) : (a * b) * b⁻¹ = a",
+    "menus": [
+      [
+        "rw [mul_assoc]",
+        "rw [← mul_assoc]",
+        "rw [mul_one]",
+        "rw [one_mul]"
+      ],
+      [
+        "rw [mul_inv_cancel]",
+        "rw [inv_mul_cancel]",
+        "rw [mul_assoc]",
+        "rw [one_mul]"
+      ],
+      [
+        "rw [mul_one]",
+        "rw [one_mul]",
+        "rw [mul_inv_cancel]",
+        "rw [inv_mul_cancel]"
+      ]
+    ]
+  },
+  {
+    "family": "group",
+    "name": "two_inverse_product",
+    "statement": "(G : Type) [Group G] (a b : G) : (a * b)⁻¹ = b⁻¹ * a⁻¹",
+    "menus": [
+      [
+        "rw [mul_inv_rev]",
+        "rw [inv_mul_cancel]",
+        "rw [mul_inv_cancel]",
+        "rw [inv_inv]"
+      ]
+    ]
+  },
+  {
+    "family": "group",
+    "name": "inverse_involutive",
+    "statement": "(G : Type) [Group G] (a : G) : a⁻¹⁻¹ = a",
+    "menus": [
+      [
+        "rw [inv_inv]",
+        "rw [mul_inv_cancel]",
+        "rw [inv_mul_cancel]",
+        "rw [one_mul]"
+      ]
+    ]
+  },
+  {
+    "family": "group",
+    "name": "cancel_equal",
+    "statement": "(G : Type) [Group G] (a b c : G) (h : a * b = a * c) : b = c",
+    "menus": [
+      [
+        "exact mul_left_cancel h",
+        "exact mul_right_cancel h",
+        "exact h",
+        "exact h.symm"
+      ]
+    ]
+  }
+]
