@@ -19,7 +19,7 @@ def emit(task:Task,out:Path,image:str):
                  "A fixed, separately stored theorem statement and context are graded by Lean; no placeholder or modified theorem is accepted. "
                  "This is a training-only proof reconstruction episode, not a novel conjecture.\n")
     docker=f"FROM {image}\nWORKDIR /workspace\nCOPY Context.lean /workspace/Context.lean\nCOPY --chown=learner:learner proof.txt /workspace/proof.txt\n"
-    test='#!/bin/bash\nset -euo pipefail\nmkdir -p /logs/verifier\nchmod 0700 /tests /logs/verifier\npython3 /tests/grade.py --task /tests/task.json --candidate /workspace/proof.txt --lean /opt/lean/bin/lean --context /opt/zr-context --lean-path "$(cat /opt/zr-context/lean-path.txt)" --reward /logs/verifier/reward.txt --drop-user leanproof\n'
+    test='#!/bin/bash\nset -euo pipefail\nmkdir -p /logs/verifier\nchown root:root /tests /logs/verifier\nchmod 0700 /tests\nchmod 0755 /logs/verifier\npython3 /tests/grade.py --task /tests/task.json --candidate /workspace/proof.txt --lean /opt/lean/bin/lean --context /opt/zr-context --lean-path "$(cat /opt/zr-context/lean-path.txt)" --reward /logs/verifier/reward.txt --drop-user leanproof\n'
     spec=HarborTask(name="zr-"+task.name.lower().replace("_","-").replace(".","-"),org="ef-code",description="Lean-native repository-derived proof reconstruction",instruction=instruction,oracle_diff=patch,
        repo2env={"pipeline":"zetareplay_lean","source_repository":task.repository,"source_commit":task.revision,"source_file":task.file,"source_sha256":task.source_sha256,"group":task.group,"reward_kinds":["test_execution"],"quality_status":"exported-local-only"},
        category="formal-mathematics",keywords=["lean","proof-reconstruction"],environment_dockerfile=docker,test_script=test,
@@ -27,6 +27,20 @@ def emit(task:Task,out:Path,image:str):
                   "tests/tasks.py":Path(__file__).with_name("tasks.py").read_text(),"tests/grade.py":Path(__file__).with_name("grade.py").read_text()},
        verifier={"environment_mode":"separate","network_mode":"no-network","user":"root","environment":{"network_mode":"no-network","cpus":2,"memory_mb":4096}},artifacts=[{"source":"/workspace/proof.txt"}])
     path=write_harbor_task(spec,out)
+    # Repo2RLEnv's default git apply rewrites the destination directory; the
+    # learner is deliberately unable to write /workspace. Apply the canonical
+    # patch in scratch, then write only the pre-created learner-owned artifact.
+    solve=path/"solution"/"solve.sh"
+    solve.write_text("""#!/bin/bash
+set -euo pipefail
+patch=$(realpath "$(dirname "$0")/patch.diff")
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+cd "$scratch"
+touch proof.txt
+git apply "$patch"
+cat proof.txt > /workspace/proof.txt
+""")
     config=tomllib.loads((path/"task.toml").read_text())
     import tomli_w
     config["agent"].update(user="learner",network_mode="no-network")

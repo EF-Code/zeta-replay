@@ -42,6 +42,7 @@ docker build -t local/zetareplay-rh-isolation-test:d2b019f "$task/environment"
 docker run --rm --network none --user learner local/zetareplay-rh-isolation-test:d2b019f bash -euc '
   test "$(id -u)" != 0
   test -w /workspace/proof.txt
+  test ! -w /workspace
   test ! -w /workspace/Context.lean
   test ! -w /opt/lean/bin/lean
   test ! -w /opt/zr-context/prelude/Lib/Speed.olean
@@ -56,5 +57,31 @@ docker run --rm --network none --user learner local/zetareplay-rh-isolation-test
 # verifier environments and collects proof.txt, not an executable agent tree.
 "$work/venv/bin/harbor" run -p "$task" -a nop -e docker -n 1 -k 1 -r 0 -o "$work/jobs" --job-name nop
 "$work/venv/bin/harbor" run -p "$task" -a oracle -e docker -n 1 -k 1 -r 0 -o "$work/jobs" --job-name oracle
-"$work/venv/bin/python" -m rl_env.container.check_harbor "$work/jobs" --context "$work/context.json" --image-id "$image_id" --base-digest "$base" --output "$work/evidence.json"
+if ! "$work/venv/bin/python" -m rl_env.container.check_harbor "$work/jobs" --context "$work/context.json" --image-id "$image_id" --base-digest "$base" --output "$work/evidence.json"; then
+  # Report bounded diagnostic categories only, not raw private verifier or
+  # oracle output. This distinguishes integration failures from proof rejection.
+  "$work/venv/bin/python" - "$work/jobs" <<'PYDIAG'
+import json,sys
+from pathlib import Path
+for mode in ("nop","oracle"):
+    for p in (Path(sys.argv[1])/mode).glob("*/result.json"):
+        j=json.loads(p.read_text())
+        d={"mode":mode,"exception":(j.get("exception_info") or {}).get("exception_type"),
+           "verifier_mode":j.get("verifier_environment_mode")}
+        for file in ("verifier/test-stdout.txt","agent/oracle.txt"):
+            f=p.parent/file
+            if f.is_file():
+                log=f.read_text(errors="replace")
+                d[file]={"present":True,"permission_denied":"Permission denied" in log,
+                         "missing_file":"No such file or directory" in log,
+                         "traceback":"Traceback" in log,"infrastructure_error":"infrastructure_error" in log}
+                for line in log.splitlines():
+                    try: result=json.loads(line)
+                    except ValueError: continue
+                    if isinstance(result,dict) and result.get("status") in {"solved","open","rejected_action","invalid_proof","rejected_artifact","infrastructure_error","infrastructure_or_timeout"}:
+                        d[file]["status"]=result["status"]
+        print(json.dumps(d))
+PYDIAG
+  exit 1
+fi
 cat "$work/evidence.json"
