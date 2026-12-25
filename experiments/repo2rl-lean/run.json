@@ -1,0 +1,696 @@
+{
+  "scope": "trusted local verification and local-only generated bundles; no model trained or container rollout",
+  "lean": "4.37.0-rc1 (0b77e12952ad39077d80d8bd6b66d601f225c321)",
+  "lean_archive_sha256": "2e1bbb832870bb81b7131cb70b13aec2cc7ed9f22e2bdbb236b86076ae20382d",
+  "lake_manifest_sha256": "1ca30c6dbe09b87480442ac14f68f6fcb12b0365972f930ca0ca41c91c4a376c",
+  "mathlib_cache_entries": 3841,
+  "source_build_jobs": 7711,
+  "fixtures": [
+    {
+      "name": "nonempty_steps",
+      "qualified": "nonempty_steps",
+      "repository": "local-fixture",
+      "revision": "fixture",
+      "file": "tests/Smoke.lean",
+      "source_sha256": "9d9b389713536c2d9f08850976780769b4d247b40ed880e3bfcf42868e2ef413",
+      "group": "fixture-only",
+      "source_prefix_sha256": "a13d0e5aed18fede2f97a7dd73b97c2a95513fb67c6c2a3ea37325b09619a541",
+      "oracle_sha256": "5a633da644c1afc6f5222be040e6a19d687c01104c0263cce32773e07376dfa8",
+      "max_actions": 8,
+      "pass": true,
+      "statement_sha256": "38ff92d0b1ecf7f489217db07ce5ce33f0d23104800b396f625d73efa7408f4f",
+      "initial": {
+        "status": "open",
+        "reward": 0,
+        "goal_count": 1,
+        "goal_hashes": [
+          "4c6c26a9b397e4b40de412039215b8dff74ff1547705e1c92a7d0a392a156bf7"
+        ],
+        "diagnostic_hashes": []
+      },
+      "oracle": {
+        "status": "solved",
+        "reward": 1,
+        "axioms": [],
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "no_op": {
+        "status": "invalid_proof",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": [
+          "1da6861e048a3ef24fd1c4e60253f62f0d49802edb89b22d897b9454d1c7f65a"
+        ]
+      },
+      "placeholder": {
+        "status": "rejected_action",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "target_reference": {
+        "status": "rejected_action",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "wrong": {
+        "status": "invalid_proof",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": [
+          "26297fa25e1c6a475166c8649b5cebbfa31e32cb823c632f0c71ddf650005f0f"
+        ]
+      },
+      "trajectory": [
+        {
+          "status": "solved",
+          "reward": 1,
+          "axioms": [],
+          "goal_count": 0,
+          "goal_hashes": [],
+          "diagnostic_hashes": []
+        }
+      ]
+    },
+    {
+      "name": "unicode_steps",
+      "qualified": "unicode_steps",
+      "repository": "local-fixture",
+      "revision": "fixture",
+      "file": "tests/Smoke.lean",
+      "source_sha256": "9d9b389713536c2d9f08850976780769b4d247b40ed880e3bfcf42868e2ef413",
+      "group": "fixture-only",
+      "source_prefix_sha256": "03d354ae3f0b896f267858b9ded0da0552d1e8bf6f87fed317d5e4bbd64056d1",
+      "oracle_sha256": "cd5283a18b19fda5d201aae8eb94215be0951c6f96b5b0623ecb71f8e5af9032",
+      "max_actions": 8,
+      "pass": true,
+      "statement_sha256": "1c1eecd70efe97400cc083fd054d6d11ea94429d73c13bfb1359d205d45a7695",
+      "initial": {
+        "status": "open",
+        "reward": 0,
+        "goal_count": 1,
+        "goal_hashes": [
+          "f0dfce2c4c6e4f401c21dbb1d51535abb3cb404fa3734eb315f4e6298ed6e53d"
+        ],
+        "diagnostic_hashes": []
+      },
+      "oracle": {
+        "status": "solved",
+        "reward": 1,
+        "axioms": [],
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "no_op": {
+        "status": "invalid_proof",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": [
+          "037f7cca2f381f50d3462470ac5ab65f151890104a53be559d2a4714d2effef0"
+        ]
+      },
+      "placeholder": {
+        "status": "rejected_action",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "target_reference": {
+        "status": "rejected_action",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "wrong": {
+        "status": "invalid_proof",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": [
+          "4d2667289b265a95bc964b8d26f87673d5291054f43fe02872a31f9f406334f2"
+        ]
+      },
+      "trajectory": [
+        {
+          "status": "open",
+          "reward": 0,
+          "goal_count": 1,
+          "goal_hashes": [
+            "19c071b39a2f839367c54a76a992d2fc9a3f2b2089413e481b2a0889046ae828"
+          ],
+          "diagnostic_hashes": []
+        },
+        {
+          "status": "solved",
+          "reward": 1,
+          "axioms": [],
+          "goal_count": 0,
+          "goal_hashes": [],
+          "diagnostic_hashes": []
+        }
+      ]
+    }
+  ],
+  "upstream": [
+    {
+      "name": "column_self",
+      "qualified": "New.GridPath.column_self",
+      "repository": "https://github.com/leanprover-community/riemann-hypothesis",
+      "revision": "d2b019fd1a88c07003e3c33d0c2e890bf5d7190e",
+      "file": "src/New/Determinant/AuxiliaryForms/GridPaths.lean",
+      "source_sha256": "a0ceb6db8b5c921bb18ca2de677449b8f3d5b9ab235d0af35a0fd311e82b469e",
+      "group": "rh-gridpaths-train-only",
+      "source_prefix_sha256": "b60be280e4ed7096deb327ba45ce5305299e62138f5594966b6274f0c1866f2d",
+      "oracle_sha256": "e8dc908d12ba482ae8f9485305e85701aa6583160405294580105da3732e3487",
+      "max_actions": 8,
+      "pass": true,
+      "statement_sha256": "88108bdd5961bed282551b9a1248578cd8a10d2a1fa20a854a72ce08eed72de8",
+      "initial": {
+        "status": "open",
+        "reward": 0,
+        "goal_count": 1,
+        "goal_hashes": [
+          "d877424aa14d662d4d2785ddd267725c6d53fc5c817167195a1f37ca39dde282"
+        ],
+        "diagnostic_hashes": []
+      },
+      "oracle": {
+        "status": "solved",
+        "reward": 1,
+        "axioms": [
+          "propext"
+        ],
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "no_op": {
+        "status": "invalid_proof",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": [
+          "0ec0d32fff5165fb8d39f89af48affc179f315a58ce4dd32cfb7b5dd0cd5ec63"
+        ]
+      },
+      "placeholder": {
+        "status": "rejected_action",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "target_reference": {
+        "status": "rejected_action",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "wrong": {
+        "status": "invalid_proof",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": [
+          "047a41ecafc6fbc893c933b2682ec0170273f8b59a142c92089cedfec416230e"
+        ]
+      },
+      "trajectory": [
+        {
+          "status": "solved",
+          "reward": 1,
+          "axioms": [
+            "propext"
+          ],
+          "goal_count": 0,
+          "goal_hashes": [],
+          "diagnostic_hashes": []
+        }
+      ]
+    },
+    {
+      "name": "column_of_lt",
+      "qualified": "New.GridPath.column_of_lt",
+      "repository": "https://github.com/leanprover-community/riemann-hypothesis",
+      "revision": "d2b019fd1a88c07003e3c33d0c2e890bf5d7190e",
+      "file": "src/New/Determinant/AuxiliaryForms/GridPaths.lean",
+      "source_sha256": "a0ceb6db8b5c921bb18ca2de677449b8f3d5b9ab235d0af35a0fd311e82b469e",
+      "group": "rh-gridpaths-train-only",
+      "source_prefix_sha256": "2f2a47b32c5d8ccb6e9f3c7e3162b0112eb7d9e50d916522f26debf157be878c",
+      "oracle_sha256": "04b211e7ef0016bdcd507c1bdb0c606abf237b8fa89da72f89e20888754b7379",
+      "max_actions": 8,
+      "pass": true,
+      "statement_sha256": "fd9337af65860799a138c977368c6ecf16e7ce494af8052eade0b459083f1bf7",
+      "initial": {
+        "status": "open",
+        "reward": 0,
+        "goal_count": 1,
+        "goal_hashes": [
+          "7fc633f46bbc87cb0c7b34912da5cacdea6b87b4bff2269503d9c45d03a06b7c"
+        ],
+        "diagnostic_hashes": []
+      },
+      "oracle": {
+        "status": "solved",
+        "reward": 1,
+        "axioms": [
+          "propext"
+        ],
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "no_op": {
+        "status": "invalid_proof",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": [
+          "c9b278a916523961ef54f9753051ee6ad410c3cd9bd0b43c2d6fd276a9024f4d"
+        ]
+      },
+      "placeholder": {
+        "status": "rejected_action",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "target_reference": {
+        "status": "rejected_action",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "wrong": {
+        "status": "invalid_proof",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": [
+          "89eb724aafe50134a17b5d30317af9d24792a2d9a820a01273e0d7eb56b9b213"
+        ]
+      },
+      "trajectory": [
+        {
+          "status": "solved",
+          "reward": 1,
+          "axioms": [
+            "propext"
+          ],
+          "goal_count": 0,
+          "goal_hashes": [],
+          "diagnostic_hashes": []
+        }
+      ]
+    },
+    {
+      "name": "le_and_le",
+      "qualified": "New.GridPath.le_and_le",
+      "repository": "https://github.com/leanprover-community/riemann-hypothesis",
+      "revision": "d2b019fd1a88c07003e3c33d0c2e890bf5d7190e",
+      "file": "src/New/Determinant/AuxiliaryForms/GridPaths.lean",
+      "source_sha256": "a0ceb6db8b5c921bb18ca2de677449b8f3d5b9ab235d0af35a0fd311e82b469e",
+      "group": "rh-gridpaths-train-only",
+      "source_prefix_sha256": "12c7857ebb63a2fa8e05e4c3e33b5ed6535addc53d1178d9d47fa18a3fc6f733",
+      "oracle_sha256": "12555bb9a315d434ba37be6deffeb778df2dbaf05e26657a1c4c5914ef180dff",
+      "max_actions": 8,
+      "pass": true,
+      "statement_sha256": "ebe531dcd1c3bb76559210f5c99f1583a637ae4dee900a8bef3172ef499f327d",
+      "initial": {
+        "status": "open",
+        "reward": 0,
+        "goal_count": 1,
+        "goal_hashes": [
+          "6ecbb93c171d0f5ccd23c5ea72856e165fd2edaefc558833e522aa6752ad264d"
+        ],
+        "diagnostic_hashes": []
+      },
+      "oracle": {
+        "status": "solved",
+        "reward": 1,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "no_op": {
+        "status": "invalid_proof",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": [
+          "1c4fa6bbb6940f406d23f041f6ded06a36433022c4d693f2855ea88834525721"
+        ]
+      },
+      "placeholder": {
+        "status": "rejected_action",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "target_reference": {
+        "status": "rejected_action",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "wrong": {
+        "status": "invalid_proof",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": [
+          "843a466068603c22581e0e8ae3a029dfb883ca9cc558671950ab587c82bdd37c"
+        ]
+      },
+      "trajectory": [
+        {
+          "status": "solved",
+          "reward": 1,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "goal_count": 0,
+          "goal_hashes": [],
+          "diagnostic_hashes": []
+        }
+      ]
+    },
+    {
+      "name": "squares_append",
+      "qualified": "New.GridPath.squares_append",
+      "repository": "https://github.com/leanprover-community/riemann-hypothesis",
+      "revision": "d2b019fd1a88c07003e3c33d0c2e890bf5d7190e",
+      "file": "src/New/Determinant/AuxiliaryForms/GridPaths.lean",
+      "source_sha256": "a0ceb6db8b5c921bb18ca2de677449b8f3d5b9ab235d0af35a0fd311e82b469e",
+      "group": "rh-gridpaths-train-only",
+      "source_prefix_sha256": "982e8020a4657a0c2dcbb4ad133cb579416d59b1da1c08caa2b5a52071a02611",
+      "oracle_sha256": "fc5c129333892467f71eb8cd757b1c01905cd545c3364ac4c6720fc62d37a0b8",
+      "max_actions": 8,
+      "pass": true,
+      "statement_sha256": "fa73bb2976313fe371c86cc64d5f67376bd109415fc57367733e99bf5b86838b",
+      "initial": {
+        "status": "open",
+        "reward": 0,
+        "goal_count": 1,
+        "goal_hashes": [
+          "5ed0c42c7f3892912d310a39235c6f46ccf5985fbd82ff4bbcc3753ba9b2bb10"
+        ],
+        "diagnostic_hashes": []
+      },
+      "oracle": {
+        "status": "solved",
+        "reward": 1,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "no_op": {
+        "status": "invalid_proof",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": [
+          "7c74efa1b88d6935b3ffdb3404419d1e038dc9b645f3cdd83744516ccf62ce8f"
+        ]
+      },
+      "placeholder": {
+        "status": "rejected_action",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "target_reference": {
+        "status": "rejected_action",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "wrong": {
+        "status": "invalid_proof",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": [
+          "12482e7ab244178df3930da4624668f4a7000892514fe8748f5d5d92469b1397"
+        ]
+      },
+      "trajectory": [
+        {
+          "status": "solved",
+          "reward": 1,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "goal_count": 0,
+          "goal_hashes": [],
+          "diagnostic_hashes": []
+        }
+      ]
+    },
+    {
+      "name": "squares_row",
+      "qualified": "New.GridPath.squares_row",
+      "repository": "https://github.com/leanprover-community/riemann-hypothesis",
+      "revision": "d2b019fd1a88c07003e3c33d0c2e890bf5d7190e",
+      "file": "src/New/Determinant/AuxiliaryForms/GridPaths.lean",
+      "source_sha256": "a0ceb6db8b5c921bb18ca2de677449b8f3d5b9ab235d0af35a0fd311e82b469e",
+      "group": "rh-gridpaths-train-only",
+      "source_prefix_sha256": "50e29697ef3539ce1ac28db45cf27b85cdc7efe142afb69eaf3b10a2fa115cda",
+      "oracle_sha256": "ad8941e284a975f09f28cbf6d27d7260b52d62bc4a684b75ea93bb68c60283d9",
+      "max_actions": 8,
+      "pass": true,
+      "statement_sha256": "a333a61d0d1338dcd2b939858c97ccb7678deb6cbbb468864cfc1aaf70179432",
+      "initial": {
+        "status": "open",
+        "reward": 0,
+        "goal_count": 1,
+        "goal_hashes": [
+          "a9b80e49e1e924884bb2e4ba8d63114233b444f28de1be63aa778ccba40bbe22"
+        ],
+        "diagnostic_hashes": []
+      },
+      "oracle": {
+        "status": "solved",
+        "reward": 1,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "no_op": {
+        "status": "invalid_proof",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": [
+          "ce646cd2cf1bd81782c7d8d4f9973db28ce52560fc8082be601ff5784a6a5cf1"
+        ]
+      },
+      "placeholder": {
+        "status": "rejected_action",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "target_reference": {
+        "status": "rejected_action",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": []
+      },
+      "wrong": {
+        "status": "invalid_proof",
+        "reward": 0,
+        "goal_count": 0,
+        "goal_hashes": [],
+        "diagnostic_hashes": [
+          "8d3c7decfb2b80bc55a58fd40a5a15e3b7af91345c60f32c0eadf14ac0c6ac00"
+        ]
+      },
+      "trajectory": [
+        {
+          "status": "solved",
+          "reward": 1,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "goal_count": 0,
+          "goal_hashes": [],
+          "diagnostic_hashes": []
+        }
+      ]
+    }
+  ],
+  "isolation": {
+    "scope": "Lib.Speed plus pinned Mathlib dependencies",
+    "target_import_blocked": true,
+    "prelude_artifacts": {
+      "Speed.ilean": "384ea31f47b12a9e94af3fac011c178ddd05e8d99c00a69d1acee95c488a9548",
+      "Speed.ir": "f99f625b2593040572e79e7ea85af09c23df60914cd610b7e240437dccd0eb25",
+      "Speed.ir.sig": "e8f9160d3a37e079c6877f91f8280466522a1bf507fb4c474aec22924d5104a3",
+      "Speed.olean": "d4c0c5df68c8c0bbe0705897d7a9417527df1c34cb4b8fa4ec4224bd37eb310a",
+      "Speed.olean.private": "fa8422530a69d89286f28afea1706e7f50107c42abb15a0e7026841d9e9b73c8",
+      "Speed.olean.server": "07d7ab68eeb881721c1b09a213a4189b4d4d9d51a0dea026e9607a2f40fe8632"
+    }
+  },
+  "emitter": {
+    "repo2rlenv_revision": "0c2118b5959aad1294fe693ea49cca63569bef33",
+    "bundles": [
+      {
+        "static_findings": [
+          {
+            "severity": "warning",
+            "path": "task.toml",
+            "message": "unknown pipeline 'zetareplay_lean'; pipeline-specific asset checks skipped"
+          }
+        ],
+        "task": "zr-column-self",
+        "manifest_sha256": "edb092fea9c5670874f17ae39e261fda07194c4f3ab2036ecf69b12f38d2a452",
+        "reference_patch_sha256": "712626bf6ec7c9bc9ac2c16726212c4c5cd8f8ec9b3629e4e64804faeb977f49",
+        "private_contract_sha256": "9ca6bf8730e3012f860e80e189e44ec343b8e0805a442aa59c3f63a1e4eee1f4",
+        "status": "emitted-local-only"
+      },
+      {
+        "static_findings": [
+          {
+            "severity": "warning",
+            "path": "task.toml",
+            "message": "unknown pipeline 'zetareplay_lean'; pipeline-specific asset checks skipped"
+          }
+        ],
+        "task": "zr-column-of-lt",
+        "manifest_sha256": "c69a2ae4c8d8d348dd31c6932b509ded729774573ed110c2cda40eb071aed88e",
+        "reference_patch_sha256": "86aa115cb4b48aa8e4b5b67fbda858d0c5964e7f7d981a24626c1f39fa9bf788",
+        "private_contract_sha256": "9e83a92d2867b3d5d87186aaa4aa996a5ac32320d0b3e76e0249c3a1d72acde7",
+        "status": "emitted-local-only"
+      },
+      {
+        "static_findings": [
+          {
+            "severity": "warning",
+            "path": "task.toml",
+            "message": "unknown pipeline 'zetareplay_lean'; pipeline-specific asset checks skipped"
+          }
+        ],
+        "task": "zr-le-and-le",
+        "manifest_sha256": "121495cf773e4cccbc53877e85b2786f0bf4ea969c2d4969faab1e68247878ed",
+        "reference_patch_sha256": "43604205e817dd8d846380ddc601a68733608b2c5b4f8500d20c40201bf8a8b3",
+        "private_contract_sha256": "c3276ffba5f31180c323f443885da4bb9de68bdc20537ef80e8728d2dbd2d09f",
+        "status": "emitted-local-only"
+      },
+      {
+        "static_findings": [
+          {
+            "severity": "warning",
+            "path": "task.toml",
+            "message": "unknown pipeline 'zetareplay_lean'; pipeline-specific asset checks skipped"
+          }
+        ],
+        "task": "zr-squares-append",
+        "manifest_sha256": "15e7edebe0553c4269d50892c8a69f4209d34a9d237f2fd83f1a6d043f5293ad",
+        "reference_patch_sha256": "c99daf9c1c220e2283505fa07791a0cda17d9b4168b015acf8db2540dc85ed3b",
+        "private_contract_sha256": "44ecddbb31ed679db1d795b2fd2c0da0f74145cdd72665847fbe8b55eda6fcc6",
+        "status": "emitted-local-only"
+      },
+      {
+        "static_findings": [
+          {
+            "severity": "warning",
+            "path": "task.toml",
+            "message": "unknown pipeline 'zetareplay_lean'; pipeline-specific asset checks skipped"
+          }
+        ],
+        "task": "zr-squares-row",
+        "manifest_sha256": "8d3644ea4d3317d41b1f001e72a8fa81ef7172a2378c87a24fa8a235821cf0a9",
+        "reference_patch_sha256": "5343ce1325ec00f8257e5552e914893a78f58331a42bd66fe5d766f9e37e785d",
+        "private_contract_sha256": "5192f2050091abe65dd736930b0f6e793ddfbf3cac617511bc1f0ef1f012bcf2",
+        "status": "emitted-local-only"
+      }
+    ]
+  },
+  "bundle_controls": {
+    "scope": "local emitted oracle and private grader; no container rollout",
+    "results": [
+      {
+        "task": "zr-column-of-lt",
+        "nop": 0,
+        "oracle": 1,
+        "altered_visible_context": 1,
+        "placeholder": 0,
+        "pass": true
+      },
+      {
+        "task": "zr-column-self",
+        "nop": 0,
+        "oracle": 1,
+        "altered_visible_context": 1,
+        "placeholder": 0,
+        "pass": true
+      },
+      {
+        "task": "zr-le-and-le",
+        "nop": 0,
+        "oracle": 1,
+        "altered_visible_context": 1,
+        "placeholder": 0,
+        "pass": true
+      },
+      {
+        "task": "zr-squares-append",
+        "nop": 0,
+        "oracle": 1,
+        "altered_visible_context": 1,
+        "placeholder": 0,
+        "pass": true
+      },
+      {
+        "task": "zr-squares-row",
+        "nop": 0,
+        "oracle": 1,
+        "altered_visible_context": 1,
+        "placeholder": 0,
+        "pass": true
+      }
+    ]
+  }
+}
