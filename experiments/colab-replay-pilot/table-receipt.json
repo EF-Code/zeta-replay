@@ -1,0 +1,15 @@
+{
+  "source_revision": "d2b019fd1a88c07003e3c33d0c2e890bf5d7190e",
+  "table_sha256": "38ee1c25a4b9d056a522452adb08db3d71da7f890ccd1b2cb386b2271be62828",
+  "episodes": 20,
+  "states": 42,
+  "edges": {
+    "solved": 20,
+    "rejected": 125,
+    "next": 22,
+    "uncovered": 1
+  },
+  "uniform_random_expected_solved_per_20": 3.2813148498535156,
+  "gpu_training": "pending",
+  "scope": "single training-only source group"
+}
