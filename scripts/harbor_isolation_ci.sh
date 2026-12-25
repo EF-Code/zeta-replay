@@ -46,6 +46,8 @@ docker run --rm --network none --user learner local/zetareplay-rh-isolation-test
   test ! -w /workspace/Context.lean
   test ! -w /opt/lean/bin/lean
   test ! -w /opt/zr-context/prelude/Lib/Speed.olean
+  test -z "$(find /opt/lean /opt/zr-context -type f ! -readable -print -quit)"
+  test -z "$(find /opt/lean /opt/zr-context -type d ! -executable -print -quit)"
   test ! -e /tests/task.json
   test ! -e /solution/solve.sh
   test ! -e /workspace/.git

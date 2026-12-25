@@ -6,6 +6,9 @@ RUN apt-get update && apt-get install --no-install-recommends -y git bash ca-cer
     && useradd --create-home --shell /usr/sbin/nologin leanproof
 COPY --chown=0:0 lean/ /opt/lean/
 COPY --chown=0:0 context/ /opt/zr-context/
+# Mathlib cache archives can contain owner-only compiled artifacts. Make the
+# immutable dependency closure readable to both non-root execution identities.
+RUN chmod -R a+rX,go-w /opt/lean /opt/zr-context
 ENV PATH="/opt/lean/bin:/usr/local/bin:/usr/bin:/bin" LC_ALL=C.UTF-8
 WORKDIR /workspace
 RUN /opt/lean/bin/lean --version \
