@@ -4,20 +4,66 @@ This pilot accepts a restricted, declarative tactic grammar only. The verifier
 runs in a trusted local process, not an unrestricted agent execution sandbox.
 """
 from __future__ import annotations
-import dataclasses, hashlib, json, os, re, shutil, subprocess, tempfile
+import dataclasses, hashlib, json, os, re, shutil, subprocess, tempfile, textwrap, unicodedata
 from pathlib import Path
 
 RH_REPO = "https://github.com/leanprover-community/riemann-hypothesis"
 RH_REV = "d2b019fd1a88c07003e3c33d0c2e890bf5d7190e"
 RH_FILE = "src/New/Determinant/AuxiliaryForms/GridPaths.lean"
-RH_NAMES = ("column_self", "column_of_lt", "le_and_le", "squares_append", "squares_row")
+# Each entry identifies an exact upstream declaration and its namespace/section closure.
+RH_TASKS = (
+    ("column_self", "GridPath", ""),
+    ("column_of_lt", "GridPath", ""),
+    ("le_and_le", "GridPath", ""),
+    ("eq_row", "GridPath", ""),
+    ("squares_append", "GridPath", ""),
+    ("bounds_of_mem_squares", "GridPath", ""),
+    ("squares_row", "GridPath", ""),
+    ("notMem_squares_down_right_append", "GridPath", "end CornerSquares\n"),
+    ("squares_right_down_append", "GridPath", "end CornerSquares\n"),
+    ("exists_corner_or_eq_down_or_eq", "GridPath", ""),
+    ("mem_squares", "TwoGridPath", ""),
+    ("squares_subset", "TwoGridPath", ""),
+    ("squares_first", "TwoGridPath", ""),
+    ("squares_last", "TwoGridPath", ""),
+    ("Turn.squares_eq", "TwoGridPath", ""),
+    ("Turn.mem_product", "TwoGridPath", ""),
+    ("Turn.exists_corner", "TwoGridPath", ""),
+    ("Turn.exists_eq_down_and_eq_right", "TwoGridPath", ""),
+    ("exists_turn", "TwoGridPath", ""),
+    ("turn_induction", "TwoGridPath", ""),
+)
+RH_NAMES = tuple(x[0] for x in RH_TASKS)
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 IDENT = r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*"
 ATOM = rf"(?:{IDENT}(?: \({IDENT} := {IDENT}\))?|\*)"
 LIST = rf"\[{ATOM}(?:,\s*{ATOM})*\]"
 PATTERN = re.compile(rf"(?:rfl|symm|omega|assumption|exact {IDENT}|(?:rw|simp) {LIST}|induction {IDENT} <;> (?:omega|simp {LIST}))\Z")
-MAX_ACTIONS = 8
-MAX_ACTION_BYTES = 256
+MAX_ACTIONS = 16
+MAX_ACTION_BYTES = 4096
+# A deliberately bounded source reconstruction surface, not a general Lean parser.
+# No arbitrary metaprograms, command syntax, strings, quotation or executable IO.
+VERBS = {"rfl", "symm", "omega", "assumption", "exact", "rw", "simp", "simpa",
+         "grind", "induction", "cases", "have", "obtain", "rintro", "intro",
+         "suffices", "generalize", "constructor", "refine", "by_cases", "choose",
+         "ac_rfl", "first"}
+FORBIDDEN = {"sorry", "admit", "sorryAx", "native_decide", "run_tac", "run_elab",
+             "axiom", "theorem", "lemma", "def", "example", "import", "export",
+             "set_option", "attribute", "macro", "elab", "syntax", "unsafe",
+             "initialize", "builtin_initialize", "eval", "command", "namespace",
+             "section", "end", "sorry_if", "exact?", "apply?", "unseal", "seal"}
+def encode_action(action: str) -> str:
+    return json.dumps(action, ensure_ascii=False) if "\n" in action else action
+
+def decode_actions(text: str) -> tuple[str, ...]:
+    actions=[]
+    for line in text.splitlines():
+        if line.startswith('"'):
+            value=json.loads(line)
+            if not isinstance(value, str):raise ValueError("action is not a string")
+            actions.append(value)
+        else:actions.append(line)
+    return tuple(actions)
 
 def sha(data: str | bytes) -> str:
     return hashlib.sha256(data.encode() if isinstance(data,str) else data).hexdigest()
@@ -50,16 +96,38 @@ def extract_one(source: str, name: str, *, qualifier: str, repository: str, revi
     body=source[end:body_end].splitlines()
     if not body or any(not line.startswith("  ") for line in body):
         raise ValueError(f"unsupported proof layout: {name}")
-    oracle=tuple(line.strip() for line in body)
+    # Each action is a complete outer tactic block, preserving continuation
+    # indentation. Remove only comments on their own line from the oracle.
+    blocks=[]
+    for line in body:
+        if line.lstrip().startswith("--"):continue
+        if line.startswith("  ") and not line.startswith("   ") and not line.startswith("  |"):
+            blocks.append(line[2:])
+        elif blocks:blocks[-1]+="\n"+line[2:]
+        else:raise ValueError("proof begins with continuation")
+    oracle=tuple(blocks)
+    if len(oracle)>MAX_ACTIONS:raise ValueError("too many proof actions")
     if any(not valid_action(a,name) for a in oracle):raise ValueError(f"unsupported reference action: {name}")
     return Task(name,qualifier+name,repository,revision,file,sha(source),source[:start],source[start:end],closure,oracle,group)
 
 def valid_action(text: str, target: str) -> bool:
-    if not isinstance(text,str) or len(text.encode())>MAX_ACTION_BYTES or not PATTERN.fullmatch(text):return False
-    # Never pass new Lean commands, comments, strings, arbitrary tactic code,
-    # or references to the target declaration through this pilot grammar.
-    ids=re.findall(IDENT,text)
-    return not any(v.split(".")[-1] in {target,"sorry","admit","sorryAx","native_decide","run_tac","axiom"} for v in ids)
+    if not isinstance(text,str) or not text or len(text.encode())>MAX_ACTION_BYTES or any(len(line.encode())>256 for line in text.split("\n")):return False
+    if any(c in text for c in ('"', '`', '--', '/-', '-/', '\t', '\r')):return False
+    # Only mathematical/token punctuation; reject controls, invisible characters
+    # and command-start #, while permitting cardinality notation #(...).
+    if re.search(r"#(?!\()",text) or ";" in text.replace("<;>",""):return False
+    if any(c!="\n" and (unicodedata.category(c).startswith("C") or
+        (not c.isalnum() and c not in " _'.()[]{}<>=:;+-*/|,?@!~^#\\≤≥≠∈∉∧∨∀∃→↔↦⟨⟩·←⊆×ˢℕ∪⊢∅")) for c in text):return False
+    if text[0].isspace() or any(not line or not (line.startswith("  ") or line.startswith("| ")) for line in text.split("\n")[1:]):return False
+    identifiers=re.findall(r"[\w']+(?:\.[\w']+)*",text)
+    target_leaf=target.rsplit(".",1)[-1]
+    if any(v.split(".")[-1] in FORBIDDEN|{target_leaf} for v in identifiers):return False
+    first=text.split()[0]
+    if first not in VERBS and first!="·":return False
+    # Nested proofs are explicitly constrained to admitted tactic heads.
+    for match in re.finditer(r"(?:\bby\b|=>|<;>)\s*([^\s]+)",text):
+        if match[1] not in VERBS and match[1] not in {"·","|"}:return False
+    return True
 
 def upstream_tasks(root:Path):
     rev=subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip()
@@ -68,8 +136,9 @@ def upstream_tasks(root:Path):
     # Match the Git object exactly; reject local source modifications.
     pinned=subprocess.check_output(["git","show",f"{RH_REV}:{RH_FILE}"],cwd=root)
     if source.encode()!=pinned:raise ValueError("source differs from pinned Git object")
-    return [extract_one(source,n,qualifier="New.GridPath.",repository=RH_REPO,revision=RH_REV,file=RH_FILE,
-                        closure="end GridPath\nend New\nend\n",group="rh-gridpaths-train-only") for n in RH_NAMES]
+    return [extract_one(source,n,qualifier=f"New.{namespace}.",repository=RH_REPO,revision=RH_REV,file=RH_FILE,
+                        closure=section+f"end {namespace}\nend New\nend\n",group="rh-gridpaths-train-only")
+            for n,namespace,section in RH_TASKS]
 
 def fixture_tasks(root:Path):
     file="tests/Smoke.lean";source=(root/file).read_text()
@@ -78,17 +147,24 @@ def fixture_tasks(root:Path):
 
 def source_for(task:Task, actions:tuple[str,...]) -> str:
     if len(actions)>MAX_ACTIONS or any(not valid_action(a,task.name) for a in actions):raise ValueError("inadmissible action")
-    lines="".join(f"  {a}\n" for a in actions)
+    lines="".join(textwrap.indent(a,"  ")+"\n" for a in actions)
     return task.prefix+task.header+lines+"  all_goals trace_state\n"+f"#print axioms {task.qualified}\n"+task.closure
 
-def verify(task:Task, actions:tuple[str,...], command:list[str], cwd:Path, timeout=45, env=None):
+def verify(task:Task, actions:tuple[str,...], command:list[str], cwd:Path, timeout=45, env=None, run_as=None):
     try:src=source_for(task,actions)
     except ValueError:return {"status":"rejected_action","reward":0,"goals":[]}
     # A unique temporary file; the learner's action never edits the header,
     # imported context or verifier. This is a trusted local invocation.
     with tempfile.TemporaryDirectory(prefix="zr-rl-") as tmp:
         p=Path(tmp)/"Episode.lean";p.write_text(src)
-        try:run=subprocess.run([*command,"--json",str(p)],cwd=cwd,env=env,capture_output=True,text=True,timeout=timeout)
+        identity={}
+        if run_as is not None:
+            import pwd
+            account=pwd.getpwnam(run_as)
+            if os.geteuid()!=0 or account.pw_uid==0 or account.pw_gid==0:raise ValueError("nonroot execution identity required")
+            Path(tmp).chmod(0o755);p.chmod(0o444)
+            identity={"user":account.pw_uid,"group":account.pw_gid,"extra_groups":[]}
+        try:run=subprocess.run([*command,"--json",str(p)],cwd=cwd,env=env,capture_output=True,text=True,timeout=timeout,**identity)
         except (OSError,subprocess.TimeoutExpired) as exc:return {"status":"infrastructure_or_timeout","reward":None,"detail":type(exc).__name__,"goals":[]}
     messages=[]
     try:messages=[json.loads(line) for line in run.stdout.splitlines() if line.strip()]

@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 from pathlib import Path
-from rl_env.tasks import fixture_tasks, source_for, valid_action, verify, Episode
+from rl_env.tasks import encode_action, decode_actions, fixture_tasks, source_for, valid_action, verify, Episode
 class EnvTests(unittest.TestCase):
     def test_exact_source_and_private_oracle(self):
         root=Path(__file__).resolve().parents[1]
@@ -15,6 +15,14 @@ class EnvTests(unittest.TestCase):
         self.assertTrue(valid_action("induction p <;> simp [append, squares, *]","target"))
         for action in ("sorry","admit","exact target","exact New.target","rfl\n","import Lean","rfl; rfl","exact "+("a"*260)):
             self.assertFalse(valid_action(action,"target"),action)
+    def test_multiline_blocks_and_transport(self):
+        action = "induction p with\n| nil => rfl\n| down p ih => exact ih"
+        self.assertTrue(valid_action(action, "target"))
+        self.assertEqual(decode_actions(encode_action(action) + "\n"), (action,))
+        for bad in ("exact target", "exact New.target", "have h := by sorry", "rfl\n#eval foo",
+                    "rfl\n  run_tac rfl", "rfl\n  set_option autoImplicit true", "rfl; rfl"):
+            self.assertFalse(valid_action(bad, "target"),bad)
+        self.assertFalse(valid_action("exact New.Turn.mem_product", "Turn.mem_product"))
     def test_bad_action_and_unavailable_verifier(self):
         t=fixture_tasks(Path(__file__).resolve().parents[1])[0]
         self.assertEqual(verify(t,("sorry",),["/nonexistent"],Path.cwd())["status"],"rejected_action")

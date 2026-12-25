@@ -8,6 +8,8 @@ ZetaReplay extracts Lean goal transitions from a pinned edition of the formaliza
 
 A [Lean-native Repo2RLEnv extension](experiments/repo2rl-lean) verifies five authentic GridPaths proof reconstruction episodes, separates private theorem contracts from learner-visible state, and exports local-only Harbor bundles. Oracle/no-op controls pass in the trusted local verifier; container rollouts and model training remain future gates.
 
+The [expanded multi-step collection](experiments/repo2rl-lean-multistep) verifies 20 pinned declarations, including eight multi-action episodes. The [Harbor isolation work](experiments/harbor-isolation) stages a minimal no-source runtime and specifies an isolated Docker verification run.
+
 ## Status
 
 The first [GridPaths dataset](https://huggingface.co/datasets/NewSonnet/ZetaReplay-ProofSteps) contains 41 source-elaborated proof transitions. The matching [Qwen LoRA adapter](https://huggingface.co/NewSonnet/ZetaReplay-Lean-1.5B) was trained for 20 optimizer steps. In the [matched evaluation](experiments/gridpaths-transfer), it solved two of six near variants versus zero for the base; neither solved any of the six transfer problems.
